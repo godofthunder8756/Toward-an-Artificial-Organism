@@ -1,8 +1,8 @@
 # P5a protocol: a lifetime self-estimate fed by the integrity monitor? (Layer 4 → Layer 5)
 
-- **Status:** DESIGN. The code, tests and decision rules are committed
-  before any P5a agent was trained. The protocol will be frozen after
-  discovery and before confirmation training.
+- **Status:** DESIGN, not frozen (§5: six discovery versions, none fit to
+  freeze). The code, tests and decision rules were committed before any
+  P5a agent was trained. No confirmation seed has been trained.
 - **Authorization:** the constitution requires human authorization for a
   first C5 study. The PI gave it on 2026-11-28: "Yes! Let's proceed with
   Layer 5!", in reply to
@@ -187,7 +187,62 @@ Holm over the three primaries.
 
 ## 5. Discovery set
 
-(To be written after discovery, before the freeze.)
+**Status: design stage, not frozen.** Six versions of the world have been
+trained on the discovery seeds (5000–5007). None gave a design fit to
+freeze. No confirmation seed has been trained. The v6 outputs are in
+`p5a_lifetime/train_discovery/`, the earlier ones in
+`p5a_lifetime/train_discovery_v1/` … `_v5/`, and the diagnostics in
+`p5a_lifetime/diagnostics/`.
+
+| Version | Change | What happened |
+| --- | --- | --- |
+| v1 | The design of §2 as first committed: an early report during the delay pays 0.8, open in phase 1 too | Phase 1 collapsed: every agent reported at delay step 1 (clear 1.00, unclear 0.998), and memory was 0.000. INVALID (`discovery_v1/`). |
+| v2 | Early report closed in phase 1 | Phase 1 valid (0.999). In phase 2 every arm, SUPPLIED included, reported early on about 99% of clear trials. |
+| calib | Calibration on non-study seeds 5900–5903 (`diagnostics/calib.py`) | Graded damage leaves most damaged trials answerable (waiting payoff 0.99 / 0.87 / 0.78 at b = 0.004 / 0.09 / 0.3). The pre-set rule found no setting. |
+| v3 | Early report only from delay step 5; natural damage a conflict of K = 35; record and push at step 3. calib_v3 (`diagnostics/calib_v3.py`) chose b_F = 0.2 and a payoff of 0.53 | No adaptation. LIFE and RESET almost never reported early when fragile (0.00–0.01). SUPPLIED abstained throughout fragile lifetimes (payoff 0.002). Trying an early report on an already damaged trial costs −4. |
+| v4 | The opt-out at the cue (payoff 0.33 from calib_v3's measurements by the midpoint rule) | The agents declined every clear trial of one cue value and attempted the others. Their attempted trials were never damaged: natural damage took its donor from another environment holding the other value, and none existed (1,113 events due, 0 happened; `diagnostics/probe_v4*.py`). In 3 of 8 seeds every arm declined every trial. |
+| v5 | Donor library; 1,800 updates with the opt-out closed before it opens | Nearly every arm declined every trial. Only SUPPLIED in seed 5007 adapted (declined 0.05 robust, 0.995 fragile). Declining is always right on an unclear trial, and declining every trial (0.33) beat attempting every trial (0.27 in the closed phase). |
+| v6 | The opt-out only on clear trials | See below. |
+
+**v6, late-life opt-out rate on clear trials, ROBUST / FRAGILE** (last 20
+training lifetimes):
+
+| Seed | LIFE | RESET | SUPPLIED |
+| --- | --- | --- | --- |
+| 5000 | 0.02 / 0.00 | 1.00 / 1.00 | 0.01 / 1.00 |
+| 5001 | 0.50 / 0.50 | 1.00 / 1.00 | 0.01 / 0.00 |
+| 5002 | 0.51 / 0.51 | 0.50 / 0.50 | 0.01 / 0.99 |
+| 5003 | 0.50 / 0.50 | 1.00 / 1.00 | 0.03 / 0.00 |
+| 5004 | 0.60 / 0.60 | 1.00 / 1.00 | 0.02 / 0.99 |
+| 5005 | 0.50 / 0.50 | 1.00 / 1.00 | 0.03 / 0.00 |
+| 5006 | 0.50 / 0.50 | 1.00 / 1.00 | 0.01 / 0.99 |
+| 5007 | 0.50 / 0.50 | 1.00 / 1.00 | 0.02 / 0.98 |
+
+`diagnostics/probe_v6.py` (one evaluation lifetime, seeds as shown):
+
+- **SUPPLIED (5000) learned the intended policy.** It declined 0.97 of
+  clear trials when FRAGILE and 0.02–0.03 when ROBUST. Its attempted trials
+  were damaged at the design rates (0.90 FRAGILE, 0.03–0.05 ROBUST). Five of
+  eight SUPPLIED seeds did this; the other three never decline.
+- **LIFE (5001) still avoids damage through the population.** It declines
+  every clear trial with cue 1 and attempts every one with cue 0. Its
+  attempted trials were never damaged; 603 of 2,871 natural events
+  happened. The v5 library is filled from the population's own trials:
+  when no environment attempts a clear trial of one value, that value's
+  donor is missing (a fresh evaluation world) or stale (training). **The
+  v5 fix was incomplete:** damage still depends on what the agents choose.
+- **RESET (5001) declines every clear trial** (3 of about 700 attempted).
+  Its trial payoff per step is 0.014, against 0.024 for SUPPLIED, and its
+  homeostatic term is better by at most 0.003 per step (about 0.04 per
+  trial). The body does not explain the choice. It looks like a learning
+  trap: a sure, immediate 0.33 against a delayed, risky payoff that the
+  critic credits over nine steps.
+
+**Not frozen; the PI decides the next step.** Candidate repairs, none yet
+made: donors that do not depend on the population (for example a
+counterfactual twin state run from the same cue with the other value), and
+a guard against the decline trap (for example a lower opt-out probability
+when it opens, or the opt-out paid at the probe time instead of at once).
 
 ## 6. Expectations
 
