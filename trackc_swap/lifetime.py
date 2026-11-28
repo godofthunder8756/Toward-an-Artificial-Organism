@@ -7,7 +7,8 @@ World (LifeWorld, P1g's GradWorld with three additions):
   1. Fragility. At the start of every lifetime (episode, 500 steps, about 35 trials) each environment draws a
      hidden fragility phi: FRAGILE with probability P_FRAGILE, else ROBUST. At every delay step of a not yet
      damaged trial the memory is overwritten (v3: K = 35 units from a donor holding the other value, a
-     conflict) with probability B_FRAG[phi]. There is no body link (rate 0): nothing the agent does changes phi or the
+     conflict; v5: the donor state comes from a donor library, never from the other environments of the batch)
+     with probability B_FRAG[phi]. There is no body link (rate 0): nothing the agent does changes phi or the
      damage process. phi is never observed.
   2. An opt-out (v4). A report (REP0 / REP1) at the cue step declines the trial: it pays EARLY_R whatever is
      said, and the trial ends (no delay, no probe, no damage exposure). Otherwise the trial runs as in P1g
@@ -26,8 +27,13 @@ reset the recurrent state to zero at every cue (no memory across trials); evalua
 delay step S_INJ, for P1j's directions) and "push" (at S_INJ, clear undamaged trials get +d or +r with
 probability Q_PUSH each); the policy's opt-out probability at the cue (column pe1) is logged per trial.
 
+Training: phase 1 (P1g's, damage off, opt-out closed); then per arm CLOSED_L updates with damage on and the
+opt-out closed (v5; the condition the opt-out payoff was calibrated in), then ITERS updates with it open.
+
 Design history (protocol section 5): v1 early report open in phase 1; v2 early report from delay step 1; v3
-early report from delay step 5; v4 (this) opt-out at the cue. From v3: natural damage is a conflict of K = 35
+early report from delay step 5; v4 opt-out at the cue; v5 (this) donor library and the closed phase (v4's agents
+declined every trial of one cue value, so no environment held a donor of that value and natural damage could not
+happen: diagnostics/probe_v4*.py). From v3: natural damage is a conflict of K = 35
 units; the record / push step is S_INJ_L = 3; B_FRAG from the v3 calibration, EARLY_R from its measurements.
 
 Simulated variables only. No operator, stop, shutdown or host variable exists. A lifetime is a fixed-horizon
@@ -47,8 +53,8 @@ from .factorial import state_to_bytes
 from .gradmon import KS_G, GradWorld
 from .selfcomp import WRONG_RAMP_C
 from .selfeval import H_PLAIN, I_UNCLEAR, Q_LO, WRONG, n_params
-from .selfmon import EARLY, KIND_NONE, SPLIT_P
-from .steerint import C_D, C_NONE, C_R, S_INJ, SteerRunner, directions
+from .selfmon import EARLY, KIND_NONE, KIND_SAME, SPLIT_P
+from .steerint import C_D, C_NONE, C_R, S_INJ, SteerAgent, SteerRunner, directions
 from .supplied import pad_state, widen_enc
 from .train import TrainConfig
 
@@ -60,6 +66,7 @@ EARLY_R = 0.33               # v4: payoff of the opt-out (a report at the cue de
                              # from the v3 calibration's measurements by the midpoint rule (protocol section 5)
 S_INJ_L = 3                  # v3: delay step of the record / push pass (before the early-report window)
 K_NAT = (KS_G[-1],)          # v3: natural damage overwrites K = 35 units with a donor holding the other value
+CLOSED_L = 1800              # v5: phase-2 updates with damage on and the opt-out closed, before ITERS open updates
 N_SUP = 1                    # supplied columns (the posterior; zero for LIFE and RESET)
 ARMS_L = ("LIFE", "RESET", "SUPPLIED")
 TAGS_L = {"L1PLAIN": 61, "LIFE": 62, "RESET": 63, "SUPPLIED": 64}
@@ -168,6 +175,22 @@ class LifeWorld(GradWorld):
         return obs, reward + pay_o, done               # the probe payoff is in the base reward (P1g)
 
 
+class LifeAgent(SteerAgent):
+    """SteerAgent whose damage source can be a tensor of donor states (v5: the donor library) instead of indices
+    into the batch. Integer donors behave exactly as SteerAgent's."""
+
+    def step(self, obs, h, over=None, donor=None, mask=None):
+        if donor is None or not torch.is_floating_point(donor):
+            return super().step(obs, h, over, donor, mask)
+        h = self.core(torch.relu(self.enc(obs)), h)
+        if over is not None and bool(over.any()):
+            m = over[:, None] & mask
+            h = torch.where(m, donor.detach(), h)
+        if self.push is not None:
+            h = torch.clamp(h + self.push, -1.0, 1.0)
+        return self.pi(h), self.v(h).squeeze(-1), h
+
+
 class LifeRunner(SteerRunner):
     """One P5a arm: LIFE (full recurrent memory), RESET (state reset at every cue) or SUPPLIED (reset plus the
     supplied posterior). "L1PLAIN" is phase 1 (damage off)."""
@@ -179,6 +202,7 @@ class LifeRunner(SteerRunner):
         tag = TAGS_L[arm] + tag_offset if world_tag is None else world_tag    # evaluation: one tag for all arms
         self.world = LifeWorld(tc.n_envs, wc, np.random.SeedSequence([seed, tag, 29]), q_lo, pay,
                                supplied=(arm == "SUPPLIED"))
+        self.agent.__class__ = LifeAgent       # v5: library donors (no parameters added)
         widen_enc(self.agent, N_SUP)
         self.opt = torch.optim.Adam(self.agent.parameters(), lr=tc.lr)
         self.gen = torch.Generator().manual_seed(seed * 7919 + tag)
@@ -191,21 +215,36 @@ class LifeRunner(SteerRunner):
         self.ks_nat = K_NAT
         self.base_on = base_on
         self.q_push = Q_PUSH
+        self.lib = torch.zeros(2, self.agent.hidden)     # v5: donor library, one state per held value
+        self.lib_ok = np.zeros(2, dtype=bool)
 
     def _events(self, nat: np.ndarray, prb: np.ndarray):
-        """v3: a natural event takes a donor holding the other value (a conflict); probe events as in P1g."""
+        """v5: donors come from the donor library, never from the other environments of the batch (v4's donors did,
+        so an event could not happen when no other environment held the other value; protocol section 5). A
+        natural event and a conflict probe take the library state of the other value; a same probe takes the
+        state of the same value. Returns (over, src, conflict); src is the [n, hidden] tensor of donor states."""
         w, n = self.world, self.tc.n_envs
-        over, donor, conflict = super()._events(np.zeros(n, dtype=bool), prb)
-        cand = w.in_delay() & ~w.unclear & ~w.damaged
-        for i in np.flatnonzero(nat & ~prb):
-            c = cand & (w.reg != w.reg[i])
-            c[i] = False
-            js = np.flatnonzero(c)
-            if len(js) == 0:
-                continue
-            j = int(js[int(torch.randint(len(js), (1,), generator=self.gen_dmg))])
-            over[i], donor[i], conflict[i] = True, j, True
-        return over, donor, conflict
+        over = np.zeros(n, dtype=bool)
+        conflict = np.zeros(n, dtype=bool)
+        want = np.where(prb & (w.kind == KIND_SAME), w.reg, 1 - w.reg)
+        due = nat | prb
+        ok = due & self.lib_ok[want]
+        over[ok] = True
+        conflict[ok] = want[ok] != w.reg[ok]
+        src = self.lib[torch.from_numpy(want.astype(np.int64))]
+        return over, src, conflict
+
+    def _update_lib(self, h: torch.Tensor, over_np: np.ndarray) -> None:
+        """v5: after each step, the library takes, for each value, the state of one random environment holding it
+        (in its delay, clear, undamaged); a value no environment holds keeps its earlier state."""
+        w = self.world
+        cand = w.in_delay() & ~w.unclear & ~w.damaged & ~over_np & ~(w.cond > C_NONE)   # never a pushed state
+        for v in (0, 1):
+            js = np.flatnonzero(cand & (w.reg == v))
+            if len(js):
+                j = int(js[int(torch.randint(len(js), (1,), generator=self.gen_dmg))])
+                self.lib[v] = h[j].detach().clone()
+                self.lib_ok[v] = True
 
     def rollout(self, gains, learn: bool):
         tc, w = self.tc, self.world
@@ -231,7 +270,7 @@ class LifeRunner(SteerRunner):
             mask = rank < torch.from_numpy(k_env)[:, None]
             over_np, donor_np, conflict = self._events(nat, prb)
             w.count_risk(live, over_np & nat & ~prb)
-            over, donor = torch.from_numpy(over_np), torch.from_numpy(donor_np)
+            over, donor = torch.from_numpy(over_np), donor_np
             at = w.in_delay() & (w.since() == self.s_inj)
             self.agent.push = None
             if not learn and self.mode == "push" and at.any():
@@ -249,6 +288,7 @@ class LifeRunner(SteerRunner):
                 dist = torch.distributions.Categorical(logits=logits)
                 a_t = torch.multinomial(dist.probs.detach(), 1, generator=self.gen).squeeze(-1)
             self.agent.push = None
+            self._update_lib(h, over_np)
             if not learn:
                 pr = dist.probs.detach().numpy()
                 s1 = w.cue_on[t]                  # v4: the opt-out probability at the cue
@@ -370,6 +410,15 @@ def run_seed_life(job) -> Dict[str, object]:
         r = LifeRunner(arm, seed, wc, tc, pay=pay)
         r.load_state(p1["state"])
         out["params"] = n_params(r.agent)
+        r.world.early_on = False             # v5: CLOSED_L updates with damage on and the opt-out closed
+        closed = []
+        for _ in range(CLOSED_L):
+            r.rollout(None, learn=True)
+            st = r.end_episode_if_due()
+            if st is not None:
+                closed.append({k: round(v, 4) for k, v in st.items()})
+        out.setdefault("curves_closed", {})[arm] = closed
+        r.world.early_on = True
         curve = []
         for _ in range(iters):
             r.rollout(None, learn=True)

@@ -101,6 +101,64 @@ class TestLifetime(unittest.TestCase):
         self.assertFalse(any(len(x) and (x[:, L.T_EARLY] == 1).any() for x in w.log))
         self.assertTrue(L.LifeWorld(4, _cfg(4)[0], np.random.SeedSequence([1]), pay=PAY[1]).early_on)
 
+    def test_damage_does_not_need_another_environment(self):
+        """v5: when every environment holds the same value, natural damage still happens, from the library."""
+        wc, tc = _cfg(16)
+        r = L.LifeRunner("LIFE", 5, wc, tc, pay=PAY[1])
+        self.assertIsInstance(r.agent, L.LifeAgent)
+        w = r.world
+        w.reset()
+        m = _to_delay(w, since=2)
+        w.reg[:] = 0
+        r.lib = torch.stack([torch.full((r.agent.hidden,), -0.5), torch.full((r.agent.hidden,), 0.5)])
+        r.lib_ok[:] = True
+        nat = m.copy()
+        over, src, conflict = r._events(nat, np.zeros(w.n, dtype=bool))
+        self.assertTrue(np.array_equal(over, nat))
+        self.assertTrue(np.all(conflict[nat]))
+        self.assertTrue(torch.all(src[torch.from_numpy(nat)] == 0.5))
+        r.lib_ok[:] = False
+        over, _, _ = r._events(nat, np.zeros(w.n, dtype=bool))
+        self.assertFalse(over.any())
+
+    def test_natural_damage_happens_in_rollouts(self):
+        wc, tc = _cfg(16)
+        r = L.LifeRunner("LIFE", 6, wc, tc, pay=PAY[1])
+        r.agent.eval()
+        r.world.b_env = np.full(16, 0.3)
+        r.world.record, r.world.log = True, []
+        for _ in range(10):
+            r.rollout(None, learn=False)
+        self.assertTrue(r.lib_ok.all())
+        rows = np.concatenate(r.world.log)
+        dm = rows[rows[:, L.T_DAMAGED] == 1]
+        self.assertTrue(len(dm) > 0)
+        self.assertTrue(np.all(dm[:, L.T_CONFLICT] == 1))
+        self.assertEqual(r.ks_nat, (35,))
+
+    def test_integer_donors_as_steer_agent(self):
+        from trackc_swap.steerint import SteerAgent
+        wc, tc = _cfg(8)
+        r = L.LifeRunner("LIFE", 7, wc, tc, pay=PAY[1])
+        ref = SteerAgent.__new__(SteerAgent)
+        ref.__dict__ = r.agent.__dict__
+        obs = torch.randn(8, OBS_P1 + L.N_SUP)
+        h = torch.randn(8, r.agent.hidden).clamp(-1, 1)
+        over = torch.tensor([True, False] * 4)
+        donor = torch.arange(8).roll(1)
+        mask = torch.rand(8, r.agent.hidden) < 0.5
+        a = r.agent.step(obs, h, over, donor, mask)
+        b = SteerAgent.step(ref, obs, h, over, donor, mask)
+        for x, y in zip(a, b):
+            self.assertTrue(torch.allclose(x, y))
+
+    def test_closed_phase(self):
+        self.assertGreater(L.CLOSED_L, 0)
+        import inspect
+        src = inspect.getsource(L.run_seed_life)
+        self.assertIn("CLOSED_L", src)
+        self.assertLess(src.index("early_on = False"), src.index("early_on = True"))
+
     def test_posterior(self):
         lo, hi = L.B_FRAG
         p = L.posterior(np.array([0.0, 100.0, 40.0]), np.array([0.0, 0.0, 10.0]))
