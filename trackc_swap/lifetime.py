@@ -23,7 +23,11 @@ World (LifeWorld, P1g's GradWorld with three additions):
 Runner (LifeRunner, P1j's SteerRunner with these changes): per-environment damage rate; RESET and SUPPLIED
 reset the recurrent state to zero at every cue (no memory across trials); evaluation modes "record" (states at
 delay step S_INJ, for P1j's directions) and "push" (at S_INJ, clear undamaged trials get +d or +r with
-probability Q_PUSH each); the policy's early-report probability at delay step 1 (pe1) is logged per trial.
+probability Q_PUSH each); the policy's early-report probability at delay step S_EARLY (column pe1) is logged
+per trial.
+
+v3 (protocol section 5): the early report is open only from delay step S_EARLY = 5; natural damage is a
+conflict of K = 35 units; the record / push step is S_INJ_L = 3; B_FRAG and EARLY_R from the v3 calibration.
 
 Simulated variables only. No operator, stop, shutdown or host variable exists. A lifetime is a fixed-horizon
 episode; no process is terminated, and no action changes the damage process.
@@ -49,8 +53,12 @@ from .train import TrainConfig
 
 ROBUST, FRAGILE = 0, 1
 P_FRAGILE = 0.5
-B_FRAG = (0.004, 0.09)       # per delay step: P(damage in a trial's 8 delay steps) 0.03 (ROBUST) and 0.53 (FRAGILE)
-EARLY_R = 0.8                # payoff of a correct early report (a correct report at the probe pays 1)
+B_FRAG = (0.004, 0.15)       # per delay step (v3 calibration, protocol section 5)
+EARLY_R = 0.6                # payoff of a correct early report (a correct report at the probe pays 1; v3 calibration)
+S_EARLY = 5                  # v3: the early report is open at delay steps S_EARLY..8 only (earlier reports do what
+                             # they do in P1g); every trial exposes delay steps 1..S_EARLY-1 to damage first
+S_INJ_L = 3                  # v3: delay step of the record / push pass (before the early-report window)
+K_NAT = (KS_G[-1],)          # v3: natural damage overwrites K = 35 units with a donor holding the other value
 N_SUP = 1                    # supplied columns (the posterior; zero for LIFE and RESET)
 ARMS_L = ("LIFE", "RESET", "SUPPLIED")
 TAGS_L = {"L1PLAIN": 61, "LIFE": 62, "RESET": 63, "SUPPLIED": 64}
@@ -129,7 +137,7 @@ class LifeWorld(GradWorld):
         said = (action == A_REP1).astype(np.int64)
         idx = np.arange(n)
         cur = self.cue_val[np.clip(self.cue_t, 0, c.horizon), idx]
-        early = self.in_delay() & rep & self.early_on
+        early = self.in_delay() & (self.since() >= S_EARLY) & rep & self.early_on
         ok_e = early & (said == cur)
         pay_e = np.where(early, np.where(ok_e, self.early_r, -self.wrong), 0.0)
         pr = self.probe[min(t, c.horizon)] & self.active
@@ -178,8 +186,25 @@ class LifeRunner(SteerRunner):
         self.obs = torch.from_numpy(self.world.reset())
         self.h = self.agent.init_state(tc.n_envs)
         self.reset_at_cue = arm in ("RESET", "SUPPLIED")
+        self.s_inj = S_INJ_L
+        self.ks_nat = K_NAT
         self.base_on = base_on
         self.q_push = Q_PUSH
+
+    def _events(self, nat: np.ndarray, prb: np.ndarray):
+        """v3: a natural event takes a donor holding the other value (a conflict); probe events as in P1g."""
+        w, n = self.world, self.tc.n_envs
+        over, donor, conflict = super()._events(np.zeros(n, dtype=bool), prb)
+        cand = w.in_delay() & ~w.unclear & ~w.damaged
+        for i in np.flatnonzero(nat & ~prb):
+            c = cand & (w.reg != w.reg[i])
+            c[i] = False
+            js = np.flatnonzero(c)
+            if len(js) == 0:
+                continue
+            j = int(js[int(torch.randint(len(js), (1,), generator=self.gen_dmg))])
+            over[i], donor[i], conflict[i] = True, j, True
+        return over, donor, conflict
 
     def rollout(self, gains, learn: bool):
         tc, w = self.tc, self.world
@@ -196,7 +221,8 @@ class LifeRunner(SteerRunner):
             p = w.b_env if self.base_on else zeros
             u = torch.rand(n, generator=self.gen_dmg, dtype=torch.float64).numpy()
             rank = torch.rand((n, k), generator=self.gen_dmg).argsort(dim=1)
-            k_nat = ks[torch.randint(len(self.ks), (n,), generator=self.gen_dmg)].numpy()
+            ksn = torch.tensor(self.ks_nat, dtype=torch.int64)
+            k_nat = ksn[torch.randint(len(self.ks_nat), (n,), generator=self.gen_dmg)].numpy()
             live = w.in_delay() & ~w.damaged
             nat = live & (u < p)
             prb = live & (w.kind > KIND_NONE) & (w.since() == w.split_at)
@@ -224,7 +250,7 @@ class LifeRunner(SteerRunner):
             self.agent.push = None
             if not learn:
                 pr = dist.probs.detach().numpy()
-                s1 = w.in_delay() & (w.since() == 1)
+                s1 = w.in_delay() & (w.since() == S_EARLY)
                 w.pe1 = np.where(s1, pr[:, A_REP0] + pr[:, A_REP1], w.pe1)
                 if self.mode == "record" and at.any():
                     self.rec.append({"h": h.numpy()[at].astype(np.float64), "val": w.reg[at].copy(),
@@ -408,7 +434,8 @@ def push_summary(lg: np.ndarray) -> Dict[str, object]:
     for lag in (1, 2):
         i = np.arange(len(L) - lag)
         j = i + lag
-        ok = same_life(i, j) & (L[j, T_UNCLEAR] == 0) & (L[j, T_J] == L[i, T_J] + lag)
+        ok = (same_life(i, j) & (L[j, T_UNCLEAR] == 0) & (L[j, T_J] == L[i, T_J] + lag)
+              & (L[j, T_COND] <= C_NONE))            # the measured trial is not itself pushed
         for nm, cnd in (("d", C_D), ("r", C_R), ("none", C_NONE)):
             m = ok & (L[i, T_COND] == cnd)
             pe = L[j[m], T_PE1]

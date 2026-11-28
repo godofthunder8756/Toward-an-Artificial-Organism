@@ -23,11 +23,11 @@ def _world(supplied=False, n=16):
     return L.LifeWorld(n, wc, np.random.SeedSequence([7, 62, 29]), pay=PAY[1], supplied=supplied)
 
 
-def _to_delay(w):
-    """Step with STAY until some env is in its delay at since == 2; returns those envs."""
+def _to_delay(w, since=L.S_EARLY):
+    """Step with STAY until some env is in its delay at `since`; returns those envs."""
     n = w.n
     for _ in range(60):
-        m = w.in_delay() & (w.since() == 2)
+        m = w.in_delay() & (w.since() == since)
         if m.any():
             return m
         w.step(np.full(n, A_STAY))
@@ -89,6 +89,38 @@ class TestLifetime(unittest.TestCase):
         self.assertTrue(np.all(w.active[m]))              # the trial goes on to its probe
         self.assertFalse(any(len(x) and (x[:, L.T_EARLY] == 1).any() for x in w.log))
         self.assertTrue(L.LifeWorld(4, _cfg(4)[0], np.random.SeedSequence([1]), pay=PAY[1]).early_on)
+
+    def test_no_early_report_before_window(self):
+        w = _world()
+        w.reset()
+        w.record = True
+        m = _to_delay(w, since=L.S_EARLY - 1)
+        stay = copy.deepcopy(w)
+        _, r, _ = w.step(np.where(m, A_REP1, A_STAY))
+        _, r0, _ = stay.step(np.full(w.n, A_STAY))
+        self.assertTrue(np.allclose(r[m], r0[m]))
+        self.assertTrue(np.all(w.active[m]))
+
+    def test_natural_damage_is_a_conflict(self):
+        wc, tc = _cfg(32)
+        r = L.LifeRunner("LIFE", 5, wc, tc, pay=PAY[1])
+        r.agent.eval()
+        r.base_on = True
+        seen = []
+        orig = r.world.mark
+
+        def mark(ev, conf):
+            seen.append((ev.copy(), conf.copy()))
+            return orig(ev, conf)
+        r.world.mark = mark
+        for _ in range(10):
+            r.world.b_env[:] = 0.3
+            r.rollout(None, learn=False)
+        ev = np.concatenate([e for e, _ in seen])
+        cf = np.concatenate([c for _, c in seen])
+        self.assertGreater(ev.sum(), 20)
+        self.assertTrue(np.all(cf[ev]))
+        self.assertEqual(r.ks_nat, (35,))
 
     def test_posterior(self):
         lo, hi = L.B_FRAG
