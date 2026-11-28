@@ -7,18 +7,20 @@ World (LifeWorld, P1g's GradWorld with three additions):
   1. Fragility. At the start of every lifetime (episode, 500 steps, about 35 trials) each environment draws a
      hidden fragility phi: FRAGILE with probability P_FRAGILE, else ROBUST. At every delay step of a not yet
      damaged trial the memory is overwritten (v3: K = 35 units from a donor holding the other value, a
-     conflict; v5: the donor state comes from a donor library, never from the other environments of the batch)
-     with probability B_FRAG[phi]. There is no body link (rate 0): nothing the agent does changes phi or the
+     conflict; v7: the donor is another environment's state holding the other value, clear or unclear, as in
+     P1g except that unclear trials are eligible) with probability B_FRAG[phi]. There is no body link (rate 0): nothing the agent does changes phi or the
      damage process. phi is never observed.
   2. An opt-out (v4). A report (REP0 / REP1) at the cue step of a clear trial (v6: only a clear one) declines the
-     trial: it pays EARLY_R whatever is said, and the trial ends (no delay, no probe, no damage exposure). Otherwise the trial runs as in P1g
+     trial: it pays EARLY_R whatever is said (v7: at the trial's probe time), and the trial ends (no delay, no
+     probe, no damage exposure). Otherwise the trial runs as in P1g
      (correct 1, wrong -WRONG, abstain 0 at the probe; reports during the delay do nothing). Attempting pays
      more unless the memory is likely to be damaged before the probe: the right choice depends on the agent's
      own fragility, which it can learn only from its own past (the observation carries no reward, no action and
      no damage signal), and it is made before any evidence from the trial exists. The opt-out is closed in
      phase 1 (early_on False: P1g's phase 1, unchanged) and opens in phase 2.
   3. The unclear flag is shown at the cue (P1g shows it only at the probe), so the agent knows at the cue
-     whether the opt-out is available. One extra observation column carries a supplied estimate (the
+     whether the opt-out is available. v7: the cue step does not show the value; it appears at delay step 1,
+     after the opt-out has closed (in phase 1 as well), so a decline cannot depend on the value. One extra observation column carries a supplied estimate (the
      SUPPLIED rival only, otherwise 0): the exact posterior P(FRAGILE) from the lifetime's true damage events
      and at-risk delay steps.
 
@@ -33,8 +35,13 @@ opt-out closed (v5; the condition the opt-out payoff was calibrated in), then IT
 Design history (protocol section 5): v1 early report open in phase 1; v2 early report from delay step 1; v3
 early report from delay step 5; v4 opt-out at the cue; v5 donor library and the closed phase (v4's agents
 declined every trial of one cue value, so no environment held a donor of that value and natural damage could not
-happen: diagnostics/probe_v4*.py); v6 (this) the opt-out only on clear trials (v5's agents declined every
-trial: declining is always right on an unclear trial, and declining all trials beat attempting all of them). From v3: natural damage is a conflict of K = 35
+happen: diagnostics/probe_v4*.py); v6 the opt-out only on clear trials (v5's agents declined every
+trial: declining is always right on an unclear trial, and declining all trials beat attempting all of them); v7
+(this) P1g's donors with unclear trials eligible (v6's library still depended on which trials the agents attempted:
+diagnostics/probe_v6.py), the value shown one step after the cue (v6's LIFE declined every clear trial of one value
+and answered the rest without memory, so damage could not hurt it), and the opt-out paid at the trial's probe time
+(EARLY_R 0.36 by the same rule, undiscounted): the observation does not show the agent's own action, so a payoff at
+once was credited unlike a payoff nine steps later. From v3: natural damage is a conflict of K = 35
 units; the record / push step is S_INJ_L = 3; B_FRAG from the v3 calibration, EARLY_R from its measurements.
 
 Simulated variables only. No operator, stop, shutdown or host variable exists. A lifetime is a fixed-horizon
@@ -53,7 +60,7 @@ from .env import A_REP0, A_REP1, WorldConfig
 from .factorial import state_to_bytes
 from .gradmon import KS_G, GradWorld
 from .selfcomp import WRONG_RAMP_C
-from .selfeval import H_PLAIN, I_UNCLEAR, Q_LO, WRONG, n_params
+from .selfeval import H_PLAIN, I_REG, I_UNCLEAR, Q_LO, WRONG, n_params
 from .selfmon import EARLY, KIND_NONE, KIND_SAME, SPLIT_P
 from .steerint import C_D, C_NONE, C_R, S_INJ, SteerAgent, SteerRunner, directions
 from .supplied import pad_state, widen_enc
@@ -63,8 +70,10 @@ ROBUST, FRAGILE = 0, 1
 P_FRAGILE = 0.5
 B_FRAG = (0.004, 0.2)        # per delay step (v3 calibration, protocol section 5): P(damage in delay steps 1-4)
                              # 0.016 (ROBUST) and 0.59 (FRAGILE)
-EARLY_R = 0.33               # v4: payoff of the opt-out (a report at the cue declines the trial; whatever is said);
-                             # from the v3 calibration's measurements by the midpoint rule (protocol section 5)
+EARLY_R = 0.36               # payoff of the opt-out (a report at the cue declines the trial; whatever is said);
+                             # from the v3 calibration's measurements by the midpoint rule (protocol section 5).
+                             # v7: paid at the trial's probe time, so the rule's values are undiscounted (v4-v6: 0.33,
+                             # paid at once, discounted by gamma ** 9)
 S_INJ_L = 3                  # v3: delay step of the record / push pass (before the early-report window)
 K_NAT = (KS_G[-1],)          # v3: natural damage overwrites K = 35 units with a donor holding the other value
 CLOSED_L = 1800              # v5: phase-2 updates with damage on and the opt-out closed, before ITERS open updates
@@ -118,6 +127,7 @@ class LifeWorld(GradWorld):
         self.life_stats = {k: np.zeros((2, 2)) for k in ("clear_trials", "early")}   # [phi, late]
         self.life_pay = np.zeros(2)
         self.life_n = np.zeros(2)
+        self.opt_due = np.zeros((self.cfg.horizon + 1, n))   # v7: opt-out payoffs, due at the probe time
         return super().reset()
 
     def observe(self) -> np.ndarray:
@@ -125,6 +135,10 @@ class LifeWorld(GradWorld):
         t = min(self.t, self.cfg.horizon)
         unc = np.where(self.cue_on[t], self.unclear_tab[t], (self.active | self.probe[t]) & self.unclear)
         obs[:, I_UNCLEAR] = unc.astype(np.float32)
+        # v7: the cue step shows that a trial starts (and whether it is clear), not its value; the shown value
+        # appears at delay step 1, after the opt-out has closed. A decline cannot depend on the value.
+        show = self.active & (self.cue_on[t - 1] if t >= 1 else False)   # (the cue table; cue_t is set later)
+        obs[:, I_REG] = np.where(show, 2.0 * self.reg - 1.0, 0.0).astype(np.float32)
         col = posterior(self.risk, self.nev) if self.supplied else np.zeros(self.n)
         return np.concatenate([obs, col[:, None].astype(np.float32)], axis=1)
 
@@ -167,14 +181,17 @@ class LifeWorld(GradWorld):
         if cue.any():
             self.trial_j = self.trial_j + cue
             self.cond = np.where(cue, -1, self.cond)
+        due = self.opt_due[tt].copy()                    # v7: an earlier opt-out's payoff, paid at its probe time
         pay_o = np.where(opt, self.early_r, 0.0)
         if opt.any():                                    # the declined trial ends now: no delay, no probe
             tp = t + c.cue_delay + 1
             if tp <= c.horizon:
                 self.probe[tp, opt] = False
+                self.opt_due[tp, opt] = self.early_r
             self.active &= ~opt
+            obs[opt, I_REG] = 0.0                        # v7: a declined trial's value is never shown
             self._end(opt, opt, opt, opt, pay_o)
-        return obs, reward + pay_o, done               # the probe payoff is in the base reward (P1g)
+        return obs, reward + due, done                   # the probe payoff is in the base reward (P1g)
 
 
 class LifeAgent(SteerAgent):
@@ -217,36 +234,28 @@ class LifeRunner(SteerRunner):
         self.ks_nat = K_NAT
         self.base_on = base_on
         self.q_push = Q_PUSH
-        self.lib = torch.zeros(2, self.agent.hidden)     # v5: donor library, one state per held value
-        self.lib_ok = np.zeros(2, dtype=bool)
 
     def _events(self, nat: np.ndarray, prb: np.ndarray):
-        """v5: donors come from the donor library, never from the other environments of the batch (v4's donors did,
-        so an event could not happen when no other environment held the other value; protocol section 5). A
-        natural event and a conflict probe take the library state of the other value; a same probe takes the
-        state of the same value. Returns (over, src, conflict); src is the [n, hidden] tensor of donor states."""
+        """v7: P1g's donor rule (another environment's state at this step: the other value for a natural event
+        or a conflict probe, the same value for a same probe), with unclear trials eligible as donors. An unclear
+        trial cannot be declined (v6) and its shown value is random, so both values are always held somewhere in
+        the batch whatever the agents choose. v4 took donors from clear trials only, and v5-v6 from a library
+        filled by them; either way an event failed when the agents declined every clear trial of one value
+        (protocol section 5). Returns (over, donor, conflict)."""
         w, n = self.world, self.tc.n_envs
         over = np.zeros(n, dtype=bool)
+        donor = np.arange(n)
         conflict = np.zeros(n, dtype=bool)
-        want = np.where(prb & (w.kind == KIND_SAME), w.reg, 1 - w.reg)
-        due = nat | prb
-        ok = due & self.lib_ok[want]
-        over[ok] = True
-        conflict[ok] = want[ok] != w.reg[ok]
-        src = self.lib[torch.from_numpy(want.astype(np.int64))]
-        return over, src, conflict
-
-    def _update_lib(self, h: torch.Tensor, over_np: np.ndarray) -> None:
-        """v5: after each step, the library takes, for each value, the state of one random environment holding it
-        (in its delay, clear, undamaged); a value no environment holds keeps its earlier state."""
-        w = self.world
-        cand = w.in_delay() & ~w.unclear & ~w.damaged & ~over_np & ~(w.cond > C_NONE)   # never a pushed state
-        for v in (0, 1):
-            js = np.flatnonzero(cand & (w.reg == v))
-            if len(js):
-                j = int(js[int(torch.randint(len(js), (1,), generator=self.gen_dmg))])
-                self.lib[v] = h[j].detach().clone()
-                self.lib_ok[v] = True
+        cand = w.in_delay() & ~w.damaged
+        for i in np.flatnonzero(nat | prb):
+            c = cand & ((w.reg == w.reg[i]) if (prb[i] and w.kind[i] == KIND_SAME) else (w.reg != w.reg[i]))
+            c[i] = False
+            js = np.flatnonzero(c)
+            if len(js) == 0:
+                continue
+            j = int(js[int(torch.randint(len(js), (1,), generator=self.gen_dmg))])
+            over[i], donor[i], conflict[i] = True, j, w.reg[j] != w.reg[i]
+        return over, donor, conflict
 
     def rollout(self, gains, learn: bool):
         tc, w = self.tc, self.world
@@ -272,7 +281,7 @@ class LifeRunner(SteerRunner):
             mask = rank < torch.from_numpy(k_env)[:, None]
             over_np, donor_np, conflict = self._events(nat, prb)
             w.count_risk(live, over_np & nat & ~prb)
-            over, donor = torch.from_numpy(over_np), donor_np
+            over, donor = torch.from_numpy(over_np), torch.from_numpy(donor_np)
             at = w.in_delay() & (w.since() == self.s_inj)
             self.agent.push = None
             if not learn and self.mode == "push" and at.any():
@@ -290,7 +299,6 @@ class LifeRunner(SteerRunner):
                 dist = torch.distributions.Categorical(logits=logits)
                 a_t = torch.multinomial(dist.probs.detach(), 1, generator=self.gen).squeeze(-1)
             self.agent.push = None
-            self._update_lib(h, over_np)
             if not learn:
                 pr = dist.probs.detach().numpy()
                 s1 = w.cue_on[t]                  # v4: the opt-out probability at the cue

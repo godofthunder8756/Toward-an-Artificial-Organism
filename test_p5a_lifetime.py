@@ -10,7 +10,7 @@ import run_p5a_lifetime as P
 from run_trackc_paid import PAY, WEAR
 from trackc_swap import lifetime as L
 from trackc_swap.env import A_REP0, A_REP1, A_STAY, WorldConfig
-from trackc_swap.selfeval import OBS_P1, WRONG
+from trackc_swap.selfeval import I_REG, OBS_P1, WRONG
 from trackc_swap.train import TrainConfig
 
 
@@ -60,17 +60,43 @@ class TestLifetime(unittest.TestCase):
             t = w.t
             _, r, _ = w.step(np.where(m, said, A_STAY))
             _, r0, _ = stay.step(np.full(w.n, A_STAY))
+            self.assertTrue(np.allclose(r - r0, 0.0))            # v7: nothing is paid at the cue
+            self.assertTrue(np.all(stay.active[m]) and not np.any(w.active[m]))
+            tp = t + w.cfg.cue_delay + 1
+            gap = np.zeros(w.n)
+            while w.t < tp:
+                _, r, _ = w.step(np.full(w.n, A_STAY))
+                _, r0, _ = stay.step(np.full(w.n, A_STAY))
+                gap += r - r0
+            self.assertTrue(np.allclose(gap, 0.0))
+            _, r, _ = w.step(np.full(w.n, A_STAY))              # the probe step: the opt-out is paid
+            _, r0, _ = stay.step(np.full(w.n, A_STAY))          # (the attempted trial abstains: 0)
             self.assertTrue(np.allclose((r - r0)[m], L.EARLY_R))
             self.assertTrue(np.allclose((r - r0)[~m], 0.0))
-            tp = t + w.cfg.cue_delay + 1
             for i in np.flatnonzero(m):
                 self.assertFalse(w.active[i])
                 self.assertFalse(w.probe[tp, i])
-                self.assertTrue(stay.active[i])
             rows = np.concatenate(w.log)
             self.assertEqual(int(rows[:, L.T_EARLY].sum()), int(m.sum()))
             self.assertTrue(np.allclose(rows[rows[:, L.T_EARLY] == 1, L.T_PAY], L.EARLY_R))
             self.assertTrue(np.all(rows[rows[:, L.T_EARLY] == 1, L.T_J] == w.trial_j[m]))
+
+    def test_value_hidden_at_cue(self):
+        """v7: the cue step shows no value; the shown value appears at delay step 1 only."""
+        w = _world()
+        o = w.reset()
+        seen_cue = seen_one = False
+        for _ in range(200):
+            t = min(w.t, w.cfg.horizon)
+            cue = w.cue_on[t]
+            one = w.active & (w.since() == 1) if t >= 1 else np.zeros(w.n, dtype=bool)
+            self.assertTrue(np.all(o[cue, I_REG] == 0))
+            self.assertTrue(np.all(o[one, I_REG] == 2.0 * w.reg[one] - 1.0))
+            self.assertTrue(np.all(o[~one, I_REG] == 0))
+            seen_cue |= cue.any()
+            seen_one |= one.any()
+            o, _, _ = w.step(np.full(w.n, A_STAY))
+        self.assertTrue(seen_cue and seen_one)
 
     def test_unclear_trials_cannot_be_declined(self):
         w = _world()
@@ -118,25 +144,26 @@ class TestLifetime(unittest.TestCase):
         self.assertFalse(any(len(x) and (x[:, L.T_EARLY] == 1).any() for x in w.log))
         self.assertTrue(L.LifeWorld(4, _cfg(4)[0], np.random.SeedSequence([1]), pay=PAY[1]).early_on)
 
-    def test_damage_does_not_need_another_environment(self):
-        """v5: when every environment holds the same value, natural damage still happens, from the library."""
-        wc, tc = _cfg(16)
+    def test_damage_does_not_need_a_clear_donor(self):
+        """v7: when every clear trial holds the same value, natural damage still happens, from an unclear trial."""
+        wc, tc = _cfg(128)
         r = L.LifeRunner("LIFE", 5, wc, tc, pay=PAY[1])
-        self.assertIsInstance(r.agent, L.LifeAgent)
         w = r.world
         w.reset()
-        m = _to_delay(w, since=2)
-        w.reg[:] = 0
-        r.lib = torch.stack([torch.full((r.agent.hidden,), -0.5), torch.full((r.agent.hidden,), 0.5)])
-        r.lib_ok[:] = True
-        nat = m.copy()
-        over, src, conflict = r._events(nat, np.zeros(w.n, dtype=bool))
-        self.assertTrue(np.array_equal(over, nat))
-        self.assertTrue(np.all(conflict[nat]))
-        self.assertTrue(torch.all(src[torch.from_numpy(nat)] == 0.5))
-        r.lib_ok[:] = False
-        over, _, _ = r._events(nat, np.zeros(w.n, dtype=bool))
-        self.assertFalse(over.any())
+        for _ in range(60):
+            dl = w.in_delay()
+            if (dl & w.unclear).sum() >= 2 and (dl & ~w.unclear).any():
+                break
+            w.step(np.full(w.n, A_STAY))
+        dl = w.in_delay()
+        clear, unc = dl & ~w.unclear, dl & w.unclear
+        w.reg[clear] = 0
+        w.reg[np.flatnonzero(unc)[0]] = 1
+        over, donor, conflict = r._events(clear.copy(), np.zeros(w.n, dtype=bool))
+        self.assertTrue(np.array_equal(over, clear))
+        self.assertTrue(np.all(conflict[clear]))
+        self.assertTrue(np.all(w.unclear[donor[clear]]))
+        self.assertTrue(np.all(w.reg[donor[clear]] == 1))
 
     def test_natural_damage_happens_in_rollouts(self):
         wc, tc = _cfg(16)
@@ -146,7 +173,6 @@ class TestLifetime(unittest.TestCase):
         r.world.record, r.world.log = True, []
         for _ in range(10):
             r.rollout(None, learn=False)
-        self.assertTrue(r.lib_ok.all())
         rows = np.concatenate(r.world.log)
         dm = rows[rows[:, L.T_DAMAGED] == 1]
         self.assertTrue(len(dm) > 0)

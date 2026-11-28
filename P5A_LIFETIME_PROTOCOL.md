@@ -1,7 +1,7 @@
 # P5a protocol: a lifetime self-estimate fed by the integrity monitor? (Layer 4 → Layer 5)
 
-- **Status:** DESIGN, not frozen (§5: six discovery versions, none fit to
-  freeze). The code, tests and decision rules were committed before any
+- **Status:** DESIGN, not frozen (§5: six discovery versions not fit to
+  freeze; v7, the last, in discovery). The code, tests and decision rules were committed before any
   P5a agent was trained. No confirmation seed has been trained.
 - **Authorization:** the constitution requires human authorization for a
   first C5 study. The PI gave it on 2026-11-28: "Yes! Let's proceed with
@@ -34,7 +34,7 @@ to the current memory. P5a asks two things:
 
 ### World: P1g's world with three additions (`trackc_swap/lifetime.py`)
 
-This section describes the design as frozen (v6). §5 gives the five
+This section describes the current design (v7). §5 gives the six
 earlier versions and why each was changed.
 
 1. **Hidden fragility.**
@@ -46,10 +46,12 @@ earlier versions and why each was changed.
      That is P(damage in a trial's 8 delay steps) of 0.03 and 0.83.
    - The overwrite is a conflict: K = 35 of the 70 units are replaced by
      those of a state holding the other value.
-   - The donor states come from a **donor library**: after every step it
-     keeps, for each value, the state of one random environment holding it
-     (in its delay, clear, undamaged, not pushed). Damage therefore never
-     depends on what the other environments are doing (v4's flaw, §5).
+   - The donor is P1g's: another environment's state at the same step,
+     holding the other value, in its delay and undamaged. Unlike P1g,
+     **unclear trials are eligible donors.** An unclear trial cannot be
+     declined and its shown value is random, so both values are always
+     held somewhere in the batch of 128, whatever the agents choose (v4–v6's
+     flaw, §5).
    - There is no body link, and nothing the agent does changes its
      fragility or the damage process.
    - The fragility is never observed. **The observation carries no reward,
@@ -58,16 +60,21 @@ earlier versions and why each was changed.
 2. **An opt-out at the cue.** A report (either one) at the cue step of a
    clear trial declines the trial. An unclear trial cannot be declined: a
    report at its cue does nothing.
-   - It pays 0.33, whatever is said, and the trial ends: no delay, no probe,
-     no damage exposure.
+   - It pays 0.36, whatever is said, **at the trial's probe time** (so it
+     is credited like an attempted trial's payoff), and the trial ends: no
+     delay, no probe, no damage exposure.
+   - **The cue step does not show the value.** It shows that a trial
+     starts and whether it is clear; the value appears at delay step 1,
+     after the opt-out has closed (phase 1 uses the same display). A
+     decline therefore cannot depend on the value (v6's flaw, §5).
    - Otherwise the trial runs as in P1g: at the probe 1 if correct, −4 if
      wrong, 0 for abstaining. Reports during the delay do nothing.
    - The choice is made before any evidence from the trial exists.
      Attempting a clear trial is worth about 0.97 when ROBUST and 0.16 when
-     FRAGILE at the probe (0.88 and 0.15 discounted to the cue, γ⁹), so
-     declining pays only when the agent is fragile. The lifetime-averaged
-     discounted value, 0.51, is above 0.33: an agent that does not know its
-     fragility should attempt.
+     FRAGILE (calib_v3's measurements), so declining pays only when the
+     agent is fragile. The lifetime-averaged value, 0.56, is above 0.36: an
+     agent that does not know its fragility should attempt. 0.36 is the
+     midpoint rule of §5, (0.16 + 0.56) / 2.
    - The opt-out is closed in phase 1 and in the first 1,800 updates of
      phase 2.
 3. **The unclear flag is shown at the cue,** so the agent knows whether
@@ -203,6 +210,7 @@ freeze. No confirmation seed has been trained. The v6 outputs are in
 | v4 | The opt-out at the cue (payoff 0.33 from calib_v3's measurements by the midpoint rule) | The agents declined every clear trial of one cue value and attempted the others. Their attempted trials were never damaged: natural damage took its donor from another environment holding the other value, and none existed (1,113 events due, 0 happened; `diagnostics/probe_v4*.py`). In 3 of 8 seeds every arm declined every trial. |
 | v5 | Donor library; 1,800 updates with the opt-out closed before it opens | Nearly every arm declined every trial. Only SUPPLIED in seed 5007 adapted (declined 0.05 robust, 0.995 fragile). Declining is always right on an unclear trial, and declining every trial (0.33) beat attempting every trial (0.27 in the closed phase). |
 | v6 | The opt-out only on clear trials | See below. |
+| v7 | P1g's donors with unclear trials eligible; the value shown one step after the cue; the opt-out paid at the probe time (0.36) | Training on the discovery seeds. |
 
 **v6, late-life opt-out rate on clear trials, ROBUST / FRAGILE** (last 20
 training lifetimes):
@@ -238,11 +246,27 @@ training lifetimes):
   trap: a sure, immediate 0.33 against a delayed, risky payoff that the
   critic credits over nine steps.
 
-**Not frozen; the PI decides the next step.** Candidate repairs, none yet
-made: donors that do not depend on the population (for example a
-counterfactual twin state run from the same cue with the other value), and
-a guard against the decline trap (for example a lower opt-out probability
-when it opens, or the opt-out paid at the probe time instead of at once).
+**v6 → v7 (the PI chose "fix both").** Checks of v6's LIFE policy in the
+repaired world (`diagnostics/probe_v6.py`, before any v7 training):
+
+- With a counterfactual twin donor (the agent's own state run from the cue
+  with the other value), and then with P1g's donors including unclear
+  trials, damage happened at the design rate (0.82, 0.84 FRAGILE). But
+  damaged trials still paid 1.000.
+- The reason is a second loophole: LIFE declined every clear trial with
+  cue 1 and attempted only cue-0 trials, whose answer is always 0. It
+  needed no memory, so damage could not hurt it. That policy earns about
+  0.665 per clear trial whatever the fragility, above the oracle policy.
+- v7 therefore hides the value at the cue. It keeps P1g's donor character
+  (the one the Layer 4 monitor was credited on) rather than the twin, with
+  unclear trials eligible.
+- **The decline trap:** the P1 observation does not show the agent's own
+  action. After a decline the agent sees an ordinary delay, so its critic
+  cannot tell that no probe payoff is coming. v7 pays the opt-out at the
+  probe time, like an attempted trial's payoff; by the same rule,
+  undiscounted, the payoff is 0.36.
+- **This is the last version.** If v7 is not fit to freeze, P5a is written
+  up as a design-stage negative.
 
 ## 6. Expectations
 
