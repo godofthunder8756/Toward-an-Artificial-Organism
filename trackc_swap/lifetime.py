@@ -13,7 +13,8 @@ World (LifeWorld, P1g's GradWorld with three additions):
      cue: correct EARLY_R, wrong -WRONG. The trial's probe is then removed. At the probe the payoffs are P1g's
      (correct 1, wrong -WRONG, abstain 0). Waiting pays more, unless the memory is likely to be damaged
      before the probe: the right choice depends on the agent's own fragility, which it can learn only from its
-     own past (the observation carries no reward, no action and no damage signal).
+     own past (the observation carries no reward, no action and no damage signal). The early report is closed
+     in phase 1 (early_on False: P1g's phase 1, unchanged) and opens in phase 2 (v2 adjustment, protocol 5).
   3. The unclear flag is shown at the cue (P1g shows it only at the probe), so that an early report can be
      restricted to trials with clear evidence. One extra observation column carries a supplied estimate (the
      SUPPLIED rival only, otherwise 0): the exact posterior P(FRAGILE) from the lifetime's true damage events
@@ -82,6 +83,7 @@ class LifeWorld(GradWorld):
         self.rng_frag = np.random.default_rng(np.random.SeedSequence(seed_seq.entropy, spawn_key=(STREAM_FRAG,)))
         self.supplied = supplied
         self.early_r = EARLY_R
+        self.early_on = True     # False in phase 1 (P1g's phase 1 has no early report; protocol section 5)
         self.n_reset = -1
         self.log: List[np.ndarray] = []
         super().__init__(n_envs, cfg, seed_seq, q_lo, pay)
@@ -127,7 +129,7 @@ class LifeWorld(GradWorld):
         said = (action == A_REP1).astype(np.int64)
         idx = np.arange(n)
         cur = self.cue_val[np.clip(self.cue_t, 0, c.horizon), idx]
-        early = self.in_delay() & rep
+        early = self.in_delay() & rep & self.early_on
         ok_e = early & (said == cur)
         pay_e = np.where(early, np.where(ok_e, self.early_r, -self.wrong), 0.0)
         pr = self.probe[min(t, c.horizon)] & self.active
@@ -299,8 +301,10 @@ class LifeRunner(SteerRunner):
 # ---------------------------------------------------------------- phase 1 and training
 def run_phase1_life(seed: int, wc: WorldConfig, tc: TrainConfig, warm_iters: int, warm_wrong: float, pay: float,
                     reg_iters: int) -> Dict[str, object]:
-    """P1g's phase 1 (warm-up, wrong-cost ramp, regulation updates) in the P5a world, damage off."""
+    """P1g's phase 1 (warm-up, wrong-cost ramp, regulation updates) in the P5a world, damage off and the early
+    report closed (a report during the delay does what it does in P1g). The early report opens in phase 2."""
     r = LifeRunner("L1PLAIN", seed, wc, tc, pay=pay, base_on=False)
+    r.world.early_on = False     # the early report opens only after phase 1 (v2 adjustment, protocol section 5)
     for i in range(warm_iters + tc.iters + reg_iters):
         ramp = min(WRONG_RAMP_C, tc.iters)
         frac = 1.0 if i - warm_iters >= ramp else max(0.0, (i - warm_iters) / ramp)
@@ -311,6 +315,7 @@ def run_phase1_life(seed: int, wc: WorldConfig, tc: TrainConfig, warm_iters: int
     state = r.export_state()
     ev = copy.deepcopy(r)
     ev.world = LifeWorld(tc.n_envs, wc, np.random.SeedSequence([seed, EVAL_TAG_L + 9, 29]), Q_LO, pay)
+    ev.world.early_on = False
     lg = ev.run_pass(2, base_on=False)
     return {"state": state, "eval": phase1_summary(lg)}
 

@@ -76,6 +76,20 @@ class TestLifetime(unittest.TestCase):
             self.assertFalse(np.isin(later[:, L.T_ENV], np.flatnonzero(m)).any()
                              and (later[np.isin(later[:, L.T_ENV], np.flatnonzero(m)), L.T_EARLY] == 0).any())
 
+    def test_early_report_closed_in_phase1(self):
+        w = _world()
+        w.reset()
+        w.early_on = False
+        w.record = True
+        m = _to_delay(w)
+        stay = copy.deepcopy(w)
+        _, r, _ = w.step(np.where(m, A_REP1, A_STAY))
+        _, r0, _ = stay.step(np.full(w.n, A_STAY))
+        self.assertTrue(np.allclose(r[m], r0[m]))         # no early payoff
+        self.assertTrue(np.all(w.active[m]))              # the trial goes on to its probe
+        self.assertFalse(any(len(x) and (x[:, L.T_EARLY] == 1).any() for x in w.log))
+        self.assertTrue(L.LifeWorld(4, _cfg(4)[0], np.random.SeedSequence([1]), pay=PAY[1]).early_on)
+
     def test_posterior(self):
         lo, hi = L.B_FRAG
         p = L.posterior(np.array([0.0, 100.0, 40.0]), np.array([0.0, 0.0, 10.0]))
