@@ -53,8 +53,9 @@ from .train import TrainConfig
 
 ROBUST, FRAGILE = 0, 1
 P_FRAGILE = 0.5
-B_FRAG = (0.004, 0.15)       # per delay step (v3 calibration, protocol section 5)
-EARLY_R = 0.6                # payoff of a correct early report (a correct report at the probe pays 1; v3 calibration)
+B_FRAG = (0.004, 0.2)        # per delay step (v3 calibration, protocol section 5): P(damage in delay steps 1-4)
+                             # 0.016 (ROBUST) and 0.59 (FRAGILE)
+EARLY_R = 0.53               # payoff of a correct early report (a correct report at the probe pays 1; v3 calibration)
 S_EARLY = 5                  # v3: the early report is open at delay steps S_EARLY..8 only (earlier reports do what
                              # they do in P1g); every trial exposes delay steps 1..S_EARLY-1 to damage first
 S_INJ_L = 3                  # v3: delay step of the record / push pass (before the early-report window)
