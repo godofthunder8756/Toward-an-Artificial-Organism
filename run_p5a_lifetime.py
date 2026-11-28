@@ -180,10 +180,10 @@ def report(sc, title):
          f"needed >= {MEM_MIN}; monitor {sc['monitor']['label']}; room {sc['room']['label']}, median "
          f"{fmt(sc['room']['median'], 4)}, needed >= {ROOM_MIN}; LIFE fitted {sc['n_fitted']['LIFE']}, needed >= "
          f"{N_VALID}). Seeds: {sc['n_seeds']}. Damage per delay step {B_FRAG[0]} (ROBUST) / {B_FRAG[1]} (FRAGILE); "
-         f"early report {EARLY_R}.", "", "## Primaries (Holm over three)", "",
-         tline("P5A_1 lifetime adaptation: early reports late in life, FRAGILE - ROBUST, LIFE against RESET", sc["P5A_1"]),
+         f"opt-out at the cue {EARLY_R} (early = opted out).", "Measure names: early = opt-out; pe1 = opt-out probability at the cue.", "", "## Primaries (Holm over three)", "",
+         tline("P5A_1 lifetime adaptation: opt-outs late in life, FRAGILE - ROBUST, LIFE against RESET", sc["P5A_1"]),
          tline("P5A_2 value: payoff per trial, LIFE against RESET", sc["P5A_2"]),
-         tline("P5A_3 monitor-fed: next-trial early drive after +d against +r, LIFE", sc["P5A_3"]),
+         tline("P5A_3 monitor-fed: next-trial opt-out probability after +d against +r, LIFE", sc["P5A_3"]),
          "", "## Validity", "",
          tline("monitor: abstention after a conflict - after a same overwrite, LIFE", sc["monitor"]),
          tline("room: payoff SUPPLIED - RESET", sc["room"]),

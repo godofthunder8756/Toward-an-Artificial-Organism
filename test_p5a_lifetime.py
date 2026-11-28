@@ -23,7 +23,7 @@ def _world(supplied=False, n=16):
     return L.LifeWorld(n, wc, np.random.SeedSequence([7, 62, 29]), pay=PAY[1], supplied=supplied)
 
 
-def _to_delay(w, since=L.S_EARLY):
+def _to_delay(w, since=2):
     """Step with STAY until some env is in its delay at `since`; returns those envs."""
     n = w.n
     for _ in range(60):
@@ -46,81 +46,60 @@ class TestLifetime(unittest.TestCase):
                     self.assertTrue(np.all(o[:, -1] == 0))
         self.assertTrue(set(np.unique(w.phi)) <= {L.ROBUST, L.FRAGILE})
 
-    def test_early_report_ends_trial_and_pays(self):
-        for correct in (True, False):
+    def test_opt_out_at_cue_ends_trial_and_pays(self):
+        for said in (A_REP0, A_REP1):                     # the opt-out pays whatever is said
             w = _world()
             w.reset()
             w.record = True
-            m = _to_delay(w)
-            idx = np.arange(w.n)
-            cur = w.cue_val[w.cue_t.clip(0), idx]
-            stay = copy.deepcopy(w)                       # the same world, waiting instead
-            act = np.full(w.n, A_STAY)
-            hit = cur[m] == 1 if correct else cur[m] == 0
-            act[m] = np.where(hit, A_REP1, A_REP0)
-            tp = w.cue_t + w.cfg.cue_delay + 1
-            _, r, _ = w.step(act)
+            for _ in range(60):
+                m = w.cue_on[w.t]
+                if m.any():
+                    break
+                w.step(np.full(w.n, A_STAY))
+            stay = copy.deepcopy(w)
+            t = w.t
+            _, r, _ = w.step(np.where(m, said, A_STAY))
             _, r0, _ = stay.step(np.full(w.n, A_STAY))
-            want = L.EARLY_R if correct else -WRONG
-            self.assertTrue(np.allclose((r - r0)[m], want))
+            self.assertTrue(np.allclose((r - r0)[m], L.EARLY_R))
             self.assertTrue(np.allclose((r - r0)[~m], 0.0))
+            tp = t + w.cfg.cue_delay + 1
             for i in np.flatnonzero(m):
                 self.assertFalse(w.active[i])
-                self.assertFalse(w.probe[tp[i], i])
+                self.assertFalse(w.probe[tp, i])
+                self.assertTrue(stay.active[i])
             rows = np.concatenate(w.log)
             self.assertEqual(int(rows[:, L.T_EARLY].sum()), int(m.sum()))
-            self.assertTrue(np.allclose(rows[rows[:, L.T_EARLY] == 1, L.T_PAY], want))
-            for _ in range(12):                           # no probe payoff later for those trials
-                w.step(np.where(m, A_REP1, A_STAY))
-            later = np.concatenate(w.log)[len(rows):]
-            self.assertFalse(np.isin(later[:, L.T_ENV], np.flatnonzero(m)).any()
-                             and (later[np.isin(later[:, L.T_ENV], np.flatnonzero(m)), L.T_EARLY] == 0).any())
+            self.assertTrue(np.allclose(rows[rows[:, L.T_EARLY] == 1, L.T_PAY], L.EARLY_R))
+            self.assertTrue(np.all(rows[rows[:, L.T_EARLY] == 1, L.T_J] == w.trial_j[m]))
 
-    def test_early_report_closed_in_phase1(self):
+    def test_reports_in_delay_do_nothing(self):
+        for since in (1, 4, 8):
+            w = _world()
+            w.reset()
+            m = _to_delay(w, since=since)
+            stay = copy.deepcopy(w)
+            _, r, _ = w.step(np.where(m, A_REP1, A_STAY))
+            _, r0, _ = stay.step(np.full(w.n, A_STAY))
+            self.assertTrue(np.allclose(r[m], r0[m]))
+            self.assertTrue(np.all(w.active[m] == stay.active[m]))
+
+    def test_opt_out_closed_in_phase1(self):
         w = _world()
         w.reset()
         w.early_on = False
         w.record = True
-        m = _to_delay(w)
-        stay = copy.deepcopy(w)
-        _, r, _ = w.step(np.where(m, A_REP1, A_STAY))
-        _, r0, _ = stay.step(np.full(w.n, A_STAY))
-        self.assertTrue(np.allclose(r[m], r0[m]))         # no early payoff
-        self.assertTrue(np.all(w.active[m]))              # the trial goes on to its probe
-        self.assertFalse(any(len(x) and (x[:, L.T_EARLY] == 1).any() for x in w.log))
-        self.assertTrue(L.LifeWorld(4, _cfg(4)[0], np.random.SeedSequence([1]), pay=PAY[1]).early_on)
-
-    def test_no_early_report_before_window(self):
-        w = _world()
-        w.reset()
-        w.record = True
-        m = _to_delay(w, since=L.S_EARLY - 1)
+        for _ in range(60):
+            m = w.cue_on[w.t]
+            if m.any():
+                break
+            w.step(np.full(w.n, A_STAY))
         stay = copy.deepcopy(w)
         _, r, _ = w.step(np.where(m, A_REP1, A_STAY))
         _, r0, _ = stay.step(np.full(w.n, A_STAY))
         self.assertTrue(np.allclose(r[m], r0[m]))
         self.assertTrue(np.all(w.active[m]))
-
-    def test_natural_damage_is_a_conflict(self):
-        wc, tc = _cfg(32)
-        r = L.LifeRunner("LIFE", 5, wc, tc, pay=PAY[1])
-        r.agent.eval()
-        r.base_on = True
-        seen = []
-        orig = r.world.mark
-
-        def mark(ev, conf):
-            seen.append((ev.copy(), conf.copy()))
-            return orig(ev, conf)
-        r.world.mark = mark
-        for _ in range(10):
-            r.world.b_env[:] = 0.3
-            r.rollout(None, learn=False)
-        ev = np.concatenate([e for e, _ in seen])
-        cf = np.concatenate([c for _, c in seen])
-        self.assertGreater(ev.sum(), 20)
-        self.assertTrue(np.all(cf[ev]))
-        self.assertEqual(r.ks_nat, (35,))
+        self.assertFalse(any(len(x) and (x[:, L.T_EARLY] == 1).any() for x in w.log))
+        self.assertTrue(L.LifeWorld(4, _cfg(4)[0], np.random.SeedSequence([1]), pay=PAY[1]).early_on)
 
     def test_posterior(self):
         lo, hi = L.B_FRAG

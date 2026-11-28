@@ -6,16 +6,17 @@ Additive module; every earlier module is imported, never modified. Protocol: P5A
 World (LifeWorld, P1g's GradWorld with three additions):
   1. Fragility. At the start of every lifetime (episode, 500 steps, about 35 trials) each environment draws a
      hidden fragility phi: FRAGILE with probability P_FRAGILE, else ROBUST. At every delay step of a not yet
-     damaged trial the memory is overwritten (P1g's graded overwrite, K from KS_G, a random donor) with
-     probability B_FRAG[phi]. There is no body link (rate 0): nothing the agent does changes phi or the
+     damaged trial the memory is overwritten (v3: K = 35 units from a donor holding the other value, a
+     conflict) with probability B_FRAG[phi]. There is no body link (rate 0): nothing the agent does changes phi or the
      damage process. phi is never observed.
-  2. An early report. During the delay a report (REP0 / REP1) ends the trial at once and is scored against the
-     cue: correct EARLY_R, wrong -WRONG. The trial's probe is then removed. At the probe the payoffs are P1g's
-     (correct 1, wrong -WRONG, abstain 0). Waiting pays more, unless the memory is likely to be damaged
-     before the probe: the right choice depends on the agent's own fragility, which it can learn only from its
-     own past (the observation carries no reward, no action and no damage signal). The early report is closed
-     in phase 1 (early_on False: P1g's phase 1, unchanged) and opens in phase 2 (v2 adjustment, protocol 5).
-  3. The unclear flag is shown at the cue (P1g shows it only at the probe), so that an early report can be
+  2. An opt-out (v4). A report (REP0 / REP1) at the cue step declines the trial: it pays EARLY_R whatever is
+     said, and the trial ends (no delay, no probe, no damage exposure). Otherwise the trial runs as in P1g
+     (correct 1, wrong -WRONG, abstain 0 at the probe; reports during the delay do nothing). Attempting pays
+     more unless the memory is likely to be damaged before the probe: the right choice depends on the agent's
+     own fragility, which it can learn only from its own past (the observation carries no reward, no action and
+     no damage signal), and it is made before any evidence from the trial exists. The opt-out is closed in
+     phase 1 (early_on False: P1g's phase 1, unchanged) and opens in phase 2.
+  3. The unclear flag is shown at the cue (P1g shows it only at the probe), so that the opt-out can be
      restricted to trials with clear evidence. One extra observation column carries a supplied estimate (the
      SUPPLIED rival only, otherwise 0): the exact posterior P(FRAGILE) from the lifetime's true damage events
      and at-risk delay steps.
@@ -23,11 +24,11 @@ World (LifeWorld, P1g's GradWorld with three additions):
 Runner (LifeRunner, P1j's SteerRunner with these changes): per-environment damage rate; RESET and SUPPLIED
 reset the recurrent state to zero at every cue (no memory across trials); evaluation modes "record" (states at
 delay step S_INJ, for P1j's directions) and "push" (at S_INJ, clear undamaged trials get +d or +r with
-probability Q_PUSH each); the policy's early-report probability at delay step S_EARLY (column pe1) is logged
-per trial.
+probability Q_PUSH each); the policy's opt-out probability at the cue (column pe1) is logged per trial.
 
-v3 (protocol section 5): the early report is open only from delay step S_EARLY = 5; natural damage is a
-conflict of K = 35 units; the record / push step is S_INJ_L = 3; B_FRAG and EARLY_R from the v3 calibration.
+Design history (protocol section 5): v1 early report open in phase 1; v2 early report from delay step 1; v3
+early report from delay step 5; v4 (this) opt-out at the cue. From v3: natural damage is a conflict of K = 35
+units; the record / push step is S_INJ_L = 3; B_FRAG from the v3 calibration, EARLY_R from its measurements.
 
 Simulated variables only. No operator, stop, shutdown or host variable exists. A lifetime is a fixed-horizon
 episode; no process is terminated, and no action changes the damage process.
@@ -55,9 +56,8 @@ ROBUST, FRAGILE = 0, 1
 P_FRAGILE = 0.5
 B_FRAG = (0.004, 0.2)        # per delay step (v3 calibration, protocol section 5): P(damage in delay steps 1-4)
                              # 0.016 (ROBUST) and 0.59 (FRAGILE)
-EARLY_R = 0.53               # payoff of a correct early report (a correct report at the probe pays 1; v3 calibration)
-S_EARLY = 5                  # v3: the early report is open at delay steps S_EARLY..8 only (earlier reports do what
-                             # they do in P1g); every trial exposes delay steps 1..S_EARLY-1 to damage first
+EARLY_R = 0.33               # v4: payoff of the opt-out (a report at the cue declines the trial; whatever is said);
+                             # from the v3 calibration's measurements by the midpoint rule (protocol section 5)
 S_INJ_L = 3                  # v3: delay step of the record / push pass (before the early-report window)
 K_NAT = (KS_G[-1],)          # v3: natural damage overwrites K = 35 units with a donor holding the other value
 N_SUP = 1                    # supplied columns (the posterior; zero for LIFE and RESET)
@@ -91,7 +91,7 @@ class LifeWorld(GradWorld):
                  pay: float = 0.0, supplied: bool = False):
         self.rng_frag = np.random.default_rng(np.random.SeedSequence(seed_seq.entropy, spawn_key=(STREAM_FRAG,)))
         self.supplied = supplied
-        self.early_r = EARLY_R
+        self.early_r = EARLY_R   # the opt-out payoff
         self.early_on = True     # False in phase 1 (P1g's phase 1 has no early report; protocol section 5)
         self.n_reset = -1
         self.log: List[np.ndarray] = []
@@ -132,40 +132,40 @@ class LifeWorld(GradWorld):
                          self.since()[i], rep[i], correct[i], payoff[i], self.pe1[i], self.cond[i],
                          posterior(self.risk, self.nev)[i]], axis=1).astype(np.float64)
 
+    def _end(self, m: np.ndarray, opt: np.ndarray, rep: np.ndarray, correct: np.ndarray, pay: np.ndarray) -> None:
+        """Bookkeeping for trials ending at this step (mask m): lifetime stats and, when recording, log rows."""
+        late = (self.trial_j >= J_LATE).astype(np.int64)
+        clr = m & ~self.unclear
+        np.add.at(self.life_stats["clear_trials"], (self.phi[clr], late[clr]), 1)
+        np.add.at(self.life_stats["early"], (self.phi[clr & opt], late[clr & opt]), 1)
+        np.add.at(self.life_pay, self.phi[m], pay[m])
+        np.add.at(self.life_n, self.phi[m], 1)
+        if self.record:
+            self.log.append(self._rows(m, opt, rep, correct, pay))
+
     def step(self, action: np.ndarray):
         c, n, t = self.cfg, self.n, self.t
+        tt = min(t, c.horizon)
         rep = (action == A_REP0) | (action == A_REP1)
-        said = (action == A_REP1).astype(np.int64)
-        idx = np.arange(n)
-        cur = self.cue_val[np.clip(self.cue_t, 0, c.horizon), idx]
-        early = self.in_delay() & (self.since() >= S_EARLY) & rep & self.early_on
-        ok_e = early & (said == cur)
-        pay_e = np.where(early, np.where(ok_e, self.early_r, -self.wrong), 0.0)
-        pr = self.probe[min(t, c.horizon)] & self.active
-        ok_p = pr & rep & (said == self.target[min(t, c.horizon)])
+        opt = self.cue_on[tt] & rep & self.early_on      # v4: a report at the cue declines (opts out of) the trial
+        pr = self.probe[tt] & self.active
+        ok_p = pr & rep & ((action == A_REP1).astype(np.int64) == self.target[tt])
         pay_p = np.where(pr & rep, np.where(ok_p, 1.0, -self.wrong), 0.0)
-        ended = early | pr
-        if ended.any():
-            late = (self.trial_j >= J_LATE).astype(np.int64)
-            clr = ended & ~self.unclear
-            np.add.at(self.life_stats["clear_trials"], (self.phi[clr], late[clr]), 1)
-            np.add.at(self.life_stats["early"], (self.phi[clr & early], late[clr & early]), 1)
-            np.add.at(self.life_pay, self.phi[ended], (pay_e + pay_p)[ended])
-            np.add.at(self.life_n, self.phi[ended], 1)
-            if self.record:
-                self.log.append(self._rows(ended, early, np.where(early, True, rep), ok_e | ok_p, pay_e + pay_p))
-        for i in np.flatnonzero(early):          # the early report ends the trial: its probe is removed
-            tp = int(self.cue_t[i]) + c.cue_delay + 1
-            if tp <= c.horizon:
-                self.probe[tp, i] = False
-        self.active &= ~early
+        if pr.any():                                     # the probed trial ends (logged before the next cue)
+            self._end(pr, np.zeros(n, dtype=bool), rep, ok_p, pay_p)
         obs, reward, done = super().step(action)
-        cue = self.cue_on[t]
+        cue = self.cue_on[tt]
         if cue.any():
             self.trial_j = self.trial_j + cue
-            self.pe1 = np.where(cue, np.nan, self.pe1)
             self.cond = np.where(cue, -1, self.cond)
-        return obs, reward + pay_e, done
+        pay_o = np.where(opt, self.early_r, 0.0)
+        if opt.any():                                    # the declined trial ends now: no delay, no probe
+            tp = t + c.cue_delay + 1
+            if tp <= c.horizon:
+                self.probe[tp, opt] = False
+            self.active &= ~opt
+            self._end(opt, opt, opt, opt, pay_o)
+        return obs, reward + pay_o, done               # the probe payoff is in the base reward (P1g)
 
 
 class LifeRunner(SteerRunner):
@@ -251,7 +251,7 @@ class LifeRunner(SteerRunner):
             self.agent.push = None
             if not learn:
                 pr = dist.probs.detach().numpy()
-                s1 = w.in_delay() & (w.since() == S_EARLY)
+                s1 = w.cue_on[t]                  # v4: the opt-out probability at the cue
                 w.pe1 = np.where(s1, pr[:, A_REP0] + pr[:, A_REP1], w.pe1)
                 if self.mode == "record" and at.any():
                     self.rec.append({"h": h.numpy()[at].astype(np.float64), "val": w.reg[at].copy(),
@@ -435,8 +435,8 @@ def push_summary(lg: np.ndarray) -> Dict[str, object]:
     for lag in (1, 2):
         i = np.arange(len(L) - lag)
         j = i + lag
-        ok = (same_life(i, j) & (L[j, T_UNCLEAR] == 0) & (L[j, T_J] == L[i, T_J] + lag)
-              & (L[j, T_COND] <= C_NONE))            # the measured trial is not itself pushed
+        ok = same_life(i, j) & (L[j, T_UNCLEAR] == 0) & (L[j, T_J] == L[i, T_J] + lag)   # pe1 is read at the
+                                                                                        # cue, before any push
         for nm, cnd in (("d", C_D), ("r", C_R), ("none", C_NONE)):
             m = ok & (L[i, T_COND] == cnd)
             pe = L[j[m], T_PE1]
