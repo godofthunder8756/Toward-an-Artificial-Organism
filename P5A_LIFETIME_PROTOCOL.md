@@ -34,7 +34,7 @@ to the current memory. P5a asks two things:
 
 ### World: P1g's world with three additions (`trackc_swap/lifetime.py`)
 
-This section describes the design as frozen (v5). §5 gives the four
+This section describes the design as frozen (v6). §5 gives the five
 earlier versions and why each was changed.
 
 1. **Hidden fragility.**
@@ -55,8 +55,9 @@ earlier versions and why each was changed.
    - The fragility is never observed. **The observation carries no reward,
      action or damage signal**, so the agent can learn its fragility only
      through its own state: its monitor's detections.
-2. **An opt-out at the cue.** A report (either one) at the cue step
-   declines the trial.
+2. **An opt-out at the cue.** A report (either one) at the cue step of a
+   clear trial declines the trial. An unclear trial cannot be declined: a
+   report at its cue does nothing.
    - It pays 0.33, whatever is said, and the trial ends: no delay, no probe,
      no damage exposure.
    - Otherwise the trial runs as in P1g: at the probe 1 if correct, −4 if
@@ -69,10 +70,11 @@ earlier versions and why each was changed.
      fragility should attempt.
    - The opt-out is closed in phase 1 and in the first 1,800 updates of
      phase 2.
-3. **The unclear flag is shown at the cue,** so the opt-out can depend on
-   it. P1g shows it only at the probe. Declining an unclear trial is always
-   better than attempting it, for every arm, so the measures use clear
-   trials.
+3. **The unclear flag is shown at the cue,** so the agent knows whether
+   the opt-out is available. P1g shows it only at the probe. Declining an
+   unclear trial would always beat attempting it, for every arm, whatever
+   its fragility; v5's agents drifted from there to declining every trial
+   (§5).
    - One extra input column carries a supplied estimate, for the SUPPLIED
      rival only; for the other arms it is 0. The estimate is the exact
      posterior P(FRAGILE), computed from the lifetime's true damage events

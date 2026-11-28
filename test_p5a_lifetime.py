@@ -52,7 +52,7 @@ class TestLifetime(unittest.TestCase):
             w.reset()
             w.record = True
             for _ in range(60):
-                m = w.cue_on[w.t]
+                m = w.cue_on[w.t] & ~w.unclear_tab[w.t]
                 if m.any():
                     break
                 w.step(np.full(w.n, A_STAY))
@@ -71,6 +71,23 @@ class TestLifetime(unittest.TestCase):
             self.assertEqual(int(rows[:, L.T_EARLY].sum()), int(m.sum()))
             self.assertTrue(np.allclose(rows[rows[:, L.T_EARLY] == 1, L.T_PAY], L.EARLY_R))
             self.assertTrue(np.all(rows[rows[:, L.T_EARLY] == 1, L.T_J] == w.trial_j[m]))
+
+    def test_unclear_trials_cannot_be_declined(self):
+        w = _world()
+        w.reset()
+        w.record = True
+        for _ in range(60):
+            m = w.cue_on[w.t] & w.unclear_tab[w.t]
+            if m.any():
+                break
+            w.step(np.full(w.n, A_STAY))
+        self.assertTrue(m.any())
+        stay = copy.deepcopy(w)
+        _, r, _ = w.step(np.where(m, A_REP1, A_STAY))
+        _, r0, _ = stay.step(np.full(w.n, A_STAY))
+        self.assertTrue(np.allclose(r[m], r0[m]))
+        self.assertTrue(np.all(w.active[m]))
+        self.assertFalse(any(len(x) and (x[:, L.T_EARLY] == 1).any() for x in w.log))
 
     def test_reports_in_delay_do_nothing(self):
         for since in (1, 4, 8):

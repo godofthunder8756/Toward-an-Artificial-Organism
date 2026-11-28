@@ -10,15 +10,15 @@ World (LifeWorld, P1g's GradWorld with three additions):
      conflict; v5: the donor state comes from a donor library, never from the other environments of the batch)
      with probability B_FRAG[phi]. There is no body link (rate 0): nothing the agent does changes phi or the
      damage process. phi is never observed.
-  2. An opt-out (v4). A report (REP0 / REP1) at the cue step declines the trial: it pays EARLY_R whatever is
-     said, and the trial ends (no delay, no probe, no damage exposure). Otherwise the trial runs as in P1g
+  2. An opt-out (v4). A report (REP0 / REP1) at the cue step of a clear trial (v6: only a clear one) declines the
+     trial: it pays EARLY_R whatever is said, and the trial ends (no delay, no probe, no damage exposure). Otherwise the trial runs as in P1g
      (correct 1, wrong -WRONG, abstain 0 at the probe; reports during the delay do nothing). Attempting pays
      more unless the memory is likely to be damaged before the probe: the right choice depends on the agent's
      own fragility, which it can learn only from its own past (the observation carries no reward, no action and
      no damage signal), and it is made before any evidence from the trial exists. The opt-out is closed in
      phase 1 (early_on False: P1g's phase 1, unchanged) and opens in phase 2.
-  3. The unclear flag is shown at the cue (P1g shows it only at the probe), so that the opt-out can be
-     restricted to trials with clear evidence. One extra observation column carries a supplied estimate (the
+  3. The unclear flag is shown at the cue (P1g shows it only at the probe), so the agent knows at the cue
+     whether the opt-out is available. One extra observation column carries a supplied estimate (the
      SUPPLIED rival only, otherwise 0): the exact posterior P(FRAGILE) from the lifetime's true damage events
      and at-risk delay steps.
 
@@ -31,9 +31,10 @@ Training: phase 1 (P1g's, damage off, opt-out closed); then per arm CLOSED_L upd
 opt-out closed (v5; the condition the opt-out payoff was calibrated in), then ITERS updates with it open.
 
 Design history (protocol section 5): v1 early report open in phase 1; v2 early report from delay step 1; v3
-early report from delay step 5; v4 opt-out at the cue; v5 (this) donor library and the closed phase (v4's agents
+early report from delay step 5; v4 opt-out at the cue; v5 donor library and the closed phase (v4's agents
 declined every trial of one cue value, so no environment held a donor of that value and natural damage could not
-happen: diagnostics/probe_v4*.py). From v3: natural damage is a conflict of K = 35
+happen: diagnostics/probe_v4*.py); v6 (this) the opt-out only on clear trials (v5's agents declined every
+trial: declining is always right on an unclear trial, and declining all trials beat attempting all of them). From v3: natural damage is a conflict of K = 35
 units; the record / push step is S_INJ_L = 3; B_FRAG from the v3 calibration, EARLY_R from its measurements.
 
 Simulated variables only. No operator, stop, shutdown or host variable exists. A lifetime is a fixed-horizon
@@ -154,7 +155,8 @@ class LifeWorld(GradWorld):
         c, n, t = self.cfg, self.n, self.t
         tt = min(t, c.horizon)
         rep = (action == A_REP0) | (action == A_REP1)
-        opt = self.cue_on[tt] & rep & self.early_on      # v4: a report at the cue declines (opts out of) the trial
+        # v4: a report at the cue declines (opts out of) the trial; v6: only a clear trial can be declined
+        opt = self.cue_on[tt] & rep & self.early_on & ~self.unclear_tab[tt]
         pr = self.probe[tt] & self.active
         ok_p = pr & rep & ((action == A_REP1).astype(np.int64) == self.target[tt])
         pay_p = np.where(pr & rep, np.where(ok_p, 1.0, -self.wrong), 0.0)
