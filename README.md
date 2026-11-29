@@ -692,17 +692,37 @@ no evidence of sabotage, and five implementation and inference problems.
 [AUDIT_RESPONSE_2026-11-29.md](AUDIT_RESPONSE_2026-11-29.md) confirms them
 and lists what was changed (P0c amendment 1, a provenance tool, P5b's
 narrowed language) and what is proposed. The lifetime-boundary bootstrap
-in P5a and P0a training needs a paired sensitivity study.
+in P5a and P0a training is being tested by S1 (below).
 
 **P5b (a lifetime estimate on the maintenance loop?, 2026-11-29): CLOSED AT
-THE ANALYTIC STAGE.** [P5B_LOOP_PROTOCOL.md](P5B_LOOP_PROTOCOL.md). In P0a's
-exact model, the most that integrating the monitor's evidence across a
+THE ANALYTIC STAGE.** [P5B_LOOP_PROTOCOL.md](P5B_LOOP_PROTOCOL.md). In a
+reduced trial-level model of P0a's world (a numerical estimate, not a bound
+on every learner; audit finding 4), the most that integrating the monitor's evidence across a
 lifetime can add over the per-trial rule is small:
 - median +0.15 per lifetime near P0a's design (maximum +0.46);
 - median +0.21 in a wide search (maximum +0.87; no point reaches 1.0).
 
 One detection is already near-sufficient evidence, so no learner was
 built. Layer 5 is untested on the loop. Graded or ageing wear is proposed.
+
+**P0c (does a supplied damage analyzer displace the self-learned
+maintenance loop?, 2026-11-29): INVALID.**
+[P0C_SUPPLIED_RESULTS.md](P0C_SUPPLIED_RESULTS.md). The supplied rival, P0a's
+agent trained with an exact damage flag, was meant to learn targeted repair
+from it. It did so in only 17/28 seeds. The other 11 learned a non-targeted
+rule worth no more than a blind schedule. So the frozen validity check
+failed, and no displacement claim is made.
+- Descriptively, silencing the flag leaves every supplied agent with no
+  monitor and no targeting of its own (28/28).
+- Rules from [P0C_AMENDMENT_1.md](P0C_AMENDMENT_1.md) (after the audit,
+  before the analysis) applied; full provenance recorded.
+
+**S1 (lifetime-boundary and discount sensitivity, in progress).**
+[S1_BOUNDARY_PROTOCOL.md](S1_BOUNDARY_PROTOCOL.md), frozen before any
+training. P0a's agent (6100–6127) and P5a's three arms (5000–5007) are
+retrained from the same phase-1 networks with zero continuation at the
+lifetime boundary, and for P5a also with γ = 0.998. It asks whether P0a's
+result holds and whether P5a's room check still fails.
 
 ## Grounding analysis G1 (2026-11-10, analytic)
 

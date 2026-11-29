@@ -229,6 +229,12 @@ In layer terms:
 > (audit finding 1) applies to these agents' training. See
 > [AUDIT_RESPONSE_2026-11-29.md](AUDIT_RESPONSE_2026-11-29.md).
 
+> **Forward note (2026-11-29):** P0c, the supplied-analyzer rival, came out
+> INVALID. The supplied arm learned targeted repair in only 17/28 seeds, so
+> its displacement comparison is not credited; see
+> [P0C_SUPPLIED_RESULTS.md](P0C_SUPPLIED_RESULTS.md). "d must be
+> self-learned" remains not shown.
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** Nothing was trained. The
