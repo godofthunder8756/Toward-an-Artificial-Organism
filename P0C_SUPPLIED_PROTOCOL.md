@@ -1,7 +1,9 @@
 # P0c protocol: does self-maintenance need a self-learned evaluator? (Layer 0 ↔ Layer 4, trained supplied rival)
 
-- **Status: DESIGN** (2026-11-29). Code, tests and decision rules are
-  committed before any SUPPLIED agent is trained.
+- **Status: FROZEN** (v1, 2026-11-29) after one discovery version (§6),
+  with expectations written (§5) before any confirmation seed was trained.
+  The design (code, tests, decision rules) was committed at 6741066,
+  before any SUPPLIED agent was trained.
 - **Authorization:** the PI, 2026-11-29, "Proceed with the suggested next
   steps" ([P0A_REPAIR_RESULTS.md](P0A_REPAIR_RESULTS.md) §8, first step:
   "Q-NECESSITY for the self-learned monitor").
@@ -125,13 +127,69 @@ column's weights at zero, on and silent are identical, as they must be.
 | Q12 | The analyzer is supplied substrate, never a credited block. |
 | Q13 | Displacement changes "maintenance needs damage information" to "maintenance needs the system's own evaluation". Survival changes it the other way. |
 
-## 5. Expectations
+## 5. Expectations (written at the freeze, before any confirmation seed)
 
-Written after discovery, before confirmation (§6).
+Confirmation: seeds 6100–6127, trained and analysed exactly as discovery.
 
-## 6. Discovery set
+| Outcome | Probability |
+| --- | --- |
+| Valid | 0.90 (risk: SUPPLIED seeds that learn repair with the wrong sign, as 6001) |
+| P0C_1 gain PRESENT | 0.35 (NOT_DETECTED 0.60, REVERSED 0.05). SUPPLIED wins where SELF never learned (3 of P0a's 28) and loses where it learns the wrong sign. Elsewhere the two are within about 0.3 |
+| P0C_2 brittleness PRESENT | 0.97 |
+| P0C_3 displacement PRESENT | 0.97 |
 
-Not yet run.
+| Overall label | Probability |
+| --- | --- |
+| SUPPLY_DISPLACES_SELF_MAINTENANCE | 0.88 |
+| SUPPLY_DISPLACES_TARGETING | 0.01 |
+| SELF_MAINTENANCE_SURVIVES_SUPPLY | 0.01 |
+| INVALID or UNDETERMINED | 0.10 |
+
+Secondary expectations:
+- SUPPLIED (silent) keeps less than a tenth of SELF's integrity direction
+  (median norm ratio): 0.90;
+- its monitor (abstention gap) is below 0.05 (median): 0.90.
+
+## 6. Discovery set (seeds 6000–6007)
+
+| Version | Change | Fit to freeze | What happened |
+| --- | --- | --- | --- |
+| v1 | The design of §2–§3 (`train_discovery/`, `discovery/`) | **Yes**; frozen | Total displacement: silent, the supplied agent has no monitor, no targeting and no own maintenance |
+
+**v1, per seed** (`discovery/REPORT.md`):
+
+| Seed | Payoff: SELF / on / silent | Targeting: SELF / on / silent | Monitor: SELF / silent | Integrity direction norm, silent / SELF |
+| --- | --- | --- | --- | --- |
+| 6000 | 17.92 / 17.93 / −0.47 | 0.67 / 0.94 / −0.00 | 0.74 / 0.00 | 0.02 |
+| 6001 | 17.97 / 15.92 / −0.78 | 0.71 / **−0.25** / 0.00 | 0.77 / 0.00 | 0.02 |
+| 6002 | 18.14 / 17.81 / 2.39 | 0.72 / 0.72 / −0.00 | 0.77 / 0.00 | 0.02 |
+| 6003 | 17.96 / 18.02 / 1.37 | 0.63 / 0.95 / 0.00 | 0.82 / −0.00 | 0.06 |
+| 6004 | 17.95 / 17.98 / 2.85 | 0.78 / 0.99 / −0.00 | 0.81 / 0.00 | 0.11 |
+| 6005 | 11.77 / 18.10 / −1.60 | 0.00 / 0.84 / −0.00 | 0.84 / −0.00 | 0.01 |
+| 6006 | 17.89 / 17.61 / 0.16 | 0.24 / 0.78 / −0.00 | 0.17 / −0.00 | 0.02 |
+| 6007 | 17.36 / 17.94 / −0.10 | 0.32 / 0.98 / −0.00 | 0.67 / −0.00 | 0.03 |
+
+- **Fit to freeze:**
+  - memory 1.000;
+  - room 8/8, median 2.90;
+  - SUPPLIED (on) targeting 7/8, median 0.89.
+- **The primaries** (n = 8, so UNDETERMINED by construction):
+  - gain 5/8 (median +0.02);
+  - brittleness 8/8 (median 17.0 per lifetime);
+  - displacement 8/8 (median 0.65).
+- **With its analyzer, SUPPLIED maintains itself as well as SELF** (median
+  payoff 17.94 against 17.93). It learns where SELF did not (6005).
+  - 6001 learned a wrong-signed rule: in the record pass it repairs more
+    after a same overwrite than after a conflict. It still earns 15.9.
+- **Silent, it has nothing of its own:**
+  - abstention gap 0.000;
+  - targeting 0.000;
+  - repairs 0.03 per lifetime;
+  - integrity direction about 2% of SELF's.
+
+  It reports into every damaged trial and earns about 0 per lifetime,
+  11.4 below SELF's never-repair schedule. The supply displaced both the
+  monitor (as in P1n) and the maintenance it would have driven.
 
 ## 7. Outputs and verification
 
