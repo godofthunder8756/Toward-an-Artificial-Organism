@@ -687,6 +687,16 @@ saved agents (frozen at 88edf0a after two discovery versions; confirmed on
 The report mostly reads the degraded content; maintenance reads only the
 self-directed integrity variable.
 
+**P5b (a lifetime estimate on the maintenance loop?, 2026-11-29): CLOSED AT
+THE ANALYTIC STAGE.** [P5B_LOOP_PROTOCOL.md](P5B_LOOP_PROTOCOL.md). In P0a's
+exact model, the most that integrating the monitor's evidence across a
+lifetime can add over the per-trial rule is small:
+- median +0.15 per lifetime near P0a's design (maximum +0.46);
+- median +0.21 in a wide search (maximum +0.87; no point reaches 1.0).
+
+One detection is already near-sufficient evidence, so no learner was
+built. Layer 5 is untested on the loop. Graded or ageing wear is proposed.
+
 ## Grounding analysis G1 (2026-11-10, analytic)
 
 [GROUNDING_ANALYSIS_v1.md](GROUNDING_ANALYSIS_v1.md) asks what makes a body
