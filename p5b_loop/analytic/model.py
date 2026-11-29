@@ -1,4 +1,5 @@
-"""P5b analytic stage (exact, no learner): on P0a's maintenance loop, is there room for a lifetime estimate?
+"""P5b analytic stage (reduced trial-level model, no learner): on P0a's maintenance loop, is there room for a
+lifetime estimate?
 
 Layer 5 built on the credited Layer 0 <-> Layer 4 loop would integrate the monitor's evidence across trials (a
 belief about the hidden machine state) instead of repairing on the current trial's detection. This model asks
@@ -8,7 +9,8 @@ P0a's trial-level model (p0a_repair/analytic/model.py, imported; its run_markov 
 with natural damage always a conflict (as in P0a's world; P0a's model took half). Policies:
   never; best blind every-k; single (repair iff the monitor fired on this trial: the per-trial rule, what an
   agent without memory across trials can do); count rules (repair on n firings among the last w trials);
-  POMDP (the optimal policy on the monitor's whole history: the ceiling of integration); gauge.
+  POMDP (the optimal policy on the model's binary monitor observations over the whole history, on a 2001-point
+  belief grid: the reduced model's best integration, not a bound on every learner in the step-level world); gauge.
 Room for Layer 5 = POMDP - max(single, blind, never).
 
     python p5b_loop/analytic/model.py grid1 > p5b_loop/analytic/grid1.out   # P0a's neighbourhood
@@ -19,8 +21,15 @@ import itertools
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "p0a_repair", "analytic"))
-import model as M  # noqa: E402  (P0a's model)
+import importlib.util  # noqa: E402
+
+# P0a's model, loaded under its own name (both files are called model.py; a plain "import model" resolved to this
+# file when it was itself imported as a module: fixed 2026-11-29, audit response; outputs unchanged)
+_spec = importlib.util.spec_from_file_location(
+    "p0a_analytic_model",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "p0a_repair", "analytic", "model.py"))
+M = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(M)
 
 
 def tables(b_ok, b_w, mu, fa):

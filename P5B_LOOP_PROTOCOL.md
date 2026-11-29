@@ -11,6 +11,17 @@
   - P0b: INTEGRITY_VARIABLE_DRIVES_MAINTENANCE;
   - P5a: closed at the design stage after its room check failed.
 - Astra review waived by the PI. **No consciousness claim.**
+- **Revised 2026-11-29 (audit finding 4;
+  [AUDIT_RESPONSE_2026-11-29.md](AUDIT_RESPONSE_2026-11-29.md)).** The
+  ceiling language was narrowed:
+  - the room is a numerical estimate in a reduced trial-level model, not
+    a bound on every learner in the step-level world;
+  - the model's observation assumptions are now listed (§2);
+  - a grid-convergence check was added;
+  - a module-name collision in `model.py` that affected only importing it
+    as a module was fixed; the grids reproduce byte for byte.
+
+  No number changed.
 
 ## 1. Question
 
@@ -25,9 +36,25 @@ the question is how much that integration can be worth at all.
 
 ## 2. Analytic model (`p5b_loop/analytic/model.py`)
 
-- P0a's exact trial-level model, imported and unchanged (forward
-  propagation and POMDP dynamic programming). One correction for P0a's
-  world: natural damage is always a conflict (P0a's model took half).
+- P0a's trial-level model, imported and unchanged (forward propagation,
+  and a POMDP solved by dynamic programming on a grid of 2,001 belief
+  points with linear interpolation). One correction for P0a's world:
+  natural damage is always a conflict (P0a's model took half).
+- **It is a reduced model of the trained world.** Its assumptions:
+  - the monitor's output is binary per trial, with fixed detection and
+    false-alarm rates;
+  - transitions are trial-level, with wear aggregated over a
+    representative 12-step trial;
+  - repair cancels a fixed number of trials;
+  - 40 trials per lifetime.
+
+  It does not represent continuous confidence, the timing of damage within
+  a trial, or any other history a neural learner could use. Its POMDP is the
+  best use of *these* observations, not a bound on every learner in the
+  step-level world.
+- **Convergence:** at the three largest-room points, 8,001 belief points
+  change the POMDP value by at most 3.3 × 10⁻⁶. The PI's audit found at
+  most 1.1 × 10⁻⁵ over all of grid2.
 - **Policies:**
   - never;
   - the best blind schedule;
@@ -35,8 +62,9 @@ the question is how much that integration can be worth at all.
     per-trial rule, all that an agent without memory across trials can
     use;
   - count rules: repair on n firings among the last w trials;
-  - **POMDP**: the optimal policy on the monitor's whole history, the
-    ceiling of any lifetime estimate;
+  - **POMDP**: the optimal policy on the model's monitor observations over
+    the whole history. It is the reduced model's best lifetime estimate,
+    not a learner-wide ceiling;
   - the gauge.
 - **Room for Layer 5 = POMDP − max(single, blind, never)**, per lifetime of
   40 trials.
@@ -73,7 +101,11 @@ the question is how much that integration can be worth at all.
 
 ## 4. Decision
 
-- **P5b is closed at the analytic stage.** No learner is built. A trained
+- **P5b is closed at the analytic stage, for compute efficiency.** No
+  learner is built. This is not an impossibility result: the supported
+  statement is that, in this reduced model of the world family, history
+  integration has little estimated payoff advantage over the per-trial
+  rule. Layer 5 remains untested on the loop. A trained
   LIFE-against-RESET test here would compare arms whose ideal difference is
   0.1–0.5 per lifetime, about 1–3% of payoff. That is below what this
   program's learners have reliably shown (P5a).

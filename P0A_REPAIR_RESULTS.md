@@ -263,6 +263,12 @@ In layer terms:
 > clamping it there removes all targeted repair. So P0A_2's small effect was
 > a matter of push size. See [P0B_CAUSE_RESULTS.md](P0B_CAUSE_RESULTS.md).
 
+> **Audit note (2026-11-29):** the protocol's "fewer than 20 usable seeds
+> = UNDETERMINED" rule is implemented by a shared helper with a minimum of
+> 14. This changes no verdict here (three primaries n = 28). The lifetime-boundary bootstrap
+> (audit finding 1) applies to these agents' training. See
+> [AUDIT_RESPONSE_2026-11-29.md](AUDIT_RESPONSE_2026-11-29.md).
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** The machine state, its wear, the

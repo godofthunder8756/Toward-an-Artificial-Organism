@@ -223,6 +223,12 @@ In layer terms:
   (P1l's read-out) of d also read the system rather than the content,
   across damage kinds (P1k)?
 
+> **Audit note (2026-11-29):** the protocol's "fewer than 20 usable seeds
+> = UNDETERMINED" rule is implemented by a shared helper with a minimum of
+> 14. This changes no verdict here (two primaries n = 28). The lifetime-boundary bootstrap
+> (audit finding 1) applies to these agents' training. See
+> [AUDIT_RESPONSE_2026-11-29.md](AUDIT_RESPONSE_2026-11-29.md).
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** Nothing was trained. The

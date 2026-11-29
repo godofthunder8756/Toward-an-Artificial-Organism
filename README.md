@@ -687,6 +687,13 @@ saved agents (frozen at 88edf0a after two discovery versions; confirmed on
 The report mostly reads the degraded content; maintenance reads only the
 self-directed integrity variable.
 
+**Audit (2026-11-29).** The PI's code and research-integrity audit found
+no evidence of sabotage, and five implementation and inference problems.
+[AUDIT_RESPONSE_2026-11-29.md](AUDIT_RESPONSE_2026-11-29.md) confirms them
+and lists what was changed (P0c amendment 1, a provenance tool, P5b's
+narrowed language) and what is proposed. The lifetime-boundary bootstrap
+in P5a and P0a training needs a paired sensitivity study.
+
 **P5b (a lifetime estimate on the maintenance loop?, 2026-11-29): CLOSED AT
 THE ANALYTIC STAGE.** [P5B_LOOP_PROTOCOL.md](P5B_LOOP_PROTOCOL.md). In P0a's
 exact model, the most that integrating the monitor's evidence across a
