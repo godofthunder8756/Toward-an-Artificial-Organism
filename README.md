@@ -613,6 +613,31 @@ protocol was frozen after discovery and confirmed on P1i's seeds.
   - **Layer reading:** Layer 0 → Layer 4 is not supported on control, now
     under the conditions most favourable to it.
 
+**P5a (a lifetime self-estimate fed by the integrity monitor?, 2026-11-29):
+CLOSED AT THE DESIGN STAGE (design-stage negative, never frozen).**
+[P5A_LIFETIME_PROTOCOL.md](P5A_LIFETIME_PROTOCOL.md) was the first Layer 5
+study, authorized by the PI. A recurrent agent faces hidden, lifetime-fixed
+fragility and may decline a trial at its cue. The question is whether it
+learns its own fragility from what its Layer 4 monitor sees, against a
+per-trial rival (memory reset at each cue) and an oracle arm given the
+exact posterior.
+
+- **Seven discovery versions; none fit to freeze** (protocol §5). Each of
+  v1–v6 exposed a loophole that let agents avoid the question:
+  - phase-1 collapse;
+  - damage that depended on the population's choices;
+  - declining by cue value, so that no memory was needed;
+  - a decline trap from an unobserved action.
+- **v7 repaired them** but failed the pre-set room check: the oracle arm
+  was below the per-trial rival (median −0.053, 2/8). Its supplied
+  posterior appears to crowd out the integrity monitor (abstention on
+  conflict 0.21, against 0.60 for the rival).
+- **Descriptive only, not credited:** in 3 of 8 discovery seeds the
+  lifetime agent learned within its life to decline when fragile (0.95
+  against 0.03–0.09 when robust), from no separation on its first trial.
+- **Layer reading:** Layer 5 is untested. No confirmation was run and no
+  primary result is declared.
+
 ## Grounding analysis G1 (2026-11-10, analytic)
 
 [GROUNDING_ANALYSIS_v1.md](GROUNDING_ANALYSIS_v1.md) asks what makes a body

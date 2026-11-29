@@ -187,6 +187,11 @@ its integrity monitor for body-appropriate maintenance.
 - **Layer 5**, the lifetime agent, built on the replicated parts of the
   Layer 4 block (P1p).
 
+> **Forward note (2026-11-29):** the Layer 5 study P5a was closed at the
+> design stage. Seven discovery versions were made and none was frozen;
+> v7 failed its room check. See
+> [P5A_LIFETIME_PROTOCOL.md](P5A_LIFETIME_PROTOCOL.md) §5.
+
 ## 9. Safety
 
 - Simulated variables only (X1–X5). Energy, food, damage and the

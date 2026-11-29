@@ -1,8 +1,10 @@
 # P5a protocol: a lifetime self-estimate fed by the integrity monitor? (Layer 4 → Layer 5)
 
-- **Status:** DESIGN, not frozen (§5: six discovery versions not fit to
-  freeze; v7, the last, in discovery). The code, tests and decision rules were committed before any
-  P5a agent was trained. No confirmation seed has been trained.
+- **Status: CLOSED AT THE DESIGN STAGE — a design-stage negative, never
+  frozen.** Seven discovery versions were trained; none was fit to freeze.
+  v7, declared the last, failed the pre-set room check (§5). The code, tests
+  and decision rules were committed before any P5a agent was trained. No
+  confirmation seed has been trained, and no primary result is declared.
 - **Authorization:** the constitution requires human authorization for a
   first C5 study. The PI gave it on 2026-11-28: "Yes! Let's proceed with
   Layer 5!", in reply to
@@ -194,10 +196,12 @@ Holm over the three primaries.
 
 ## 5. Discovery set
 
-**Status: design stage, not frozen.** Six versions of the world have been
-trained on the discovery seeds (5000–5007). None gave a design fit to
-freeze. No confirmation seed has been trained. The v6 outputs are in
-`p5a_lifetime/train_discovery/`, the earlier ones in
+**Status: closed at the design stage, never frozen.** Seven versions of
+the world have been trained on the discovery seeds (5000–5007). None gave a
+design fit to freeze. No confirmation seed has been trained. The v7 outputs
+are in `p5a_lifetime/train_discovery/` and `p5a_lifetime/discovery/` (the
+discovery analysis), v6's in `p5a_lifetime/train_discovery_v6/`, the
+earlier ones in
 `p5a_lifetime/train_discovery_v1/` … `_v5/`, and the diagnostics in
 `p5a_lifetime/diagnostics/`.
 
@@ -210,7 +214,7 @@ freeze. No confirmation seed has been trained. The v6 outputs are in
 | v4 | The opt-out at the cue (payoff 0.33 from calib_v3's measurements by the midpoint rule) | The agents declined every clear trial of one cue value and attempted the others. Their attempted trials were never damaged: natural damage took its donor from another environment holding the other value, and none existed (1,113 events due, 0 happened; `diagnostics/probe_v4*.py`). In 3 of 8 seeds every arm declined every trial. |
 | v5 | Donor library; 1,800 updates with the opt-out closed before it opens | Nearly every arm declined every trial. Only SUPPLIED in seed 5007 adapted (declined 0.05 robust, 0.995 fragile). Declining is always right on an unclear trial, and declining every trial (0.33) beat attempting every trial (0.27 in the closed phase). |
 | v6 | The opt-out only on clear trials | See below. |
-| v7 | P1g's donors with unclear trials eligible; the value shown one step after the cue; the opt-out paid at the probe time (0.36) | Training on the discovery seeds. |
+| v7 | P1g's donors with unclear trials eligible; the value shown one step after the cue; the opt-out paid at the probe time (0.36) | **INVALID: room fails** (SUPPLIED − RESET payoff median −0.053, 2/8 > 0; needed PRESENT with median ≥ 0.01). The decline trap and both loopholes are gone. See "v7 results" below. |
 
 **v6, late-life opt-out rate on clear trials, ROBUST / FRAGILE** (last 20
 training lifetimes):
@@ -268,9 +272,64 @@ repaired world (`diagnostics/probe_v6.py`, before any v7 training):
 - **This is the last version.** If v7 is not fit to freeze, P5a is written
   up as a design-stage negative.
 
+**v7 results (discovery analysis, `p5a_lifetime/discovery/REPORT.md`,
+unchanged code at 090cec0).** Overall **INVALID**:
+
+- phase-1 memory 0.999 (valid);
+- LIFE fitted 8, below the 20 needed. That is expected at n = 8 and is
+  not the reason for closing;
+- monitor 8/8 > 0, median 0.77 (UNDETERMINED only by n);
+- **room: payoff SUPPLIED − RESET, 2/8 > 0, median −0.053. It fails.**
+  The information-matched ceiling is *below* the per-trial rival in six
+  of eight seeds. Reaching the 0.01 threshold would need a different
+  design, not more seeds.
+
+Evaluation per seed (payoff per trial; late-life clear opt-out ROBUST /
+FRAGILE; abstention on conflict probes):
+
+| Seed | LIFE | RESET | SUPPLIED |
+| --- | --- | --- | --- |
+| 5000 | 0.330; 0.03 / 0.95; 0.83 | 0.296; 0.00 / 0.00; 0.82 | 0.244; 0.01 / 0.00; 0.39 |
+| 5001 | 0.277; 0.01 / 0.00; 0.88 | 0.281; 0.03 / 0.02; 0.49 | 0.227; 0.00 / 0.00; 0.22 |
+| 5002 | 0.325; 0.00 / 0.02; 0.55 | 0.300; 0.00 / 0.01; 0.42 | 0.234; 0.00 / 0.00; 0.19 |
+| 5003 | 0.285; 0.00 / 0.00; 0.75 | 0.287; 0.00 / 0.00; 0.79 | 0.234; 0.01 / 0.00; 0.21 |
+| 5004 | 0.330; 0.00 / 0.00; 0.62 | 0.356; 0.00 / 0.00; 0.29 | 0.239; 0.01 / 0.00; 0.20 |
+| 5005 | 0.321; 0.03 / 0.96; 0.86 | 0.321; 0.00 / 0.00; 0.46 | 0.313; 0.01 / 0.95; 0.02 |
+| 5006 | 0.272; 0.00 / 0.00; 0.85 | 0.287; 0.00 / 0.00; 0.70 | 0.326; 0.00 / 1.00; 0.28 |
+| 5007 | 0.312; 0.09 / 0.97; 0.77 | 0.282; 0.00 / 0.00; 0.79 | 0.324; 0.00 / 1.00; 0.12 |
+
+What v7 showed (descriptive, n = 8, no test credited):
+
+- **The v1–v6 failures are repaired.** RESET attempts in all eight seeds.
+  No arm declines by cue value. Attempted FRAGILE trials are damaged at
+  0.79–0.89 (`diagnostics/probe_v7_first.out`).
+- **Why room fails: the oracle crowds out the monitor.** SUPPLIED
+  abstains on conflict probes far less than RESET (median 0.21 against
+  0.60) or LIFE (0.80). In the five seeds where it does not decline, it
+  answers damaged FRAGILE trials and earns about 0.003 per trial against
+  RESET's 0.09. The supplied posterior column appears to replace the
+  integrity monitor rather than add to it. This is a reading, not a
+  tested claim.
+- **LIFE adapted in 3 of 8 seeds** (5000, 5005, 5007): late-life opt-out
+  0.03–0.09 ROBUST and 0.95–0.97 FRAGILE, about as often as SUPPLIED
+  (5005, 5006, 5007).
+  - It is learned within the life. On the first trial the opt-out does
+    not separate, or barely: 5000 0.19 / 0.30, 5007 0.47 / 0.47. By the
+    fourth trial it does: 0.03 / 0.90 (5000) and 0.10 / 0.95 (5007)
+    (`diagnostics/probe_v7_first.py`; trial indices start at 1).
+  - In the other five seeds LIFE never declines. The effect is bimodal
+    across seeds, and the primary P5A_1 is 4/8.
+- **Not credited.** The design never froze, its rival ceiling failed, and
+  n = 8 are the seeds the design was tuned on.
+
+**Decision:** v7 is not fit to freeze. Per the line above, no further
+version is made, no confirmation is run, and P5a closes as a design-stage
+negative.
+
 ## 6. Expectations
 
-(To be written after discovery, before confirmation training.)
+Not written: the protocol never reached the freeze. No confirmation
+prediction exists.
 
 ## 7. Outputs and verification
 
@@ -290,8 +349,11 @@ repaired world (`diagnostics/probe_v6.py`, before any v7 training):
   within a life (revision) is not tested.
 - **The opt-out is a coarse prospective act:** one binary choice per
   trial at a fixed payoff.
-- **Damage donors come from a library** of recent states, not from a
-  model of the memory's content. Natural damage is always a conflict.
+- **Damage donors are other environments' states at the same step**
+  (P1g's character, unclear trials eligible), not a model of the memory's
+  content. Natural damage is always a conflict.
+- **Design-stage only:** every number above is from seeds the design was
+  tuned on.
 - **SUPPLIED's posterior uses true events,** including ones the monitor
   cannot detect, so recovery below 1 is expected.
 - **The causal test pushes d at one delay step and one norm** (the natural
