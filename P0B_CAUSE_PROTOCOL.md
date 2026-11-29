@@ -1,8 +1,9 @@
 # P0b protocol: is P0a's self-maintenance read off the integrity monitor's own variable? (Layer 0 ↔ Layer 4; no training)
 
-- **Status: DESIGN** (2026-11-29). Code, tests and decision rules are
-  committed before any P0b measure is computed on a discovery or
-  confirmation agent.
+- **Status: FROZEN** (v2, 2026-11-29) after two discovery versions (§6),
+  with expectations written (§5) before any confirmation measure was
+  computed. The design (code, tests, decision rules) was committed at
+  c6837f7, before any P0b measure on a discovery or confirmation agent.
 - **Authorization:** the PI, 2026-11-29, "Proceed with the suggested next
   steps" ([P0A_REPAIR_RESULTS.md](P0A_REPAIR_RESULTS.md) §8). This is the
   step "strengthen the cause test"; the trained necessity arms come next
@@ -81,9 +82,9 @@ route identified.
 - probe directions and the push fitted in ≥ 80% of seeds;
 - monitor (intact, abstention conflict − same) PRESENT;
 - intact targeting PRESENT;
-- manipulation checks:
-  - +d − +r at the probe raises abstention: PRESENT;
-  - the probe lesion lowers the monitor (intact − lesioned): PRESENT.
+- manipulation check: +d − +r at the probe raises abstention: PRESENT.
+- (v1 also required "the probe lesion lowers the monitor"; v2 reports it
+  as a secondary, §6.)
 
 **Overall label:**
 
@@ -91,12 +92,18 @@ route identified.
 | --- | --- |
 | INVALID | any validity condition fails |
 | UNDETERMINED | a primary has fewer than 20 usable seeds |
-| MONITOR_VARIABLE_DRIVES_MAINTENANCE | P0B_1 and P0B_2 PRESENT |
+| INTEGRITY_VARIABLE_DRIVES_MAINTENANCE | P0B_1 and P0B_2 PRESENT |
 | CAUSAL_NOT_NECESSARY | P0B_1 PRESENT, P0B_2 not |
 | NECESSARY_NOT_SHOWN_CAUSAL | P0B_2 PRESENT, P0B_1 not |
-| OFF_THE_MONITOR_AXIS | neither |
+| OFF_THE_INTEGRITY_AXIS | neither |
+
+(v1's names said "MONITOR_VARIABLE" and "OFF_THE_MONITOR_AXIS"; renamed in
+v2, §6. The conditions are unchanged.)
 
 **Secondary** (not Holm-controlled):
+- the probe lesion lowers the monitor (intact − lesioned abstention gap),
+  and the share of the monitor it removes (v1's second manipulation
+  check);
 - **value removed:** maintenance value (own − best blind) intact − under
   the probe lesion.
   - Biased towards positive: the lesion also lowers abstention, which
@@ -148,13 +155,85 @@ route identified.
 | Q12 | Organizational layer 0 in its computational form, as P0a. |
 | Q13 | Success changes "a monitor-driven maintenance policy" to "maintenance driven by the monitor's own variable". |
 
-## 5. Expectations
+## 5. Expectations (written at the freeze, before any confirmation measure)
 
-Written after discovery, before confirmation (§6).
+Confirmation: P0a's confirmation agents (seeds 6100–6127), analysed
+exactly as v2.
 
-## 6. Discovery set
+| Outcome | Probability |
+| --- | --- |
+| Valid | 0.92 (risk: weak-monitor seeds, where the push barely moves abstention, as in 6006 and 6007) |
+| P0B_1 cause PRESENT | 0.88 (7/8 in discovery; P0a's three non-learners give values near zero of random sign) |
+| P0B_2 targeting needs d PRESENT | 0.95 (8/8, with all targeting removed in every learner) |
 
-Not yet run.
+| Overall label | Probability |
+| --- | --- |
+| INTEGRITY_VARIABLE_DRIVES_MAINTENANCE | 0.82 |
+| NECESSARY_NOT_SHOWN_CAUSAL | 0.08 |
+| CAUSAL_NOT_NECESSARY | 0.02 |
+| OFF_THE_INTEGRITY_AXIS | 0.01 |
+| INVALID or UNDETERMINED | 0.07 |
+
+Secondary expectations:
+- the probe lesion removes less than a tenth of the monitor (median): 0.80;
+- it removes more than nine tenths of the targeting (median): 0.90;
+- the probe push at dose 1 is not detectably stronger than P0a's step-3
+  push: 0.60;
+- the dose response is monotone in at least 24 of 28 seeds: 0.80.
+
+## 6. Discovery set (P0a discovery v2 agents, seeds 6000–6007)
+
+| Version | Change | Fit to freeze | What happened |
+| --- | --- | --- | --- |
+| v1 | The design of §2–§3 (`discovery_v1/`) | **No**: the lesion manipulation check was positive in 6/8 (needed 7/8) | The probe lesion removes all targeted repair and almost none of the abstention gap |
+| v2 | The lesion check reported, not required; labels renamed (`discovery/`) | **Yes**; frozen | The same data (the evaluation is deterministic; raw.json identical to v1's) |
+
+**v1, per seed** (`discovery_v1/REPORT.md`):
+
+| Seed | Monitor | Targeting | Cause (probe, dose 1) | Targeting removed by the lesion | Share removed | Monitor share removed | Cause, dose 2 | Cause at the decision |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 6000 | 0.76 | 0.68 | 0.097 | 0.682 | 1.00 | 0.43 | 0.856 | 0.308 |
+| 6001 | 0.77 | 0.70 | 0.049 | 0.700 | 1.00 | 0.01 | 0.919 | 0.252 |
+| 6002 | 0.77 | 0.71 | 0.170 | 0.711 | 1.00 | 0.03 | 0.948 | 0.451 |
+| 6003 | 0.84 | 0.65 | 0.057 | 0.644 | 1.00 | 0.02 | 0.657 | 0.224 |
+| 6004 | 0.82 | 0.79 | 0.084 | 0.789 | 1.00 | −0.00 | 0.976 | 0.666 |
+| 6005 | 0.84 | 0.00 | −0.003 | 0.000 | – | 0.01 | −0.002 | 0.000 |
+| 6006 | 0.17 | 0.22 | 0.039 | 0.220 | 0.99 | −0.00 | 0.305 | 0.011 |
+| 6007 | 0.67 | 0.31 | 0.003 | 0.312 | 1.00 | 0.03 | 0.058 | 0.033 |
+
+Medians:
+- record pass, intact against the probe lesion: abstention after a
+  conflict 0.769 against 0.756; repair after a conflict 0.665 against
+  0.002;
+- probe push, repair after +r / +0.5d / +1d / +2d: 0.002 / 0.004 / 0.054 /
+  0.758; abstention after +r / +1d / +2d: 0.003 / 0.052 / 0.486;
+- cos(d at the probe, d at the decision) 0.60;
+- the intact payoff equals P0a's in 8/8 seeds.
+
+What was found:
+- **The probe lesion abolishes targeted repair and leaves the report's
+  caution almost untouched.**
+  - Clamping the integrity coordinate at the probe removes 99–100% of
+    targeting in every seed that repairs.
+  - The abstention gap falls by a median of 1% (43% in 6000 only).
+  - So the repair decision reads the content-free integrity variable d.
+    The abstention on a conflict is carried mostly by another route,
+    presumably the degraded content itself.
+  - This fits P1j, where d set about a tenth of the confidence drop.
+- **Pushing d raises repair, with a threshold-like dose response:**
+  - +0.054 at dose 1 (7/8);
+  - +0.76 at dose 2, close to the natural repair after a conflict;
+  - monotone in 8/8.
+- **v1's second manipulation check was miscalibrated.** It assumed that a
+  lesion which hits d must lower abstention. P1j had already measured d's
+  share of the confidence drop at about a tenth. The lesion here does
+  hit: it removes the targeting completely.
+  - The push check (+d raises abstention, 8/8) already establishes d's
+    link to confidence.
+  - v2 therefore keeps the push check, reports the lesion check as a
+    secondary, and renames the labels from "monitor variable" to
+    "integrity variable", since the two dissociate.
+  - No primary, threshold or intervention changed.
 
 ## 7. Outputs and verification
 

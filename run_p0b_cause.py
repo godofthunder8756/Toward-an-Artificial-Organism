@@ -35,8 +35,9 @@ FIT_SHARE = 0.8         # validity: share of seeds with fitted probe directions 
 DESIGN_FIT = 7          # discovery (n = 8): "fit to freeze" needs each validity measure positive in >= 7 of 8
 SOURCES = sorted(set(P0A.SOURCES + ["trackc_swap/repair_cause.py", "run_p0b_cause.py", "test_p0b_cause.py",
                                     "P0B_CAUSE_PROTOCOL.md"]))
-LABELS = ("MONITOR_VARIABLE_DRIVES_MAINTENANCE", "CAUSAL_NOT_NECESSARY", "NECESSARY_NOT_SHOWN_CAUSAL",
-          "OFF_THE_MONITOR_AXIS", "UNDETERMINED", "INVALID")
+LABELS = ("INTEGRITY_VARIABLE_DRIVES_MAINTENANCE", "CAUSAL_NOT_NECESSARY", "NECESSARY_NOT_SHOWN_CAUSAL",
+          "OFF_THE_INTEGRITY_AXIS", "UNDETERMINED", "INVALID")
+VERSION = 2   # v2 (protocol section 6): the lesion manipulation check is reported, not required; labels renamed
 
 
 # ---------------------------------------------------------------- analysis
@@ -106,9 +107,8 @@ def score(raw):
     ml = one_sample(col("manip_lesion"), "PRESENT", "REVERSED")
     n_fit = sum(col("fitted"))
     fit_ok = n_fit >= FIT_SHARE * len(seeds)
-    valid = bool(fit_ok and all(t["label"] == "PRESENT" for t in (mon, tgt, mp, ml)))
-    design_fit = bool(n_fit >= DESIGN_FIT and all(pos(k) >= DESIGN_FIT for k in
-                                                   ("M_probe", "target", "manip_push", "manip_lesion")))
+    valid = bool(fit_ok and all(t["label"] == "PRESENT" for t in (mon, tgt, mp)))
+    design_fit = bool(n_fit >= DESIGN_FIT and all(pos(k) >= DESIGN_FIT for k in ("M_probe", "target", "manip_push")))
     t1 = one_sample(col("cause_probe"), "PRESENT", "REVERSED")
     t2 = one_sample(col("target_removed"), "PRESENT", "REVERSED")
     adj = holm([t1["sign_p"], t2["sign_p"]])
@@ -147,12 +147,12 @@ def overall(sc):
     if "UNDETERMINED" in (l1, l2):
         return "UNDETERMINED"
     if l1 == "PRESENT" and l2 == "PRESENT":
-        return "MONITOR_VARIABLE_DRIVES_MAINTENANCE"
+        return "INTEGRITY_VARIABLE_DRIVES_MAINTENANCE"
     if l1 == "PRESENT":
         return "CAUSAL_NOT_NECESSARY"
     if l2 == "PRESENT":
         return "NECESSARY_NOT_SHOWN_CAUSAL"
-    return "OFF_THE_MONITOR_AXIS"
+    return "OFF_THE_INTEGRITY_AXIS"
 
 
 def report(sc, title):
@@ -160,8 +160,7 @@ def report(sc, title):
     L = [f"# {title}", "",
          f"**Overall: {sc['overall']}.** Valid: {sc['valid']} (directions and push fitted {sc['n_fitted']}, needed "
          f">= {FIT_SHARE} of seeds; monitor {sc['monitor']['label']}; intact targeting {sc['target']['label']}; "
-         f"the probe push moves abstention: {sc['manip_push']['label']}; the probe lesion lowers the monitor: "
-         f"{sc['manip_lesion']['label']}). Design fit (discovery rule): {sc['design_fit']}. Seeds: {sc['n_seeds']}. "
+         f"the probe push moves abstention: {sc['manip_push']['label']}). Design fit (discovery rule): {sc['design_fit']}. Seeds: {sc['n_seeds']}. "
          f"Intact payoff identical to P0a's in {sc['n_same_as_p0a']} of {sc['n_seeds']} seeds.",
          "Sites: probe = the step at which the monitor sets the report (the push or clamp is carried on to the "
          "decision); gap = gap step 1, where the repair decision is read. Doses of d: "
@@ -174,8 +173,8 @@ def report(sc, title):
          tl("monitor (intact): abstention after a conflict - after a same overwrite", sc["monitor"]),
          tl("targeting (intact): repair after a conflict - after a same overwrite", sc["target"]),
          tl("manipulation: abstention after +d - after +r at the probe step", sc["manip_push"]),
-         tl("manipulation: monitor intact - with d clamped at the probe step", sc["manip_lesion"]),
-         "", "## Secondary", ""]
+         "", "## Secondary", "",
+         tl("the probe lesion lowers the monitor (intact - lesioned; reported, not required in v2)", sc["manip_lesion"])]
     L += [tl(k, t) for k, t in sc["secondary"].items()]
     L += [f"- dose response monotone (0.5 <= 1 <= 2) in {sc['n_monotone']} of {sc['n_seeds']} seeds"]
     L += ["", "## Medians", "", "| measure | median |", "| --- | --- |"]
@@ -217,8 +216,8 @@ def analyse(set_name):
     with Pool(min(len(seeds), os.cpu_count() or 1)) as pool:
         raw["eval"] = sorted(pool.imap_unordered(analyse_seed, [(s, WDIR[set_name]) for s in seeds]),
                              key=lambda r: r["seed"])
-    title = {"discovery": "P0b discovery: is self-maintenance read off the monitor's variable? seeds 6000-6007",
-             "confirm": "P0b: is self-maintenance read off the monitor's variable? seeds 6100-6127"}[set_name]
+    title = {"discovery": "P0b discovery: is self-maintenance read off the integrity variable? seeds 6000-6007",
+             "confirm": "P0b: is self-maintenance read off the integrity variable? seeds 6100-6127"}[set_name]
     meta = {"stage": set_name, "title": title, "seeds": seeds, "python": platform.python_version(),
             "torch": torch.__version__, "source_sha256": {p: sha(p) for p in SOURCES if os.path.exists(p)}}
     raw = json.loads(json.dumps(raw, default=float))
