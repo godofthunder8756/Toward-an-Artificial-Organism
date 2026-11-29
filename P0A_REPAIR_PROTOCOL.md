@@ -1,8 +1,9 @@
 # P0a protocol: does the integrity monitor drive self-maintenance of the agent's own machinery? (Layer 0 ↔ Layer 4)
 
-- **Status:** DESIGN, not frozen. The analytic stage, code, tests and
-  decision rules are committed before any P0a agent is trained. No
-  confirmation seed has been trained.
+- **Status: FROZEN** (v2, 2026-11-29) after two discovery versions (§6),
+  with expectations written (§7) before any confirmation seed was trained.
+  The analytic stage, code, tests and decision rules were committed before
+  any P0a agent was trained.
 - **Authorization:** the PI, 2026-11-29, after P5a closed: "We probably
   should Turn to Layer 0. Our only breakthrough was at Layer 4. We should
   be able to reverse engineer the dependent layers to make Layer 4 a
@@ -239,7 +240,7 @@ after P5a's seven versions):
 | Version | Change | Fit to freeze | What happened |
 | --- | --- | --- | --- |
 | v1 | The design of §3 with ITERS 3600 (`train_discovery_v1/`, `discovery_v1/`) | **Yes**, by the rule of §4 | Learning was bimodal: 4/8 seeds learned targeted repair; the other four did not |
-| v2 | ITERS 7200 (the open phase doubled); nothing else | (training) | |
+| v2 | ITERS 7200 (the open phase doubled); nothing else (`train_discovery/`, `discovery/`) | **Yes**; frozen | 7/8 seeds learned targeted repair; only 6005 never repairs (as in the v1 diagnostic) |
 
 **v1, per seed** (`discovery_v1/REPORT.md`):
 
@@ -292,9 +293,58 @@ are payoffs per lifetime.
   - No world parameter, primary, threshold or evaluation changes.
   - If v2 is not fit to freeze, P0a closes as a design-stage negative.
 
-## 7. Expectations
+**v2, per seed** (`discovery/REPORT.md`):
 
-(To be written at the freeze, before confirmation training.)
+| Seed | Monitor | Room | Targeting | Cause | Own repair | Best blind | Oracle | Repair P, WORN / OK | Push abstention +d / +r |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 6000 | 0.74 | 3.00 | 0.67 | 0.004 | 17.92 | 15.67 | 18.67 | 0.55 / 0.022 | 0.02 / 0.00 |
+| 6001 | 0.77 | 3.05 | 0.71 | 0.006 | 17.97 | 15.70 | 18.76 | 0.57 / 0.024 | 0.17 / 0.00 |
+| 6002 | 0.77 | 2.90 | 0.72 | 0.027 | 18.14 | 16.06 | 18.96 | 0.57 / 0.025 | 0.04 / 0.00 |
+| 6003 | 0.82 | 2.87 | 0.63 | 0.105 | 17.96 | 15.92 | 18.79 | 0.50 / 0.024 | 0.21 / 0.00 |
+| 6004 | 0.81 | 2.88 | 0.78 | 0.416 | 17.95 | 15.91 | 18.79 | 0.59 / 0.027 | 0.47 / 0.00 |
+| 6005 | 0.84 | 2.89 | 0.00 | −0.000 | 11.77 | 16.01 | 18.91 | 0.00 / 0.001 | 0.51 / 0.00 |
+| 6006 | 0.17 | 1.82 | 0.24 | 0.018 | 17.89 | 17.17 | 18.98 | 0.18 / 0.007 | 0.00 / 0.00 |
+| 6007 | 0.67 | 3.17 | 0.32 | −0.000 | 17.36 | 15.53 | 18.69 | 0.34 / 0.017 | 0.01 / 0.00 |
+
+The payoff columns (own repair, best blind, oracle) are per lifetime;
+best blind is the best of never and every k.
+
+- **Fit to freeze:**
+  - memory 1.000;
+  - monitor 8/8;
+  - room 8/8, median 2.90;
+  - push fitted 8/8.
+- **The primaries** (n = 8, so UNDETERMINED by construction):
+  - targeting 8/8 (median 0.65);
+  - value 7/8 (median +2.04 per lifetime; recovery about 0.72);
+  - cause 6/8 (median 0.012).
+- **The cause test is limited by the push's own potency.** Where +d moves
+  abstention at the probe (6003 0.21, 6004 0.47), it moves repair (0.11,
+  0.42). Where it barely moves abstention (6000, 6002, 6006, 6007:
+  0.00–0.04), it cannot move repair. 6005 never repairs.
+- The protocol is frozen at v2.
+
+## 7. Expectations (written at the freeze, before any confirmation seed)
+
+Confirmation: seeds 6100–6127, trained and analysed exactly as v2.
+
+| Outcome | Probability |
+| --- | --- |
+| Valid | 0.90 (risks: a weak-monitor seed like 6006, or a room below 0.5) |
+| P0A_1 targeting PRESENT | 0.92 (about 7/8 learners; non-learners give near-zero values of random sign) |
+| P0A_3 value PRESENT | 0.80 (about 1 in 8 seeds never learns repair and loses about 4 per lifetime) |
+| P0A_2 cause PRESENT | 0.40 (the push moves abstention strongly in only about a third of the seeds) |
+
+| Overall label | Probability |
+| --- | --- |
+| MONITOR_DRIVEN_SELF_MAINTENANCE | 0.33 |
+| REPAIR_VALUE_OTHER_ROUTE | 0.40 (targeting and value present, d not shown to drive it) |
+| TARGETED_REPAIR_WITHOUT_VALUE | 0.10 |
+| NO_TARGETED_REPAIR | 0.03 |
+| INVALID or UNDETERMINED | 0.14 |
+
+Central expectation: targeted, valuable self-maintenance (P0A_1 and P0A_3
+PRESENT), with the causal route through d not established.
 
 ## 8. Outputs and verification
 
