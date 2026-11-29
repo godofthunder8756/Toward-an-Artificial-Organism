@@ -638,6 +638,37 @@ exact posterior.
 - **Layer reading:** Layer 5 is untested. No confirmation was run and no
   primary result is declared.
 
+**P0a (does the integrity monitor drive self-maintenance of the agent's own
+machinery?, 2026-11-29): MONITOR_DRIVEN_SELF_MAINTENANCE.**
+[P0A_REPAIR_PROTOCOL.md](P0A_REPAIR_PROTOCOL.md),
+[P0A_REPAIR_RESULTS.md](P0A_REPAIR_RESULTS.md). On the PI's direction to turn
+to Layer 0 by working back from the Layer 4 block, Layer 0 is reframed as
+the precarity of the agent's own computation. Its memory machinery wears out
+at hidden, random times, and it may repair it at the cost of one trial.
+Frozen at be49730 after two discovery versions; confirmed on 28 fresh seeds
+(6100–6127).
+
+- **All three primaries PRESENT (Holm):**
+  - targeting: repair after a detected conflict − after a harmless
+    overwrite, 25/28, median 0.65;
+  - value: payoff over the best blind schedule fitted on the same
+    lifetimes, 25/28, median +1.97 per lifetime, about 0.69 of a gauge's
+    room;
+  - cause: pushing the monitor's variable d raises repair, 23/28, median
+    0.020.
+- **The cause effect is small in most seeds:** ≥ 0.10 in 8, below 0.01 in
+  8 of the 23 positive ones. It is clear where the push reaches the policy
+  at the probe.
+- The agent repairs with probability 0.53 when the hidden machine is worn
+  and 0.02 when it is not. Unclear trials without damage almost never
+  trigger repair, and "repair when not confident" earns 5.1 less. 3/28
+  seeds never learned to repair.
+- **Layer reading:** Layer 0, in its computational form, has its first
+  credited arrow. The self-learned Layer 4 monitor closes a loop that
+  maintains its own substrate. The body-maintenance tests (P1o, P1q) had
+  found no such loop. Not shown: that the monitor must be self-learned,
+  or generality beyond this task, network and wear process.
+
 ## Grounding analysis G1 (2026-11-10, analytic)
 
 [GROUNDING_ANALYSIS_v1.md](GROUNDING_ANALYSIS_v1.md) asks what makes a body

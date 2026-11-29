@@ -191,6 +191,13 @@ its integrity monitor for body-appropriate maintenance.
 > design stage. Seven discovery versions were made and none was frozen;
 > v7 failed its room check. See
 > [P5A_LIFETIME_PROTOCOL.md](P5A_LIFETIME_PROTOCOL.md) §5.
+>
+> **Forward note (2026-11-29):** the program then turned to Layer 0 in its
+> computational form. P0a found MONITOR_DRIVEN_SELF_MAINTENANCE: the agent
+> repairs its own memory machinery when its integrity monitor detects
+> damage, and that is worth more than the best blind schedule. See
+> [P0A_REPAIR_RESULTS.md](P0A_REPAIR_RESULTS.md). This note is placed here
+> because P5a has no results card and its protocol is hash-pinned by P0a.
 
 ## 9. Safety
 
