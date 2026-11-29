@@ -669,6 +669,24 @@ Frozen at be49730 after two discovery versions; confirmed on 28 fresh seeds
   found no such loop. Not shown: that the monitor must be self-learned,
   or generality beyond this task, network and wear process.
 
+**P0b (is that maintenance read off the integrity variable?, 2026-11-29):
+INTEGRITY_VARIABLE_DRIVES_MAINTENANCE.**
+[P0B_CAUSE_PROTOCOL.md](P0B_CAUSE_PROTOCOL.md),
+[P0B_CAUSE_RESULTS.md](P0B_CAUSE_RESULTS.md). Evaluation only, on P0a's
+saved agents (frozen at 88edf0a after two discovery versions; confirmed on
+6100–6127). Both primaries PRESENT (Holm):
+
+- **cause:** pushing the content-free integrity direction d at the probe
+  raises repair at the next step (25/28; 0.048 at dose 1, 0.53 at dose 2,
+  monotone in 26/28);
+- **necessity:** clamping d at the probe removes 99.99% of targeted repair
+  (26/28), while removing only 2% of the report's caution (abstention
+  after a conflict 0.73 against 0.75).
+
+**Layer reading:** the Layer 0 ↔ Layer 4 loop has an identified route.
+The report mostly reads the degraded content; maintenance reads only the
+self-directed integrity variable.
+
 ## Grounding analysis G1 (2026-11-10, analytic)
 
 [GROUNDING_ANALYSIS_v1.md](GROUNDING_ANALYSIS_v1.md) asks what makes a body

@@ -257,6 +257,12 @@ In layer terms:
     history (repair now or later) would test Layer 5 on the credited loop
     rather than on a supplied estimate.
 
+> **Forward note (2026-11-29):** P0b found
+> INTEGRITY_VARIABLE_DRIVES_MAINTENANCE. Pushing the integrity direction d
+> at the probe raises repair, with a threshold-like dose response, and
+> clamping it there removes all targeted repair. So P0A_2's small effect was
+> a matter of push size. See [P0B_CAUSE_RESULTS.md](P0B_CAUSE_RESULTS.md).
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** The machine state, its wear, the
