@@ -34,7 +34,7 @@ from trackc_swap.train import TrainConfig
 
 SETS = {"discovery": list(range(6000, 6008)), "confirm": list(range(6100, 6128))}
 OUT = "p0a_repair"
-ITERS = 3600
+ITERS = 7200          # v2 (protocol section 6): v1 had 3600; three of four non-learning v1 seeds took off when continued
 MEM_MIN = 0.80          # phase 1: clear trials answered correctly at the probe (P1g's memory threshold)
 ROOM_MIN = 0.5          # validity: the gauge (oracle) schedule beats the best blind schedule by at least this
                         # payoff per lifetime (median; analytic stage: 3.3 at the design point)

@@ -13,7 +13,7 @@ def go(seed, n=3600):
     torch.set_num_threads(1)
     wc, tc = WorldConfig(wear=WEAR), TrainConfig()
     r = R.RepairRunner("SELF", seed, wc, tc, pay=PAY[1], tag_offset=500)
-    r.agent.load_state_dict(torch.load(f'p0a_repair/train_discovery/weights/seed{seed}_SELF_3600.pt', weights_only=False))
+    r.agent.load_state_dict(torch.load(f'p0a_repair/train_discovery_v1/weights/seed{seed}_SELF_3600.pt', weights_only=False))
     r.opt = torch.optim.Adam(r.agent.parameters(), lr=tc.lr)
     curve = []
     for _ in range(n):

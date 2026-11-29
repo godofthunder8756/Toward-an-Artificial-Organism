@@ -129,7 +129,7 @@ homeostatic term.
   indicator column.
 - Then CLOSED_R = 1800 updates with wear and damage on and repair closed,
   so the monitor forms under the new damage.
-- Then ITERS = 3600 updates with repair open. A2C as in P5a.
+- Then ITERS = 7200 updates with repair open (v2; v1 had 3600, §6). A2C as in P5a.
 
 **Evaluation (fresh worlds, common random numbers).**
 - **Natural pass:** 4 lifetimes × 128 environments, SELF's own repair
@@ -236,8 +236,61 @@ after P5a's seven versions):
 
 ## 6. Discovery set
 
-(To be written after discovery training: per-seed values, the fit-to-freeze
-decision, and any disclosed adjustment.)
+| Version | Change | Fit to freeze | What happened |
+| --- | --- | --- | --- |
+| v1 | The design of §3 with ITERS 3600 (`train_discovery_v1/`, `discovery_v1/`) | **Yes**, by the rule of §4 | Learning was bimodal: 4/8 seeds learned targeted repair; the other four did not |
+| v2 | ITERS 7200 (the open phase doubled); nothing else | (training) | |
+
+**v1, per seed** (`discovery_v1/REPORT.md`):
+
+| Seed | Monitor | Room | Targeting | Cause (+d − +r) | Value vs blind | Value vs never |
+| --- | --- | --- | --- | --- | --- | --- |
+| 6000 | 0.72 | 3.06 | 0.62 | 0.001 | +2.14 | +6.88 |
+| 6001 | 0.71 | 3.08 | 0.65 | 0.062 | +2.17 | +6.72 |
+| 6002 | 0.78 | 2.90 | −0.19 | −0.003 | −0.76 | +3.40 |
+| 6003 | 0.77 | 2.87 | 0.63 | 0.001 | +1.98 | +6.20 |
+| 6004 | 0.82 | 2.87 | 0.00 | −0.001 | −4.61 | −0.01 |
+| 6005 | 0.83 | 2.93 | 0.00 | 0.000 | −4.26 | −0.01 |
+| 6006 | 0.28 | 1.83 | 0.00 | 0.000 | −1.92 | +0.24 |
+| 6007 | 0.82 | 3.03 | 0.66 | 0.242 | +2.17 | +6.47 |
+
+Monitor = abstention after a conflict − after a same overwrite. Room =
+oracle − best blind schedule. Targeting = repair probability after a
+conflict − after a same overwrite. Room, value vs blind and value vs never
+are payoffs per lifetime.
+
+- **The four learners (6000, 6001, 6003, 6007) do what the analytic stage
+  predicted.**
+  - They repair after 62–66% of clear conflicts and after about 0.2% of
+    same overwrites, clear trials without damage or unclear trials.
+  - On natural trials their repair probability is 0.49–0.54 when the
+    machine is WORN and 0.02 when it is OK.
+  - They earn 17.7–17.9 per lifetime against a best blind schedule of
+    15.6–15.9, about 70% of the gauge's room.
+  - Every one took off abruptly, after 70–110 lifetimes of the open phase.
+- **The other four did not, within 3600 updates.**
+  - 6004, 6005 and 6006 drifted towards never repairing.
+  - 6002 learned late (near the end) and with the wrong sign: it repairs
+    after confident trials, not after conflicts.
+  - 6006's monitor is weak (0.28).
+- **The push test (P0A_2) is weak** in most seeds. +d at delay step 3
+  raises abstention by only 0.00–0.19 in 6000, 6001 and 6003, and repair
+  by 0.001–0.06. In 6007 it raises both (0.72 and 0.24). Nothing is
+  changed for it: its definition is fixed (§4).
+- **Diagnostic** (`diagnostics/continue_v1.py`, disclosed; it is not
+  part of the design): seeds 6002, 6004, 6005 and 6006 continued for 3600
+  more open updates, with Adam restarted and new world streams.
+  - Three took off: 6004 after about 110 lifetimes, 6006 after about 110,
+    6002 at about 140. They reached 17.8–18.2 per lifetime.
+  - 6005 stayed at about 0.01 repairs per lifetime.
+  - (`diagnostics/continue_v1.out`)
+- **Decision:** v1 is fit to freeze, but its open phase is too short for
+  learning to finish in half of the seeds. That would make P0A_3 measure
+  whether learning had finished, not the building block.
+  - v2, the last version the stopping rule allows, doubles the open phase
+    to 7200 updates.
+  - No world parameter, primary, threshold or evaluation changes.
+  - If v2 is not fit to freeze, P0a closes as a design-stage negative.
 
 ## 7. Expectations
 
