@@ -777,6 +777,12 @@ before more is built on it.
   weaker. P0b's tests on these agents are the recommended next step,
   before Layer 5 on the loop.
 
+**P0e (is the re-established loop read off the integrity variable?, in
+progress).** [P0E_CAUSE_PROTOCOL.md](P0E_CAUSE_PROTOCOL.md). P0b's frozen
+cause and necessity tests, unchanged, on P0d's 28 confirmation agents (no
+training). Frozen with the code before any measure. It also asks whether
+P0d's small step-3 push means a weak causal role.
+
 ## Grounding analysis G1 (2026-11-10, analytic)
 
 [GROUNDING_ANALYSIS_v1.md](GROUNDING_ANALYSIS_v1.md) asks what makes a body
