@@ -187,6 +187,14 @@ seed's payoff falls below never-repair.
 - **Default for new lifetime studies:** zero continuation at the lifetime
   boundary, and entropy coefficient 0.03, each stated.
 
+> **P0e note (2026-11-30):** §8's recommended step was run as P0e
+> ([P0E_CAUSE_RESULTS.md](P0E_CAUSE_RESULTS.md); P0b's frozen tests on these
+> 28 agents): **INTEGRITY_VARIABLE_DRIVES_MAINTENANCE** (valid). Clamping d
+> at the probe removes 99.7% of targeted repair; pushing d raises repair
+> (25/28) but weakly (median 0.0045 against P0b's 0.042). The probe push is
+> not stronger than the step-3 push, so the small push effect found here is
+> a weaker gain of repair on d, not a different direction.
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** The machine, its wear, the damage,

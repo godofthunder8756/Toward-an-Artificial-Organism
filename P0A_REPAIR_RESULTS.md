@@ -303,6 +303,11 @@ In layer terms:
 > The credit now holds for this learner under the declared objective *with
 > that lever*; at the original entropy coefficient it does not (S1).
 
+> **P0e note (2026-11-30):** on P0d's agents, P0b's tests give
+> INTEGRITY_VARIABLE_DRIVES_MAINTENANCE: the re-established loop is read off
+> the integrity variable, with a weaker push response
+> ([P0E_CAUSE_RESULTS.md](P0E_CAUSE_RESULTS.md)).
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** The machine state, its wear, the

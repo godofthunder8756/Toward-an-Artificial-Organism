@@ -250,6 +250,12 @@ In layer terms:
 > (median 0.0010 against 0.020). This card's tests have not been run on
 > those agents; doing so is P0d's recommended next step.
 
+> **P0e note (2026-11-30):** this card's tests, unchanged, were run on
+> P0d's agents (corrected target, entropy 0.03):
+> INTEGRITY_VARIABLE_DRIVES_MAINTENANCE, valid; P0B_1 25/28 (median 0.0045,
+> a ninth of this card's), P0B_2 26/28 (99.7% of targeting removed). See
+> [P0E_CAUSE_RESULTS.md](P0E_CAUSE_RESULTS.md).
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** Nothing was trained. The

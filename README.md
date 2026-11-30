@@ -680,7 +680,8 @@ Frozen at be49730 after two discovery versions; confirmed on 28 fresh seeds
 - **Re-established by P0d (2026-11-30, below), with a stated lever:** with
   the corrected target and entropy coefficient 0.03, the frozen scorer
   gives MONITOR_DRIVEN_SELF_MAINTENANCE on 28 fresh seeds (25/28 learners),
-  with a much smaller push effect.
+  with a much smaller push effect. P0e: P0b's tests on those agents give
+  INTEGRITY_VARIABLE_DRIVES_MAINTENANCE (weaker push gain).
 
 **P0b (is that maintenance read off the integrity variable?, 2026-11-29):
 INTEGRITY_VARIABLE_DRIVES_MAINTENANCE.**
@@ -777,11 +778,26 @@ before more is built on it.
   weaker. P0b's tests on these agents are the recommended next step,
   before Layer 5 on the loop.
 
-**P0e (is the re-established loop read off the integrity variable?, in
-progress).** [P0E_CAUSE_PROTOCOL.md](P0E_CAUSE_PROTOCOL.md). P0b's frozen
-cause and necessity tests, unchanged, on P0d's 28 confirmation agents (no
-training). Frozen with the code before any measure. It also asks whether
-P0d's small step-3 push means a weak causal role.
+**P0e (is the re-established loop read off the integrity variable?,
+2026-11-30): INTEGRITY_VARIABLE_DRIVES_MAINTENANCE.**
+[P0E_CAUSE_PROTOCOL.md](P0E_CAUSE_PROTOCOL.md),
+[P0E_CAUSE_RESULTS.md](P0E_CAUSE_RESULTS.md). P0b's frozen cause and
+necessity tests, unchanged, on P0d's 28 confirmation agents (no training;
+frozen with the code at 28e853e).
+
+- **Valid.** Monitor 28/28; intact targeting 26/28; the probe push moves
+  abstention 25/28.
+- **Necessity (P0B_2):** clamping d at the probe removes targeted repair,
+  26/28, 99.7% of it (median), and 1.9% of the monitor.
+- **Cause (P0B_1):** pushing d at the probe raises repair, 25/28, but
+  weakly: median 0.0045 against P0b's 0.042. Twice the push gives 0.29.
+- **P0d's question:** the probe push is not stronger than the step-3 push
+  (NOT_DETECTED), so the small push effect is a weaker gain of repair on d,
+  not a different direction.
+- **Layer reading:** the Layer 0 ↔ Layer 4 loop, acquired under the
+  declared objective (with entropy 0.03), has P0b's identified route. Layer
+  5 work on the loop may build on these agents, with the target and lever
+  stated.
 
 ## Grounding analysis G1 (2026-11-10, analytic)
 
