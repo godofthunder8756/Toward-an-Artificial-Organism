@@ -84,6 +84,11 @@ repository, they are in plain view in the code.
   - **P5a:** the room check still fails at γ 0.99 (ROOM_STILL_ABSENT) but
     passes at γ 0.998 (ROOM_OPENS). So the closure is withdrawn. The
     lifetime arm collapsed at γ 0.998, so Layer 5 remains untested.
+  - **P0d (2026-11-30):** under the corrected target, entropy coefficient
+    0.03 (selected by a rule fixed before training) restores the loop on 28
+    fresh seeds: LOOP_ACQUIRED_UNDER_DECLARED_OBJECTIVE, 25/28 learners
+    ([P0D_ACQUIRE_RESULTS.md](P0D_ACQUIRE_RESULTS.md)). The push effect is
+    much smaller than in the stored agents.
 
 ## Finding 2: the protocols say 20 usable seeds, the code accepts 14 (confirmed)
 
@@ -194,6 +199,6 @@ repository, they are in plain view in the code.
 | Full provenance tool | `tools/provenance.py` |
 | P5b language, assumptions, convergence, import fix | P5B_LOOP_PROTOCOL.md (dated revision), `p5b_loop/analytic/model.py` |
 | P0a, P0b cards | dated notes: the 20-seed mismatch changes no verdict |
-| Lifetime boundary target | confirmed; S1 run (2026-11-30): P0a qualified (depends on the target), P5a's closure withdrawn |
+| Lifetime boundary target | confirmed; S1 run (2026-11-30): P0a qualified (depends on the target), P5a's closure withdrawn; P0d (2026-11-30): P0a's loop re-established under the corrected target with entropy 0.03 |
 | Discount and credit-assignment sensitivity | γ 0.998 run in S1 for P5a (room opens); rollout length and truncation not yet varied |
 | Independent checkpoint-to-measurement replay | recommended; best done by someone other than the author |

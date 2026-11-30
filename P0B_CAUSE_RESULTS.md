@@ -243,6 +243,13 @@ In layer terms:
 > (see [S1_BOUNDARY_RESULTS.md](S1_BOUNDARY_RESULTS.md)). P0b's tests were
 > not repeated on the corrected-target agents.
 
+> **P0d note (2026-11-30):** with the corrected target and entropy
+> coefficient 0.03, the loop forms reliably on fresh seeds
+> ([P0D_ACQUIRE_RESULTS.md](P0D_ACQUIRE_RESULTS.md); 25/28 learners, P0a's
+> full label). Their push effect is much smaller than P0a's stored agents'
+> (median 0.0010 against 0.020). This card's tests have not been run on
+> those agents; doing so is P0d's recommended next step.
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** Nothing was trained. The

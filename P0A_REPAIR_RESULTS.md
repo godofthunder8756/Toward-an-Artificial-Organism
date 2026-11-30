@@ -29,6 +29,11 @@
 - **Qualified by S1 (2026-11-30):** with the lifetime-boundary target
   corrected, the frozen scorer gives NO_TARGETED_REPAIR. See the S1 note
   before §9 and [S1_BOUNDARY_RESULTS.md](S1_BOUNDARY_RESULTS.md).
+- **Re-established by P0d (2026-11-30), with a stated lever:** with the
+  corrected target and entropy coefficient 0.03 in phase 2, the frozen
+  scorer gives MONITOR_DRIVEN_SELF_MAINTENANCE on 28 fresh seeds (25/28
+  learners). See the P0d note before §9 and
+  [P0D_ACQUIRE_RESULTS.md](P0D_ACQUIRE_RESULTS.md).
 - Astra review waived by the PI. **No consciousness claim.**
 
 ## 1. Declared result
@@ -285,6 +290,18 @@ In layer terms:
 > but "this learner, trained on payoff per lifetime, acquires the loop" is
 > not supported at this card's standard. See
 > [S1_BOUNDARY_RESULTS.md](S1_BOUNDARY_RESULTS.md).
+
+> **P0d note (2026-11-30): the loop is re-established under the declared
+> objective, with more exploration.** P0d
+> ([P0D_ACQUIRE_RESULTS.md](P0D_ACQUIRE_RESULTS.md)) kept the corrected
+> target (zero continuation) and selected, by a rule fixed in advance,
+> entropy coefficient 0.03 in phase 2. On fresh seeds 6300–6327 this card's
+> frozen scorer gives MONITOR_DRIVEN_SELF_MAINTENANCE: 25/28 learners;
+> targeting 26/28 (median 0.53), cause 25/28 (median 0.0010), value 25/28
+> (median 2.02). Payoff, repairs and the monitor match this card's values.
+> The push effect is much smaller than here (median 0.0010 against 0.020).
+> The credit now holds for this learner under the declared objective *with
+> that lever*; at the original entropy coefficient it does not (S1).
 
 ## 9. Safety
 

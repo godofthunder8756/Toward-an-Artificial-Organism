@@ -261,6 +261,14 @@ In layer terms:
 - **Default for new lifetime studies:** zero continuation at the lifetime
   boundary, tested as here, and γ chosen for the horizon.
 
+> **P0d note (2026-11-30):** P0d followed §8's second P0a option
+> ([P0D_ACQUIRE_RESULTS.md](P0D_ACQUIRE_RESULTS.md)). Under zero
+> continuation, entropy coefficient 0.03 rescued 7/8 of the flipped seeds
+> (control 3/8; twice the training 4/8; γ 0.998 2/8 with a collapse like
+> P5a's LIFE arm), and confirmed on 28 fresh seeds:
+> LOOP_ACQUIRED_UNDER_DECLARED_OBJECTIVE (25/28 learners). P0a's
+> qualification is answered for acquisition, with the lever stated.
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** "Zero continuation" is a property

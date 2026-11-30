@@ -643,7 +643,8 @@ exact posterior.
   collapsed in that condition.
 
 **P0a (does the integrity monitor drive self-maintenance of the agent's own
-machinery?, 2026-11-29): MONITOR_DRIVEN_SELF_MAINTENANCE (qualified by S1).**
+machinery?, 2026-11-29): MONITOR_DRIVEN_SELF_MAINTENANCE (qualified by S1;
+re-established by P0d with entropy 0.03).**
 [P0A_REPAIR_PROTOCOL.md](P0A_REPAIR_PROTOCOL.md),
 [P0A_REPAIR_RESULTS.md](P0A_REPAIR_RESULTS.md). On the PI's direction to turn
 to Layer 0 by working back from the Layer 4 block, Layer 0 is reframed as
@@ -676,6 +677,10 @@ Frozen at be49730 after two discovery versions; confirmed on 28 fresh seeds
   target corrected to implement payoff per lifetime, the same learner
   acquires the loop in 17/28 seeds, and P0a's frozen scorer gives
   NO_TARGETED_REPAIR. Where acquired, the loop is unchanged.
+- **Re-established by P0d (2026-11-30, below), with a stated lever:** with
+  the corrected target and entropy coefficient 0.03, the frozen scorer
+  gives MONITOR_DRIVEN_SELF_MAINTENANCE on 28 fresh seeds (25/28 learners),
+  with a much smaller push effect.
 
 **P0b (is that maintenance read off the integrity variable?, 2026-11-29):
 INTEGRITY_VARIABLE_DRIVES_MAINTENANCE.**
@@ -748,13 +753,29 @@ P5a also with γ = 0.998. All comparisons valid (phase 1 identical).
   credited loop is qualified: its acquisition depends on the learning
   target. Layer 5 remains untested.
 
-**P0d (does P0a's loop form reliably under the declared objective?, in
-progress).** [P0D_ACQUIRE_PROTOCOL.md](P0D_ACQUIRE_PROTOCOL.md). The
-foundation comes before more is built on it. With zero continuation, three
-single training levers (twice the training, γ 0.998, more entropy) are
-tried against a trajectory-only control on eight of S1's flipped seeds.
-The discovery rule is fixed in advance. A selected lever would be
-confirmed with P0a's frozen scorer on 28 fresh seeds (6300–6327).
+**P0d (does P0a's loop form reliably under the declared objective?,
+2026-11-30): LOOP_ACQUIRED_UNDER_DECLARED_OBJECTIVE, with entropy
+coefficient 0.03.** [P0D_ACQUIRE_PROTOCOL.md](P0D_ACQUIRE_PROTOCOL.md),
+[P0D_ACQUIRE_RESULTS.md](P0D_ACQUIRE_RESULTS.md). The foundation comes
+before more is built on it.
+
+- **Discovery** (eight of S1's flipped seeds; rule fixed before training):
+  three single training levers under zero continuation, against a
+  trajectory-only control (3/8 learners).
+  - Twice the training: 4/8. It passes through S1's run bit for bit.
+  - γ 0.998: 2/8, and collapses (5/8 stop acting), like P5a's LIFE arm.
+  - Entropy coefficient 0.03: 7/8. Selected; frozen at d32287c.
+- **Confirmation** (fresh seeds 6300–6327, P0a's frozen scorer):
+  MONITOR_DRIVEN_SELF_MAINTENANCE, valid, 28 usable seeds per primary.
+  - 25/28 learners;
+  - targeting 26/28 (median 0.53), value 25/28 (+2.02 per lifetime);
+  - cause 25/28, but small (median 0.0010 against P0a's 0.020).
+  - Payoff, repairs and the monitor match P0a's original agents.
+- **Layer reading:** Layer 0 ↔ Layer 4's loop is re-established under the
+  objective P0a declares, for this learner with more exploration. It does
+  not form reliably at the original setting (S1). Its causal handle is
+  weaker. P0b's tests on these agents are the recommended next step,
+  before Layer 5 on the loop.
 
 ## Grounding analysis G1 (2026-11-10, analytic)
 
