@@ -822,6 +822,21 @@ keep LIFE training against a trajectory-only control. The original target
 at γ 0.998 completes S1's target × γ table. Confirmation on 5100–5127
 after a freeze.
 
+**P5d (a lifetime estimate on the loop with graded, ageing wear?,
+2026-11-30): NO_ROOM_WITH_GRADED_WEAR.**
+[P5D_LOOP_PROTOCOL.md](P5D_LOOP_PROTOCOL.md),
+[P5D_LOOP_RESULTS.md](P5D_LOOP_RESULTS.md). Analytic only, testing P5b's
+first suggestion: wear in five levels that rise with age, damage rising
+with wear. Over 144 points, accumulating the monitor's evidence adds a
+median +0.015 per lifetime over a clock or a clock-plus-detection rule
+(maximum +0.14; the bar was 1.0).
+- Memory pays against a memoryless agent (up to 3.8), but the history that
+  matters is time since repair.
+- The monitor reports damage, not wear: seeing the wear would add a median
+  1.19 over the best integrator.
+- No learner was built. Layer 5 on the loop remains untested; a
+  machine-specific ageing rate is suggested to the PI.
+
 ## Grounding analysis G1 (2026-11-10, analytic)
 
 [GROUNDING_ANALYSIS_v1.md](GROUNDING_ANALYSIS_v1.md) asks what makes a body

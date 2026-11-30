@@ -1,5 +1,8 @@
 # P5d: a lifetime estimate on the maintenance loop, with graded, ageing wear? (Layer 5 on Layer 0 ↔ Layer 4)
 
+> **Result (2026-11-30):** NO_ROOM_WITH_GRADED_WEAR (0/144 points qualify;
+> maximum room +0.14). See [P5D_LOOP_RESULTS.md](P5D_LOOP_RESULTS.md).
+
 - **Status: analytic stage (method §4.2).** The model, the grid and the
   decision rule (§4) are committed with this file, before the grid is run.
   No learner is built at this stage.

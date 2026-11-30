@@ -121,6 +121,13 @@ the question is how much that integration can be worth at all.
 
   Each needs its own analytic stage before a learner.
 
+> **P5d note (2026-11-30):** the first suggestion, graded and ageing
+> wear, was tested at the analytic stage in
+> [P5D_LOOP_RESULTS.md](P5D_LOOP_RESULTS.md): NO_ROOM_WITH_GRADED_WEAR.
+> Memory pays against a memoryless agent (up to 3.8 per lifetime), but a
+> clock since repair, alone or with the current detection, captures it;
+> evidence integration adds at most 0.14.
+
 ## 5. Admission questions (constitution v3; analytic stage only)
 
 | # | Answer |

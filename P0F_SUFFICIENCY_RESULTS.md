@@ -136,6 +136,13 @@ at the probe; effect against the random push r; share of natural targeting
   with a clamp of each part, to name the second input of the repair
   decision.
 
+> **P5d note (2026-11-30):** P5d's analytic stage found no room for a
+> lifetime estimate on the loop with graded, ageing wear
+> ([P5D_LOOP_RESULTS.md](P5D_LOOP_RESULTS.md),
+> NO_ROOM_WITH_GRADED_WEAR): a clock since repair captures what memory
+> adds; evidence integration adds at most 0.14 per lifetime. No trained
+> stage was built.
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** The machine, its wear, the damage,
