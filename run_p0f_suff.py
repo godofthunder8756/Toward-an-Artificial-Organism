@@ -35,7 +35,7 @@ WDIR = {"discovery": "p0d_acquire/train_discovery_ent/weights", "confirm": "p0d_
         "p0a": "p0a_repair/train_confirm/weights"}
 PROV = {"discovery": "p0d_acquire/discovery_ent/provenance.json", "confirm": "p0d_acquire/confirm/provenance.json",
         "p0a": None}
-FROZEN = False             # set at the freeze; confirm and p0a are refused until then
+FROZEN = True              # set at the freeze (2026-11-30, discovery v1 fit); see the protocol, section 5a
 FIT_SHARE = 0.8            # validity: share of seeds with a fitted transplant pass
 DESIGN_FIT = 6             # discovery (n = 8): fitted in >= 7 and the full transplant raises repair in >= 6
 N_MIN = 20                 # usable seeds per primary (confirmation)

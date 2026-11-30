@@ -1,9 +1,10 @@
 # P0f: why does a unit push of the integrity variable reproduce so little repair? (no training)
 
-- **Status:** design stage. The code, tests and rules are committed with
-  this file, before any P0f measure on a trained agent.
-  - The freeze will set `FROZEN = True` in `run_p0f_suff.py` and record
-    the discovery outcome (§5a) before any confirmation measure.
+- **Status: FROZEN (2026-11-30) after discovery v1.** The code, tests and
+  rules were committed at the design stage (a4276ba), before any P0f
+  measure on a trained agent. The freeze sets `FROZEN = True` in
+  `run_p0f_suff.py` and records the discovery outcome (§5a), before any
+  confirmation measure. Nothing else changed; nothing changes after it.
 - **Authorization:** the PI, 2026-11-30 ("I authorize the next steps"),
   after [P0E_CAUSE_RESULTS.md](P0E_CAUSE_RESULTS.md) §8 (the optional,
   cheaper step).
@@ -121,6 +122,25 @@ needed" (spread only) or "d is needed, and repair also reads other state"
   is disclosed.
 - **Smoke run (disclosed):** the mechanics were run once on an untrained
   network (seed 3, 16 environments). No trained agent was measured.
+
+### 5a. Discovery outcome (v1; before the freeze)
+
+`p0f_suff/discovery/REPORT.md`. Verified: source hashes equal the design
+commit, `--score` reproduces the report, `score()` equals scores.json,
+logs clean.
+
+- **Fit to freeze:** transplant fitted 8/8; the full transplant raises
+  repair in 8/8 (needed 7 and 6). v1 is frozen unchanged.
+- The label is INVALID only because n = 8 is below the sign tests'
+  minimum (as in P0d's discovery).
+- Medians (8 seeds): natural targeting 0.58; effects against r: d1 0.013,
+  pmean 0.013, proj 0.046, resid 0.006, full 0.544. Shares of natural
+  targeting: proj 0.09, resid 0.04, full 0.97. spread 8/8 > 0 (median
+  0.029); beyond 8/8 > 0 (0.474).
+- Noted, not added as a rule: the full change reproduces nearly all of the
+  repair while its parts along d and outside d each reproduce little. The
+  card will report the interaction (full − proj − resid) descriptively,
+  from the per-seed values; the scorer is unchanged.
 
 ## 6. Expectations (before any P0f measure on a trained agent)
 
