@@ -1,12 +1,11 @@
 # P0d: does P0a's maintenance loop form reliably under the declared objective?
 
-- **Status:** design stage. The code, tests and the discovery rule (§5) are
-  committed with this file, before any P0d training.
-  - The freeze will set the selected variant (`SELECTED` in
-    `run_p0d_acquire.py`) and add the confirmation rules' final wording,
-    before any confirmation seed is trained.
-  - If no variant qualifies, there is no freeze and no confirmation, and
-    the outcome is reported to the PI.
+- **Status: FROZEN (2026-11-30), selected variant `ent`.** The code, tests and
+  the discovery rule (§5) were committed with this file at the design stage
+  (7a0c5b0), before any P0d training. The discovery outcome is in §5a.
+  - The freeze sets `SELECTED = "ent"` in `run_p0d_acquire.py` and adds the
+    confirmation rules' final wording (§4a), before any confirmation seed is
+    trained. Nothing in this file changes after the freeze.
 - **Authorization:** the PI, 2026-11-30 ("Proceed with your recommendation
   in alignment with our big picture"), after
   [S1_BOUNDARY_RESULTS.md](S1_BOUNDARY_RESULTS.md) §8.
@@ -85,6 +84,22 @@ parameter of phase 2:
     question about the learner (curriculum, architecture), for the PI.
 - **Compute:** about 3.5 hours (7 hours if `long` is selected).
 
+### 4a. Confirmation rules, final wording (at the freeze)
+
+- **Variant:** `ent`: phase 2 with entropy coefficient 0.03; otherwise
+  exactly S1's `p0a_z` (7,200 open-phase updates, γ 0.99, world tag 71, zero
+  continuation at the lifetime boundary, phase 1 unchanged).
+- **Seeds:** 6300–6327, all 28, trained and analysed by
+  `python run_p0d_acquire.py --train confirm` and `--analyse confirm`.
+- **Label:** as §4, from `run_p0a_repair.score` unchanged, with at least 20
+  usable seeds per primary.
+- **Every claim from a pass names the lever:** "with entropy coefficient
+  0.03 in phase 2". A pass does not show that the loop forms at P0a's
+  original entropy coefficient under the declared objective; S1 showed it
+  does not reliably.
+- **Reported descriptively:** learners of 28; P0a's medians; any seed whose
+  payoff falls below never-repair.
+
 ## 5. Discovery rule (fixed before any P0d training)
 
 - Let c be the control's learners (of 8).
@@ -102,6 +117,28 @@ parameter of phase 2:
     seed, streams and configuration);
   - each variant's P0a medians, and any collapse (payoff below the
     never-repair policy).
+
+### 5a. Discovery outcome (before the freeze)
+
+Verified: source hashes equal the design commit, `--score` reproduces each
+REPORT.md, the scores equal scores.json, and the logs are clean.
+
+| Variant | Learners of 8 | Median M_probe | Median payoff (never-repair) |
+| --- | --- | --- | --- |
+| `ctrl` | 3 (6104, 6106, 6110) | 0.751 | 14.06 (11.65) |
+| `long` | 4 (6104, 6109, 6110, 6116) | 0.522 | 17.87 (11.97) |
+| `gamma` | 2 (6104, 6109) | 0.000 | 0.00 (0.00): collapse |
+| `ent` | 7 (all but 6120) | 0.714 | 17.86 (11.67) |
+
+- Need = max(6, 3 + 3) = 6. Only `ent` qualifies; it is selected.
+- `long` at 7,200 updates equals S1's weights bit for bit in all 8 seeds.
+- `gamma` collapses: in 5 of 8 seeds the agent stops acting (payoff 0,
+  monitor 0), as P5a's LIFE arm did at γ 0.998.
+- 6120 fails under every variant, the control included.
+- Against §6: control below 4/8 (0.65), `long` does not qualify (0.65),
+  `gamma` does not qualify and collapses (0.25), `ent` qualifies (0.35).
+- Files: `p0d_acquire/discovery_{ctrl,long,gamma,ent}/`,
+  `p0d_acquire/discovery/SELECTION.md`.
 
 ## 6. Expectations (before any P0d data)
 

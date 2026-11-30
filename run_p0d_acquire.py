@@ -52,7 +52,7 @@ VARIANTS = {
 }
 TIE_ORDER = ("long", "gamma", "ent")     # protocol section 5: least change to the learner and objective first
 LEVERS = TIE_ORDER
-SELECTED = None                          # set at the freeze from --select; None until then
+SELECTED = "ent"                         # set at the freeze (2026-11-30) from --select; see SELECTION.md
 LEARN_TARGET = 0.10                      # a seed has learned the loop: targeting >= 0.10 and value > 0
 QUALIFY_MIN = 6                          # a lever qualifies: learners >= max(6, control + 3) of 8 ...
 QUALIFY_OVER_CTRL = 3
