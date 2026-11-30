@@ -799,6 +799,29 @@ frozen with the code at 28e853e).
   5 work on the loop may build on these agents, with the target and lever
   stated.
 
+**P0f (why does a push of d reproduce so little repair?, 2026-11-30):
+SPREAD_AND_STATE_BEYOND_D.**
+[P0F_SUFFICIENCY_PROTOCOL.md](P0F_SUFFICIENCY_PROTOCOL.md),
+[P0F_SUFFICIENCY_RESULTS.md](P0F_SUFFICIENCY_RESULTS.md). Evaluation only:
+real conflicts' changes of state transplanted into undamaged trials at the
+probe (P0d's 28 agents; P0a's as a secondary set). Frozen after one
+discovery version.
+
+- The whole change reproduces 96% of natural repair targeting (P0a's
+  agents: 99%).
+- Its part along d gives 7% (30% in P0a's agents); its part outside d,
+  0.4%. Spread along d matters (27/28) but little.
+- **Reading:** repair reads d jointly with the conflict's other state
+  change. With P0e, d is needed, not sufficient. No credit changes.
+
+**P5c (a lifetime self-estimate under the corrected objective?, in
+progress).** [P5C_LIFETIME_PROTOCOL.md](P5C_LIFETIME_PROTOCOL.md). P5a's
+world, arms and frozen scorer, trained with zero continuation at γ 0.998
+(where S1 found the room opens). The lever, entropy 0.03 (v2: 0.05), must
+keep LIFE training against a trajectory-only control. The original target
+at γ 0.998 completes S1's target × γ table. Confirmation on 5100–5127
+after a freeze.
+
 ## Grounding analysis G1 (2026-11-10, analytic)
 
 [GROUNDING_ANALYSIS_v1.md](GROUNDING_ANALYSIS_v1.md) asks what makes a body

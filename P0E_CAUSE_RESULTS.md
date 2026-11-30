@@ -156,6 +156,14 @@ both primaries, as P0a's three non-learners did in P0b.
   through state beyond d (push d together with the conflict's other state
   change), to explain the weak gain. It does not block Layer 5.
 
+> **P0f note (2026-11-30):** the weak gain was explained by P0f
+> ([P0F_SUFFICIENCY_RESULTS.md](P0F_SUFFICIENCY_RESULTS.md)):
+> SPREAD_AND_STATE_BEYOND_D. Transplanting a real conflict's whole change
+> of state at the probe reproduces 96% of natural repair targeting; its
+> part along d gives 7%, its part outside d 0.4%. Repair reads d jointly
+> with the conflict's other state change. This card's credit stands; d is
+> needed, not sufficient.
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** The machine, its wear, the damage,
