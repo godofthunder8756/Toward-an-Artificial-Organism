@@ -748,6 +748,14 @@ P5a also with γ = 0.998. All comparisons valid (phase 1 identical).
   credited loop is qualified: its acquisition depends on the learning
   target. Layer 5 remains untested.
 
+**P0d (does P0a's loop form reliably under the declared objective?, in
+progress).** [P0D_ACQUIRE_PROTOCOL.md](P0D_ACQUIRE_PROTOCOL.md). The
+foundation comes before more is built on it. With zero continuation, three
+single training levers (twice the training, γ 0.998, more entropy) are
+tried against a trajectory-only control on eight of S1's flipped seeds.
+The discovery rule is fixed in advance. A selected lever would be
+confirmed with P0a's frozen scorer on 28 fresh seeds (6300–6327).
+
 ## Grounding analysis G1 (2026-11-10, analytic)
 
 [GROUNDING_ANALYSIS_v1.md](GROUNDING_ANALYSIS_v1.md) asks what makes a body
