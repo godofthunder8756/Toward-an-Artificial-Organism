@@ -26,6 +26,9 @@
   - `--score` reproduces REPORT.md byte for byte.
   - `score()` equals `scores.json`.
   - No error in the training or analysis logs.
+- **Qualified by S1 (2026-11-30):** with the lifetime-boundary target
+  corrected, the frozen scorer gives NO_TARGETED_REPAIR. See the S1 note
+  before §9 and [S1_BOUNDARY_RESULTS.md](S1_BOUNDARY_RESULTS.md).
 - Astra review waived by the PI. **No consciousness claim.**
 
 ## 1. Declared result
@@ -268,6 +271,20 @@ In layer terms:
 > 14. This changes no verdict here (three primaries n = 28). The lifetime-boundary bootstrap
 > (audit finding 1) applies to these agents' training. See
 > [AUDIT_RESPONSE_2026-11-29.md](AUDIT_RESPONSE_2026-11-29.md).
+
+> **S1 note (2026-11-30): this result depends on the lifetime-boundary
+> target.** S1 retrained this agent on the same seeds and phase-1 networks
+> with zero continuation at the lifetime boundary, which is what this
+> card's objective (payoff per lifetime) requires. Under the frozen S1
+> protocol the result is P0A_RESULT_DEPENDS_ON_BOUNDARY: this study's
+> frozen scorer gives NO_TARGETED_REPAIR (targeting 18/28, value 17/28,
+> cause 22/28 PRESENT). The learner acquired targeted repair in 17/28 seeds
+> against 25/28 here; 9 seeds lost it and 1 gained it. In the 16 seeds that
+> learn under both targets, targeting, value and the push effect are
+> unchanged. So the measurements above describe these agents correctly,
+> but "this learner, trained on payoff per lifetime, acquires the loop" is
+> not supported at this card's standard. See
+> [S1_BOUNDARY_RESULTS.md](S1_BOUNDARY_RESULTS.md).
 
 ## 9. Safety
 

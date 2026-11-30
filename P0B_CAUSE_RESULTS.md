@@ -235,6 +235,14 @@ In layer terms:
 > [P0C_SUPPLIED_RESULTS.md](P0C_SUPPLIED_RESULTS.md). "d must be
 > self-learned" remains not shown.
 
+> **S1 note (2026-11-30):** the agents measured here are P0a's stored
+> agents, trained with the original lifetime-boundary target. P0b's cause
+> and necessity results describe those agents and are unchanged. Under the
+> corrected target the same learner acquires targeted repair in 17/28 seeds
+> (P0a's frozen scorer: NO_TARGETED_REPAIR), so P0a's result is qualified
+> (see [S1_BOUNDARY_RESULTS.md](S1_BOUNDARY_RESULTS.md)). P0b's tests were
+> not repeated on the corrected-target agents.
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** Nothing was trained. The

@@ -637,9 +637,13 @@ exact posterior.
   against 0.03–0.09 when robust), from no separation on its first trial.
 - **Layer reading:** Layer 5 is untested. No confirmation was run and no
   primary result is declared.
+- **Closure withdrawn by S1 (2026-11-30, below):** retrained with zero
+  continuation at the lifetime boundary and γ 0.998, the oracle arm uses
+  its fragility estimate and the room check passes. The lifetime arm
+  collapsed in that condition.
 
 **P0a (does the integrity monitor drive self-maintenance of the agent's own
-machinery?, 2026-11-29): MONITOR_DRIVEN_SELF_MAINTENANCE.**
+machinery?, 2026-11-29): MONITOR_DRIVEN_SELF_MAINTENANCE (qualified by S1).**
 [P0A_REPAIR_PROTOCOL.md](P0A_REPAIR_PROTOCOL.md),
 [P0A_REPAIR_RESULTS.md](P0A_REPAIR_RESULTS.md). On the PI's direction to turn
 to Layer 0 by working back from the Layer 4 block, Layer 0 is reframed as
@@ -668,6 +672,10 @@ Frozen at be49730 after two discovery versions; confirmed on 28 fresh seeds
   maintains its own substrate. The body-maintenance tests (P1o, P1q) had
   found no such loop. Not shown: that the monitor must be self-learned,
   or generality beyond this task, network and wear process.
+- **Qualified by S1 (2026-11-30, below):** with the lifetime-boundary
+  target corrected to implement payoff per lifetime, the same learner
+  acquires the loop in 17/28 seeds, and P0a's frozen scorer gives
+  NO_TARGETED_REPAIR. Where acquired, the loop is unchanged.
 
 **P0b (is that maintenance read off the integrity variable?, 2026-11-29):
 INTEGRITY_VARIABLE_DRIVES_MAINTENANCE.**
@@ -692,7 +700,7 @@ no evidence of sabotage, and five implementation and inference problems.
 [AUDIT_RESPONSE_2026-11-29.md](AUDIT_RESPONSE_2026-11-29.md) confirms them
 and lists what was changed (P0c amendment 1, a provenance tool, P5b's
 narrowed language) and what is proposed. The lifetime-boundary bootstrap
-in P5a and P0a training is being tested by S1 (below).
+in P5a and P0a training was tested by S1 (below): it matters.
 
 **P5b (a lifetime estimate on the maintenance loop?, 2026-11-29): CLOSED AT
 THE ANALYTIC STAGE.** [P5B_LOOP_PROTOCOL.md](P5B_LOOP_PROTOCOL.md). In a
@@ -717,12 +725,28 @@ failed, and no displacement claim is made.
 - Rules from [P0C_AMENDMENT_1.md](P0C_AMENDMENT_1.md) (after the audit,
   before the analysis) applied; full provenance recorded.
 
-**S1 (lifetime-boundary and discount sensitivity, in progress).**
-[S1_BOUNDARY_PROTOCOL.md](S1_BOUNDARY_PROTOCOL.md), frozen before any
-training. P0a's agent (6100–6127) and P5a's three arms (5000–5007) are
-retrained from the same phase-1 networks with zero continuation at the
-lifetime boundary, and for P5a also with γ = 0.998. It asks whether P0a's
-result holds and whether P5a's room check still fails.
+**S1 (lifetime-boundary and discount sensitivity, 2026-11-30): P0a's result
+depends on the boundary target; P5a's room opens at γ 0.998.**
+[S1_BOUNDARY_PROTOCOL.md](S1_BOUNDARY_PROTOCOL.md) (frozen before any
+training), [S1_BOUNDARY_RESULTS.md](S1_BOUNDARY_RESULTS.md). P0a's agent
+(6100–6127) and P5a's three arms (5000–5007) were retrained from the same
+phase-1 networks with zero continuation at the lifetime boundary, and for
+P5a also with γ = 0.998. All comparisons valid (phase 1 identical).
+
+- **P0a: P0A_RESULT_DEPENDS_ON_BOUNDARY.** P0a's frozen scorer gives
+  NO_TARGETED_REPAIR: targeting 18/28, value 17/28 (both NOT_DETECTED),
+  cause 22/28 PRESENT.
+  - Seeds are bimodal: the loop is learned in 17/28 against 25/28. 9 seeds
+    lost it and 1 gained it.
+  - In the 16 seeds that learn under both targets, targeting, value and
+    the push effect are unchanged.
+- **P5a:** ROOM_STILL_ABSENT at γ 0.99 (median −0.045, 3/8); ROOM_OPENS at
+  γ 0.998 (+0.022, 7/8). By the frozen rule the closure is withdrawn.
+  - At γ 0.998 the oracle arm opts out when fragile in 6/8 seeds.
+  - The lifetime arm collapsed to abstaining on everything in 7/8.
+- **Layer reading:** no positive claim is added. Layer 0 ↔ Layer 4's
+  credited loop is qualified: its acquisition depends on the learning
+  target. Layer 5 remains untested.
 
 ## Grounding analysis G1 (2026-11-10, analytic)
 

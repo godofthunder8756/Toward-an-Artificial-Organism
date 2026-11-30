@@ -74,6 +74,16 @@ repository, they are in plain view in the code.
     seed with the stored results.
   - **Design rules:** the objective is declared as payoff per lifetime.
     The old results are preserved and reported alongside.
+- **Status (2026-11-30): run as S1** ([S1_BOUNDARY_PROTOCOL.md](S1_BOUNDARY_PROTOCOL.md),
+  frozen before training; [S1_BOUNDARY_RESULTS.md](S1_BOUNDARY_RESULTS.md)).
+  The boundary mattered more than I expected.
+  - **P0a: P0A_RESULT_DEPENDS_ON_BOUNDARY.** With zero continuation, the
+    frozen scorer gives NO_TARGETED_REPAIR. The learner acquires targeted
+    repair in 17/28 seeds against 25/28; where acquired, the loop is
+    unchanged. P0a's card is qualified, and P0b's carries a note.
+  - **P5a:** the room check still fails at γ 0.99 (ROOM_STILL_ABSENT) but
+    passes at γ 0.998 (ROOM_OPENS). So the closure is withdrawn. The
+    lifetime arm collapsed at γ 0.998, so Layer 5 remains untested.
 
 ## Finding 2: the protocols say 20 usable seeds, the code accepts 14 (confirmed)
 
@@ -184,6 +194,6 @@ repository, they are in plain view in the code.
 | Full provenance tool | `tools/provenance.py` |
 | P5b language, assumptions, convergence, import fix | P5B_LOOP_PROTOCOL.md (dated revision), `p5b_loop/analytic/model.py` |
 | P0a, P0b cards | dated notes: the 20-seed mismatch changes no verdict |
-| Lifetime boundary target | confirmed; paired sensitivity study proposed (needs authorization) |
-| Discount and credit-assignment sensitivity | proposed, with the above |
+| Lifetime boundary target | confirmed; S1 run (2026-11-30): P0a qualified (depends on the target), P5a's closure withdrawn |
+| Discount and credit-assignment sensitivity | γ 0.998 run in S1 for P5a (room opens); rollout length and truncation not yet varied |
 | Independent checkpoint-to-measurement replay | recommended; best done by someone other than the author |

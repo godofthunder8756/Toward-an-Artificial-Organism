@@ -176,6 +176,13 @@ In layer terms:
 - **In progress, already authorized:** S1, the lifetime-boundary and
   discount sensitivity of P0a and P5a.
 
+> **Forward note (2026-11-30):** S1 found that P0a's result depends on the
+> lifetime-boundary target. Retrained with zero continuation, SELF learns
+> targeted repair in 17/28 seeds (the frozen scorer gives
+> NO_TARGETED_REPAIR); P5a's room opens at γ 0.998, so its closure is
+> withdrawn. Both of P0c's arms were trained with the original target. See
+> [S1_BOUNDARY_RESULTS.md](S1_BOUNDARY_RESULTS.md).
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** The analyzer reports in-world

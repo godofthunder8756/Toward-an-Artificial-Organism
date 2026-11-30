@@ -198,6 +198,15 @@ its integrity monitor for body-appropriate maintenance.
 > damage, and that is worth more than the best blind schedule. See
 > [P0A_REPAIR_RESULTS.md](P0A_REPAIR_RESULTS.md). This note is placed here
 > because P5a has no results card and its protocol is hash-pinned by P0a.
+>
+> **Forward note (2026-11-30):** S1 (audit finding 1) withdrew P5a's
+> closure. Retrained with zero continuation at the lifetime boundary and
+> γ 0.998, the supplied arm uses its fragility estimate and the room check
+> passes (median +0.022, 7/8); at γ 0.99 it still fails. The lifetime arm
+> collapsed at γ 0.998, so Layer 5 remains untested. S1 also qualified
+> P0a: under the corrected target the loop is learned in 17/28 seeds
+> (frozen scorer: NO_TARGETED_REPAIR). See
+> [S1_BOUNDARY_RESULTS.md](S1_BOUNDARY_RESULTS.md).
 
 ## 9. Safety
 
