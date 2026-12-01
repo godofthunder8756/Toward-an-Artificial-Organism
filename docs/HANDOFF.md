@@ -5,15 +5,25 @@ file covers the rules, the working practice, and the code.
 
 ## 1. Binding rules
 
-These have held for the whole program. Do not relax them without the PI's
-explicit instruction.
+- **PI clarification, 2026-12-01:** read
+  [research orientation](RESEARCH_ORIENTATION.md). The goal includes ML,
+  neuroscience and philosophy of consciousness; efficiency is not the
+  architecture's defining purpose. Layers 0–6 are revisable hypotheses and
+  may be departed from when justified. Test causal/organizational roles
+  directly, and report efficiency separately. Keep historical frozen rules
+  and their verdicts intact.
+
+The following historical rules remain in force, subject to the PI's
+instructions above and later clarifications.
 
 - **Governance:** [constitution v3](ACI_RESEARCH_CONSTITUTION_v3.md). Every
   study:
   - answers Q1–Q13;
   - separates Q-EXIST, Q-LEARN, Q-CAUSE and Q-NECESSITY;
-  - credits a block only against the strongest simpler rival with matched
-    information, experience and resources;
+  - tests claimed causal/organizational roles against the strongest simpler
+    rival with matched information, experience and resources, distinguishing
+    role, necessity and engineering value; efficiency dominance is not a
+    universal admission requirement;
   - never passes off a supplied oracle as endogenous.
 - **No consciousness claims.** Layer numbers are dependencies, not a meter.
 - **Safety (X1–X5), verbatim constraints:**
@@ -111,8 +121,12 @@ with independent replay of every checkpoint's evaluation. Gamma .998's
 P5h control failure remains undetermined; this does not diagnose its cause
 uniquely or credit Layer 5. [P5k](P5K_ROOM_RESULTS.md) then certifies exact
 predictive room across an imposed repair in the supplied reduced machine,
-against an optimal entire-post-repair-history/clock rival. Neural own-
-reliability prediction and active maintenance transfer remain open.
+against an optimal entire-post-repair-history/clock rival.
+[P5l](P5L_RATE_RESULTS.md) learns 84% of that available benefit in 8/8 discovery
+seeds with direct Brier regression on sampled binary outcomes. This is a new
+development process, not A2C transfer, and still uses supplied machine/
+monitor laws. Actual acquired-monitor evidence predicting its own future
+memory errors is the next bridge; active maintenance remains open.
 
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
@@ -121,6 +135,7 @@ All new runners support `--score`; they refuse overwriting existing raw
 data. Source/checkpoint hashes and design commit are in each raw.json.
 All 267 pre-existing tests passed in the first local cycle; 13 accumulation/
 confirmation tests and eight exact-room tests pass in this cycle.
+P5l adds eight passing small-fixture tests; all 16 checkpoints replay exactly.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

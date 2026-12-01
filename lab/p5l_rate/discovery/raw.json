@@ -1,0 +1,3013 @@
+{
+  "kind": "engineering_discovery",
+  "learning_rule": "direct_binary_outcome_brier",
+  "seeds": [
+    7100,
+    7101,
+    7102,
+    7103,
+    7104,
+    7105,
+    7106,
+    7107
+  ],
+  "config": {
+    "iters": 2000,
+    "batch": 128,
+    "lr": 0.001,
+    "grad_clip": 0.5,
+    "eval_batch": 256
+  },
+  "workers": 4,
+  "source_sha256": {
+    "run_p5l_rate.py": "84ce62fbcbc5ed2f03e681848ab018a1f308ff8448873a0bf56c54848da8c3cc",
+    "test_p5l_rate.py": "9e37c81614a401498ecc5b722828a578a50baaf973c9b7e5839cef8b6deacd58",
+    "trackc_swap/rate_learn.py": "2b226ca2b4e7a909f830b850908b315c23e10acd1e5cabca3a7715d0d3d6c822",
+    "trackc_swap/rate_room.py": "02815826d2984d54ec302cf84d17ee1d4dde5131988a13414818f26cd234dbbc",
+    "../docs/P5L_RATE_PROTOCOL.md": "abd5343850cb3240f2d4a6a5743413f70496a700fef5f91a48283fdbb57f7742"
+  },
+  "provenance": {
+    "runner": "run_p5l_rate",
+    "git_head": "e9155462a78724f8b59fa4982ff20e1791b74366",
+    "tracked_tree_clean": true,
+    "diff_sha256": null,
+    "untracked": [
+      "lab/p5l_console.log"
+    ],
+    "python": "3.13.14",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "modules_sha256": {
+      "run_p5l_rate.py": "84ce62fbcbc5ed2f03e681848ab018a1f308ff8448873a0bf56c54848da8c3cc",
+      "tools\\provenance.py": "4a4261dd08667fcc212e1777e5e0aa2c39f6bfac5cc28986d8d4432e765282c7",
+      "trackc_swap\\__init__.py": "4af882a9eaee876aa001e93ab96219c22444e75da1c11096c6526bcff3673cf0",
+      "trackc_swap\\agent.py": "726ca65c007715e7c8ee73a93cb920a8a6cdab02fb988146ca2af39b21540046",
+      "trackc_swap\\env.py": "3fd3311c9e0c4c2e4e27922730ab30059c67be44ece94afa68998d86596f1d4c",
+      "trackc_swap\\factorial.py": "220127591ee338254b00ad3781eee27408e57cdf829091d279f41e5e2988f97e",
+      "trackc_swap\\rate_learn.py": "2b226ca2b4e7a909f830b850908b315c23e10acd1e5cabca3a7715d0d3d6c822",
+      "trackc_swap\\rate_room.py": "02815826d2984d54ec302cf84d17ee1d4dde5131988a13414818f26cd234dbbc",
+      "trackc_swap\\selfeval.py": "0909b47b0af53d565c91c305c832ffc3642ca3335644d54ac18553d9b6f71ba4",
+      "trackc_swap\\train.py": "8fea57019161d224871e42d1090c1c2a5c10f5eaff7416ebfca2ecdc2917a63f"
+    },
+    "checkpoints_sha256": {}
+  },
+  "baselines": {
+    "full": 0.11128855557334143,
+    "suffix": 0.11228892718021961,
+    "room": 0.0010003716068781865,
+    "histories": 6561,
+    "total_mass": 1.0,
+    "table_checks": {
+      "coverage": true,
+      "legal_events": true,
+      "finite_arrays": true,
+      "positive_weights": true,
+      "mass_one": true,
+      "probability_bounds": true,
+      "suffix_calibration": true,
+      "risk_decomposition": true
+    }
+  },
+  "evaluation_sha256": "3c7e443b0a43267b937915550a68115108086d15220b03629925a64a97a05487",
+  "runs": [
+    {
+      "seed": 7100,
+      "config": {
+        "iters": 2000,
+        "batch": 128,
+        "lr": 0.001,
+        "grad_clip": 0.5,
+        "eval_batch": 256
+      },
+      "metrics": {
+        "CARRY": {
+          "brier": 0.11158317662354797,
+          "permuted_prefix_brier": 0.11398862164995899,
+          "squared_bayes_regret": 0.000294621050206495,
+          "risk_decomposition_residual": 4.716279450311944e-17,
+          "prediction_min": 0.0885099545121193,
+          "prediction_max": 0.515363335609436,
+          "weighted_mean_prediction": 0.14434078465612013
+        },
+        "RESET_REPAIR": {
+          "brier": 0.11238446026083444,
+          "permuted_prefix_brier": 0.11238446026083443,
+          "squared_bayes_regret": 0.0010959046874929948,
+          "risk_decomposition_residual": 2.0816681711721685e-17,
+          "prediction_min": 0.12771837413311005,
+          "prediction_max": 0.2984054684638977,
+          "weighted_mean_prediction": 0.13907194116797386
+        },
+        "CARRY_ERASED": {
+          "brier": 0.12211538672724298,
+          "permuted_prefix_brier": 0.12211538672724298,
+          "squared_bayes_regret": 0.010826831153901543,
+          "risk_decomposition_residual": 1.0408340855860843e-17,
+          "prediction_min": 0.20709766447544098,
+          "prediction_max": 0.45614415407180786,
+          "weighted_mean_prediction": 0.22850876769113693
+        }
+      },
+      "curves": {
+        "CARRY": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.1406632822751999
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.1157496339082718
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.11235162496566772
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.10718831494450569
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.11426498129963875
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.1083487668633461
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.11084281332790852
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.11225902765989304
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.10921893000602723
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.11032916218042374
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.11317869693040848
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.11050302550196647
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.10819292679429054
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.11597502693533897
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.10831754460930824
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.11058437436819077
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.11017190650105477
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.11514442965388298
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.10891037434339523
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.1087224967777729
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.11247429236769677
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.1125319193303585
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.10906544104218482
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.11148715391755104
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.11306975260376931
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.11093641057610512
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.10994721084833145
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.10703589707612991
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.11419060051441193
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.11499029546976089
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.1122610878944397
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.11242675974965095
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.11255856297910213
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.11403970077633857
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.11095948338508606
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.10857670187950134
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.10594645693898201
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.10527093067765236
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.10828585155308247
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.11104506328701973
+          }
+        ],
+        "RESET_REPAIR": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.14655143842101098
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.11579924076795578
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.11236406177282333
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.10724344596266747
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.11457855820655823
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.10851726159453393
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.11155723050236702
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.11310594245791435
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.10934096917510033
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.1113651779294014
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.11405123606324195
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.1113050639629364
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.10860869407653809
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.11670200958848
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.10917522646486759
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.11105137124657631
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.11078200206160545
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.11594295248389244
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.10914344318211079
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.10947622358798981
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.11341110825538635
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.11392845764756203
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.10989288687705993
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.11262712448835373
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.11348541766405106
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.1115448759496212
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.1108887805044651
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.10783442251384258
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.1153705233335495
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.1159286031126976
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.11309711843729019
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.11345171093940735
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.11334163434803486
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.11498768225312234
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.11162140801548957
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.10907471388578414
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.106878292709589
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.10597295843064786
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.1092694079130888
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.11261058643460274
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7101,
+      "config": {
+        "iters": 2000,
+        "batch": 128,
+        "lr": 0.001,
+        "grad_clip": 0.5,
+        "eval_batch": 256
+      },
+      "metrics": {
+        "CARRY": {
+          "brier": 0.11136789838269995,
+          "permuted_prefix_brier": 0.11318142669721071,
+          "squared_bayes_regret": 7.934280935848687e-05,
+          "risk_decomposition_residual": 3.390842294448415e-17,
+          "prediction_min": 0.07251404225826263,
+          "prediction_max": 0.40904757380485535,
+          "weighted_mean_prediction": 0.13278244633435468
+        },
+        "RESET_REPAIR": {
+          "brier": 0.11230056852271207,
+          "permuted_prefix_brier": 0.11230056852271203,
+          "squared_bayes_regret": 0.0010120129493705987,
+          "risk_decomposition_residual": 4.5536491244391186e-17,
+          "prediction_min": 0.11179554462432861,
+          "prediction_max": 0.25142908096313477,
+          "weighted_mean_prediction": 0.1298688154928992
+        },
+        "CARRY_ERASED": {
+          "brier": 0.11873486660395462,
+          "permuted_prefix_brier": 0.11873486660395458,
+          "squared_bayes_regret": 0.007446311030613153,
+          "risk_decomposition_residual": 3.642919299551295e-17,
+          "prediction_min": 0.1898491233587265,
+          "prediction_max": 0.37204045057296753,
+          "weighted_mean_prediction": 0.2101346899079159
+        }
+      },
+      "curves": {
+        "CARRY": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.1291928580403328
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.11364871233701707
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.10961076125502586
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.11327412083745003
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.11589094385504722
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.11564106613397598
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.11019834995269776
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.1148732391744852
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.1136740517616272
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.11253859721124172
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.11391549438238144
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.11189662262797356
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.11265076488256455
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.11251636482775211
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.11276573821902275
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.11313608229160309
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.10811956085264683
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.10893092572689056
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.10952185139060021
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.1159275758266449
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.10593162134289741
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.11073608055710793
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.10927407175302506
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.11794298797845841
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.10821993373334408
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.1175991077721119
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.10954826429486275
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.10441652581095695
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.11589814580976963
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.1107288956642151
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.11127877324819564
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.1124880588054657
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.11046323597431183
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.11468118764460086
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.10777800261974335
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.1141760228574276
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.11446847394108772
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.10873652786016465
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.11045380741357803
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.1111486779153347
+          }
+        ],
+        "RESET_REPAIR": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.13588329628109933
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.1137214383482933
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.10974709495902062
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.1135598972439766
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.11628706470131873
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.11634465217590333
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.11121861547231675
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.11524215213954449
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.11448788806796074
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.11317459627985954
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.11494326546788215
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.11265212282538414
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.11353146269917488
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.11318201631307602
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.11357478134334087
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.11420579954981804
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.10902673162519932
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.10947254121303558
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.11037495419383049
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.11706851407885552
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.10689620591700078
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.11136886388063431
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.10985190257430076
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.11917013049125671
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.10910162828862667
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.11896271392703056
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.11028373621404171
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.10541274726390838
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.11665118724107743
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.11150948852300643
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.11207442358136177
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.11306700736284256
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.11148933961987495
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.11523238018155098
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.10878328189253807
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.1151293320953846
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.11515722438693046
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.10906013816595078
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.1111687496304512
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.11207608178257943
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7102,
+      "config": {
+        "iters": 2000,
+        "batch": 128,
+        "lr": 0.001,
+        "grad_clip": 0.5,
+        "eval_batch": 256
+      },
+      "metrics": {
+        "CARRY": {
+          "brier": 0.1113953458381396,
+          "permuted_prefix_brier": 0.11327675404317136,
+          "squared_bayes_regret": 0.0001067902647981892,
+          "risk_decomposition_residual": -1.0313473165768361e-17,
+          "prediction_min": 0.08763796836137772,
+          "prediction_max": 0.5014990568161011,
+          "weighted_mean_prediction": 0.13655927481898086
+        },
+        "RESET_REPAIR": {
+          "brier": 0.11235395220600163,
+          "permuted_prefix_brier": 0.11235395220600158,
+          "squared_bayes_regret": 0.0010653966326601618,
+          "risk_decomposition_residual": 3.642919299551295e-17,
+          "prediction_min": 0.12415800988674164,
+          "prediction_max": 0.2996361553668976,
+          "weighted_mean_prediction": 0.13743127149781303
+        },
+        "CARRY_ERASED": {
+          "brier": 0.11869827549704212,
+          "permuted_prefix_brier": 0.11869827549704211,
+          "squared_bayes_regret": 0.00740971992370067,
+          "risk_decomposition_residual": 2.42861286636753e-17,
+          "prediction_min": 0.18359291553497314,
+          "prediction_max": 0.4535212218761444,
+          "weighted_mean_prediction": 0.20856824595623968
+        }
+      },
+      "curves": {
+        "CARRY": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.13717384561896323
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.11402601771056652
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.11151816472411155
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.11069466397166253
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.1124197068810463
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.11370269313454628
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.10766573786735535
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.11376768067479133
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.11440394192934036
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.11346476137638092
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.11379091814160347
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.11172580942511559
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.10989755362272263
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.11176606200635433
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.1122626280784607
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.12226186782121658
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.10955066710710526
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.10952505737543106
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.1089790153503418
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.11174136608839035
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.11586774423718453
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.10755313597619534
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.11506445243954659
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.10957321494817734
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.11217873990535736
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.10804643243551254
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.1150992515683174
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.11229142673313618
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.11134639576077461
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.10920967668294906
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.11119688376784324
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.11407032161951065
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.11373303949832916
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.1140377338975668
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.11011796370148659
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.11264896661043167
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.11166084691882133
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.11063653379678726
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.10922962665557862
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.1083098901808262
+          }
+        ],
+        "RESET_REPAIR": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.1431502228975296
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.11416134439408779
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.11166242413222789
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.11111082449555397
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.11277446791529655
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.11405052661895752
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.10804787531495094
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.11454009965062141
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.1158181095868349
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.11387204542756081
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.11459804937243462
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.11288193970918656
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.11054054766893387
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.112766038402915
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.11354203179478645
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.12320460736751557
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.11059888392686844
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.10984573237597943
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.10959555804729462
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.11259231358766555
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.11720752030611038
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.10864764355123042
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.11614483878016472
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.1107364671677351
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.11286547839641571
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.1091523764282465
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.11544191107153892
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.11332821168005466
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.11220675453543663
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.11041702762246132
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.1122382815182209
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.11503779292106628
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.11482651129364968
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.1144657389074564
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.11137044265866279
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.11303972020745277
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.11268041461706162
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.11149397045373917
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.10971634164452553
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.1094471824169159
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7103,
+      "config": {
+        "iters": 2000,
+        "batch": 128,
+        "lr": 0.001,
+        "grad_clip": 0.5,
+        "eval_batch": 256
+      },
+      "metrics": {
+        "CARRY": {
+          "brier": 0.11136276412164176,
+          "permuted_prefix_brier": 0.11322224070190251,
+          "squared_bayes_regret": 7.420854830028837e-05,
+          "risk_decomposition_residual": 3.960048435003305e-17,
+          "prediction_min": 0.08390887826681137,
+          "prediction_max": 0.4860474765300751,
+          "weighted_mean_prediction": 0.12862979996401872
+        },
+        "RESET_REPAIR": {
+          "brier": 0.11231608082444658,
+          "permuted_prefix_brier": 0.11231608082444655,
+          "squared_bayes_regret": 0.0010275252511051224,
+          "risk_decomposition_residual": 2.949029909160572e-17,
+          "prediction_min": 0.11326728761196136,
+          "prediction_max": 0.2955950200557709,
+          "weighted_mean_prediction": 0.1284343855151883
+        },
+        "CARRY_ERASED": {
+          "brier": 0.11867292041547482,
+          "permuted_prefix_brier": 0.1186729204154748,
+          "squared_bayes_regret": 0.007384364842133365,
+          "risk_decomposition_residual": 3.0357660829594124e-17,
+          "prediction_min": 0.18367357552051544,
+          "prediction_max": 0.4398130476474762,
+          "weighted_mean_prediction": 0.20859005619707394
+        }
+      },
+      "curves": {
+        "CARRY": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.1338274247944355
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.11469323813915253
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.1112192203104496
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.11302797690033912
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.1093738753348589
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.11232650935649872
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.11269091427326203
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.10906335346400738
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.10891537562012672
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.10678110376000405
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.11344343587756157
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.11273471027612686
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.10484370589256287
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.11630662955343724
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.11462307587265969
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.11621455132961273
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.11544256657361984
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.11202300429344177
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.11417811587452889
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.10679630011320114
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.11117265805602074
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.11169473998248577
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.11162782773375511
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.10304339379072189
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.11062245421111584
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.10880061402916909
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.10583902224898338
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.10776886999607087
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.10709284700453281
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.11218692034482956
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.11283773735165596
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.11333915337920189
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.10872065886855126
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.11458911493420601
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.10996385365724563
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.11608342990279198
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.11091325297951699
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.11654870852828025
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.10894455388188362
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.11544140115380287
+          }
+        ],
+        "RESET_REPAIR": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.13913490027189254
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.11486300840973854
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.11136005893349647
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.11333440348505974
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.10968045510351658
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.11286283537745476
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.11291833534836769
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.10959041833877564
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.109230178296566
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.10746016293764114
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.11354908302426338
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.11325228586792946
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.10534664809703827
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.11668976314365864
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.11587623491883278
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.11698659047484398
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.11629909455776215
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.1129066650569439
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.11494418561458587
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.10757394939661026
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.11202020511031151
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.11243245586752891
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.11258449077606202
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.10387720242142677
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.11198815099895
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.10989278554916382
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.10652463838458061
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.1085609421133995
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.10793471828103066
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.1138193790614605
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.1133386255800724
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.11437203958630562
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.11026852659881115
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.1157071053981781
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.11121197134256362
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.11717738181352616
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.11195699393749237
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.1170807234942913
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.10973704084753991
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.11639163240790368
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7104,
+      "config": {
+        "iters": 2000,
+        "batch": 128,
+        "lr": 0.001,
+        "grad_clip": 0.5,
+        "eval_batch": 256
+      },
+      "metrics": {
+        "CARRY": {
+          "brier": 0.11144337937619414,
+          "permuted_prefix_brier": 0.11366346072757096,
+          "squared_bayes_regret": 0.00015482380285270134,
+          "risk_decomposition_residual": 1.1899118843028411e-17,
+          "prediction_min": 0.0827188491821289,
+          "prediction_max": 0.6157644391059875,
+          "weighted_mean_prediction": 0.13329089881632442
+        },
+        "RESET_REPAIR": {
+          "brier": 0.11234868748744378,
+          "permuted_prefix_brier": 0.1123486874874438,
+          "squared_bayes_regret": 0.0010601319141023719,
+          "risk_decomposition_residual": -1.6696713456276768e-17,
+          "prediction_min": 0.11573497205972672,
+          "prediction_max": 0.31644195318222046,
+          "weighted_mean_prediction": 0.13114079625314481
+        },
+        "CARRY_ERASED": {
+          "brier": 0.12015600724388849,
+          "permuted_prefix_brier": 0.12015600724388847,
+          "squared_bayes_regret": 0.008867451670547057,
+          "risk_decomposition_residual": 3.469446951953614e-18,
+          "prediction_min": 0.18889622390270233,
+          "prediction_max": 0.5028728246688843,
+          "weighted_mean_prediction": 0.21606481416584528
+        }
+      },
+      "curves": {
+        "CARRY": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.14743859484791755
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.11135439664125442
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.11372223392128944
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.11440021127462387
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.11832992300391197
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.10944078683853149
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.11421539694070816
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.1075700095295906
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.11404622793197632
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.11397908262908459
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.10945471450686454
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.11873863741755486
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.11384199291467667
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.10756237089633941
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.11680433064699174
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.11262186482548714
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.11326436012983322
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.10547051176428796
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.107000652551651
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.10596866711974144
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.11238672882318497
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.11160649977624416
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.11359114401042461
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.11356276690959931
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.10610344886779785
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.1148039621859789
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.1072137950360775
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.10722375765442849
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.11006225734949111
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.10821254640817642
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.11197924554347992
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.11637393668293954
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.1128417818248272
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.11966442182660103
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.10779016219079494
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.10968899458646775
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.10787802904844285
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.10788503117859363
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.11087460115551949
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.11046313032507897
+          }
+        ],
+        "RESET_REPAIR": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.15483978301286697
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.1116544669866562
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.1138430081307888
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.11471201121807098
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.11914612337946892
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.11020132124423981
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.11527704760432243
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.10806546866893768
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.11486474335193635
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.11476103030145168
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.11059859298169612
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.12022802233695984
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.11429552763700485
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.10823681458830833
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.11748191371560096
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.11343223676085472
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.11399927005171775
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.10612659372389316
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.10799550011754036
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.10629486650228501
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.11331357434391975
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.11271500892937183
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.11437948867678642
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.11474069103598594
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.10680046811699867
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.1154164232313633
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.10852361395955086
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.10851872563362122
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.11081109076738357
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.10869734168052674
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.1130299536883831
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.11742490515112877
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.11419179737567901
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.12077775686979293
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.10840442806482314
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.11079984024167061
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.10871915340423584
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.10894660487771034
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.11216019213199616
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.11176215156912804
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7105,
+      "config": {
+        "iters": 2000,
+        "batch": 128,
+        "lr": 0.001,
+        "grad_clip": 0.5,
+        "eval_batch": 256
+      },
+      "metrics": {
+        "CARRY": {
+          "brier": 0.11145875213883,
+          "permuted_prefix_brier": 0.11316654828097468,
+          "squared_bayes_regret": 0.0001701965654885329,
+          "risk_decomposition_residual": 3.71881345162528e-17,
+          "prediction_min": 0.09271436929702759,
+          "prediction_max": 0.46797338128089905,
+          "weighted_mean_prediction": 0.13939019578234635
+        },
+        "RESET_REPAIR": {
+          "brier": 0.11253035825067947,
+          "permuted_prefix_brier": 0.11253035825067946,
+          "squared_bayes_regret": 0.0012418026773380255,
+          "risk_decomposition_residual": 2.1467203015212988e-17,
+          "prediction_min": 0.12207441031932831,
+          "prediction_max": 0.3127490282058716,
+          "weighted_mean_prediction": 0.14367469354294493
+        },
+        "CARRY_ERASED": {
+          "brier": 0.12004315016549387,
+          "permuted_prefix_brier": 0.12004315016549386,
+          "squared_bayes_regret": 0.008754594592152425,
+          "risk_decomposition_residual": 1.734723475976807e-17,
+          "prediction_min": 0.18848572671413422,
+          "prediction_max": 0.4402455687522888,
+          "weighted_mean_prediction": 0.21701673878385797
+        }
+      },
+      "curves": {
+        "CARRY": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.1457851532101631
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.11758994035422803
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.11427661925554275
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.11042632572352887
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.11568708658218384
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.10987834498286247
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.11525412306189536
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.11198467791080474
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.1122519051283598
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.1112171706557274
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.11088903918862343
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.11026333019137383
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.1114519926905632
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.11135769739747048
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.11492454133927822
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.10980903416872025
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.11433934077620506
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.11442273952066899
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.11116395086050034
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.11003484696149826
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.11091516017913819
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.10525053076446056
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.11235796585679055
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.11024702578783036
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.1044802787899971
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.11161545723676682
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.11188187018036842
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.10803487554192542
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.11155991733074189
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.10994177304208279
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.11039021097123623
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.11202448643743992
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.10964703276753425
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.1100649631023407
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.11550617665052414
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.11003397181630134
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.11023528844118119
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.10949574753642083
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.10805645167827606
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.11307940602302552
+          }
+        ],
+        "RESET_REPAIR": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.15296657547354697
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.11732966274023056
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.1143607571721077
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.1105192755162716
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.11601130381226539
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.11043583422899246
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.1160135568678379
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.11281894221901893
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.11271541856229306
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.11213882997632027
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.11228175431489945
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.11091885760426522
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.11200610652565957
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.11275298789143562
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.11608328305184841
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.11072956278920174
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.11521192744374276
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.11565793827176094
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.11180763512849808
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.11084207072854042
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.11182805761694908
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.10623408600687981
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.1130935062468052
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.11108528137207031
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.10510888159275054
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.11227491483092308
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.11289157196879387
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.10920164242386818
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.1120235326886177
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.11114745683968068
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.11093047201633453
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.11301395952701569
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.11033403851091862
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.1109072270989418
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.11632839232683181
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.11093696758151055
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.11128042250871659
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.1108794230222702
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.10909740447998047
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.11368492871522903
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7106,
+      "config": {
+        "iters": 2000,
+        "batch": 128,
+        "lr": 0.001,
+        "grad_clip": 0.5,
+        "eval_batch": 256
+      },
+      "metrics": {
+        "CARRY": {
+          "brier": 0.11146012233293402,
+          "permuted_prefix_brier": 0.11311582969507988,
+          "squared_bayes_regret": 0.00017156675959259157,
+          "risk_decomposition_residual": 3.577867169202165e-18,
+          "prediction_min": 0.09251414984464645,
+          "prediction_max": 0.4352738857269287,
+          "weighted_mean_prediction": 0.1407538073134959
+        },
+        "RESET_REPAIR": {
+          "brier": 0.1124359915047827,
+          "permuted_prefix_brier": 0.11243599150478273,
+          "squared_bayes_regret": 0.0011474359314412861,
+          "risk_decomposition_residual": -1.2576745200831851e-17,
+          "prediction_min": 0.12346960604190826,
+          "prediction_max": 0.29425883293151855,
+          "weighted_mean_prediction": 0.14116807074362803
+        },
+        "CARRY_ERASED": {
+          "brier": 0.11910994828477875,
+          "permuted_prefix_brier": 0.11910994828477878,
+          "squared_bayes_regret": 0.007821392711437338,
+          "risk_decomposition_residual": -1.5612511283791264e-17,
+          "prediction_min": 0.1875838339328766,
+          "prediction_max": 0.40372151136398315,
+          "weighted_mean_prediction": 0.21197908935917764
+        }
+      },
+      "curves": {
+        "CARRY": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.13402405083179475
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.11445160053670406
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.1190050247311592
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.11712089329957961
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.10838114783167839
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.11244014188647271
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.11532647669315338
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.10953178241848946
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.10907081991434098
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.1103647393733263
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.10576589316129685
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.11472777649760246
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.10992744505405426
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.11295088052749634
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.11245841085910797
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.10781333476305008
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.11117080017924309
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.11032550811767577
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.11176913239061832
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.11161915302276611
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.10977632656693459
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.11094907402992249
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.11476596847176551
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.10908537931740284
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.11471967563033104
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.1130446021258831
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.11339674666523933
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.11114494979381562
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.11258718609809876
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.11229859575629235
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.11452497065067291
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.10789701581001282
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.11512768365442753
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.10866038799285889
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.11369512066245079
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.11470026776194572
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.11124149113893508
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.11336196392774582
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.10621299877762795
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.11207270041108132
+          }
+        ],
+        "RESET_REPAIR": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.1397825326025486
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.11441858485341072
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.11919880509376526
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.11770552381873131
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.10900005891919136
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.11322938144207001
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.1164764703810215
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.11046427622437477
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.10980253562331199
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.11162622727453708
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.1068002688884735
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.11544893994927406
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.11073598593473434
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.11378598526120186
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.11369405761361122
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.10832690805196762
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.11215099960565567
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.11110328882932663
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.11233161583542824
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.11275973737239837
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.11096169337630273
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.11161870360374451
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.1159347440302372
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.10976889595389366
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.11562207296490669
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.11369898870587349
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.11505062714219093
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.1117035749554634
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.11386765450239182
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.11306245118379593
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.11507507085800171
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.10874258562922477
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.11636428825557232
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.10939140290021897
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.11487622097134591
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.11612406596541405
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.11280413821339608
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.11504768550395966
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.10699988126754761
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.11260908484458923
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7107,
+      "config": {
+        "iters": 2000,
+        "batch": 128,
+        "lr": 0.001,
+        "grad_clip": 0.5,
+        "eval_batch": 256
+      },
+      "metrics": {
+        "CARRY": {
+          "brier": 0.1114531634538644,
+          "permuted_prefix_brier": 0.11334711956154267,
+          "squared_bayes_regret": 0.0001646078805229662,
+          "risk_decomposition_residual": 4.960224939121183e-18,
+          "prediction_min": 0.09324176609516144,
+          "prediction_max": 0.46762093901634216,
+          "weighted_mean_prediction": 0.13657774773204695
+        },
+        "RESET_REPAIR": {
+          "brier": 0.11237859134277561,
+          "permuted_prefix_brier": 0.11237859134277561,
+          "squared_bayes_regret": 0.0010900357694341842,
+          "risk_decomposition_residual": 1.951563910473908e-18,
+          "prediction_min": 0.1248902902007103,
+          "prediction_max": 0.2575441002845764,
+          "weighted_mean_prediction": 0.13512161023287692
+        },
+        "CARRY_ERASED": {
+          "brier": 0.12279071623293157,
+          "permuted_prefix_brier": 0.12279071623293163,
+          "squared_bayes_regret": 0.01150216065959017,
+          "risk_decomposition_residual": -2.6020852139652106e-17,
+          "prediction_min": 0.2115611582994461,
+          "prediction_max": 0.4138157069683075,
+          "weighted_mean_prediction": 0.23216192746090242
+        }
+      },
+      "curves": {
+        "CARRY": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.1382637093961239
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.108590529859066
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.1102949744462967
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.11129973128437996
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.11137685604393482
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.11263975903391837
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.11088887117803096
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.1116362378001213
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.10717505022883415
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.11632784008979798
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.11740284666419029
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.1144544567167759
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.11416245192289352
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.11613808155059814
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.11244109809398652
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.11347159281373025
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.11060590974986553
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.11356771349906922
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.10675215363502502
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.11391274869441986
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.11247485771775245
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.11025071553885937
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.11866209745407104
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.11159904539585114
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.11153410911560059
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.11333039864897727
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.11171093091368675
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.10437047466635704
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.11138634517788887
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.11237196162343026
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.11384517259895802
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.11038239881396293
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.11563890188932419
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.10878968194127082
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.11025699228048325
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.11244791850447655
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.10869360134005547
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.11583972439169883
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.11213255606591702
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.11007711961865425
+          }
+        ],
+        "RESET_REPAIR": [
+          {
+            "update": 50,
+            "mean_training_brier": 0.1428988178819418
+          },
+          {
+            "update": 100,
+            "mean_training_brier": 0.10870230108499528
+          },
+          {
+            "update": 150,
+            "mean_training_brier": 0.11039287000894546
+          },
+          {
+            "update": 200,
+            "mean_training_brier": 0.1114594966173172
+          },
+          {
+            "update": 250,
+            "mean_training_brier": 0.11158148519694805
+          },
+          {
+            "update": 300,
+            "mean_training_brier": 0.11318104013800621
+          },
+          {
+            "update": 350,
+            "mean_training_brier": 0.11132148340344429
+          },
+          {
+            "update": 400,
+            "mean_training_brier": 0.11202193975448609
+          },
+          {
+            "update": 450,
+            "mean_training_brier": 0.10774751722812653
+          },
+          {
+            "update": 500,
+            "mean_training_brier": 0.1169767901301384
+          },
+          {
+            "update": 550,
+            "mean_training_brier": 0.11827980101108551
+          },
+          {
+            "update": 600,
+            "mean_training_brier": 0.11530957162380219
+          },
+          {
+            "update": 650,
+            "mean_training_brier": 0.11456087365746498
+          },
+          {
+            "update": 700,
+            "mean_training_brier": 0.11673804864287377
+          },
+          {
+            "update": 750,
+            "mean_training_brier": 0.11279247596859932
+          },
+          {
+            "update": 800,
+            "mean_training_brier": 0.11395728677511215
+          },
+          {
+            "update": 850,
+            "mean_training_brier": 0.11142242431640625
+          },
+          {
+            "update": 900,
+            "mean_training_brier": 0.11448273584246635
+          },
+          {
+            "update": 950,
+            "mean_training_brier": 0.10781768754124642
+          },
+          {
+            "update": 1000,
+            "mean_training_brier": 0.11484725654125214
+          },
+          {
+            "update": 1050,
+            "mean_training_brier": 0.11417068213224411
+          },
+          {
+            "update": 1100,
+            "mean_training_brier": 0.11121835321187973
+          },
+          {
+            "update": 1150,
+            "mean_training_brier": 0.11959259703755379
+          },
+          {
+            "update": 1200,
+            "mean_training_brier": 0.11211349830031395
+          },
+          {
+            "update": 1250,
+            "mean_training_brier": 0.11232969924807548
+          },
+          {
+            "update": 1300,
+            "mean_training_brier": 0.11436332121491433
+          },
+          {
+            "update": 1350,
+            "mean_training_brier": 0.1128219085931778
+          },
+          {
+            "update": 1400,
+            "mean_training_brier": 0.10491126663982868
+          },
+          {
+            "update": 1450,
+            "mean_training_brier": 0.11233386516571045
+          },
+          {
+            "update": 1500,
+            "mean_training_brier": 0.11345524773001671
+          },
+          {
+            "update": 1550,
+            "mean_training_brier": 0.11483610719442368
+          },
+          {
+            "update": 1600,
+            "mean_training_brier": 0.11145179957151413
+          },
+          {
+            "update": 1650,
+            "mean_training_brier": 0.11686318159103394
+          },
+          {
+            "update": 1700,
+            "mean_training_brier": 0.10985569819808007
+          },
+          {
+            "update": 1750,
+            "mean_training_brier": 0.11098484173417092
+          },
+          {
+            "update": 1800,
+            "mean_training_brier": 0.11346285223960877
+          },
+          {
+            "update": 1850,
+            "mean_training_brier": 0.10939860478043556
+          },
+          {
+            "update": 1900,
+            "mean_training_brier": 0.11661865621805191
+          },
+          {
+            "update": 1950,
+            "mean_training_brier": 0.11299788355827331
+          },
+          {
+            "update": 2000,
+            "mean_training_brier": 0.11123543262481689
+          }
+        ]
+      }
+    }
+  ],
+  "weights_sha256": {
+    "p5l_rate\\discovery\\weights\\seed7100_CARRY.pt": "b5c3accbb69d3e56aee7b44cb7c54f32d35a5d1bc30add60028120a6c9a3c7a5",
+    "p5l_rate\\discovery\\weights\\seed7100_RESET_REPAIR.pt": "675d2e4ea9e842a6ab73b72bba83719489f0de9826c3741defcd660a9286a067",
+    "p5l_rate\\discovery\\weights\\seed7101_CARRY.pt": "813bff57bab37e350e29c3f653a5e94dc56db65af5068e606017621f316e2103",
+    "p5l_rate\\discovery\\weights\\seed7101_RESET_REPAIR.pt": "dc063e1146e6473497d6dd7afb9e4e871893aeef0e962e33b0f93e6847e4319e",
+    "p5l_rate\\discovery\\weights\\seed7102_CARRY.pt": "ea97039b59c0eb6df65373499a5d22ef5b662d31aedb7b8fbc11a849631e2cb4",
+    "p5l_rate\\discovery\\weights\\seed7102_RESET_REPAIR.pt": "f4d4160f53301b7ec09b6e553e1044fb5845296acecb5d10d5fd5855f1c0684c",
+    "p5l_rate\\discovery\\weights\\seed7103_CARRY.pt": "d1fdad4b78232feb7b6af268bbae94c310348a46e13024ac2897ebbc86764baf",
+    "p5l_rate\\discovery\\weights\\seed7103_RESET_REPAIR.pt": "e06dac4f6dcfdb601d7833b3a9fa99b69c57dffc31c909a5925c5e00da49a791",
+    "p5l_rate\\discovery\\weights\\seed7104_CARRY.pt": "8b2f9d039fcf16ca93dd53ecf6601b7a50c67e92fb3bf9841127672ab33c9b98",
+    "p5l_rate\\discovery\\weights\\seed7104_RESET_REPAIR.pt": "d8f448be13305b83b7986f87350d77b0fccaa1afa2b34580f3a84665bbf028e4",
+    "p5l_rate\\discovery\\weights\\seed7105_CARRY.pt": "6819e9dd4d49b8a2beb9198fb08a494f20a15a9dccadedd8301bd4bc56ef24d4",
+    "p5l_rate\\discovery\\weights\\seed7105_RESET_REPAIR.pt": "d1ae517fa1b5e47bccf060090b8975e381867877b0087f18273bcf2a5dbfb2ae",
+    "p5l_rate\\discovery\\weights\\seed7106_CARRY.pt": "aa911ce5d0b97e2f7fc1d9a30451d4084b5bd9775b1f45c7d8a651323985ad1e",
+    "p5l_rate\\discovery\\weights\\seed7106_RESET_REPAIR.pt": "3d61e1ce1ba6b07ad8a56e0b4bbf67725bcf42983db5c9186859775c9493709e",
+    "p5l_rate\\discovery\\weights\\seed7107_CARRY.pt": "3071435f90206b7e0c60cde32149f37f4124cc49787d6abb8a9c0e4053206b6c",
+    "p5l_rate\\discovery\\weights\\seed7107_RESET_REPAIR.pt": "e5d753dc0b243853ddd80648c5bf88e03ed3dd19039ee1d30a44f3c4ac50eefa"
+  },
+  "wall_seconds": 66.34351259999676
+}

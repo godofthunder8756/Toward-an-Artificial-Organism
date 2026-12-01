@@ -1,0 +1,37 @@
+{
+  "verification": "independent_factored_original_world_table_replay",
+  "algorithm": "Original p5d World emission and transition laws only; enumerate per-class prefix6 likelihood and post-repair suffix2 likelihood/target numerator from reset wear0, then combine latent-class likelihoods. No rate_room or rate_learn computational imports.",
+  "design_commit": "e9155462a78724f8b59fa4982ff20e1791b74366",
+  "evaluation_sha256": "3c7e443b0a43267b937915550a68115108086d15220b03629925a64a97a05487",
+  "tolerance": 1e-12,
+  "histories_checked": 6561,
+  "max_absolute_errors": {
+    "mass": 1.734723475976807e-18,
+    "q_full": 3.3306690738754696e-16,
+    "q_suffix": 1.6653345369377348e-16
+  },
+  "reference_brier": {
+    "full": 0.11128855557334143,
+    "suffix": 0.11228892718021961
+  },
+  "stored_brier": {
+    "full": 0.11128855557334143,
+    "suffix": 0.11228892718021961
+  },
+  "reference_mass": 0.9999999999999997,
+  "stored_mass": 1.0,
+  "checks": {
+    "schedule": true,
+    "all_histories": true,
+    "legal_events": true,
+    "every_mass_matches": true,
+    "every_full_probability_matches": true,
+    "every_suffix_probability_matches": true,
+    "reference_total_mass": true,
+    "stored_total_mass": true,
+    "baseline_losses": true
+  },
+  "all_pass": true,
+  "wall_seconds": 0.1945304999826476,
+  "scope": "Independent numerical cross-check; training outcomes were not read. Not a replacement for P5k rigorous rational certificate."
+}

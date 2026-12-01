@@ -3,11 +3,15 @@
 A research program reverse-engineering the building blocks from which
 something like conscious intelligence could emerge. It uses a seven-layer
 dependency map, from a precarious substrate (Layer 0) to a lifetime agent
-(Layer 5), and credits a block only when it beats the strongest simpler
-rival with matched information. **No result here is a consciousness
-claim.**
+(Layer 5). Proposed building blocks are tested against matched simpler
+accounts, separating causal role, distinctive organization and engineering
+advantage. **No result here is a consciousness claim.**
 
 ## Start here
+
+The [research orientation](docs/RESEARCH_ORIENTATION.md) records the PI's
+clarification: the aim is explanatory and organizational, efficiency is a
+separate measurement, and the hypothetical layer map may be revised.
 
 | File | What it is |
 | --- | --- |
@@ -36,7 +40,9 @@ claim.**
   no new layer credit.
 - [P5k](docs/P5K_ROOM_RESULTS.md) certifies that pre-repair evidence has
   predictive value after wear is reset, against an optimal post-repair
-  history/clock rival. This is a reduced-model result; no learner yet.
+  history/clock rival. [P5l](docs/P5L_RATE_RESULTS.md) learns that benefit
+  in 8/8 discovery seeds using direct Brier prediction. Both use a supplied
+  reduced machine; actual-monitor transfer remains open.
 
 ## History
 

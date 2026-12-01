@@ -20,10 +20,17 @@ consciousness claim.**
 
 ## 1. The map: layers and arrows
 
-The PI's seven layers are the dependency map. The unit of progress is an
-**arrow**: a mechanism at one layer that enables or grounds a capacity at
-another, credited only if it survives the strongest simpler rival with
-matched information and resources.
+PI clarification, 2026-12-01: this is a hypothetical, revisable map, not a
+required discovery sequence. The project investigates explanatory causal
+organizations relevant to consciousness; efficiency is measured separately.
+See [research orientation](RESEARCH_ORIENTATION.md) for prospective guidance.
+
+The PI's seven layers are the current dependency map. An **arrow** describes
+a mechanism at one layer enabling or grounding a capacity at another.
+Assess each proposed role against matched simpler accounts and distinguish
+causal use, organizational distinctiveness, necessity and engineering value.
+The map and arrows can change; efficient task performance alone is not the
+program's purpose or its universal admission test.
 
 | Layer | Building block | Constitution axis |
 | --- | --- | --- |
@@ -35,7 +42,7 @@ matched information and resources.
 | 5 | Lifetime agent: a persisting self organized over time | C5 |
 | 6 | Phenomenal consciousness: open, not an empirical rung | C7 boundary |
 
-All learned results below are in one family of systems:
+The credited historical learned results in section 2 use one family of systems:
 - small recurrent networks (GRUs of 64 units in Track C and 70 in the P
   line; one replication in a CIFG-LSTM);
 - trained by A2C in small simulated worlds (`lab/trackc_swap/`);
@@ -118,7 +125,14 @@ All learned results below are in one family of systems:
      entire-post-repair-history/clock predictor at a fixed short schedule.
      All 6,561 histories covered; equal-rate control exactly 0. This is a
      supplied reduced-machine information result, not neural acquisition
-     or maintenance control. Next: learn prediction before control.
+     or maintenance control.
+   - [P5l discovery](P5L_RATE_RESULTS.md) learns that prediction benefit
+     with a new direct Brier rule: 8/8 seeds pass, median improvement
+     .00084066 over optimal post-repair-history Bayes, 84.0% of available
+     room. Prefix permutation worsens prediction 8/8. This remains a
+     supplied machine with supplied monitor emissions, not the GRU's own
+     integrity or unchanged A2C transfer. Next: actual acquired-monitor
+     evidence predicting its own memory reliability across repair.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

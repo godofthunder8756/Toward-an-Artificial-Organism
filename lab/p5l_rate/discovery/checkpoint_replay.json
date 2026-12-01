@@ -1,0 +1,327 @@
+{
+  "verification": "all_saved_checkpoints_exact_metric_replay_and_independent_float64_risk_checks",
+  "design_commit": "e9155462a78724f8b59fa4982ff20e1791b74366",
+  "seeds_checked": 8,
+  "checkpoints_checked": 16,
+  "metric_groups_checked": 24,
+  "all_pass": true,
+  "independent_tolerance": 1e-12,
+  "independent_algorithm": "Collect network forecasts using predict; compute conditional binary Brier risk, squared Bayes regret, and suffix-group conditional variance/mean expression for resampled-prefix risk in float64 NumPy. evaluate aggregation is used separately only for exact raw dictionary replay.",
+  "torch_threads": 1,
+  "weights_only": true,
+  "checks": [
+    {
+      "seed": 7100,
+      "groups": [
+        {
+          "metric_group": "CARRY",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 2.7755575615628914e-17,
+            "prefix_permutation_brier": 2.7755575615628914e-17,
+            "squared_bayes_regret": 0.0,
+            "risk_decomposition": 5.5294310796760726e-18
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "RESET_REPAIR",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 1.3877787807814457e-17,
+            "prefix_permutation_brier": 1.3877787807814457e-17,
+            "squared_bayes_regret": 0.0,
+            "risk_decomposition": 6.938893903907228e-18
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "CARRY_ERASED",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 1.3877787807814457e-17,
+            "prefix_permutation_brier": 0.0,
+            "squared_bayes_regret": 3.469446951953614e-18,
+            "risk_decomposition": 6.938893903907228e-18
+          },
+          "all_pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    {
+      "seed": 7101,
+      "groups": [
+        {
+          "metric_group": "CARRY",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 1.3877787807814457e-17,
+            "prefix_permutation_brier": 1.3877787807814457e-17,
+            "squared_bayes_regret": 0.0,
+            "risk_decomposition": 6.152847328855238e-18
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "RESET_REPAIR",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 4.163336342344337e-17,
+            "prefix_permutation_brier": 2.7755575615628914e-17,
+            "squared_bayes_regret": 4.336808689942018e-19,
+            "risk_decomposition": 9.540979117872439e-18
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "CARRY_ERASED",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 1.3877787807814457e-17,
+            "prefix_permutation_brier": 2.7755575615628914e-17,
+            "squared_bayes_regret": 0.0,
+            "risk_decomposition": 8.673617379884035e-18
+          },
+          "all_pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    {
+      "seed": 7102,
+      "groups": [
+        {
+          "metric_group": "CARRY",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 1.3877787807814457e-17,
+            "prefix_permutation_brier": 1.3877787807814457e-17,
+            "squared_bayes_regret": 0.0,
+            "risk_decomposition": 1.0313473165768361e-17
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "RESET_REPAIR",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 1.3877787807814457e-17,
+            "prefix_permutation_brier": 2.7755575615628914e-17,
+            "squared_bayes_regret": 2.168404344971009e-19,
+            "risk_decomposition": 8.456776945386935e-18
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "CARRY_ERASED",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 0.0,
+            "prefix_permutation_brier": 1.3877787807814457e-17,
+            "squared_bayes_regret": 8.673617379884035e-19,
+            "risk_decomposition": 9.540979117872439e-18
+          },
+          "all_pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    {
+      "seed": 7103,
+      "groups": [
+        {
+          "metric_group": "CARRY",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 2.7755575615628914e-17,
+            "prefix_permutation_brier": 0.0,
+            "squared_bayes_regret": 0.0,
+            "risk_decomposition": 2.032879073410321e-18
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "RESET_REPAIR",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 1.3877787807814457e-17,
+            "prefix_permutation_brier": 2.7755575615628914e-17,
+            "squared_bayes_regret": 2.168404344971009e-19,
+            "risk_decomposition": 1.5178830414797062e-18
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "CARRY_ERASED",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 1.3877787807814457e-17,
+            "prefix_permutation_brier": 1.3877787807814457e-17,
+            "squared_bayes_regret": 8.673617379884035e-19,
+            "risk_decomposition": 3.469446951953614e-18
+          },
+          "all_pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    {
+      "seed": 7104,
+      "groups": [
+        {
+          "metric_group": "CARRY",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 0.0,
+            "prefix_permutation_brier": 1.3877787807814457e-17,
+            "squared_bayes_regret": 2.710505431213761e-20,
+            "risk_decomposition": 2.0057740190981832e-18
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "RESET_REPAIR",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 2.7755575615628914e-17,
+            "prefix_permutation_brier": 2.7755575615628914e-17,
+            "squared_bayes_regret": 2.168404344971009e-19,
+            "risk_decomposition": 2.6020852139652106e-18
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "CARRY_ERASED",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 1.3877787807814457e-17,
+            "prefix_permutation_brier": 2.7755575615628914e-17,
+            "squared_bayes_regret": 0.0,
+            "risk_decomposition": 3.469446951953614e-18
+          },
+          "all_pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    {
+      "seed": 7105,
+      "groups": [
+        {
+          "metric_group": "CARRY",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 2.7755575615628914e-17,
+            "prefix_permutation_brier": 0.0,
+            "squared_bayes_regret": 5.421010862427522e-20,
+            "risk_decomposition": 4.4994390158148434e-18
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "RESET_REPAIR",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 0.0,
+            "prefix_permutation_brier": 1.3877787807814457e-17,
+            "squared_bayes_regret": 2.168404344971009e-19,
+            "risk_decomposition": 7.806255641895632e-18
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "CARRY_ERASED",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 0.0,
+            "prefix_permutation_brier": 0.0,
+            "squared_bayes_regret": 0.0,
+            "risk_decomposition": 3.469446951953614e-18
+          },
+          "all_pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    {
+      "seed": 7106,
+      "groups": [
+        {
+          "metric_group": "CARRY",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 0.0,
+            "prefix_permutation_brier": 0.0,
+            "squared_bayes_regret": 0.0,
+            "risk_decomposition": 1.0299920638612292e-17
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "RESET_REPAIR",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 2.7755575615628914e-17,
+            "prefix_permutation_brier": 0.0,
+            "squared_bayes_regret": 0.0,
+            "risk_decomposition": 1.3010426069826053e-18
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "CARRY_ERASED",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 2.7755575615628914e-17,
+            "prefix_permutation_brier": 0.0,
+            "squared_bayes_regret": 1.734723475976807e-18,
+            "risk_decomposition": 0.0
+          },
+          "all_pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    {
+      "seed": 7107,
+      "groups": [
+        {
+          "metric_group": "CARRY",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 1.3877787807814457e-17,
+            "prefix_permutation_brier": 1.3877787807814457e-17,
+            "squared_bayes_regret": 2.710505431213761e-20,
+            "risk_decomposition": 4.933119884809045e-18
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "RESET_REPAIR",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 2.7755575615628914e-17,
+            "prefix_permutation_brier": 0.0,
+            "squared_bayes_regret": 2.168404344971009e-19,
+            "risk_decomposition": 1.5612511283791264e-17
+          },
+          "all_pass": true
+        },
+        {
+          "metric_group": "CARRY_ERASED",
+          "exact_raw_metric_match": true,
+          "independent_metric_errors": {
+            "brier": 5.551115123125783e-17,
+            "prefix_permutation_brier": 1.3877787807814457e-17,
+            "squared_bayes_regret": 3.469446951953614e-18,
+            "risk_decomposition": 1.214306433183765e-17
+          },
+          "all_pass": true
+        }
+      ],
+      "all_pass": true
+    }
+  ],
+  "wall_seconds": 4.942342800000915
+}
