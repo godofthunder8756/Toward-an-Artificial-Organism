@@ -29,6 +29,10 @@ claim.**
 - A lifetime self-estimate (Layer 5) is untested: the trained line in P5a's
   world closed after six training levers failed. An analytic stage (P5e)
   finds room for one on the maintenance loop, in long lives only.
+- Local continuation: [P5i's engineering diagnostic](docs/P5I_IMMEDIATE_RESULTS.md)
+  finds that the existing GRU learns evidence accumulation under immediate
+  rewards (8/8 discovery seeds). Confirmation and maintenance transfer remain
+  open; no new layer credit.
 
 ## History
 

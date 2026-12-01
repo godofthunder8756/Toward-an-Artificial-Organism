@@ -100,6 +100,27 @@ minutes; a 28-seed confirmation of a trained study takes about 10 hours.
 
 ## 4. Where the PI left it
 
+### Local continuation, 2026-12-01
+
+Read [local review](LOCAL_REVIEW_2026-12-01.md),
+[P5h results](P5H_ACCUMULATE_RESULTS.md), and
+[P5i results](P5I_IMMEDIATE_RESULTS.md) before planning another study.
+The accumulation prerequisite now has positive engineering discovery:
+gamma=0 gives learned history use in 8/8 fresh seeds, while gamma .998
+failed the one-sample control. This does not credit Layer 5 or diagnose
+the old training failure uniquely. Confirmation and maintenance transfer
+remain open. No further experiment was run after P5i.
+
+The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
+resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
+Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
+Both new runners support `--score`; they refuse overwriting existing raw
+data. Source/checkpoint hashes and design commit are in each raw.json.
+All 267 pre-existing tests and eight new diagnostic tests passed.
+
+The following bullets preserve the earlier PI handoff. The minimal
+accumulation diagnostic they proposed has since been run as described above.
+
 - **P5a's trained line (L4 → L5) is closed:** six levers failed. See
   CLAIMS.md §3.
 - **Proposed next steps, none authorized** (CLAIMS.md §5):

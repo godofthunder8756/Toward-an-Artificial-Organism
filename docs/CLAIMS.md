@@ -92,10 +92,18 @@ All learned results below are in one family of systems:
 
 ## 5. Open questions (ranked)
 
-1. **Can this learner build and use a slowly accumulating estimate at
-   all?** Proposed: a minimal world where the estimate is the whole task and
-   no safe fixed fallback (like the opt-out) exists. It gates both Layer 5
-   routes below.
+1. **Accumulation competence: positive engineering discovery, confirmation
+   and transfer open.** [P5h](P5H_ACCUMULATE_RESULTS.md) was UNDETERMINED:
+   gamma .998 left both CARRY and its one-sample RESET control at chance
+   in 8/8. A separately registered immediate-credit diagnostic,
+   [P5i](P5I_IMMEDIATE_RESULTS.md), passed its joint discovery gate in 8/8
+   fresh seeds: median late accuracy .930 versus RESET .600; history
+   erasure removes .331; exact window10 Bayes is beaten in 8/8. The same
+   GRU can learn useful accumulation at gamma 0 in an action-independent
+   prediction world. Ordinary sufficient statistics explain it; no
+   self-estimate or Layer 5 credit. Confirmation and transfer to maintenance
+   remain untested. This narrows, rather than settles, the bottleneck for
+   both Layer 5 routes below.
 2. **Layer 5 on the maintenance loop (P5e's trained stage).**
    - The world: graded wear; each lifetime draws its machine's ageing rate
      (0.02 or 0.3 per trial); 100 trials per lifetime.
