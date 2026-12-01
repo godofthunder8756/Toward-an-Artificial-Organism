@@ -147,6 +147,12 @@ matched points the room is larger with 100 trials; median difference
     2.5 times P0a's.
 - P5f (P5a with a warm start) is running, authorized with this step.
 
+> **P5f note (2026-12-01):** P5f closed as a design-stage negative
+> ([P5F_WARM_RESULTS.md](P5F_WARM_RESULTS.md)). A network trained with its
+> state reset at each trial does not do the task when its state is carried
+> across trials. The trained stage above would need such an arm over a
+> 100-trial life.
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** Wear, the ageing rate, damage,

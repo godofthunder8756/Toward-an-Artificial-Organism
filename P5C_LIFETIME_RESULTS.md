@@ -164,6 +164,12 @@ P0d's entropy result (P0a's learner acquires its loop reliably at entropy
   where P5d suggests a machine-specific ageing rate as the next analytic
   stage. Both Layer 5 routes are now open questions with a stated reason.
 
+> **P5f note (2026-12-01):** the warm start suggested in §8 was tested in
+> [P5F_WARM_RESULTS.md](P5F_WARM_RESULTS.md): no lever qualifies (LIFE
+> trains 3/8 warm, 2/8 warm with entropy 0.03; control 0/8). RESET's
+> weights do not do the task with a carried state (0.04 against 0.47 at the
+> start of training); LIFE reached the task in 4 seeds and kept it in 2.
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** Fragility, damage, the monitor,

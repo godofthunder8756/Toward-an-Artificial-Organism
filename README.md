@@ -859,6 +859,23 @@ population.
 - No learner was built. A trained stage at the selected point (100-trial
   lifetimes) is proposed to the PI.
 
+**P5f (a lifetime self-estimate, with LIFE warm-started from the
+per-trial agent?, 2026-12-01): no lever qualifies (design-stage
+negative).** [P5F_WARM_PROTOCOL.md](P5F_WARM_PROTOCOL.md),
+[P5F_WARM_RESULTS.md](P5F_WARM_RESULTS.md). P5c's question and rule, with
+LIFE started from RESET's trained weights, then trained for 3,600 updates
+at γ 0.998 under zero continuation, against LIFE continued from its own
+start.
+- LIFE trains in 3/8 (warm start) and 2/8 (warm start with entropy 0.03)
+  against 0/8 for the control; 6 needed. One of those seeds in each is
+  trivial: the rivals also opt out.
+- RESET's weights, run with their state carried across trials, do not do
+  the task: they start at 0.04 per robust trial against RESET's 0.47.
+  LIFE reached the task in 4 seeds and kept it in 2.
+- The room stays open (+0.029, 8/8). One analysis fix after the design
+  commit is disclosed (erratum E1). No freeze, no confirmation; annealing
+  the state reset is suggested to the PI.
+
 ## Grounding analysis G1 (2026-11-10, analytic)
 
 [GROUNDING_ANALYSIS_v1.md](GROUNDING_ANALYSIS_v1.md) asks what makes a body
