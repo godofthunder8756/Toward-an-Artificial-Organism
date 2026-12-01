@@ -105,18 +105,22 @@ minutes; a 28-seed confirmation of a trained study takes about 10 hours.
 Read [local review](LOCAL_REVIEW_2026-12-01.md),
 [P5h results](P5H_ACCUMULATE_RESULTS.md), and
 [P5i results](P5I_IMMEDIATE_RESULTS.md) before planning another study.
-The accumulation prerequisite now has positive engineering discovery:
-gamma=0 gives learned history use in 8/8 fresh seeds, while gamma .998
-failed the one-sample control. This does not credit Layer 5 or diagnose
-the old training failure uniquely. Confirmation and maintenance transfer
-remain open. No further experiment was run after P5i.
+The accumulation prerequisite now has confirmation:
+[P5j](P5J_CONFIRM_RESULTS.md) passes both primaries in 28/28 fresh seeds,
+with independent replay of every checkpoint's evaluation. Gamma .998's
+P5h control failure remains undetermined; this does not diagnose its cause
+uniquely or credit Layer 5. [P5k](P5K_ROOM_RESULTS.md) then certifies exact
+predictive room across an imposed repair in the supplied reduced machine,
+against an optimal entire-post-repair-history/clock rival. Neural own-
+reliability prediction and active maintenance transfer remain open.
 
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
-Both new runners support `--score`; they refuse overwriting existing raw
+All new runners support `--score`; they refuse overwriting existing raw
 data. Source/checkpoint hashes and design commit are in each raw.json.
-All 267 pre-existing tests and eight new diagnostic tests passed.
+All 267 pre-existing tests passed in the first local cycle; 13 accumulation/
+confirmation tests and eight exact-room tests pass in this cycle.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

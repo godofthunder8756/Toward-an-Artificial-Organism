@@ -1,0 +1,285 @@
+{
+  "verification": "independent_factored_class_float_replay",
+  "source_commit": "04c0eabac27c557872b66fece2924277ac343415",
+  "technique": "Import original p5d World pc/lik/T only; separately enumerate 3**6 prefixes and 3**2 suffixes per class, multiply conditional block likelihoods across reset, normalize class posterior and suffix target numerator. No rate_room computational imports.",
+  "tolerance": 1e-12,
+  "null_room_tolerance": 1e-28,
+  "interpretation": "Independent numerical cross-check over all registered histories; floating agreement is not a rigorous proof or replacement for the exact dyadic certificate.",
+  "alternative": {
+    "rates": [
+      0.02,
+      0.3
+    ],
+    "histories": 6561,
+    "total_mass": 0.9999999999999997,
+    "room": 0.0010003716068781733,
+    "interval_comparisons": {
+      "room": {
+        "value": 0.0010003716068781733,
+        "exact_lower_float": 0.0010003716068779929,
+        "exact_upper_float": 0.0010003716068783472,
+        "within_tolerance": true
+      },
+      "full_brier": {
+        "value": 0.11128855557334144,
+        "exact_lower_float": 0.11128855557334126,
+        "exact_upper_float": 0.11128855557334162,
+        "within_tolerance": true
+      },
+      "suffix_brier": {
+        "value": 0.11228892718021961,
+        "exact_lower_float": 0.11228892718021945,
+        "exact_upper_float": 0.1122889271802198,
+        "within_tolerance": true
+      }
+    },
+    "groups": [
+      {
+        "suffix": [
+          0,
+          0
+        ],
+        "mass": 0.21860464287639153,
+        "exact_mass_float": 0.21860464287639159,
+        "mass_error": 5.551115123125783e-17,
+        "factored_suffix_mass_error": 5.551115123125783e-17,
+        "prediction_error": 2.7755575615628914e-17
+      },
+      {
+        "suffix": [
+          0,
+          1
+        ],
+        "mass": 0.02024202172684867,
+        "exact_mass_float": 0.020242021726848674,
+        "mass_error": 3.469446951953614e-18,
+        "factored_suffix_mass_error": 6.938893903907228e-18,
+        "prediction_error": 1.6653345369377348e-16
+      },
+      {
+        "suffix": [
+          0,
+          2
+        ],
+        "mass": 0.23884666460324017,
+        "exact_mass_float": 0.23884666460324025,
+        "mass_error": 8.326672684688674e-17,
+        "factored_suffix_mass_error": 5.551115123125783e-17,
+        "prediction_error": 8.326672684688674e-17
+      },
+      {
+        "suffix": [
+          1,
+          0
+        ],
+        "mass": 0.010208101106789338,
+        "exact_mass_float": 0.010208101106789345,
+        "mass_error": 6.938893903907228e-18,
+        "factored_suffix_mass_error": 3.469446951953614e-18,
+        "prediction_error": 5.551115123125783e-17
+      },
+      {
+        "suffix": [
+          1,
+          1
+        ],
+        "mass": 0.0009452342899703954,
+        "exact_mass_float": 0.0009452342899703957,
+        "mass_error": 2.168404344971009e-19,
+        "factored_suffix_mass_error": 2.168404344971009e-19,
+        "prediction_error": 1.6653345369377348e-16
+      },
+      {
+        "suffix": [
+          1,
+          2
+        ],
+        "mass": 0.011153335396759735,
+        "exact_mass_float": 0.011153335396759742,
+        "mass_error": 6.938893903907228e-18,
+        "factored_suffix_mass_error": 3.469446951953614e-18,
+        "prediction_error": 8.326672684688674e-17
+      },
+      {
+        "suffix": [
+          2,
+          0
+        ],
+        "mass": 0.22881274398318086,
+        "exact_mass_float": 0.22881274398318094,
+        "mass_error": 8.326672684688674e-17,
+        "factored_suffix_mass_error": 5.551115123125783e-17,
+        "prediction_error": 5.551115123125783e-17
+      },
+      {
+        "suffix": [
+          2,
+          1
+        ],
+        "mass": 0.021187256016819065,
+        "exact_mass_float": 0.02118725601681907,
+        "mass_error": 3.469446951953614e-18,
+        "factored_suffix_mass_error": 6.938893903907228e-18,
+        "prediction_error": 1.6653345369377348e-16
+      },
+      {
+        "suffix": [
+          2,
+          2
+        ],
+        "mass": 0.2499999999999999,
+        "exact_mass_float": 0.25,
+        "mass_error": 1.1102230246251565e-16,
+        "factored_suffix_mass_error": 8.326672684688674e-17,
+        "prediction_error": 1.1102230246251565e-16
+      }
+    ],
+    "checks": {
+      "all_histories": true,
+      "total_mass": true,
+      "suffix_masses": true,
+      "suffix_predictions": true,
+      "interval_agreement": true
+    }
+  },
+  "null": {
+    "rates": [
+      0.02,
+      0.02
+    ],
+    "histories": 6561,
+    "total_mass": 0.9999999999999997,
+    "room": 1.6151683038723775e-35,
+    "interval_comparisons": {
+      "room": {
+        "value": 1.6151683038723775e-35,
+        "exact_lower_float": 0.0,
+        "exact_upper_float": 0.0,
+        "within_tolerance": true
+      },
+      "full_brier": {
+        "value": 0.04238470285543228,
+        "exact_lower_float": 0.0423847028554321,
+        "exact_upper_float": 0.04238470285543246,
+        "within_tolerance": true
+      },
+      "suffix_brier": {
+        "value": 0.04238470285543228,
+        "exact_lower_float": 0.0423847028554321,
+        "exact_upper_float": 0.04238470285543246,
+        "within_tolerance": true
+      }
+    },
+    "groups": [
+      {
+        "suffix": [
+          0,
+          0
+        ],
+        "mass": 0.22699263253187352,
+        "exact_mass_float": 0.22699263253187354,
+        "mass_error": 2.7755575615628914e-17,
+        "factored_suffix_mass_error": 2.7755575615628914e-17,
+        "prediction_error": 0.0
+      },
+      {
+        "suffix": [
+          0,
+          1
+        ],
+        "mass": 0.011854032071366708,
+        "exact_mass_float": 0.01185403207136671,
+        "mass_error": 1.734723475976807e-18,
+        "factored_suffix_mass_error": 0.0,
+        "prediction_error": 5.551115123125783e-17
+      },
+      {
+        "suffix": [
+          0,
+          2
+        ],
+        "mass": 0.2388466646032402,
+        "exact_mass_float": 0.23884666460324025,
+        "mass_error": 5.551115123125783e-17,
+        "factored_suffix_mass_error": 5.551115123125783e-17,
+        "prediction_error": 6.938893903907228e-18
+      },
+      {
+        "suffix": [
+          1,
+          0
+        ],
+        "mass": 0.010599791993859289,
+        "exact_mass_float": 0.010599791993859294,
+        "mass_error": 5.204170427930421e-18,
+        "factored_suffix_mass_error": 1.734723475976807e-18,
+        "prediction_error": 0.0
+      },
+      {
+        "suffix": [
+          1,
+          1
+        ],
+        "mass": 0.0005535434029004475,
+        "exact_mass_float": 0.0005535434029004477,
+        "mass_error": 2.168404344971009e-19,
+        "factored_suffix_mass_error": 1.0842021724855044e-19,
+        "prediction_error": 5.551115123125783e-17
+      },
+      {
+        "suffix": [
+          1,
+          2
+        ],
+        "mass": 0.011153335396759737,
+        "exact_mass_float": 0.011153335396759742,
+        "mass_error": 5.204170427930421e-18,
+        "factored_suffix_mass_error": 1.734723475976807e-18,
+        "prediction_error": 0.0
+      },
+      {
+        "suffix": [
+          2,
+          0
+        ],
+        "mass": 0.23759242452573276,
+        "exact_mass_float": 0.23759242452573284,
+        "mass_error": 8.326672684688674e-17,
+        "factored_suffix_mass_error": 5.551115123125783e-17,
+        "prediction_error": 0.0
+      },
+      {
+        "suffix": [
+          2,
+          1
+        ],
+        "mass": 0.012407575474267154,
+        "exact_mass_float": 0.012407575474267157,
+        "mass_error": 3.469446951953614e-18,
+        "factored_suffix_mass_error": 1.734723475976807e-18,
+        "prediction_error": 5.551115123125783e-17
+      },
+      {
+        "suffix": [
+          2,
+          2
+        ],
+        "mass": 0.24999999999999992,
+        "exact_mass_float": 0.25,
+        "mass_error": 8.326672684688674e-17,
+        "factored_suffix_mass_error": 5.551115123125783e-17,
+        "prediction_error": 0.0
+      }
+    ],
+    "checks": {
+      "all_histories": true,
+      "total_mass": true,
+      "suffix_masses": true,
+      "suffix_predictions": true,
+      "interval_agreement": true,
+      "null_room_below_1e_28": true
+    }
+  },
+  "all_pass": true,
+  "wall_seconds": 0.04769179999129847
+}

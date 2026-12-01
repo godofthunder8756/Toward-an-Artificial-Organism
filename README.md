@@ -34,6 +34,9 @@ claim.**
   rewards (8/8 discovery seeds). [P5j](docs/P5J_CONFIRM_RESULTS.md) confirms
   useful history on 28 fresh seeds. Maintenance transfer remains open;
   no new layer credit.
+- [P5k](docs/P5K_ROOM_RESULTS.md) certifies that pre-repair evidence has
+  predictive value after wear is reset, against an optimal post-repair
+  history/clock rival. This is a reduced-model result; no learner yet.
 
 ## History
 

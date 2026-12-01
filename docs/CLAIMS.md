@@ -104,14 +104,21 @@ All learned results below are in one family of systems:
    seeds, confirms both >.10 margin primaries in 28/28 (Holm p7.45e-9):
    median CARRY .928 versus RESET .600; history erasure removes .328.
    Ordinary sufficient statistics explain it; no self-estimate or Layer 5
-   credit. Transfer to maintenance remains untested. This narrows the bottleneck for
-   both Layer 5 routes below.
+   credit. Transfer to maintenance remains untested. This narrows the
+   bottleneck for both Layer 5 routes below.
 2. **Layer 5 on the maintenance loop (P5e's trained stage).**
    - The world: graded wear; each lifetime draws its machine's ageing rate
      (0.02 or 0.3 per trial); 100 trials per lifetime.
    - The arms: a lifetime agent against a per-trial rival and a clock
      rival, with a rate-supplied ceiling.
-   - Not authorized. Likely to meet the LIFE training failure above.
+   - No trained maintenance study has begun. Immediate credit's
+     optimal-action equivalence in P5j does not transfer automatically.
+   - [P5k's exact predictive-room certificate](P5K_ROOM_RESULTS.md) finds
+     Brier advantage .00100037 from pre-repair evidence over the optimal
+     entire-post-repair-history/clock predictor at a fixed short schedule.
+     All 6,561 histories covered; equal-rate control exactly 0. This is a
+     supplied reduced-machine information result, not neural acquisition
+     or maintenance control. Next: learn prediction before control.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
