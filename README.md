@@ -876,6 +876,22 @@ start.
   commit is disclosed (erratum E1). No freeze, no confirmation; annealing
   the state reset is suggested to the PI.
 
+**P5g (a lifetime self-estimate, with the lifetime arm trained under an
+annealed state reset?, 2026-12-01): no lever qualifies (design-stage
+negative).** [P5G_ANNEAL_PROTOCOL.md](P5G_ANNEAL_PROTOCOL.md),
+[P5G_ANNEAL_RESULTS.md](P5G_ANNEAL_RESULTS.md). P5c's question and rule;
+LIFE starts from RESET's weights, with its state reset at each cue with a
+probability lowered from 1 to 0 over 2,400 (v1) or 3,300 (v2) of 3,600
+updates. Rivals and control are P5f's runs.
+- LIFE trains in 4/8 and 5/8 (control 0/8; 6 needed), the best of six
+  levers so far (median LIFE − RESET −0.066 and −0.020). It holds RESET's
+  level while most cues reset and collapses in 3–4 seeds as the reset
+  becomes rare.
+- Where LIFE learns the task, its late opt-out does not depend on
+  fragility (delta_late about 0, against SUPPLIED's 0.97).
+- No freeze, no confirmation. Closing P5a's trained line is recommended to
+  the PI.
+
 ## Grounding analysis G1 (2026-11-10, analytic)
 
 [GROUNDING_ANALYSIS_v1.md](GROUNDING_ANALYSIS_v1.md) asks what makes a body

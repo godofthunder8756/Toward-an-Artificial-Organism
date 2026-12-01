@@ -172,6 +172,11 @@ lifetime batch; RESET reaches about 0.47):
   record Layer 4 → Layer 5 in P5a's world as untrainable with this
   learner, and take Layer 5 forward elsewhere.
 
+> **P5g note (2026-12-01):** the annealed reset suggested in §8 was tested
+> in [P5G_ANNEAL_RESULTS.md](P5G_ANNEAL_RESULTS.md): no lever qualifies
+> (LIFE trains 4/8 and 5/8; 6 needed). Where LIFE learns the task, its late
+> opt-out does not depend on fragility (delta_late about 0).
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** Fragility, damage, the monitor,
