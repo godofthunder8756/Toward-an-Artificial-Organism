@@ -1,0 +1,119 @@
+# Claim ledger (as of 2026-12-01)
+
+This is the single summary of what the program has established, what it has
+ruled out, and what is open. It replaces about 590 protocol and results
+cards, removed from the working tree in the 2026-12-01 cleanup.
+
+**Every card named here is still in git history.** The pre-cleanup snapshot
+is commit `d1df09a` on branch `ccr-77d71f4c-5120pi`. To read a card:
+
+```bash
+git show d1df09a:P1M_NECESSITY_RESULTS.md
+git show d1df09a:docs/REPOSITORY_MAP.md      # one line per study, by file prefix
+git show d1df09a:README.md                   # the running record, study by study
+```
+
+Statuses follow constitution v3 ([ACI_RESEARCH_CONSTITUTION_v3.md](ACI_RESEARCH_CONSTITUTION_v3.md)):
+SUPPORTED_BOUNDED, PARTIAL, NOT_ESTABLISHED, UNRESOLVED, untested. A study's
+own verdict word is given in CAPS after it. **No result here is a
+consciousness claim.**
+
+## 1. The map: layers and arrows
+
+The PI's seven layers are the dependency map. The unit of progress is an
+**arrow**: a mechanism at one layer that enables or grounds a capacity at
+another, credited only if it survives the strongest simpler rival with
+matched information and resources.
+
+| Layer | Building block | Constitution axis |
+| --- | --- | --- |
+| 0 | Precarious substrate: the system's own machinery degrades and must be maintained | O-axis; C0 |
+| 1 | Allostasis: regulation of that substrate, including by prediction | C1 |
+| 2 | Modules: content-bearing state | C2 |
+| 3 | Workspace: integration and broadcast | C3 |
+| 4 | Metacognition / self-model: evaluation of the system's own state and reliability | C4 |
+| 5 | Lifetime agent: a persisting self organized over time | C5 |
+| 6 | Phenomenal consciousness: open, not an empirical rung | C7 boundary |
+
+All learned results below are in one family of systems:
+- small recurrent networks (GRUs of 64 units in Track C and 70 in the P
+  line; one replication in a CIFG-LSTM);
+- trained by A2C in small simulated worlds (`lab/trackc_swap/`);
+- with 28 confirmation seeds per study, and rules frozen before the
+  confirmation data.
+
+## 2. Credited and supported
+
+| Arrow / block | Status | Key evidence (cards at d1df09a) | Ceiling |
+| --- | --- | --- | --- |
+| **L4: a learned integrity monitor of the agent's own memory** | **SUPPORTED_BOUNDED** (two architectures) | P1g MONITOR_SECOND_ORDER (monitor 28/28, dose-response); P1i CALIBRATED_DISCOUNT_CONFIRMED; P1j LEARNED_SIGNED_INTEGRITY_VARIABLE (a content-free direction d causally sets confidence both ways); P1k GENERAL_INTEGRITY_VARIABLE (fires on 3 untrained damage types); P1l SHARED_GENERAL_ACCESS (a second linear consumer reads the same d); P1m VALUE_CREDITED (+0.042 per probe trial against the re-tuned lesion, 26/28; about 49% of a supplied oracle's value); P1n SUPPLY_DISPLACES_MONITOR; P1p PARTIAL_REPLICATION (monitor, causal variable and access replicate in a CIFG-LSTM; generality and value do not) | Small (about 1% of payoff at natural exposure). Learned from **exposure** to damage: the yoked arm is the same, so Layer 0's body link does not shape it. The second-order residue is within the leak range (P1h): no second-order claim |
+| **L0 ↔ L4: the monitor drives maintenance of the agent's own machinery** | **SUPPORTED_BOUNDED**, under the declared objective with a stated lever | P0a MONITOR_DRIVEN_SELF_MAINTENANCE (qualified by S1: with zero continuation at the lifetime boundary the loop forms in only 17/28); P0d LOOP_ACQUIRED_UNDER_DECLARED_OBJECTIVE with entropy 0.03 (25/28 learners; targeting 26/28; value +2.02 per lifetime over the best blind schedule); P0b and P0e INTEGRITY_VARIABLE_DRIVES_MAINTENANCE (clamping d removes 99.7–99.99% of targeted repair) | The push effect of d is weak (P0e median 0.0045). P0f SPREAD_AND_STATE_BEYOND_D: repair reads d jointly with the conflict's other state change, so d is needed, not sufficient. One task, network and wear process. P0c (supplied-analyzer rival) INVALID |
+| **L0 → L1: a precarious substrate is sufficient for regulation** | **SUPPORTED_BOUNDED** | Track C swap line v6–v8, R–G2: when the agent's own memory is erased while its body is out of band, it regulates the body with no viability term in its objective, in 213 of 214 agents. Yoked controls 0/214 | Requires that the dependence cannot be routed around (v6 bypass via position; closed in v7) |
+| **L0 → L4: precarity of the agent's own computation gives self-evaluation a body referent** | **SUPPORTED_BOUNDED** (one confirmation) | P1 REFERENT_SUPPORTED_ROUTED (small: about 9% of the analytic optimum); P1d CONFIRMED_ROUTED (two-sided "body looks worse" effect 28/28 against both rivals; steering CAUSAL 21/28) | Did not replicate in the P1e/P1g self-monitor worlds. P1b NOT_ESTABLISHED: precarity is first answered by hardening |
+| **L0 → L3: the body-grounded self-state is globally available** | PARTIAL (one study) | P3 GLOBAL_ROUTED, UNGATED (a second, untrained decision abstains when the body looks bad, 19/19 against both rivals; transfer ratio 0.53) | Undifferentiated, like a global tone; the cross-steering route is fragile post-hoc |
+| **L3 → L4: differentiated readout of the self-state** | PARTIAL | P3c CONFIRMED_CAUSAL, structure ONE_DIRECTION_TWO_READOUTS (two decisions read one shared body axis with opposite signs; cosine 0.99) | One axis, not separate contents; the C half is fragile. P3b UNDETERMINED |
+
+## 3. Negatives and closed questions
+
+| Question | Status | Evidence |
+| --- | --- | --- |
+| Does Layer 0 give Layer 1 content that an accurate evaluator cannot buy? | **NOT_ESTABLISHED** (closed) | Track C R–B. A paid regulator matches or beats the derived one. The anticipation difference did not replicate (R2). The post-meal-suppression difference K was learning speed (option T: CLOSES). The specificity difference (G2 PERSISTS) is in policy readout of a shared memory (W READ_OUT), with no shown benefit (B COST, weak) |
+| Does precarity couple the integrity monitor to body maintenance? | NOT_ESTABLISHED | P1o NO_COUPLING; P1q NO_COUPLING (even with the body sensed only through the damage it causes) |
+| Is there a second-order signal beyond the agent's own confidence? | NOT_ESTABLISHED | P1f stage 0 shrank under tight matching; P1h residue 0.0007, within the leak range |
+| **L4 → L5: a lifetime self-estimate of one's own fragility (P5a's world)** | **untested; trained line closed at the design stage** | P5a: seven discovery versions, none frozen. S1: the room opens only with zero continuation at γ 0.998 (SUPPLIED − RESET +0.019 to +0.029 in every later run). But the lifetime arm LIFE does not train there. Six levers failed one fixed rule (LIFE − RESET ≥ −0.05 in ≥ 6 of 8 seeds): P5c entropy 0.03 / 0.05 (3/8, 1/8); P5f warm start from RESET / plus entropy (3/8, 2/8); P5g annealed state reset over 2,400 / 3,300 updates (4/8, 5/8). P5f: RESET's weights fail with a carried state (0.04 against 0.47). P5g: where LIFE learns the task, its late opt-out does not depend on fragility (delta_late ≈ 0; SUPPLIED 0.97). PI decision 2026-12-01: close the line |
+| L5 on the maintenance loop, analytic | P5b and P5d: no room; **P5e: room only in long lives** | P5b: one detection is near-sufficient evidence (room ≤ 0.87). P5d NO_ROOM_WITH_GRADED_WEAR (a clock since repair captures it; max +0.14). P5e ROOM_FOR_A_RATE_ESTIMATE: if each machine draws its own ageing rate, a Bayes filter over (rate, wear) beats population-tuned clocks by +1.41 per lifetime (4% of payoff), but only at 100 trials per lifetime, not P0a's 40. No learner built |
+| Workspace necessity (Phase III / III-B neural history) | Frozen negatives retained | Bounded shared-content coordination does not imply workspace necessity (EVIDENCE_INDEX_v5.md) |
+| A6 gate (exact analytic effort) | **UNRESOLVED** (closed) | A6_GATE_DECISION_v1.md; exact reduction certifies eight-symbol unrestricted capacity suffices, without certifying the deployed family |
+| RWM design card | NO_GO | RWM-8 skeleton has Φ_s = 0 on all closed-loop stationary mass |
+
+## 4. Method findings that bind future work
+
+- **Learning-target correctness matters.** The lifetime-boundary bootstrap
+  bug (audit 2026-11-29, S1) changed P0a's acquisition rate from 25/28 to
+  17/28.
+  - The declared objective (payoff per lifetime) needs zero continuation
+    at the boundary: `trackc_swap/boundary.py`, `ZeroBoundary`.
+- **Exposure, not the body link, shapes the Layer 4 monitor** (the yoked
+  arm matches in P1g–P1p).
+- **Precarity is first answered by hardening** (P1b; Track C v2–v5
+  "ARMOURED"). A body referent forms only where hardening cannot absorb
+  the damage and the body changes the best action.
+- **Regulation absorbs exposure** (P1e/P1f): damage rates must be fixed by
+  design, not left to the agent's control.
+- **At long horizons (γ 0.998) recurrent arms that carry state across
+  trials collapse into fixed safe policies:** abstain everywhere, or take
+  the opt-out (P5c/f/g; P0d's γ 0.998 lever). Per-trial-reset arms train
+  in the same runs.
+- **Credit discipline:**
+  - every claim names the strongest simpler rival with matched
+    information;
+  - supplied oracles (SUPPLIED arms, damage flags) are ceilings only;
+  - discovery is never promoted to confirmation.
+
+## 5. Open questions (ranked)
+
+1. **Can this learner build and use a slowly accumulating estimate at
+   all?** Proposed: a minimal world where the estimate is the whole task and
+   no safe fixed fallback (like the opt-out) exists. It gates both Layer 5
+   routes below.
+2. **Layer 5 on the maintenance loop (P5e's trained stage).**
+   - The world: graded wear; each lifetime draws its machine's ageing rate
+     (0.02 or 0.3 per trial); 100 trials per lifetime.
+   - The arms: a lifetime agent against a per-trial rival and a clock
+     rival, with a rate-supplied ceiling.
+   - Not authorized. Likely to meet the LIFE training failure above.
+3. Why d is needed but not sufficient for repair (P0f): what else in the
+   conflict's state change the repair policy reads.
+4. Generality of the Layer 4 block beyond the donor-damage family in the
+   second architecture (P1p: P1k and P1m did not replicate).
+
+## 6. Earlier lineage (before Track C; summarized, not re-audited here)
+
+| Era | What it established | Entry card at d1df09a |
+| --- | --- | --- |
+| E0 pilot, E1a benchmark | Behavioural and causal gate for acquiring a maintenance priority; a learned recurrent circuit needs a precursor for its recurrent connections | `E1_PROTOCOL.md`, `e1_results/RESULTS.md`, `RESEARCH_NOTEBOOK.md` |
+| E2, E3 | History-sensitive resource preferences and lesion dependencies; activity-guided local growth less reliable than a fixed structural target; E3 (preserving acquired information without a protected copy) left at design | `E2_PROTOCOL.md`, `e2_results/RESULTS.md`, `E3_DESIGN.md` |
+| Organism lineage (AC1–AC117) | Bounded production/maintenance and mechanism-level composition; survival and unity limits retained; AC108 partial cognitive-maintenance coupling | `EVIDENCE_INDEX_v5.md`, `EVIDENCE_INDEX_v3.md`, `CLOSURE_VERDICT_v1.md` |
+| Bridge Phase II, Phase III / III-B (neural) | Frozen negatives; shared-content coordination without workspace necessity; R10 exact capacity certificate | `PHASE3_VERDICT_v1.md`, `PHASE3B_VERDICT_v1.md`, `PHASE3B_R10_CERTIFICATION_v1.md` |
+| Grounding analysis G1 (analytic) | Dependence of the system's own memory on a body variable grounds it; homeostatic reward and terminal states do not. Fate-sharing worth 13% for self-evaluation against 0.3% for control | `GROUNDING_ANALYSIS_v1.md` |
+| Synthesis and governance | Constitution v1–v3, research tree v5, methodology review (2026-11-18: the prediction-first method) | `ACI_METHODOLOGY_REVIEW_v1.md`, `ACI_MASTER_RESEARCH_TREE_v5.md` |

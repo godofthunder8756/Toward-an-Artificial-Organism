@@ -1,0 +1,114 @@
+# Handoff for the next agent (2026-12-01)
+
+Read [CLAIMS.md](CLAIMS.md) first: it is the state of the program. This
+file covers the rules, the working practice, and the code.
+
+## 1. Binding rules
+
+These have held for the whole program. Do not relax them without the PI's
+explicit instruction.
+
+- **Governance:** [constitution v3](ACI_RESEARCH_CONSTITUTION_v3.md). Every
+  study:
+  - answers Q1–Q13;
+  - separates Q-EXIST, Q-LEARN, Q-CAUSE and Q-NECESSITY;
+  - credits a block only against the strongest simpler rival with matched
+    information, experience and resources;
+  - never passes off a supplied oracle as endogenous.
+- **No consciousness claims.** Layer numbers are dependencies, not a meter.
+- **Safety (X1–X5), verbatim constraints:**
+  - simulated variables only;
+  - the operator stop is never modelled inside the agent's world or return;
+  - no operator, stop, shutdown or host variables in any world;
+  - no shutdown-resistance or self-preservation objective is built or
+    trained; an earlier request for one was refused, and the refusal
+    stands;
+  - in-world "death" or "panic" (RTSS) is simulated only, never linked to
+    the operator stop, and never trained into a deployed LLM;
+  - a lifetime is a fixed-horizon episode; zero continuation at its
+    boundary is a learning target, not a modelled end of the agent.
+- **Human gates:** the PI authorizes each new study, new architecture
+  family, scale-up, and any Layer 4/5/6 (C4/C5/C6) first study. The PI has
+  waived the external (Astra) review.
+- **Privacy:** never put the user's personal details in commits, files or
+  requests to outside services.
+
+## 2. How a study is run
+
+This pattern produced every credited result. Keep it.
+
+1. **Design:** write the protocol, code and tests, plus a discovery rule
+   with numbers and expectations (probabilities). Commit them **before any
+   data**.
+2. **Discovery** on 8 seeds: training levers or versions, judged by the
+   pre-written rule against a control.
+3. **Freeze:** set `SELECTED` (or the frozen constants) and write a
+   separate freeze file. Commit it before any confirmation seed is trained.
+4. **Confirmation** on 28 never-used seeds, with a frozen scorer, Holm
+   across primaries, and validity checks (INVALID / UNDETERMINED when they
+   fail).
+5. **Verification before writing up:**
+   - source hashes in `raw.json` equal the files at the design or freeze
+     commit;
+   - `--score` reproduces `REPORT.md` byte for byte, and `score()` equals
+     `scores.json`;
+   - `tools/provenance.py` shows the module hashes and a clean tracked
+     tree;
+   - no errors in the logs.
+6. **Write-up:** a results card with sections Declared result, Values, What
+   was found, Against expectations, Reading (layer terms), Limits, Files,
+   Next steps (for the PI, not authorized), Safety.
+   - Disclose every deviation, restart and fix as an erratum.
+   - Then update [CLAIMS.md](CLAIMS.md).
+7. **Earlier modules are not edited.** Changes are additive modules that
+   import them.
+
+## 3. The code (`lab/`)
+
+`lab/` holds only the live code: the library and the runners of the P1, P3,
+P0, S1 and P5 lines, kept in their original relative layout. The runners
+import each other as top-level modules, so **run everything from `lab/`**:
+
+```bash
+cd lab
+python -m unittest test_p0a_repair          # one suite
+python run_p5g_anneal.py --help
+python p5e_loop/analytic/model.py check     # analytic models (P0a, P5b, P5d, P5e)
+```
+
+- `lab/trackc_swap/` is the library: worlds, agents, A2C training,
+  steering, lifetimes, repair, zero-continuation boundary, warm start,
+  annealed reset.
+  - Key modules: `train.py`, `agent.py`, `env.py`, `gradmon.py` (P1g's
+    world, the Layer 4 block), `repair.py` and `acquire.py` (P0a / P0d's
+    maintenance loop), `boundary.py` (zero continuation), `lifetime.py`
+    (P5a's world).
+- `lab/run_*.py` are the runners, one per study. Each docstring lists its
+  commands and names its protocol, which is at d1df09a.
+- `lab/test_*.py` are unit tests. Tests that only re-checked frozen data
+  (weights, raw.json) were removed with the data. They and the data are at
+  d1df09a.
+- `lab/tools/provenance.py` records module hashes and git state for an
+  analysis.
+- **Removed and recoverable:** every other script, the result folders and
+  weights. Get them with `git show d1df09a:<path>`, or
+  `git checkout d1df09a -- <path>`.
+
+**Environment:** CPU only, PyTorch and NumPy (`requirements.txt`). The
+machine used had 4 CPUs. One 3,600-update stage-B run takes about 10
+minutes; a 28-seed confirmation of a trained study takes about 10 hours.
+
+## 4. Where the PI left it
+
+- **P5a's trained line (L4 → L5) is closed:** six levers failed. See
+  CLAIMS.md §3.
+- **Proposed next steps, none authorized** (CLAIMS.md §5):
+  - a minimal test of whether this learner can build and use a slowly
+    accumulating estimate at all;
+  - then P5e's trained stage (Layer 5 on the maintenance loop).
+- **Practical lessons for trained Layer 5 work:**
+  - Use zero continuation (`ZeroBoundary`) and state the γ.
+  - At γ 0.998 recurrent arms that carry state across trials collapse
+    into fixed safe policies. A per-trial-reset arm trains in the same run.
+  - Of the levers tried, the annealed state reset
+    (`trackc_swap/life_anneal.py`) came closest.

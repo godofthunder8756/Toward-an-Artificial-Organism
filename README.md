@@ -1,176 +1,52 @@
-# Artificial organism research — v0.3
+# Toward an Artificial Organism
 
-Current ACI research starts with the [constitution v3](ACI_RESEARCH_CONSTITUTION_v3.md),
-[research tree v5](ACI_MASTER_RESEARCH_TREE_v5.md), and
-[evidence index v5](EVIDENCE_INDEX_v5.md). The historical
-[agent guide](NEW_AGENT_GUIDE.md) preserves earlier assignments; its reproduction
-commands are not current experiment authorization.
+A research program reverse-engineering the building blocks from which
+something like conscious intelligence could emerge. It uses a seven-layer
+dependency map, from a precarious substrate (Layer 0) to a lifetime agent
+(Layer 5), and credits a block only when it beats the strongest simpler
+rival with matched information. **No result here is a consciousness
+claim.**
 
-Prospective ACI work is governed by the
-[research constitution v3](ACI_RESEARCH_CONSTITUTION_v3.md), which separates
-causal organizational role, functional necessity, and engineering advantage.
-The [bounded A6 effort closed UNRESOLVED](A6_GATE_DECISION_v1.md).
-The shared R9 existence question remains open; no neural training is authorized.
-[Exact gate reduction](A6_GATE_REDUCTION_v1.md) certifies that eight-symbol
-unrestricted capacity suffices, without certifying the coupled deployed family.
-The [synthesis](ACI_RESEARCH_SYNTHESIS_v1.md) and
-[next human decision package](ACI_NEXT_EXPERIMENT_DECISION_v1.md) move the program
-to an identifiable first-order question. No organism restart, new architecture
-construction or consciousness claim is authorized.
+## Start here
 
-## Grounding analysis G1 (2026-11-10, analytic)
-
-[GROUNDING_ANALYSIS_v1.md](GROUNDING_ANALYSIS_v1.md) asks what makes a body
-variable matter to a system and not only to its evaluator, in an exact finite
-model whose [protocol](GROUNDING_PROTOCOL_v1.md) was frozen before the run.
-Dependence of the system's own memory on the variable does; a homeostatic
-reward and a terminal state do not. It carries design consequences for Track C
-H3/H4. [RWM_DESIGN_v1_REVIEW_1.md](RWM_DESIGN_v1_REVIEW_1.md) retracts one
-finding of the RWM card and narrows its verdict.
-
-Track C follow-up (design only):
-[objective-swap amendment A1](docs/trackC/trackC_amendment_A1_objective_swap_v1.md)
-adds the degradation-only cell with task rewards as the test of derived
-regulation. [G1 erratum 1](GROUNDING_ANALYSIS_v1_ERRATUM_1.md) corrects a
-mislabelled arm.
-
-First Track C training run (2026-11-10):
-[objective-swap results](TRACKC_SWAP_RESULTS_v1.md), with its
-[frozen protocol](TRACKC_SWAP_PROTOCOL_v1.md). Derived regulation did not
-emerge in this learner at any noise dose.
-
-## RWM design card (2026-11-01, design only)
-
-[RWM_DESIGN_v1.md](RWM_DESIGN_v1.md) specifies a recurrent workspace /
-higher-order monitor / metabolic perception-action architecture as discrete
-logic-gate primitives, with exact integration (Phi_s) and causal-density
-instruments and a pre-scale gate. Its result is NO_GO: the RWM-8 skeleton
-has Phi_s = 0 on all closed-loop stationary mass. No training is authorized.
-Reproduce with `python -m unittest test_rwm` and `python verify_rwm.py --out <new dir>`.
-
-## Status at 2026-10-23 hand-off
-
-Open pull requests #3 through #14 are brought onto this branch with merge
-commits. The next team should start at
-[docs/handoff_2026-10-23/](docs/handoff_2026-10-23/). The lead machine's
-working tree and the literature search are in
-[archive/local_workspace_2026-10-23/](archive/local_workspace_2026-10-23/).
-
-E1a implements the behavioral and causal gate for acquiring a new maintenance
-priority. A learned recurrent memory circuit requires precursor for its actual
-recurrent connections. An ordinary online controller learns resource choices.
-Read RESEARCH_NOTEBOOK.md for the findings and E1_PROTOCOL.md for the exact scope.
-
-This is a scaffolded research benchmark, not an artificial living or conscious
-system. It does not yet implement locally growing neural tissue. The main
-controller receives an explicit net-energy-production objective.
-
-## Reproduce E1a
-
-Python 3 and NumPy suffice for training/replay. Matplotlib exports figures.
-Actual tested versions are recorded in e1_results/run.json and
-e1_results/analysis_environment.json. Run from this directory:
-
-```bash
-python -m unittest -v test_e1
-python -m e1.experiment --config e1/frozen_config.json --out reproduced_e1
-python analyze_e1.py reproduced_e1
-python export_e1_figure.py reproduced_e1
-python verify_e1.py reproduced_e1
-```
-
-The runner refuses to overwrite an existing directory. No GPU, pretrained
-models, text dataset, online service, or network access is required. Setting
-OPENBLAS_NUM_THREADS=1 can avoid small-matrix thread overhead. Runtime and exact
-numerical reproducibility depend on hardware and numerical-library versions.
-
-A short engineering run uses only two seeds:
-
-```bash
-python -m e1.experiment --feasibility --out new_feasibility
-python analyze_e1.py new_feasibility
-```
-
-To observe a trained agent without retraining:
-
-```bash
-python replay_e1.py --results e1_results --seed 100 --variant neural_q --stage acquired --world 0 --out replay.csv
-```
-
-Other stages: pre, acute, dependency, rescue, sham, lost_usefulness.
-Other variants: tabular_q, frozen_neural_q, fixed_drive_q.
-Checkpoints load without pickle. Evaluation replay is supported; exact
-mid-training resumption is not currently supported.
-
-## Implementation
-
-| File | Purpose |
+| File | What it is |
 | --- | --- |
-| e1/circuits.py | Sparse recurrent circuit, rewarded exploration, BPTT and Adam |
-| e1/environment.py | Fixed grid paths, cues, energy and connection conductance |
-| e1/control.py | Neural/tabular Q learning, frozen and assigned-drive controls |
-| e1/experiment.py | Paired branches, training, evaluation and checkpoints |
-| e1/config.py, e1/frozen_config.json | Default and frozen configuration |
-| E1_PROTOCOL.md | Objectives, budgets, gates and departures from developmental tissue |
-| E1_FREEZE.json | Hashes recorded before final data collection |
-| ENGINEERING_LOG.md | Feasibility findings and baseline correction |
-| test_e1.py | Ten numerical, causal, information-leak and geometry tests |
-| analyze_e1.py | Seed-level inference, tables and PNG/PDF figures |
-| replay_e1.py | Saved-policy evaluation without training |
-| verify_e1.py | Frozen-source, coverage and exact-checkpoint-replay audit |
+| [docs/CLAIMS.md](docs/CLAIMS.md) | **The state of the program:** credited blocks, negatives, open questions, earlier lineage |
+| [docs/HANDOFF.md](docs/HANDOFF.md) | Binding rules (safety, governance), how a study is run, the code, where the PI left it |
+| [docs/ACI_RESEARCH_CONSTITUTION_v3.md](docs/ACI_RESEARCH_CONSTITUTION_v3.md) | Governance: four questions, thirteen admission questions, evidence discipline |
+| [lab/](lab/) | Live code: the `trackc_swap` library and the runners of the P1, P3, P0, S1 and P5 lines. Run from inside `lab/` |
 
-## Evidence
+**In one paragraph:**
 
-- e1_results/RESULTS.md: all controller/condition means and paired contrasts.
-- e1_results/summary.json: seed means, bootstrap intervals and frozen gates.
-- e1_results/E1_RESULTS.png and .pdf: exportable research figure.
-- e1_results/evaluation.csv: all 4,480 final evaluation episodes.
-- e1_results/assays.csv: initial, learned, degraded, lesioned and restored recall.
-- e1_results/budgets.csv: planned/realized experience and parameter counts.
-- e1_results/run.json: configuration, source hashes, versions and runtime.
-- e1_results/VALIDATION.json: data audit and 28 exact checkpoint replays.
-- e1_results/seed_100 through seed_119: per-seed adaptation logs, evaluation
-  and checkpoints. Seed-100/world-0 traces were selected before evaluation.
-- e1_feasibility_v1 and e1_feasibility_v2: exploratory runs, excluded from the
-  final sample. V1 also preserves its differing module source.
+- A learned, causal, general integrity monitor of the agent's own memory
+  (Layer 4) is credited: P1g–P1p.
+- So is a loop in which that monitor drives repair of the agent's own
+  machinery (Layer 0 ↔ Layer 4): P0a–P0f, under the declared objective
+  with a stated lever.
+- A precarious substrate is sufficient for regulation (Layer 0 → Layer 1:
+  the Track C swap line). It gives no content that an accurate evaluator
+  cannot buy.
+- A lifetime self-estimate (Layer 5) is untested: the trained line in P5a's
+  world closed after six training levers failed. An analytic stage (P5e)
+  finds room for one on the maintenance loop, in long lives only.
 
-## Earlier E0 pilot
+## History
 
-pilot.py and results/ preserve the original experiment. Its notebook remains
-in history/RESEARCH_NOTEBOOK_v0_1.md.
+The cleanup on 2026-12-01 removed about 18,000 files from the working tree:
+about 590 protocol and results cards, about 580 earlier scripts, the result
+folders and weights. **Nothing was lost.** The full pre-cleanup tree is
+commit `d1df09a` on this branch:
 
 ```bash
-python pilot.py --out reproduced_e0
+git show d1df09a:docs/REPOSITORY_MAP.md       # index of every study by file prefix
+git show d1df09a:P1M_NECESSITY_RESULTS.md     # any card
+git checkout d1df09a -- p0d_acquire/          # restore a folder
 ```
-
-E2 now partially implements that target in `e2/`: one maintained recurrent
-network jointly learns resource choices and delayed recall while local edge
-biomass develops under material constraints. See `E2_PROTOCOL.md`,
-`e2_results/RESULTS.md`, and `E2_DIAGNOSTIC_PROTOCOL.md`.
-
-E2 found history-sensitive resource preferences and lesion dependencies, but
-activity-guided local growth was less reliable than a fixed structural target.
-The current frontier is `E3_DESIGN.md`: preserving acquired neural information
-without a protected perfect copy. E1a remains the ordinary-learning baseline.
-
-
-## Repository layout
-
-The repository is a research log with frozen, hash-checked artifacts, so files
-are intentionally **not** relocated: scripts import each other as flat modules
-and many results/protocols reference paths and hashes verbatim.
-See [docs/REPOSITORY_MAP.md](docs/REPOSITORY_MAP.md) for a navigation guide by
-filename prefix.
 
 ## Setup
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+cd lab && python -m unittest test_p5g_anneal
 ```
-
-`requirements.txt` lists the third-party libraries imported by the code
-(NumPy core; Matplotlib for figures; PyTorch only for the `phase3*`/bridge work).
-Run scripts and tests from the repository root, e.g. `python -m unittest -v test_e1`.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) before changing anything.
