@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/user/Toward-an-Artificial-Organism/run_p5f_warm.py", line 309, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/Toward-an-Artificial-Organism/run_p5f_warm.py", line 297, in main
+    analyse(a.analyse)
+    ~~~~~~~^^^^^^^^^^^
+  File "/home/user/Toward-an-Artificial-Organism/run_p5f_warm.py", line 225, in analyse
+    sc = score(raw, meta)
+  File "/home/user/Toward-an-Artificial-Organism/run_p5f_warm.py", line 240, in score
+    return P5C.score(raw, cond_meta)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/Toward-an-Artificial-Organism/run_p5c_lifetime.py", line 143, in score
+    sc = P5.score(raw)
+  File "/home/user/Toward-an-Artificial-Organism/run_p5a_lifetime.py", line 102, in score
+    mem = [train[s]["phase1"]["clear_correct"] for s in seeds if train[s]["phase1"]["clear_correct"] is not None]
+                                                                 ~~~~~~~~^^^^^^^^^^
+KeyError: 'phase1'

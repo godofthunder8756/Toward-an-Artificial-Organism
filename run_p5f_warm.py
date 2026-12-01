@@ -54,6 +54,7 @@ ENT = 0.01
 ENT_V2 = 0.03
 S1_WDIR = "s1_boundary/train_p5a_zg/weights"     # stage A for the discovery seeds (S1's p5a_zg, stored)
 S1_PROV = "s1_boundary/p5a_zg/provenance.json"
+S1_PARTIAL = "s1_boundary/train_p5a_zg/partial"  # S1's stage-A training records (phase 1's memory check)
 # analysis variant -> stage-B run used as LIFE (RESET and SUPPLIED are always the stage-B RESET and SUPPLIED runs)
 VARIANTS = {"warm": "LIFE_warm", "long": "LIFE_long", "warm_ent": "LIFE_warm_ent"}
 V1_LEVERS = ("warm",)
@@ -190,6 +191,29 @@ def assemble(name, life_run, seeds, bdir):
     return wdir
 
 
+def stage_a_partial(name):
+    return S1_PARTIAL if name != "confirm" else os.path.join(OUT, "stageA_confirm", "partial")
+
+
+def load_train(name, variant, seeds, bdir):
+    """One record per seed, as P5a's scorer reads it (phase 1's memory check): the seed's stage-A record, with its
+    three stage-B records under "stageB". (Fix after the design commit: the first version passed the stage-B records
+    alone, which have no phase 1; the analysis stopped in the scorer before any score was computed.)"""
+    recs = []
+    for s in seeds:
+        with open(os.path.join(stage_a_partial(name), f"seed{s}.json")) as fh:
+            rec = json.load(fh)
+        rec.pop("provenance_at_start", None)
+        rec["stageB"] = {}
+        for run in ("RESET", "SUPPLIED", VARIANTS[variant]):
+            with open(os.path.join(bdir, "partial", f"seed{s}_{run}.json")) as fh:
+                b = json.load(fh)
+            b.pop("provenance_at_start", None)
+            rec["stageB"][run] = b
+        recs.append(rec)
+    return recs
+
+
 def analyse(name):
     if name == "confirm":
         if SELECTED is None:
@@ -204,14 +228,7 @@ def analyse(name):
     if os.path.exists(os.path.join(out, "raw.json")):
         sys.exit("refusing to overwrite raw.json")
     wdir = assemble(name, VARIANTS[variant], seeds, bdir)
-    train = []
-    for s in seeds:
-        for run in ("RESET", "SUPPLIED", VARIANTS[variant]):
-            with open(os.path.join(bdir, "partial", f"seed{s}_{run}.json")) as fh:
-                rec = json.load(fh)
-            rec.pop("provenance_at_start", None)
-            train.append(rec)
-    raw = {"train": train}
+    raw = {"train": load_train(name, variant, seeds, bdir)}
     with Pool(min(len(seeds), os.cpu_count() or 1)) as pool:
         raw["eval"] = sorted(pool.imap_unordered(P5.analyse_seed, [(s, wdir) for s in seeds]), key=lambda r: r["seed"])
     title = (f"P5f {os.path.basename(out)}: LIFE = {VARIANTS[variant]} (stage B: gamma {GAMMA}, zero continuation, "

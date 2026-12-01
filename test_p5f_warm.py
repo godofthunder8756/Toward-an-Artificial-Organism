@@ -122,6 +122,21 @@ class TestDesign(unittest.TestCase):
             finally:
                 F.OUT = old
 
+    def test_train_records_are_per_seed_with_stage_a(self):
+        """The scorer reads phase 1 from one record per seed (fix after the design commit)."""
+        seeds = F.DISC_SEEDS
+        recs = F.load_train("warm", "warm", seeds, os.path.join(F.OUT, "stageB_discovery"))
+        self.assertEqual([r["seed"] for r in recs], seeds)
+        for r in recs:
+            self.assertIn("clear_correct", r["phase1"])
+            self.assertEqual(set(r["stageB"]), {"RESET", "SUPPLIED", "LIFE_warm"})
+            self.assertTrue(all(b["seed"] == r["seed"] and b["run"] == k for k, b in r["stageB"].items()))
+        with open("s1_boundary/p5a_zg/raw.json") as fh:
+            s1 = json.load(fh)["raw"]
+        self.assertEqual([r["phase1"] for r in recs], [r["phase1"] for r in s1["train"]])
+        # P5c's scorer runs on these records (S1's evaluation stands in for the stage-B one here)
+        F.score({"train": recs, "eval": s1["eval"]}, {"cond": "disc_warm", "variant": "warm"})
+
     def test_sources_pin_the_protocol_and_earlier_modules(self):
         for p in ("P5F_WARM_PROTOCOL.md", "trackc_swap/life_warm.py", "run_p5c_lifetime.py",
                   "trackc_swap/lifetime.py", "P5A_LIFETIME_PROTOCOL.md"):
