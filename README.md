@@ -814,13 +814,19 @@ discovery version.
 - **Reading:** repair reads d jointly with the conflict's other state
   change. With P0e, d is needed, not sufficient. No credit changes.
 
-**P5c (a lifetime self-estimate under the corrected objective?, in
-progress).** [P5C_LIFETIME_PROTOCOL.md](P5C_LIFETIME_PROTOCOL.md). P5a's
-world, arms and frozen scorer, trained with zero continuation at γ 0.998
-(where S1 found the room opens). The lever, entropy 0.03 (v2: 0.05), must
-keep LIFE training against a trajectory-only control. The original target
-at γ 0.998 completes S1's target × γ table. Confirmation on 5100–5127
-after a freeze.
+**P5c (a lifetime self-estimate under the corrected objective?,
+2026-12-01): no lever qualifies (design-stage negative).**
+[P5C_LIFETIME_PROTOCOL.md](P5C_LIFETIME_PROTOCOL.md),
+[P5C_LIFETIME_RESULTS.md](P5C_LIFETIME_RESULTS.md). P5a's world, arms and
+frozen scorer, trained with zero continuation at γ 0.998, with entropy as
+the lever for LIFE (0.03, then 0.05) against a trajectory-only control.
+- The room is stable there: SUPPLIED − RESET median +0.019 to +0.026,
+  positive in 7–8 of 8, in every variant (original target: +0.013, 5/8).
+- LIFE trains in 3/8 (entropy 0.03) and 1/8 (0.05) against 1/8 for the
+  control; 6 needed. Entropy changes how LIFE fails (from abstaining at
+  every probe to opting out of every clear trial), not whether.
+- No freeze, no confirmation. P5a's question stays open; a lever aimed at
+  LIFE's failure (warm start from RESET, a discount schedule) is suggested.
 
 **P5d (a lifetime estimate on the loop with graded, ageing wear?,
 2026-11-30): NO_ROOM_WITH_GRADED_WEAR.**

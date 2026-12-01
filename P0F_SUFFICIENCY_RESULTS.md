@@ -143,6 +143,10 @@ at the probe; effect against the random push r; share of natural targeting
 > adds; evidence integration adds at most 0.14 per lifetime. No trained
 > stage was built.
 
+> **P5c note (2026-12-01):** P5c ended as a design-stage negative
+> ([P5C_LIFETIME_RESULTS.md](P5C_LIFETIME_RESULTS.md)): no entropy lever
+> kept LIFE training at γ 0.998.
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** The machine, its wear, the damage,

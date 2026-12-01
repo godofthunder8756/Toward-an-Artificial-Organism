@@ -269,6 +269,12 @@ In layer terms:
 > LOOP_ACQUIRED_UNDER_DECLARED_OBJECTIVE (25/28 learners). P0a's
 > qualification is answered for acquisition, with the lever stated.
 
+> **P5c note (2026-12-01):** P5a under the corrected objective was tried in
+> [P5C_LIFETIME_RESULTS.md](P5C_LIFETIME_RESULTS.md). The room at γ 0.998
+> under zero continuation replicated in every variant (+0.019 to +0.026,
+> 7–8/8), but no entropy lever (0.03, 0.05) kept LIFE training (3/8, 1/8;
+> 6 needed). Design-stage negative; P5a's question stays open.
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** "Zero continuation" is a property
