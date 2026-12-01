@@ -843,6 +843,22 @@ median +0.015 per lifetime over a clock or a clock-plus-detection rule
 - No learner was built. Layer 5 on the loop remains untested; a
   machine-specific ageing rate is suggested to the PI.
 
+**P5e (a lifetime estimate of one's own machine's ageing rate?,
+2026-12-01): ROOM_FOR_A_RATE_ESTIMATE, in longer lives only.**
+[P5E_RATE_PROTOCOL.md](P5E_RATE_PROTOCOL.md),
+[P5E_RATE_RESULTS.md](P5E_RATE_RESULTS.md). Analytic only, testing P5d's
+suggestion: P5d's graded wear, with each lifetime drawing its machine's
+ageing rate. An exact Bayesian filter over (rate, wear), kept across
+repairs, against clock and clock-plus-detection rules tuned to the
+population.
+- The room is positive at 91 of 96 points and qualifies at 9, all with
+  100 trials per lifetime (selected point +1.41 per lifetime, 4% of
+  payoff). At P0a's 40 trials it stays below 0.5.
+- The gain comes from learning that one's own machine is slow and not
+  repairing it on the population's schedule.
+- No learner was built. A trained stage at the selected point (100-trial
+  lifetimes) is proposed to the PI.
+
 ## Grounding analysis G1 (2026-11-10, analytic)
 
 [GROUNDING_ANALYSIS_v1.md](GROUNDING_ANALYSIS_v1.md) asks what makes a body

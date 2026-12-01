@@ -1,5 +1,8 @@
 # P5e: a lifetime estimate of one's own machine's ageing rate? (Layer 5 on Layer 0 ↔ Layer 4, analytic stage)
 
+> **Result (2026-12-01):** ROOM_FOR_A_RATE_ESTIMATE (9/96 points, all with
+> 100 trials per lifetime; selected room +1.41). See [P5E_RATE_RESULTS.md](P5E_RATE_RESULTS.md).
+
 - **Status: analytic stage (method §4.2).** The model, the grid and the
   decision rule (§4) are committed with this file, before the grid is run.
   No learner is built at this stage.

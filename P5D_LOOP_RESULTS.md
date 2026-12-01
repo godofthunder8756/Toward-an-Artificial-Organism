@@ -143,6 +143,12 @@ leave more to evidence integration.
 - **P5c** (P5a under the corrected objective) is still running; its
   discovery outcome decides its next step.
 
+> **P5e note (2026-12-01):** the machine-specific ageing rate suggested in
+> §8 was tested in [P5E_RATE_RESULTS.md](P5E_RATE_RESULTS.md):
+> ROOM_FOR_A_RATE_ESTIMATE. With two rates the room is positive at 91 of
+> 96 points and qualifies at 9, all with 100 trials per lifetime (selected
+> +1.41, 4% of payoff); at 40 trials it stays below 0.5.
+
 ## 9. Safety
 
 - **Simulated variables only (X1–X5).** Wear, damage, the monitor and
