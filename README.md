@@ -31,8 +31,9 @@ claim.**
   finds room for one on the maintenance loop, in long lives only.
 - Local continuation: [P5i's engineering diagnostic](docs/P5I_IMMEDIATE_RESULTS.md)
   finds that the existing GRU learns evidence accumulation under immediate
-  rewards (8/8 discovery seeds). Confirmation and maintenance transfer remain
-  open; no new layer credit.
+  rewards (8/8 discovery seeds). [P5j](docs/P5J_CONFIRM_RESULTS.md) confirms
+  useful history on 28 fresh seeds. Maintenance transfer remains open;
+  no new layer credit.
 
 ## History
 
