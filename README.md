@@ -13,6 +13,9 @@ The [research orientation](docs/RESEARCH_ORIENTATION.md) records the PI's
 clarification: the aim is explanatory and organizational, efficiency is a
 separate measurement, and the hypothetical layer map may be revised.
 
+The [ACO readiness audit](docs/ACI_STATUS_2026-12-02.md) tracks which of
+the project's five necessary functional properties have bounded support.
+
 | File | What it is |
 | --- | --- |
 | [docs/CLAIMS.md](docs/CLAIMS.md) | **The state of the program:** credited blocks, negatives, open questions, earlier lineage |

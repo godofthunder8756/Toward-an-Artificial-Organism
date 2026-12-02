@@ -1,10 +1,13 @@
-# Claim ledger (as of 2026-12-01)
+# Claim ledger (updated 2026-12-02)
 
 This is the single summary of what the program has established, what it has
 ruled out, and what is open. It replaces about 590 protocol and results
 cards, removed from the working tree in the 2026-12-01 cleanup.
 
-**Every card named here is still in git history.** The pre-cleanup snapshot
+The [current ACO readiness audit](ACI_STATUS_2026-12-02.md) maps the work to
+the project's five necessary functional properties in one system.
+
+**Historical cards are still in git history.** The pre-cleanup snapshot
 is commit `d1df09a` on branch `ccr-77d71f4c-5120pi`. To read a card:
 
 ```bash
@@ -161,6 +164,11 @@ The credited historical learned results in section 2 use one family of systems:
      Five of eight meet the .04 margin over the strongest rival (six
      required). The learned control role is bounded to these conditions.
      Distinctive control value remains unconfirmed.
+   - [P5q](P5Q_SHARED_ACCESS_RESULTS.md) tests a second predictor on the
+     learned repair state. Five of eight pass transfer beyond the suffix
+     and four pass both transfer and the targeted intervention check.
+     The joint gate requires six. Out-of-range perturbations motivate
+     intact-state swaps and a second live consumer.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
