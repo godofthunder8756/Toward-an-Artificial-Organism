@@ -138,9 +138,12 @@ repair in the main condition. P5m records readout clipping explicitly.
 forecast from those monitor outputs. Six of eight substrates pass both
 the whole-suffix comparison and the intervention on the forecast input.
 The median Brier gain is .001007 and reverses in the equal-hazard diagnostic.
-The next study should test whether forecast-dependent repair adds control
-value over matched whole-suffix and statistical rivals. Include the cost of
-skipping a trial and keep donor batches intact for inference.
+[P5o](P5O_CONTROL_RESULTS.md) uses the frozen forecast at a supplied repair
+interface. It changes choice in 8/8 and improves task payoff over suffix
+and random rules in all eight, including the skipped trial cost. The
+strongest-rival gate failed (3/8). Logistic was strongest in every agent.
+The next architectural question is acquisition of the forecast-to-control
+connection across repeated decisions. Retain the simpler history estimator.
 
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.

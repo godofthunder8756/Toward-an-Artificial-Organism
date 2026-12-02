@@ -47,7 +47,9 @@ separate measurement, and the hypothetical layer map may be revised.
   retain their role when the same agent's memory is subject to persistent
   hidden susceptibility. [P5n](docs/P5N_FORECAST_RESULTS.md) learns to
   forecast later errors from that earlier evidence in six of eight
-  substrates. The effect on repair decisions remains open.
+  substrates. [P5o](docs/P5O_CONTROL_RESULTS.md) connects that forecast to
+  repair through a supplied interface. The connection changes choices,
+  and a simpler estimator of the same history remains a strong rival.
 
 ## History
 

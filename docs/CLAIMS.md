@@ -144,7 +144,15 @@ The credited historical learned results in section 2 use one family of systems:
      Six of eight pass the joint forecast and history-swap gate. Median
      Brier gain .001007 over the selected whole-suffix rival, compared with
      −.000684 in the equal-hazard diagnostic. The supplied temporal consumer
-     learns a forecasting role. Its causal role in maintenance remains open.
+     learns a forecasting role.
+   - [P5o discovery](P5O_CONTROL_RESULTS.md) gives that forecast a supplied
+     connection to one optional repair. Same-history forecast replacement
+     changes choice in all eight. The full-history rule gains a median
+     +.06360 over the selected suffix and +.16345 over sham. Compared with
+     the simpler same-history logistic rule, the gain is +.01184 and the
+     frozen strongest-rival gate passes in only 3/8. Causal composition is
+     demonstrated. Learning the connection and establishing distinctive
+     control value remain open.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
