@@ -1,0 +1,827 @@
+{
+  "provenance": {
+    "runner": "run_p5n_forecast",
+    "git_head": "8d91e2c92e85d7934cdec099b8e4da78c1b5a0e0",
+    "tracked_tree_clean": true,
+    "diff_sha256": null,
+    "untracked": [
+      "lab/p5n_console.log"
+    ],
+    "python": "3.13.14",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "modules_sha256": {
+      "run_p5n_forecast.py": "d2e2b820b3694cf8a8409d037c213994fa5f5e8fec3ba28c919213e380572605",
+      "tools\\provenance.py": "4a4261dd08667fcc212e1777e5e0aa2c39f6bfac5cc28986d8d4432e765282c7",
+      "trackc_swap\\__init__.py": "4af882a9eaee876aa001e93ab96219c22444e75da1c11096c6526bcff3673cf0",
+      "trackc_swap\\agent.py": "726ca65c007715e7c8ee73a93cb920a8a6cdab02fb988146ca2af39b21540046",
+      "trackc_swap\\env.py": "3fd3311c9e0c4c2e4e27922730ab30059c67be44ece94afa68998d86596f1d4c",
+      "trackc_swap\\evidence.py": "3fe8e040212ed4949b2f1a8ae7aa4e80c4d1125305b644df34892bc96eadad16",
+      "trackc_swap\\factorial.py": "220127591ee338254b00ad3781eee27408e57cdf829091d279f41e5e2988f97e",
+      "trackc_swap\\gradmon.py": "49d743469a019a660a66472d4e3b78e6a6704b1bdd12776c283012c0b9d5cbd7",
+      "trackc_swap\\lifetime.py": "5eede468eeb95b12f32fb2d94509ea864676ca2317e0292feeef103234d7ec4a",
+      "trackc_swap\\monitor_bridge.py": "ce3cbf3e20ad08f7bc0512e6ddb01ad2abe0a7affcfcc731866d2b65955e1131",
+      "trackc_swap\\monitor_forecast.py": "37d031124ca9c429d7e3aed005ef3178189e9d25b0d4d8a5f3ebc3e6addbac68",
+      "trackc_swap\\necessity.py": "3a8538b4e248b6afc1eb1be0a7f116cc7459e2bddf58cff0246c4ac1cd4df34e",
+      "trackc_swap\\repair.py": "9c71a31ee314a625f3df7ac200e63505c7f0694e8dd804f927b94867c5aa3a7d",
+      "trackc_swap\\repair_cause.py": "c610bf84e3d8ed4391cd1f09d52237b97ada3bab5dc8e0f12732be765b00ee51",
+      "trackc_swap\\secondorder.py": "8375b9895dadb57c9372ef54907e5c69f86ebfefac76d3cdb6379124a840c2f1",
+      "trackc_swap\\selfcomp.py": "c6bd5291d0cb50f9ee5691963cf2f9b992c4be138bc09a3a17d20f02c2368eb3",
+      "trackc_swap\\selfeval.py": "0909b47b0af53d565c91c305c832ffc3642ca3335644d54ac18553d9b6f71ba4",
+      "trackc_swap\\selfmon.py": "89239ee9f7196daecf1e4c6e2d569f7b380af4189b26c87078c588895c7dc229",
+      "trackc_swap\\steerint.py": "0bfe47409bd65b8146841c19faec24347148039aee46ce361cc1114df123c87f",
+      "trackc_swap\\supplied.py": "7fc3abd8426b76669597cac736ed13913067bd5c74a4ae4afc2699b537cedf9a",
+      "trackc_swap\\train.py": "8fea57019161d224871e42d1090c1c2a5c10f5eaff7416ebfca2ecdc2917a63f",
+      "trackc_swap\\transfer.py": "df89f07285caeefb687717efc76a3e72e472bef8e857dce40a451525f0cd5b18"
+    },
+    "checkpoints_sha256": {}
+  },
+  "sources": {
+    "../docs/P5N_FORECAST_PROTOCOL.md": "5c61cde7a8cebb5d746933b0b1f3aa2b924ea01bd55d23306018174985a2aa41",
+    "run_p5n_forecast.py": "d2e2b820b3694cf8a8409d037c213994fa5f5e8fec3ba28c919213e380572605",
+    "test_p5n_forecast.py": "fe0461c7e78b890e69243a3d8459c91dc67898b77571d1cc843912e86417ae6f",
+    "trackc_swap/monitor_forecast.py": "37d031124ca9c429d7e3aed005ef3178189e9d25b0d4d8a5f3ebc3e6addbac68",
+    "trackc_swap/monitor_bridge.py": "ce3cbf3e20ad08f7bc0512e6ddb01ad2abe0a7affcfcc731866d2b65955e1131",
+    "p5m_bridge/discovery/raw.json": "165ba4d62a11ba6c7cc1e2a64082a837fae8edc81ecd667a1aed0a8dc742d800",
+    "bridge_inputs/p0d/historical_provenance.json": "a866030d2ab94d927b330fad5eb676a44fe39246e4a28dc84dfdca080a901792"
+  },
+  "runs": [
+    {
+      "seed": 6300,
+      "checkpoint": {
+        "path": "p0d_acquire/train_confirm/weights/seed6300_SELF_7200.pt",
+        "sha256": "e78241dab7be10efeb1a36b156a0c5764328fd483fedfd0d24ce7f8e939fdf80",
+        "snapshot": "d1df09a"
+      },
+      "direction_hash": "15dbce7738fe88806eb0618392a70de92295ab3f892fa51531de8236a0d168a9",
+      "conditions": {
+        "MIXED_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9995559199289472,
+          "donor_requested": 29274,
+          "donor_applied": 29261,
+          "metrics": {
+            "suffix_rival": "suffix_gru",
+            "validation": {
+              "full": 0.09485058778032504,
+              "confidence": 0.09584376917191355,
+              "suffix_gru": 0.09490618865314028,
+              "suffix_mlp": 0.09494965190876366,
+              "suffix_logistic": 0.09885188168744166,
+              "full_logistic": 0.09785687081951085,
+              "prevalence": 0.10416969642265517
+            },
+            "test": {
+              "full": 0.09747277589492011,
+              "confidence": 0.09804360553956094,
+              "suffix_gru": 0.10013818689207887,
+              "suffix_mlp": 0.10035369910872269,
+              "suffix_logistic": 0.10346231389562416,
+              "full_logistic": 0.10083339791360321,
+              "prevalence": 0.11032381262229503,
+              "transplant": 0.10227111423656264
+            },
+            "history_gain": 0.002665410997158761,
+            "batch_mean_gain_se": 0.0007725067995083323,
+            "transplant_loss": 0.00479833834164251,
+            "confidence_gain": 0.0005708296446408146,
+            "statistical_gain": 0.0033606220186831025,
+            "mean_match_distance": 0.21272793563004924,
+            "n": 1806,
+            "errors": 228,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6300_MIXED_CARRY.npz": "92212f2094e4d6c7024c7cc7b46fe3713e4f0e1da9764216f0b31c90dc8955b9",
+            "p5n_forecast\\discovery\\artifacts\\6300_MIXED_CARRY.pt": "b2fa95980fc6555d4be1d0b1f3b8cfb9f27f7d439b22874958f635a672491bbd",
+            "p5n_forecast\\discovery\\artifacts\\6300_MIXED_CARRY.pred.npz": "5caaea0b41041780189bfa08056e2c83c9bfbde0ed3a38504b0c7bce53f6aeaa"
+          }
+        },
+        "EQUAL_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9999097581518469,
+          "donor_requested": 33244,
+          "donor_applied": 33241,
+          "metrics": {
+            "suffix_rival": "suffix_mlp",
+            "validation": {
+              "full": 0.10827518112011784,
+              "confidence": 0.10745612379252494,
+              "suffix_gru": 0.10621869724401849,
+              "suffix_mlp": 0.10602585634128525,
+              "suffix_logistic": 0.11046202414910421,
+              "full_logistic": 0.10968184262084922,
+              "prevalence": 0.1166698477928206
+            },
+            "test": {
+              "full": 0.10314560473003706,
+              "confidence": 0.1028067112784895,
+              "suffix_gru": 0.10232807843463346,
+              "suffix_mlp": 0.10229814233935451,
+              "suffix_logistic": 0.10535719085580991,
+              "full_logistic": 0.10454868113667537,
+              "prevalence": 0.10989786521507368,
+              "transplant": 0.10396906471739886
+            },
+            "history_gain": -0.0008474623906825297,
+            "batch_mean_gain_se": 0.0006431980249458195,
+            "transplant_loss": 0.0008234599873617944,
+            "confidence_gain": -0.0003388934515475383,
+            "statistical_gain": 0.0014030764066383279,
+            "mean_match_distance": 0.19893170179533426,
+            "n": 1806,
+            "errors": 227,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6300_EQUAL_CARRY.npz": "68d4928924474816483946c36800295534f998970df31c57fc6df38bfe7fdd02",
+            "p5n_forecast\\discovery\\artifacts\\6300_EQUAL_CARRY.pt": "b3341818db344cd4f831a518636bc245b494cc3fbe9201896d12f6572f50e2fc",
+            "p5n_forecast\\discovery\\artifacts\\6300_EQUAL_CARRY.pred.npz": "e11fdffa1a86544b0b60f099597f2d42ba8882c20b32170344610cb2aeb78b7a"
+          }
+        }
+      }
+    },
+    {
+      "seed": 6301,
+      "checkpoint": {
+        "path": "p0d_acquire/train_confirm/weights/seed6301_SELF_7200.pt",
+        "sha256": "873094e092d0b092b3b71e7908d55adf8720fceb4350ad97b1d4bbd095cba890",
+        "snapshot": "d1df09a"
+      },
+      "direction_hash": "0a1c5311edb83f7f5611048a8b87b8bf99aaf96f508549cfb78fbacfde8c0562",
+      "conditions": {
+        "MIXED_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9998288901817186,
+          "donor_requested": 29221,
+          "donor_applied": 29216,
+          "metrics": {
+            "suffix_rival": "suffix_gru",
+            "validation": {
+              "full": 0.09932351546290143,
+              "confidence": 0.10020262038600153,
+              "suffix_gru": 0.09982421919890036,
+              "suffix_mlp": 0.10018730028329181,
+              "suffix_logistic": 0.10125835451888808,
+              "full_logistic": 0.10429905789526256,
+              "prevalence": 0.1110548022455009
+            },
+            "test": {
+              "full": 0.09321105071935273,
+              "confidence": 0.0944031925844437,
+              "suffix_gru": 0.09509414567778877,
+              "suffix_mlp": 0.09556757220218513,
+              "suffix_logistic": 0.09690815766090859,
+              "full_logistic": 0.09652841049479863,
+              "prevalence": 0.10432444631890017,
+              "transplant": 0.09716970001905426
+            },
+            "history_gain": 0.0018830949584360361,
+            "batch_mean_gain_se": 0.0007554471859230046,
+            "transplant_loss": 0.0039586492997015195,
+            "confidence_gain": 0.00119214186509096,
+            "statistical_gain": 0.0033173597754458917,
+            "mean_match_distance": 0.13759363455159396,
+            "n": 1741,
+            "errors": 206,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6301_MIXED_CARRY.npz": "234626105bb0960a1fd89b7a1cfe533a73b0bad055b2081d79362dd09c3b9e6a",
+            "p5n_forecast\\discovery\\artifacts\\6301_MIXED_CARRY.pt": "fe9bce8292f01c4ce58c894cf2109fa3c2c6b5fa9334634751983e8cb915827f",
+            "p5n_forecast\\discovery\\artifacts\\6301_MIXED_CARRY.pred.npz": "6d7814eebb841471c7207e76495c176c911573a0d0a0a89dc99fab94e8ff1e9c"
+          }
+        },
+        "EQUAL_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9997613934621808,
+          "donor_requested": 33528,
+          "donor_applied": 33520,
+          "metrics": {
+            "suffix_rival": "suffix_mlp",
+            "validation": {
+              "full": 0.1057857265126938,
+              "confidence": 0.10545863147070907,
+              "suffix_gru": 0.10486194768692947,
+              "suffix_mlp": 0.10472084203586575,
+              "suffix_logistic": 0.10474858743017001,
+              "full_logistic": 0.10720634876799875,
+              "prevalence": 0.112888102966266
+            },
+            "test": {
+              "full": 0.1101385441291241,
+              "confidence": 0.10983418237060788,
+              "suffix_gru": 0.10980454451574924,
+              "suffix_mlp": 0.10978736708474747,
+              "suffix_logistic": 0.10996341244470254,
+              "full_logistic": 0.11110210745782445,
+              "prevalence": 0.11725752021036885,
+              "transplant": 0.10993198361228707
+            },
+            "history_gain": -0.00035117704437662335,
+            "batch_mean_gain_se": 0.00024741337571070813,
+            "transplant_loss": -0.00020656051683704013,
+            "confidence_gain": -0.0003043617585162318,
+            "statistical_gain": 0.0009635633287003445,
+            "mean_match_distance": 0.1365016168305647,
+            "n": 1741,
+            "errors": 236,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6301_EQUAL_CARRY.npz": "e71dc3afb03147b19434a6dd992b9643edb43f38f9bf5b4228fea6d8630656ef",
+            "p5n_forecast\\discovery\\artifacts\\6301_EQUAL_CARRY.pt": "91550df0dbb2791f4ab37412877e7742014d9283fb873e7a6f4e5a788a04f2c6",
+            "p5n_forecast\\discovery\\artifacts\\6301_EQUAL_CARRY.pred.npz": "5142785aa43303458ef9873039ab60b8fdc79750a09e5731cc19a9adc9049c22"
+          }
+        }
+      }
+    },
+    {
+      "seed": 6302,
+      "checkpoint": {
+        "path": "p0d_acquire/train_confirm/weights/seed6302_SELF_7200.pt",
+        "sha256": "9563ebd263197c22714f3a523b8683a0ab056e55e0177010b0ca627add97103f",
+        "snapshot": "d1df09a"
+      },
+      "direction_hash": "79a31e3c6122f7313976e6a5a573e65d00159156580838219b14b4ab63b6da62",
+      "conditions": {
+        "MIXED_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9997990555611374,
+          "donor_requested": 29859,
+          "donor_applied": 29853,
+          "metrics": {
+            "suffix_rival": "suffix_mlp",
+            "validation": {
+              "full": 0.11320553353878123,
+              "confidence": 0.1135370671511199,
+              "suffix_gru": 0.11442994300530304,
+              "suffix_mlp": 0.11386237612661082,
+              "suffix_logistic": 0.1161215414445,
+              "full_logistic": 0.11303540425681508,
+              "prevalence": 0.12963581685882183
+            },
+            "test": {
+              "full": 0.10956235256561254,
+              "confidence": 0.10989174078665648,
+              "suffix_gru": 0.10958154115832804,
+              "suffix_mlp": 0.1094581630455997,
+              "suffix_logistic": 0.10961213965810415,
+              "full_logistic": 0.11005133354357002,
+              "prevalence": 0.12190085478229394,
+              "transplant": 0.10951332214927528
+            },
+            "history_gain": -0.00010418952001285392,
+            "batch_mean_gain_se": 0.0010025006470571326,
+            "transplant_loss": -4.90304163372641e-05,
+            "confidence_gain": 0.0003293882210439415,
+            "statistical_gain": 0.0004889809779574756,
+            "mean_match_distance": 0.26710781960431346,
+            "n": 1753,
+            "errors": 249,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6302_MIXED_CARRY.npz": "f8fd7a7b294924904013326f9d96e145cd6a1eb49ad4d8b07f32dd00987f5958",
+            "p5n_forecast\\discovery\\artifacts\\6302_MIXED_CARRY.pt": "c649b90fa3e2eae340822fdeac78cfdd21f456220b5a6822abfb558efbc017c6",
+            "p5n_forecast\\discovery\\artifacts\\6302_MIXED_CARRY.pred.npz": "d9c790ad03c074b4e024f0957fd67ef3006eb61067ae659f1f494b8567ba4010"
+          }
+        },
+        "EQUAL_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9998210984554833,
+          "donor_requested": 33538,
+          "donor_applied": 33532,
+          "metrics": {
+            "suffix_rival": "suffix_mlp",
+            "validation": {
+              "full": 0.10084195840845714,
+              "confidence": 0.10212827895226573,
+              "suffix_gru": 0.10161146354135198,
+              "suffix_mlp": 0.10059704866978109,
+              "suffix_logistic": 0.10123512703651914,
+              "full_logistic": 0.1007262625931959,
+              "prevalence": 0.10945694029425787
+            },
+            "test": {
+              "full": 0.10598731363737479,
+              "confidence": 0.10591642581957776,
+              "suffix_gru": 0.10578400595235105,
+              "suffix_mlp": 0.10560391837593905,
+              "suffix_logistic": 0.10465566513887382,
+              "full_logistic": 0.10479068964252441,
+              "prevalence": 0.11289551440332664,
+              "transplant": 0.10686324235688932
+            },
+            "history_gain": -0.0003833952614357383,
+            "batch_mean_gain_se": 0.0008680409096522521,
+            "transplant_loss": 0.0008759287195145384,
+            "confidence_gain": -7.088781779702978e-05,
+            "statistical_gain": -0.0011966239948503518,
+            "mean_match_distance": 0.26390574956235935,
+            "n": 1753,
+            "errors": 227,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6302_EQUAL_CARRY.npz": "68681053529ef2a0da2f25e2cf5a3e52322d1779a550649a1192f55c429c3726",
+            "p5n_forecast\\discovery\\artifacts\\6302_EQUAL_CARRY.pt": "5ff4d539d4ac85b3c81cc1e96f9872b7c1a39bda42066ed28e48810d2d9228d9",
+            "p5n_forecast\\discovery\\artifacts\\6302_EQUAL_CARRY.pred.npz": "e99c18304974a8041ef27824d27a4f326117bd244a6418d3a746edee6a39b86b"
+          }
+        }
+      }
+    },
+    {
+      "seed": 6303,
+      "checkpoint": {
+        "path": "p0d_acquire/train_confirm/weights/seed6303_SELF_7200.pt",
+        "sha256": "fcf26e232cf62a0476c1c26012eda6f14c2e84021a912779261e0ae47fdb2416",
+        "snapshot": "d1df09a"
+      },
+      "direction_hash": "6216aa636f641b39640d5ae897715c0950d82ec85aab7cf9344d3c34a069f85e",
+      "conditions": {
+        "MIXED_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9998974183621132,
+          "donor_requested": 29245,
+          "donor_applied": 29242,
+          "metrics": {
+            "suffix_rival": "suffix_mlp",
+            "validation": {
+              "full": 0.10319408411391441,
+              "confidence": 0.10462223162515051,
+              "suffix_gru": 0.10480465847940836,
+              "suffix_mlp": 0.1044017939123296,
+              "suffix_logistic": 0.10633403237698578,
+              "full_logistic": 0.10566685159857836,
+              "prevalence": 0.11758031752060483
+            },
+            "test": {
+              "full": 0.10360616293842927,
+              "confidence": 0.10405625887787336,
+              "suffix_gru": 0.104203702285052,
+              "suffix_mlp": 0.10404225877516199,
+              "suffix_logistic": 0.10752517685361777,
+              "full_logistic": 0.10758128522724188,
+              "prevalence": 0.11367397396613478,
+              "transplant": 0.10613612259743238
+            },
+            "history_gain": 0.00043609583673269914,
+            "batch_mean_gain_se": 0.0011870570403525887,
+            "transplant_loss": 0.0025299596590030973,
+            "confidence_gain": 0.00045009593944408255,
+            "statistical_gain": 0.003975122288812605,
+            "mean_match_distance": 0.16431415329076343,
+            "n": 1799,
+            "errors": 235,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6303_MIXED_CARRY.npz": "17e309c33f57acb1f8d9bb8973bbeb4df835528a5fb2a679d689dc5451ff0bd1",
+            "p5n_forecast\\discovery\\artifacts\\6303_MIXED_CARRY.pt": "44590efcc8bd5c3ddccc9598e2d8360ec63e3749c25c6b4f5018d10630f429c6",
+            "p5n_forecast\\discovery\\artifacts\\6303_MIXED_CARRY.pred.npz": "0ff4f30aae7c92de333e2d1c2be61aff8376e2c6665438c4305d0f927a7050fb"
+          }
+        },
+        "EQUAL_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9997308692921862,
+          "donor_requested": 33441,
+          "donor_applied": 33432,
+          "metrics": {
+            "suffix_rival": "suffix_gru",
+            "validation": {
+              "full": 0.11425103304141049,
+              "confidence": 0.11341598935939899,
+              "suffix_gru": 0.11147982441459584,
+              "suffix_mlp": 0.11177077092267633,
+              "suffix_logistic": 0.11454935912415035,
+              "full_logistic": 0.11445970934846628,
+              "prevalence": 0.1220496147242116
+            },
+            "test": {
+              "full": 0.1094679504730173,
+              "confidence": 0.10960419049190355,
+              "suffix_gru": 0.1084953139491399,
+              "suffix_mlp": 0.10843113336526648,
+              "suffix_logistic": 0.10923782384924959,
+              "full_logistic": 0.10971955464929475,
+              "prevalence": 0.11408183819476032,
+              "transplant": 0.10929395122840212
+            },
+            "history_gain": -0.0009726365238773908,
+            "batch_mean_gain_se": 0.0007431842073750137,
+            "transplant_loss": -0.00017399924461517698,
+            "confidence_gain": 0.00013624001888626862,
+            "statistical_gain": 0.00025160417627747075,
+            "mean_match_distance": 0.16574623374357442,
+            "n": 1799,
+            "errors": 236,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6303_EQUAL_CARRY.npz": "fe98e065c45205ca8bf8d9b9d5eb2cd7e89077aa843ab780f974f46ab1205526",
+            "p5n_forecast\\discovery\\artifacts\\6303_EQUAL_CARRY.pt": "ce40ec45d29847e7a6c85ca8e6988d868cfb5c8e56c7c7c204fb01c4deece032",
+            "p5n_forecast\\discovery\\artifacts\\6303_EQUAL_CARRY.pred.npz": "edaa96907ca3e0b5afc4081f4545f6da43dc5e6cc602720d126b3e22f56d1172"
+          }
+        }
+      }
+    },
+    {
+      "seed": 6304,
+      "checkpoint": {
+        "path": "p0d_acquire/train_confirm/weights/seed6304_SELF_7200.pt",
+        "sha256": "82bbab1c502914b4b0a376d786a05badfe7b8435a46c95b134f394c313248995",
+        "snapshot": "d1df09a"
+      },
+      "direction_hash": "9b26881db68a15ba0fab6c2c29e5b535840c93cc5c60f14f167384c8821778a4",
+      "conditions": {
+        "MIXED_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.999793956043956,
+          "donor_requested": 29120,
+          "donor_applied": 29114,
+          "metrics": {
+            "suffix_rival": "suffix_gru",
+            "validation": {
+              "full": 0.1122062183592074,
+              "confidence": 0.11361548002260419,
+              "suffix_gru": 0.11436953718533145,
+              "suffix_mlp": 0.1151288266808417,
+              "suffix_logistic": 0.11800586766702219,
+              "full_logistic": 0.11662862671176519,
+              "prevalence": 0.12457286236614816
+            },
+            "test": {
+              "full": 0.10258380593525436,
+              "confidence": 0.10284433797881706,
+              "suffix_gru": 0.1039562043848113,
+              "suffix_mlp": 0.10420669607600837,
+              "suffix_logistic": 0.10578514376808773,
+              "full_logistic": 0.10295769596460204,
+              "prevalence": 0.11318362336654672,
+              "transplant": 0.104688120340145
+            },
+            "history_gain": 0.0013723984495569552,
+            "batch_mean_gain_se": 0.0007606254522211346,
+            "transplant_loss": 0.0021043144048906483,
+            "confidence_gain": 0.0002605320435627109,
+            "statistical_gain": 0.0003738900293476955,
+            "mean_match_distance": 0.1787517433368651,
+            "n": 1825,
+            "errors": 237,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6304_MIXED_CARRY.npz": "476d6e58090922a42960473234e829281c1b03b7fe5ca370bafcb4336e4775b5",
+            "p5n_forecast\\discovery\\artifacts\\6304_MIXED_CARRY.pt": "a2512de7aaae8fb97750e08e1563814ee211dd462f50ef3ce2dcdb160b392277",
+            "p5n_forecast\\discovery\\artifacts\\6304_MIXED_CARRY.pred.npz": "1812addbfd8ef86a9ee6fafee025ead4ba38d62edf740732a6b9430ed4408cd8"
+          }
+        },
+        "EQUAL_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9997288339861404,
+          "donor_requested": 33190,
+          "donor_applied": 33181,
+          "metrics": {
+            "suffix_rival": "suffix_gru",
+            "validation": {
+              "full": 0.11586899602015337,
+              "confidence": 0.11420044234125902,
+              "suffix_gru": 0.11455685301361052,
+              "suffix_mlp": 0.11467984546588054,
+              "suffix_logistic": 0.11574454581418397,
+              "full_logistic": 0.11571225703131599,
+              "prevalence": 0.1256968070382646
+            },
+            "test": {
+              "full": 0.11252678187152489,
+              "confidence": 0.11188112538415897,
+              "suffix_gru": 0.11200659584037068,
+              "suffix_mlp": 0.11167453220912443,
+              "suffix_logistic": 0.11362866469677521,
+              "full_logistic": 0.11323317588686563,
+              "prevalence": 0.11822107210396363,
+              "transplant": 0.11260768549449272
+            },
+            "history_gain": -0.000520186031154194,
+            "batch_mean_gain_se": 0.0007340685886804594,
+            "transplant_loss": 8.090362296782852e-05,
+            "confidence_gain": -0.0006456564873659142,
+            "statistical_gain": 0.0007063940153407401,
+            "mean_match_distance": 0.1743120261286984,
+            "n": 1825,
+            "errors": 250,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6304_EQUAL_CARRY.npz": "c8720e3ba90fbfc5a90bf35d85d09bcfea8d25f55bac6a87b682183a6b71d4b2",
+            "p5n_forecast\\discovery\\artifacts\\6304_EQUAL_CARRY.pt": "31696095444cb5cc91ce98f988d1d99e83443c01bd7643a6debc36af8c114806",
+            "p5n_forecast\\discovery\\artifacts\\6304_EQUAL_CARRY.pred.npz": "bdd969c804c1dcb39bee4f03375dbda768cfe4833375520ccf6a1fb9e70e0bcc"
+          }
+        }
+      }
+    },
+    {
+      "seed": 6305,
+      "checkpoint": {
+        "path": "p0d_acquire/train_confirm/weights/seed6305_SELF_7200.pt",
+        "sha256": "b8f6749869ef5ed3babaa45b796b6fef693f8543dd23a4c12a857aeebe3a9131",
+        "snapshot": "d1df09a"
+      },
+      "direction_hash": "f84d97fe6ff014c313a17579a79d61c090cddffbf0228af4c19f4f8c04178a2a",
+      "conditions": {
+        "MIXED_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9998279362675935,
+          "donor_requested": 29059,
+          "donor_applied": 29054,
+          "metrics": {
+            "suffix_rival": "suffix_gru",
+            "validation": {
+              "full": 0.09778269751792096,
+              "confidence": 0.09768229388892989,
+              "suffix_gru": 0.0984939254229587,
+              "suffix_mlp": 0.09894363179509023,
+              "suffix_logistic": 0.10176905693489532,
+              "full_logistic": 0.10112037103442163,
+              "prevalence": 0.10804115951980982
+            },
+            "test": {
+              "full": 0.10108035004730162,
+              "confidence": 0.10065783544402705,
+              "suffix_gru": 0.102340328272952,
+              "suffix_mlp": 0.10249009572708591,
+              "suffix_logistic": 0.10619542689612603,
+              "full_logistic": 0.10389844215283142,
+              "prevalence": 0.11164958210658965,
+              "transplant": 0.10493285771646114
+            },
+            "history_gain": 0.0012599782256503917,
+            "batch_mean_gain_se": 0.0009009305782053154,
+            "transplant_loss": 0.0038525076691595253,
+            "confidence_gain": -0.000422514603274556,
+            "statistical_gain": 0.0028180921055298218,
+            "mean_match_distance": 0.17691260012717533,
+            "n": 1773,
+            "errors": 227,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6305_MIXED_CARRY.npz": "2ccdb37c8776cd0e57f79b3e3cec84015479dc570da61e45a34fe5d93442221e",
+            "p5n_forecast\\discovery\\artifacts\\6305_MIXED_CARRY.pt": "05bf830a1aff62f8b7b00d3b36cebd885fe9271b7bba44cda38eb3e741a5af18",
+            "p5n_forecast\\discovery\\artifacts\\6305_MIXED_CARRY.pred.npz": "311092abe9f6d7d56c327b606f10dccd400afbf1bb7aabcd1ebd1c38e4f09fbf"
+          }
+        },
+        "EQUAL_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9995502653434474,
+          "donor_requested": 33353,
+          "donor_applied": 33338,
+          "metrics": {
+            "suffix_rival": "suffix_gru",
+            "validation": {
+              "full": 0.10535390965616559,
+              "confidence": 0.10477322877609194,
+              "suffix_gru": 0.10301550621199754,
+              "suffix_mlp": 0.10326553724957331,
+              "suffix_logistic": 0.10525395487503118,
+              "full_logistic": 0.1079388315138729,
+              "prevalence": 0.11799255036074867
+            },
+            "test": {
+              "full": 0.10765355473004062,
+              "confidence": 0.10752689747929244,
+              "suffix_gru": 0.10663979340747771,
+              "suffix_mlp": 0.10696474854247086,
+              "suffix_logistic": 0.1068145772154498,
+              "full_logistic": 0.10937612776586787,
+              "prevalence": 0.11621981724716995,
+              "transplant": 0.10737550216848213
+            },
+            "history_gain": -0.0010137613225628987,
+            "batch_mean_gain_se": 0.0006499919946830972,
+            "transplant_loss": -0.0002780525615584937,
+            "confidence_gain": -0.0001266572507481709,
+            "statistical_gain": 0.0017225730358272637,
+            "mean_match_distance": 0.17216324916854622,
+            "n": 1773,
+            "errors": 238,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6305_EQUAL_CARRY.npz": "fb002e1f16640cbf056f9bb97d1d9966e3948905dc0d705b3f1a9957603a89f9",
+            "p5n_forecast\\discovery\\artifacts\\6305_EQUAL_CARRY.pt": "f832cfd880ba672237f4adfb3dfe1a7f2a7cee854c9208695d903bfb6c89aae6",
+            "p5n_forecast\\discovery\\artifacts\\6305_EQUAL_CARRY.pred.npz": "6da7641e219902ca607a32bef69273193f3a8da81b6201f7cd476823cc325580"
+          }
+        }
+      }
+    },
+    {
+      "seed": 6306,
+      "checkpoint": {
+        "path": "p0d_acquire/train_confirm/weights/seed6306_SELF_7200.pt",
+        "sha256": "577f9393ba76ab50ed7bb2a2da0334bf7dca500977125f20c538b8b1c7f7a060",
+        "snapshot": "d1df09a"
+      },
+      "direction_hash": "b981bf4150a1c0a8167fa56d440a8dcad59058b3112111af1e6d9b04e4459bcf",
+      "conditions": {
+        "MIXED_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9998972673104581,
+          "donor_requested": 29202,
+          "donor_applied": 29199,
+          "metrics": {
+            "suffix_rival": "suffix_logistic",
+            "validation": {
+              "full": 0.09589699571753683,
+              "confidence": 0.09609795677618746,
+              "suffix_gru": 0.09650108333203167,
+              "suffix_mlp": 0.0969167002401052,
+              "suffix_logistic": 0.0958601600793101,
+              "full_logistic": 0.09554821831828825,
+              "prevalence": 0.10212489073384304
+            },
+            "test": {
+              "full": 0.10085590675237771,
+              "confidence": 0.1010040282431461,
+              "suffix_gru": 0.10050814962218277,
+              "suffix_mlp": 0.10077562675077002,
+              "suffix_logistic": 0.10161071917980694,
+              "full_logistic": 0.10195172170707098,
+              "prevalence": 0.10828320019008716,
+              "transplant": 0.10227159621305393
+            },
+            "history_gain": 0.0007548124274292017,
+            "batch_mean_gain_se": 0.001229319551406179,
+            "transplant_loss": 0.0014156894606761874,
+            "confidence_gain": 0.00014812149076835637,
+            "statistical_gain": 0.0010958149546932484,
+            "mean_match_distance": 0.13182595539495084,
+            "n": 1789,
+            "errors": 221,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6306_MIXED_CARRY.npz": "212015d24ce3ef6d7798b64a66103f1be512852dfc1e710a59c9eb926bf64a2a",
+            "p5n_forecast\\discovery\\artifacts\\6306_MIXED_CARRY.pt": "aca4bd570f615328e4334c72bb006dc370adc0b62bc83720f8a1d05702709868",
+            "p5n_forecast\\discovery\\artifacts\\6306_MIXED_CARRY.pred.npz": "a780eea44425d961e0f111a84f68f6dcc88c4ddf6098bf92a997e96d5b8dae96"
+          }
+        },
+        "EQUAL_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.99981720135271,
+          "donor_requested": 32823,
+          "donor_applied": 32817,
+          "metrics": {
+            "suffix_rival": "suffix_gru",
+            "validation": {
+              "full": 0.10122596181740372,
+              "confidence": 0.10183925640731697,
+              "suffix_gru": 0.10066023810519316,
+              "suffix_mlp": 0.10080616176944876,
+              "suffix_logistic": 0.1020179376501591,
+              "full_logistic": 0.10112115031242572,
+              "prevalence": 0.10636797713998652
+            },
+            "test": {
+              "full": 0.11028129572070484,
+              "confidence": 0.11028183852774469,
+              "suffix_gru": 0.11094959802289632,
+              "suffix_mlp": 0.11113791995797083,
+              "suffix_logistic": 0.10981678707170303,
+              "full_logistic": 0.10905720845416565,
+              "prevalence": 0.11413929621170894,
+              "transplant": 0.11148070355454327
+            },
+            "history_gain": 0.0006683023021914763,
+            "batch_mean_gain_se": 0.0004532872420910728,
+            "transplant_loss": 0.0011994078338384189,
+            "confidence_gain": 5.428070398466771e-07,
+            "statistical_gain": -0.0012240872665391879,
+            "mean_match_distance": 0.12968787484531535,
+            "n": 1789,
+            "errors": 235,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6306_EQUAL_CARRY.npz": "bbe3a42e5c16138beee0b2d294436ff2d6652d840fc3634befe069ffae770f79",
+            "p5n_forecast\\discovery\\artifacts\\6306_EQUAL_CARRY.pt": "ac91cab70cb3b8b564258ede7b8e2c30d0645bcf7b54b65c9163c053eb3d988e",
+            "p5n_forecast\\discovery\\artifacts\\6306_EQUAL_CARRY.pred.npz": "4ce19b4ecc8e87a1caba5fed08154e1a822b1973abc61d0e1336b67391fccd45"
+          }
+        }
+      }
+    },
+    {
+      "seed": 6307,
+      "checkpoint": {
+        "path": "p0d_acquire/train_confirm/weights/seed6307_SELF_7200.pt",
+        "sha256": "c449cf8c88f5d9afebbd013d1b3c37390f969027760e5c8c49abb2a2968871fb",
+        "snapshot": "d1df09a"
+      },
+      "direction_hash": "1188cd99df95480ac5c3dc7849e165bb83d801659dd05bbd047ccb8d9d68da2c",
+      "conditions": {
+        "MIXED_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9998305659098611,
+          "donor_requested": 29510,
+          "donor_applied": 29505,
+          "metrics": {
+            "suffix_rival": "suffix_gru",
+            "validation": {
+              "full": 0.09453203406282831,
+              "confidence": 0.09664967796797871,
+              "suffix_gru": 0.09779326088576758,
+              "suffix_mlp": 0.0988413748651249,
+              "suffix_logistic": 0.09960796345528725,
+              "full_logistic": 0.09760287593882173,
+              "prevalence": 0.09996895235236247
+            },
+            "test": {
+              "full": 0.08828738053696085,
+              "confidence": 0.08882551525220858,
+              "suffix_gru": 0.0880229292011302,
+              "suffix_mlp": 0.08849080311487958,
+              "suffix_logistic": 0.0893994193840481,
+              "full_logistic": 0.08979467692643354,
+              "prevalence": 0.09776763376334822,
+              "transplant": 0.09109306384921596
+            },
+            "history_gain": -0.00026445133583065286,
+            "batch_mean_gain_se": 0.0006444740377176146,
+            "transplant_loss": 0.0028056833122551035,
+            "confidence_gain": 0.0005381347152477494,
+            "statistical_gain": 0.0015072963894726982,
+            "mean_match_distance": 0.18697505550097093,
+            "n": 1829,
+            "errors": 200,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6307_MIXED_CARRY.npz": "aa4aede55b64f3c458594f3adcd147b176602300986841bbb9676913e38c8490",
+            "p5n_forecast\\discovery\\artifacts\\6307_MIXED_CARRY.pt": "025f68a018765db27fc54a9647bd4754c590117c35d56f2e5fa5d64571d61f5e",
+            "p5n_forecast\\discovery\\artifacts\\6307_MIXED_CARRY.pred.npz": "39d60ca23b7eeb16300739f00169ec482ce09277d281c7f38f971fb655166d4a"
+          }
+        },
+        "EQUAL_CARRY": {
+          "batch_checks": true,
+          "donor_application": 0.9997635444684184,
+          "donor_requested": 33833,
+          "donor_applied": 33825,
+          "metrics": {
+            "suffix_rival": "suffix_gru",
+            "validation": {
+              "full": 0.11538379125164015,
+              "confidence": 0.11519529175478059,
+              "suffix_gru": 0.11541133416119065,
+              "suffix_mlp": 0.11580103289019672,
+              "suffix_logistic": 0.11601073226347063,
+              "full_logistic": 0.11751761344550385,
+              "prevalence": 0.12497826629739868
+            },
+            "test": {
+              "full": 0.10489522292442545,
+              "confidence": 0.1034565290231993,
+              "suffix_gru": 0.1036989821867027,
+              "suffix_mlp": 0.10403365471692813,
+              "suffix_logistic": 0.10483178916081409,
+              "full_logistic": 0.10544685687084814,
+              "prevalence": 0.1119912358437106,
+              "transplant": 0.10492165713347149
+            },
+            "history_gain": -0.0011962407377227537,
+            "batch_mean_gain_se": 0.000811555750184581,
+            "transplant_loss": 2.6434209046036057e-05,
+            "confidence_gain": -0.0014386939012261623,
+            "statistical_gain": 0.0005516339464226742,
+            "mean_match_distance": 0.1797420651621367,
+            "n": 1829,
+            "errors": 235,
+            "test_batches": 28,
+            "finite_predictions": true
+          },
+          "artifacts": {
+            "p5n_forecast\\discovery\\artifacts\\6307_EQUAL_CARRY.npz": "83601e97eb88a5bf6bd06b9385dafb9c275c85996e765335a0b84bf6a01f5249",
+            "p5n_forecast\\discovery\\artifacts\\6307_EQUAL_CARRY.pt": "73a01b51edf434d88379351f443bde5845e02c91a8e9d2fb9bc088b5f1c049ff",
+            "p5n_forecast\\discovery\\artifacts\\6307_EQUAL_CARRY.pred.npz": "1f141b2c3eb968ce4f12430e41f40c5f7b24d13c63467488f720a112c5d35911"
+          }
+        }
+      }
+    }
+  ],
+  "wall_seconds": 188.4547210999881
+}

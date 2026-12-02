@@ -45,8 +45,9 @@ separate measurement, and the hypothetical layer map may be revised.
   reduced machine.
 - [P5m](docs/P5M_BRIDGE_RESULTS.md) finds that all eight acquired monitors
   retain their role when the same agent's memory is subject to persistent
-  hidden susceptibility. The next question is how much new predictive
-  information earlier monitor evidence supplies after repair.
+  hidden susceptibility. [P5n](docs/P5N_FORECAST_RESULTS.md) learns to
+  forecast later errors from that earlier evidence in six of eight
+  substrates. The effect on repair decisions remains open.
 
 ## History
 

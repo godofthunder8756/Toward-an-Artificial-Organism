@@ -137,9 +137,14 @@ The credited historical learned results in section 2 use one family of systems:
      P0d monitors retain their operational role under persistent hidden
      susceptibility and imposed repair. The median post-repair target error
      gap between susceptibility classes is 18.77 percentage points, and
-     each agent meets the target-sufficiency rule. Learning a forecast from
-     the acquired monitor remains open. The original base GRU can already
-     carry history through repair, which the full-suffix rival must reflect.
+     each agent meets the target-sufficiency rule. The original base GRU can
+     already carry history through repair, which the full-suffix rival must reflect.
+   - [P5n discovery](P5N_FORECAST_RESULTS.md) connects the acquired monitor
+     to a learned forecast of the same agent's future memory reliability.
+     Six of eight pass the joint forecast and history-swap gate. Median
+     Brier gain .001007 over the selected whole-suffix rival, compared with
+     −.000684 in the equal-hazard diagnostic. The supplied temporal consumer
+     learns a forecasting role. Its causal role in maintenance remains open.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

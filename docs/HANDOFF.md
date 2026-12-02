@@ -132,15 +132,22 @@ memory errors is the next bridge; active maintenance remains open.
 substrate in all eight preselected agents. The changed world preserves real
 donor overwrites of the base GRU memory and yields a substantial post-repair
 target-error gap by susceptibility. Its original state carries through
-repair in the main condition. Use fresh data for the temporal forecast
-study and keep the whole post-repair history as the comparison. P5m records
-readout clipping explicitly and does not test a propagated repair response.
+repair in the main condition. P5m records readout clipping explicitly.
+
+[P5n](P5N_FORECAST_RESULTS.md) then uses fresh trajectories to acquire a
+forecast from those monitor outputs. Six of eight substrates pass both
+the whole-suffix comparison and the intervention on the forecast input.
+The median Brier gain is .001007 and reverses in the equal-hazard diagnostic.
+The next study should test whether forecast-dependent repair adds control
+value over matched whole-suffix and statistical rivals. Include the cost of
+skipping a trial and keep donor batches intact for inference.
 
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
-All new runners support `--score`; they refuse overwriting existing raw
-data. Source/checkpoint hashes and design commit are in each raw.json.
+Use `--score` for the earlier local runners and `--verify` for exact
+P5n forecast replay. Runners refuse overwriting existing raw data.
+Source/checkpoint hashes and design commit are in each raw.json.
 All 267 pre-existing tests passed in the first local cycle; 13 accumulation/
 confirmation tests and eight exact-room tests pass in this cycle.
 P5l adds eight passing small-fixture tests; all 16 checkpoints replay exactly.
