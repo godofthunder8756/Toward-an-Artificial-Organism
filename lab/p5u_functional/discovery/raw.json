@@ -1,0 +1,1288 @@
+{
+  "provenance": {
+    "runner": "run_p5u_functional",
+    "git_head": "669156c466a66941a40a420057f94a715f03aa21",
+    "tracked_tree_clean": true,
+    "diff_sha256": null,
+    "untracked": [
+      "lab/p5u_console.log"
+    ],
+    "python": "3.13.14",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "modules_sha256": {
+      "run_p5q_shared.py": "e03b998374198deb2e5404c7d63c1277e89d39f295e1887e3089e54c141f2f79",
+      "run_p5r_consumers.py": "a10d2d04fb6e6515c6ccedf817e43c25683653afd03c7b2875450992f3bc2839",
+      "run_p5s_streaming.py": "28829f34ca70447f58d977cc469cc4592dcf55313557b54d5c0c0d9d3de7b8a0",
+      "run_p5t_restore.py": "91721f432313634d00b926752a6e758136788a3e681adc011d8abd153ec74acb",
+      "run_p5u_functional.py": "04b13d3e8d426786bf12b85c89b32d86b5378e881bff79d51db2295c2f4341b2",
+      "tools\\provenance.py": "4a4261dd08667fcc212e1777e5e0aa2c39f6bfac5cc28986d8d4432e765282c7",
+      "trackc_swap\\__init__.py": "4af882a9eaee876aa001e93ab96219c22444e75da1c11096c6526bcff3673cf0",
+      "trackc_swap\\agent.py": "726ca65c007715e7c8ee73a93cb920a8a6cdab02fb988146ca2af39b21540046",
+      "trackc_swap\\env.py": "3fd3311c9e0c4c2e4e27922730ab30059c67be44ece94afa68998d86596f1d4c",
+      "trackc_swap\\evidence.py": "3fe8e040212ed4949b2f1a8ae7aa4e80c4d1125305b644df34892bc96eadad16",
+      "trackc_swap\\factorial.py": "220127591ee338254b00ad3781eee27408e57cdf829091d279f41e5e2988f97e",
+      "trackc_swap\\forecast_control.py": "7f4c41575484fdf983946c6e4ba8bb270133896f23342f4dc0b73fdcc1eed1c6",
+      "trackc_swap\\gradmon.py": "49d743469a019a660a66472d4e3b78e6a6704b1bdd12776c283012c0b9d5cbd7",
+      "trackc_swap\\learned_control.py": "ba55fba4d0b158df294892cf8ee41c7f759b2555a13d5984b4c22cd6599959e0",
+      "trackc_swap\\lifetime.py": "5eede468eeb95b12f32fb2d94509ea864676ca2317e0292feeef103234d7ec4a",
+      "trackc_swap\\monitor_bridge.py": "ce3cbf3e20ad08f7bc0512e6ddb01ad2abe0a7affcfcc731866d2b65955e1131",
+      "trackc_swap\\monitor_forecast.py": "37d031124ca9c429d7e3aed005ef3178189e9d25b0d4d8a5f3ebc3e6addbac68",
+      "trackc_swap\\necessity.py": "3a8538b4e248b6afc1eb1be0a7f116cc7459e2bddf58cff0246c4ac1cd4df34e",
+      "trackc_swap\\repair.py": "9c71a31ee314a625f3df7ac200e63505c7f0694e8dd804f927b94867c5aa3a7d",
+      "trackc_swap\\repair_cause.py": "c610bf84e3d8ed4391cd1f09d52237b97ada3bab5dc8e0f12732be765b00ee51",
+      "trackc_swap\\secondorder.py": "8375b9895dadb57c9372ef54907e5c69f86ebfefac76d3cdb6379124a840c2f1",
+      "trackc_swap\\selfcomp.py": "c6bd5291d0cb50f9ee5691963cf2f9b992c4be138bc09a3a17d20f02c2368eb3",
+      "trackc_swap\\selfeval.py": "0909b47b0af53d565c91c305c832ffc3642ca3335644d54ac18553d9b6f71ba4",
+      "trackc_swap\\selfmon.py": "89239ee9f7196daecf1e4c6e2d569f7b380af4189b26c87078c588895c7dc229",
+      "trackc_swap\\steerint.py": "0bfe47409bd65b8146841c19faec24347148039aee46ce361cc1114df123c87f",
+      "trackc_swap\\supplied.py": "7fc3abd8426b76669597cac736ed13913067bd5c74a4ae4afc2699b537cedf9a",
+      "trackc_swap\\train.py": "8fea57019161d224871e42d1090c1c2a5c10f5eaff7416ebfca2ecdc2917a63f",
+      "trackc_swap\\transfer.py": "df89f07285caeefb687717efc76a3e72e472bef8e857dce40a451525f0cd5b18"
+    },
+    "checkpoints_sha256": {}
+  },
+  "sources": {
+    "../docs/P5U_BEHAVIOR_RESTORATION_PROTOCOL.md": "3b71f36822cb0c3695b47b6cff3cc7fc48e1f77fe887a787852fa2c9176a4e25",
+    "run_p5u_functional.py": "04b13d3e8d426786bf12b85c89b32d86b5378e881bff79d51db2295c2f4341b2",
+    "test_p5u_functional.py": "52279d52185a7225e121ab48076bdd340d2f8820eba6cfc40473d5981027da43",
+    "p5t_restore\\discovery\\raw.json": "a95820075078249d9fa02ee39e88997c7adfdc55c29803c05de864ac775cf68f",
+    "p5r_consumers\\discovery\\raw.json": "045b4d202ca3e08439b9c92308895b2f0f4b8c1e55b7fd3e4fc2f66faad1b8c8",
+    "p5p_control\\discovery\\raw.json": "7edbb523357cd605c432f69204201ad0b8fcba1826eb7339db2e3da4e376cccf"
+  },
+  "runs": [
+    {
+      "seed": 6300,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6300_SELF_7200.pt",
+          "sha256": "e78241dab7be10efeb1a36b156a0c5764328fd483fedfd0d24ce7f8e939fdf80",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "15dbce7738fe88806eb0618392a70de92295ab3f892fa51531de8236a0d168a9",
+        "p5p_weights": "63ed78b2ed7d168ffcac4251803fef468d223d071f9104077f20c175a69cbde3",
+        "p5p_train": "7870256a10055991290743c83b2d1f5b33505e7204b4124e11580540753d94e6",
+        "readout_sha256": "6227e7d2edeeeded0539c1a98c3db63598ae213fa076a7d8bc4f297f5958a308"
+      },
+      "reference": "244ed49a777c5b7a3054ba953163564feb232cd5d00071d6c43297cf765f4e24",
+      "weight_file": "p5u_functional\\discovery\\artifacts\\6300_functional.pt",
+      "weight_sha256": "2ba09f9e0ecc198a9d22e867e5e75037e3bb8c7b805c81ba6a016ab47627c1ca",
+      "arms": {
+        "INTACT": {
+          "path": "p5u_functional\\discovery\\artifacts\\6300_INTACT.npz",
+          "sha256": "6046bce682743a7c33909c3788bf45ef5cd7bb558fbb036acd2222ab090468ab",
+          "metrics": {
+            "gross": 2.7154947916666665,
+            "net": 2.7154947916666665,
+            "mse_erased": 0.0,
+            "repair": 0.4518229166666667,
+            "accept_clear": 0.989821882951654,
+            "batch_net": [
+              2.6796875,
+              2.765625,
+              2.8203125,
+              2.640625,
+              2.78125,
+              2.7578125,
+              2.53125,
+              2.515625,
+              2.75,
+              2.7890625,
+              2.8359375,
+              2.71875
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        },
+        "ERASE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6300_ERASE.npz",
+          "sha256": "1f9e2a6327b9b91375086cfb84b62c6d3a76c48e39705e7b3f73eb3527c880e4",
+          "metrics": {
+            "gross": 2.64453125,
+            "net": 2.64453125,
+            "mse_erased": 0.4426648020744324,
+            "repair": 0.4518229166666667,
+            "accept_clear": 0.9402035623409669,
+            "batch_net": [
+              2.6015625,
+              2.5625,
+              2.6953125,
+              2.5703125,
+              2.78125,
+              2.8359375,
+              2.53125,
+              2.4921875,
+              2.8125,
+              2.5859375,
+              2.75,
+              2.515625
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        },
+        "RIDGE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6300_RIDGE.npz",
+          "sha256": "2a6291b45365e39ae8adf17261a3ddbc9cd6678300144b5d7fc761e45fca060c",
+          "metrics": {
+            "gross": 2.6673177083333335,
+            "net": 2.647317708333334,
+            "mse_erased": 0.019831081852316856,
+            "repair": 0.4348958333333333,
+            "accept_clear": 0.989821882951654,
+            "batch_net": [
+              2.6518749999999995,
+              2.5268749999999995,
+              2.8003124999999995,
+              2.5424999999999995,
+              2.7456249999999995,
+              2.6909374999999995,
+              2.3706250000000004,
+              2.5815624999999995,
+              2.73,
+              2.6987499999999995,
+              2.8549999999999995,
+              2.57375
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        },
+        "RECONSTRUCTION": {
+          "path": "p5u_functional\\discovery\\artifacts\\6300_RECONSTRUCTION.npz",
+          "sha256": "91b5e51615832df7d43f84e6436d5d4dc2d22fe7660e7baa376975fd64fe794c",
+          "metrics": {
+            "gross": 2.6634114583333335,
+            "net": 2.643411458333334,
+            "mse_erased": 0.017135905101895332,
+            "repair": 0.4440104166666667,
+            "accept_clear": 0.9936386768447837,
+            "batch_net": [
+              2.6596874999999995,
+              2.5268749999999995,
+              2.8003124999999995,
+              2.5737499999999995,
+              2.7690624999999995,
+              2.7221874999999995,
+              2.4253125000000004,
+              2.4331249999999995,
+              2.73,
+              2.6518749999999995,
+              2.8237499999999995,
+              2.6049999999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        },
+        "FUNCTIONAL": {
+          "path": "p5u_functional\\discovery\\artifacts\\6300_FUNCTIONAL.npz",
+          "sha256": "0022f4e9c8ee27202518ce2b70461fb92587c1f20904c7cf3f18d8ad92292c34",
+          "metrics": {
+            "gross": 2.6783854166666665,
+            "net": 2.658385416666667,
+            "mse_erased": 0.026878811419010162,
+            "repair": 0.4440104166666667,
+            "accept_clear": 0.9936386768447837,
+            "batch_net": [
+              2.6596874999999995,
+              2.7456249999999995,
+              2.7924999999999995,
+              2.5737499999999995,
+              2.7612499999999995,
+              2.7612499999999995,
+              2.3706250000000004,
+              2.4487499999999995,
+              2.73,
+              2.6362499999999995,
+              2.8159374999999995,
+              2.6049999999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        }
+      }
+    },
+    {
+      "seed": 6301,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6301_SELF_7200.pt",
+          "sha256": "873094e092d0b092b3b71e7908d55adf8720fceb4350ad97b1d4bbd095cba890",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "0a1c5311edb83f7f5611048a8b87b8bf99aaf96f508549cfb78fbacfde8c0562",
+        "p5p_weights": "f96ba698607c92448aa1e64a01a454e96bbca3fb842cb6467591f03dcfb57326",
+        "p5p_train": "1ac73ec369f036f0ffbafd950cb309f0830df21e2409574ccbc01eb23c558c0b",
+        "readout_sha256": "eb74b952b99225b237746dcad78b178aefcef911bea9dc9e7a990e7509354cbf"
+      },
+      "reference": "107d7787fda5c53b7cf5d41e891b04810120e0c7a6f83bb005c3a9b083e57fc8",
+      "weight_file": "p5u_functional\\discovery\\artifacts\\6301_functional.pt",
+      "weight_sha256": "81065bc434641f563a5e62fdc62b9bde56c02ff89050075bae887505c6351ef3",
+      "arms": {
+        "INTACT": {
+          "path": "p5u_functional\\discovery\\artifacts\\6301_INTACT.npz",
+          "sha256": "afc8adb46747597d1dc431c91b3a24fd91b95d0db9c6e9e853b17aca8deaff37",
+          "metrics": {
+            "gross": 2.6106770833333335,
+            "net": 2.6106770833333335,
+            "mse_erased": 0.0,
+            "repair": 0.5123697916666666,
+            "accept_clear": 1.0,
+            "batch_net": [
+              2.3359375,
+              2.625,
+              2.75,
+              2.703125,
+              2.828125,
+              2.5546875,
+              2.640625,
+              2.4375,
+              2.5703125,
+              2.6875,
+              2.546875,
+              2.6484375
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9998862602365787
+        },
+        "ERASE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6301_ERASE.npz",
+          "sha256": "7ce8a729cc31ce4d52cc8245ed69697a67ddcbef72350face805af8c2bd0ae24",
+          "metrics": {
+            "gross": 2.5787760416666665,
+            "net": 2.5787760416666665,
+            "mse_erased": 0.40707147121429443,
+            "repair": 0.4134114583333333,
+            "accept_clear": 0.9910941475826972,
+            "batch_net": [
+              2.3359375,
+              2.6953125,
+              2.7734375,
+              2.671875,
+              3.0546875,
+              2.4765625,
+              2.5546875,
+              2.2109375,
+              2.3828125,
+              2.640625,
+              2.3671875,
+              2.78125
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.999890001099989
+        },
+        "RIDGE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6301_RIDGE.npz",
+          "sha256": "c8334bd6124bc746c84fe62cd0533e377e05b60045294dfc19ab0b49dae03073",
+          "metrics": {
+            "gross": 2.59375,
+            "net": 2.5737500000000004,
+            "mse_erased": 0.022971412166953087,
+            "repair": 0.509765625,
+            "accept_clear": 0.9987277353689568,
+            "batch_net": [
+              2.3159375,
+              2.5971874999999995,
+              2.7299999999999995,
+              2.6909374999999995,
+              2.8003124999999995,
+              2.5346874999999995,
+              2.6440624999999995,
+              2.3237499999999995,
+              2.5581249999999995,
+              2.5893749999999995,
+              2.4721874999999995,
+              2.6284374999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9998857665067398
+        },
+        "RECONSTRUCTION": {
+          "path": "p5u_functional\\discovery\\artifacts\\6301_RECONSTRUCTION.npz",
+          "sha256": "b0e7ef5c5723e8ee58c065db8b497d94039671c8c9553b4d6ee0004ffc1fb1a0",
+          "metrics": {
+            "gross": 2.5924479166666665,
+            "net": 2.572447916666667,
+            "mse_erased": 0.013985875993967056,
+            "repair": 0.5162760416666666,
+            "accept_clear": 0.9961832061068703,
+            "batch_net": [
+              2.3159375,
+              2.5971874999999995,
+              2.7299999999999995,
+              2.6753124999999995,
+              2.8862499999999995,
+              2.5268749999999995,
+              2.6284374999999995,
+              2.2924999999999995,
+              2.5424999999999995,
+              2.5737499999999995,
+              2.4721874999999995,
+              2.6284374999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9998861825631686
+        },
+        "FUNCTIONAL": {
+          "path": "p5u_functional\\discovery\\artifacts\\6301_FUNCTIONAL.npz",
+          "sha256": "d3af3615d4c7f562b61d9e3cdaa352afe7adb0b81da0d287eaeb67dea1e9ac74",
+          "metrics": {
+            "gross": 2.595703125,
+            "net": 2.5757031250000004,
+            "mse_erased": 0.03405363857746124,
+            "repair": 0.5143229166666666,
+            "accept_clear": 0.9987277353689568,
+            "batch_net": [
+              2.3159375,
+              2.5971874999999995,
+              2.7299999999999995,
+              2.6909374999999995,
+              2.8784374999999995,
+              2.5346874999999995,
+              2.6362499999999995,
+              2.2924999999999995,
+              2.5503124999999995,
+              2.5815624999999995,
+              2.4721874999999995,
+              2.6284374999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9998861825631686
+        }
+      }
+    },
+    {
+      "seed": 6302,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6302_SELF_7200.pt",
+          "sha256": "9563ebd263197c22714f3a523b8683a0ab056e55e0177010b0ca627add97103f",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "79a31e3c6122f7313976e6a5a573e65d00159156580838219b14b4ab63b6da62",
+        "p5p_weights": "73d49bc36c285274ea83dd7048ac729cb5a81297dd5a523bb208710ab8e77d10",
+        "p5p_train": "a20626b675f747daa1d84ef308129719c6699232b61d566fe0bcabd73f20892f",
+        "readout_sha256": "b261e6589479bcc21d98c6125fa48ae7fda2eae05ffb59acca33743b74cf3ceb"
+      },
+      "reference": "b2cb9cde41be4b4ae9b5c9f735353bd236fd3f4c75b953eb2f0da3fa6ddef151",
+      "weight_file": "p5u_functional\\discovery\\artifacts\\6302_functional.pt",
+      "weight_sha256": "9513e05b06f3f1c37bf72ca6e1eb98cc1bb8ed5f44a45785a534e9648028d5d5",
+      "arms": {
+        "INTACT": {
+          "path": "p5u_functional\\discovery\\artifacts\\6302_INTACT.npz",
+          "sha256": "29a6cd0ffdbde9d469a6241527c4725c8aa6311a23c9add898406284be8bf6ce",
+          "metrics": {
+            "gross": 2.5384114583333335,
+            "net": 2.5384114583333335,
+            "mse_erased": 0.0,
+            "repair": 0.3294270833333333,
+            "accept_clear": 0.9922580645161291,
+            "batch_net": [
+              2.3828125,
+              2.5703125,
+              2.1328125,
+              2.6328125,
+              2.640625,
+              2.75,
+              2.21875,
+              2.515625,
+              2.75,
+              2.53125,
+              2.6484375,
+              2.6875
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9996707276918011
+        },
+        "ERASE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6302_ERASE.npz",
+          "sha256": "dc982058ddb1c895986bf8e593f6d88de75c6bf09c8b0f76e514886c24a166cb",
+          "metrics": {
+            "gross": 2.501953125,
+            "net": 2.501953125,
+            "mse_erased": 0.4257287383079529,
+            "repair": 0.30859375,
+            "accept_clear": 1.0,
+            "batch_net": [
+              2.3671875,
+              2.3828125,
+              2.1328125,
+              2.6640625,
+              2.5546875,
+              2.640625,
+              2.2265625,
+              2.5703125,
+              2.7265625,
+              2.4375,
+              2.65625,
+              2.6640625
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9996735226901731
+        },
+        "RIDGE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6302_RIDGE.npz",
+          "sha256": "146c7e9c4b6b69236d34c1da45349b6be5b3303ff72411ec828adc723ca747f1",
+          "metrics": {
+            "gross": 2.521484375,
+            "net": 2.5014843750000004,
+            "mse_erased": 0.02192728780210018,
+            "repair": 0.3229166666666667,
+            "accept_clear": 0.9909677419354839,
+            "batch_net": [
+              2.4487499999999995,
+              2.4721874999999995,
+              2.058125,
+              2.57375,
+              2.5971874999999995,
+              2.589375,
+              2.1674999999999995,
+              2.5503124999999995,
+              2.8237499999999995,
+              2.4643749999999995,
+              2.5893749999999995,
+              2.6831249999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9996719518862767
+        },
+        "RECONSTRUCTION": {
+          "path": "p5u_functional\\discovery\\artifacts\\6302_RECONSTRUCTION.npz",
+          "sha256": "e94634bd3c0bda23c61b5749f58d1914ddc9e07690e603539e67e2a3da9d5ad2",
+          "metrics": {
+            "gross": 2.5390625,
+            "net": 2.5190625000000004,
+            "mse_erased": 0.015259848907589912,
+            "repair": 0.3307291666666667,
+            "accept_clear": 0.9870967741935484,
+            "batch_net": [
+              2.4175,
+              2.6206249999999995,
+              2.089375,
+              2.57375,
+              2.6049999999999995,
+              2.5815624999999995,
+              2.1596874999999995,
+              2.6128124999999995,
+              2.8159374999999995,
+              2.5112499999999995,
+              2.5659374999999995,
+              2.6753124999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9996717005909389
+        },
+        "FUNCTIONAL": {
+          "path": "p5u_functional\\discovery\\artifacts\\6302_FUNCTIONAL.npz",
+          "sha256": "9d3a34156165d5b5e94202960cded5734c59fe54058f24f0a93cb83e40bf2ba4",
+          "metrics": {
+            "gross": 2.5143229166666665,
+            "net": 2.494322916666667,
+            "mse_erased": 0.03272557258605957,
+            "repair": 0.314453125,
+            "accept_clear": 0.9870967741935484,
+            "batch_net": [
+              2.3471874999999995,
+              2.4096874999999995,
+              2.089375,
+              2.57375,
+              2.6049999999999995,
+              2.6440624999999995,
+              2.0815625,
+              2.6206249999999995,
+              2.8003124999999995,
+              2.5112499999999995,
+              2.5581249999999995,
+              2.6909374999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9996734871571615
+        }
+      }
+    },
+    {
+      "seed": 6303,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6303_SELF_7200.pt",
+          "sha256": "fcf26e232cf62a0476c1c26012eda6f14c2e84021a912779261e0ae47fdb2416",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "6216aa636f641b39640d5ae897715c0950d82ec85aab7cf9344d3c34a069f85e",
+        "p5p_weights": "17c5f055f2e8d895a128bfc5774c9444c5d6c42ba048141f23fcbcb890f561fa",
+        "p5p_train": "0e30c398942d9eb63826c5fbcfd82c24e8b9fef2f581b926fbafabe81875ff51",
+        "readout_sha256": "257288d36f359c8d28b1200fb5a1c4059c34b1374fd76d0d7de74adf67bb2478"
+      },
+      "reference": "6d453a48d884c41e23b0284bfaff695b0302a1184d5c30d33ab6162266f6ad7a",
+      "weight_file": "p5u_functional\\discovery\\artifacts\\6303_functional.pt",
+      "weight_sha256": "0bbb2fd10a292a4ed307c09433c6eee53f5b66e82720c891ffa816d80d15f80a",
+      "arms": {
+        "INTACT": {
+          "path": "p5u_functional\\discovery\\artifacts\\6303_INTACT.npz",
+          "sha256": "d035225cea7277d633bdb75bfac036e3439e3cf8a3bb0567dc2538553f4f99d4",
+          "metrics": {
+            "gross": 2.4641927083333335,
+            "net": 2.4641927083333335,
+            "mse_erased": 0.0,
+            "repair": 0.3815104166666667,
+            "accept_clear": 0.9107373868046572,
+            "batch_net": [
+              2.578125,
+              2.5859375,
+              2.2421875,
+              2.1640625,
+              2.421875,
+              2.84375,
+              2.3671875,
+              2.5703125,
+              2.296875,
+              2.4921875,
+              2.6484375,
+              2.359375
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        },
+        "ERASE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6303_ERASE.npz",
+          "sha256": "fdf1b4f3e0885b662b7a46315b400afdc7b0a390bd4f951f8edc1df71d365a13",
+          "metrics": {
+            "gross": 2.3522135416666665,
+            "net": 2.3522135416666665,
+            "mse_erased": 0.4556032717227936,
+            "repair": 0.3098958333333333,
+            "accept_clear": 0.574385510996119,
+            "batch_net": [
+              2.4375,
+              2.3125,
+              2.3046875,
+              2.1953125,
+              2.4140625,
+              2.390625,
+              2.40625,
+              2.3359375,
+              2.1875,
+              2.4375,
+              2.5546875,
+              2.25
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        },
+        "RIDGE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6303_RIDGE.npz",
+          "sha256": "7c52062c77c65ca6887de9906c046190475cb788bd98c06c3318d817938cb405",
+          "metrics": {
+            "gross": 2.4479166666666665,
+            "net": 2.427916666666667,
+            "mse_erased": 0.023925047367811203,
+            "repair": 0.365234375,
+            "accept_clear": 0.9223803363518758,
+            "batch_net": [
+              2.5659374999999995,
+              2.5659375,
+              2.1909374999999995,
+              2.0893749999999995,
+              2.4487499999999995,
+              2.6909374999999995,
+              2.3315625,
+              2.5424999999999995,
+              2.3081249999999995,
+              2.4643749999999995,
+              2.5971874999999995,
+              2.3393750000000004
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        },
+        "RECONSTRUCTION": {
+          "path": "p5u_functional\\discovery\\artifacts\\6303_RECONSTRUCTION.npz",
+          "sha256": "32cd48cc6a9ce99243c578e63b8d30c814193f22dba46ac653017591a6355f2e",
+          "metrics": {
+            "gross": 2.4680989583333335,
+            "net": 2.448098958333334,
+            "mse_erased": 0.01706313155591488,
+            "repair": 0.37890625,
+            "accept_clear": 0.9159120310478654,
+            "batch_net": [
+              2.5503124999999995,
+              2.5815625,
+              2.3315624999999995,
+              2.0971875,
+              2.5659374999999995,
+              2.5893749999999995,
+              2.3706249999999995,
+              2.5893749999999995,
+              2.2768749999999995,
+              2.4409374999999995,
+              2.5581249999999995,
+              2.4253124999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        },
+        "FUNCTIONAL": {
+          "path": "p5u_functional\\discovery\\artifacts\\6303_FUNCTIONAL.npz",
+          "sha256": "0539f4fdc33fe9944e9cc5d3c0cfeda60fd5efaef1e9ad6001048902f130f472",
+          "metrics": {
+            "gross": 2.4537760416666665,
+            "net": 2.433776041666667,
+            "mse_erased": 0.03971210494637489,
+            "repair": 0.3815104166666667,
+            "accept_clear": 0.9184993531694696,
+            "batch_net": [
+              2.5581249999999995,
+              2.5425,
+              2.2065624999999995,
+              2.1128124999999995,
+              2.5112499999999995,
+              2.5971874999999995,
+              2.370625,
+              2.4721874999999995,
+              2.3471875,
+              2.4409374999999995,
+              2.6284374999999995,
+              2.4174999999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        }
+      }
+    },
+    {
+      "seed": 6304,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6304_SELF_7200.pt",
+          "sha256": "82bbab1c502914b4b0a376d786a05badfe7b8435a46c95b134f394c313248995",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "9b26881db68a15ba0fab6c2c29e5b535840c93cc5c60f14f167384c8821778a4",
+        "p5p_weights": "9fc9c1edb150a4dcf9068101fd588d60b02fa877784de2cea6d4b0030e1f55c0",
+        "p5p_train": "13604fbf4ca8f9b6d560fecc0f281a710c489c5e3333ba4503d5b94c18afc08e",
+        "readout_sha256": "8fbe6655eb9d1a18c2e73923198f1227235816e1ad8dd86c4b369ee883f4befa"
+      },
+      "reference": "e6e572ecdaba505a4507fa06d69c11697d892c50b4014dab30c660d8fb4af597",
+      "weight_file": "p5u_functional\\discovery\\artifacts\\6304_functional.pt",
+      "weight_sha256": "f4259543334bffc62e77b9ec5576146514a66ca1e6ec4bb8df63fad22a1635f4",
+      "arms": {
+        "INTACT": {
+          "path": "p5u_functional\\discovery\\artifacts\\6304_INTACT.npz",
+          "sha256": "7b3ca821196ba03a1cf35829c05c46255ad6942e8a8f4e34f1e51eeaa6db9157",
+          "metrics": {
+            "gross": 2.580078125,
+            "net": 2.580078125,
+            "mse_erased": 0.0,
+            "repair": 0.478515625,
+            "accept_clear": 0.9883116883116884,
+            "batch_net": [
+              2.6953125,
+              2.5234375,
+              2.4375,
+              2.640625,
+              2.8671875,
+              2.5859375,
+              2.5390625,
+              2.5546875,
+              2.4765625,
+              2.5625,
+              2.6015625,
+              2.4765625
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        },
+        "ERASE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6304_ERASE.npz",
+          "sha256": "54f1fb2e1e89c35b766e9c02391458af940c1378f252c96a2a634265a471bdef",
+          "metrics": {
+            "gross": 2.4811197916666665,
+            "net": 2.4811197916666665,
+            "mse_erased": 0.37285417318344116,
+            "repair": 0.3756510416666667,
+            "accept_clear": 0.9272727272727272,
+            "batch_net": [
+              2.578125,
+              2.53125,
+              2.2734375,
+              2.5,
+              2.8671875,
+              2.359375,
+              2.4609375,
+              2.34375,
+              2.3671875,
+              2.5625,
+              2.4453125,
+              2.484375
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        },
+        "RIDGE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6304_RIDGE.npz",
+          "sha256": "e15b3959d10ffc35dd59725d8e3622f6a09cd9006226f1a8349d63ec8ab5d069",
+          "metrics": {
+            "gross": 2.5598958333333335,
+            "net": 2.539895833333334,
+            "mse_erased": 0.022406190633773804,
+            "repair": 0.4615885416666667,
+            "accept_clear": 0.9948051948051948,
+            "batch_net": [
+              2.6909374999999995,
+              2.5190624999999995,
+              2.4175,
+              2.6128124999999995,
+              2.8393749999999995,
+              2.4878124999999995,
+              2.4721874999999995,
+              2.4096874999999995,
+              2.5112499999999995,
+              2.5503124999999995,
+              2.5112499999999995,
+              2.4565624999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        },
+        "RECONSTRUCTION": {
+          "path": "p5u_functional\\discovery\\artifacts\\6304_RECONSTRUCTION.npz",
+          "sha256": "1f3e922c4d5a58fada53629c5a92bd214c7733615d682b6913a752b8665ebfb5",
+          "metrics": {
+            "gross": 2.5572916666666665,
+            "net": 2.537291666666667,
+            "mse_erased": 0.01586318016052246,
+            "repair": 0.4765625,
+            "accept_clear": 0.9961038961038962,
+            "batch_net": [
+              2.6284374999999995,
+              2.5190624999999995,
+              2.4253125,
+              2.6049999999999995,
+              2.8393749999999995,
+              2.5659375,
+              2.4643749999999995,
+              2.3940624999999995,
+              2.4956249999999995,
+              2.5424999999999995,
+              2.5112499999999995,
+              2.4565624999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        },
+        "FUNCTIONAL": {
+          "path": "p5u_functional\\discovery\\artifacts\\6304_FUNCTIONAL.npz",
+          "sha256": "85cdc29c2f7df71fd9487852536a8284fa5b632bcd1bfb98b7750e59574dae89",
+          "metrics": {
+            "gross": 2.5638020833333335,
+            "net": 2.543802083333334,
+            "mse_erased": 0.031200584024190903,
+            "repair": 0.4713541666666667,
+            "accept_clear": 0.9935064935064936,
+            "batch_net": [
+              2.6284374999999995,
+              2.5190624999999995,
+              2.4253125,
+              2.6128124999999995,
+              2.8471874999999995,
+              2.5737499999999995,
+              2.4643749999999995,
+              2.3784374999999995,
+              2.4956249999999995,
+              2.5424999999999995,
+              2.5815624999999995,
+              2.4565624999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 1.0
+        }
+      }
+    },
+    {
+      "seed": 6305,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6305_SELF_7200.pt",
+          "sha256": "b8f6749869ef5ed3babaa45b796b6fef693f8543dd23a4c12a857aeebe3a9131",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "f84d97fe6ff014c313a17579a79d61c090cddffbf0228af4c19f4f8c04178a2a",
+        "p5p_weights": "cf446c542dbde2448686dcb93f40b8936bb771837413153707815b2fe8c2a5eb",
+        "p5p_train": "a450105e507ea62d4fc622487449f2d830b8edf3e623a83adaeec4bbc5a7abe7",
+        "readout_sha256": "86e6d072d92c0c801f7b7f682939249564c930e49222386b7cb04c9937c526ab"
+      },
+      "reference": "e19388e9698fa829c8a70760ea4baa74b3f7782a9a198b23e2f4a6ae9b7912c2",
+      "weight_file": "p5u_functional\\discovery\\artifacts\\6305_functional.pt",
+      "weight_sha256": "de370dc4e54bc733b6c8677f08f2de91bd7f93a1d2cacadaef4036a29aaccab7",
+      "arms": {
+        "INTACT": {
+          "path": "p5u_functional\\discovery\\artifacts\\6305_INTACT.npz",
+          "sha256": "b84b12eee4d504c371b6cb73f607427e6f89d9604cc9d7cb5d1e3719692e262c",
+          "metrics": {
+            "gross": 2.5065104166666665,
+            "net": 2.5065104166666665,
+            "mse_erased": 0.0,
+            "repair": 0.455078125,
+            "accept_clear": 0.9838492597577388,
+            "batch_net": [
+              2.625,
+              2.3046875,
+              2.3828125,
+              2.234375,
+              2.7890625,
+              2.5234375,
+              2.3828125,
+              2.546875,
+              2.828125,
+              2.4375,
+              2.6484375,
+              2.375
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9997795657445167
+        },
+        "ERASE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6305_ERASE.npz",
+          "sha256": "0c67affdfd814eb8ea7a8b59be560590f86099adf7ca0946b70514b4547d32f9",
+          "metrics": {
+            "gross": 2.4498697916666665,
+            "net": 2.4498697916666665,
+            "mse_erased": 0.3638322949409485,
+            "repair": 0.310546875,
+            "accept_clear": 0.8250336473755047,
+            "batch_net": [
+              2.484375,
+              2.1171875,
+              2.390625,
+              2.3046875,
+              2.625,
+              2.4375,
+              2.421875,
+              2.5546875,
+              2.6796875,
+              2.4453125,
+              2.53125,
+              2.40625
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9997842502696872
+        },
+        "RIDGE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6305_RIDGE.npz",
+          "sha256": "d0c03dd414e79597164ea2ce41b6acf9cb01e0bfd32b52720739eda3c3ef5ab3",
+          "metrics": {
+            "gross": 2.5013020833333335,
+            "net": 2.481302083333334,
+            "mse_erased": 0.017973290756344795,
+            "repair": 0.4479166666666667,
+            "accept_clear": 0.9932705248990579,
+            "batch_net": [
+              2.5346874999999995,
+              2.3003125,
+              2.2846875,
+              2.214375,
+              2.7378124999999995,
+              2.5346874999999995,
+              2.3159374999999995,
+              2.5971874999999995,
+              2.8081249999999995,
+              2.4174999999999995,
+              2.6440624999999995,
+              2.3862499999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9997783933518005
+        },
+        "RECONSTRUCTION": {
+          "path": "p5u_functional\\discovery\\artifacts\\6305_RECONSTRUCTION.npz",
+          "sha256": "b49308186bbf92a9beaedba0b4cc6502bc6132ae12d3f79ee1f3983300235d36",
+          "metrics": {
+            "gross": 2.5013020833333335,
+            "net": 2.481302083333334,
+            "mse_erased": 0.012082497589290142,
+            "repair": 0.4576822916666667,
+            "accept_clear": 0.9878869448183042,
+            "batch_net": [
+              2.5971874999999995,
+              2.3237499999999995,
+              2.3628125,
+              2.214375,
+              2.7690624999999995,
+              2.464375,
+              2.3003124999999995,
+              2.5424999999999995,
+              2.8081249999999995,
+              2.38625,
+              2.6284374999999995,
+              2.3784374999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9997794441993825
+        },
+        "FUNCTIONAL": {
+          "path": "p5u_functional\\discovery\\artifacts\\6305_FUNCTIONAL.npz",
+          "sha256": "b3ad2a1c81339ee78ae3ebc16474ad1fe38e639648fca31bce8b594aae3683a5",
+          "metrics": {
+            "gross": 2.5084635416666665,
+            "net": 2.488463541666667,
+            "mse_erased": 0.025658009573817253,
+            "repair": 0.4641927083333333,
+            "accept_clear": 0.9878869448183042,
+            "batch_net": [
+              2.5971874999999995,
+              2.0893750000000004,
+              2.3628125,
+              2.214375,
+              2.7690624999999995,
+              2.464375,
+              2.3081249999999995,
+              2.5346874999999995,
+              2.7768749999999995,
+              2.6440624999999995,
+              2.6206249999999995,
+              2.4799999999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9997786141244188
+        }
+      }
+    },
+    {
+      "seed": 6306,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6306_SELF_7200.pt",
+          "sha256": "577f9393ba76ab50ed7bb2a2da0334bf7dca500977125f20c538b8b1c7f7a060",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "b981bf4150a1c0a8167fa56d440a8dcad59058b3112111af1e6d9b04e4459bcf",
+        "p5p_weights": "32349b53929214bc223da98157b5a34e8106fd9f62aabd98001f6784d3ddde86",
+        "p5p_train": "82c16c7adf3873d01f49a6287bc140b34a102158804898e1d3d2dfc714afb3f6",
+        "readout_sha256": "9778450c9856d6a398188e2ea90de8fd33ebbd336ec6010f65117154788edf5d"
+      },
+      "reference": "7e66f19ffc929216ba08cbdab74ade24e333495559b8e4fbb873ed6c47267fd0",
+      "weight_file": "p5u_functional\\discovery\\artifacts\\6306_functional.pt",
+      "weight_sha256": "193213b6e5cc32b89908222b00c3dd002edbefc60decac1a4b3c7f2eee82ff57",
+      "arms": {
+        "INTACT": {
+          "path": "p5u_functional\\discovery\\artifacts\\6306_INTACT.npz",
+          "sha256": "8b4a8eecfdef655d7e61ccd3dcddb308bde825692a6cdcd9e31fda9427a2daa8",
+          "metrics": {
+            "gross": 2.5774739583333335,
+            "net": 2.5774739583333335,
+            "mse_erased": 0.0,
+            "repair": 0.453125,
+            "accept_clear": 0.9987325728770595,
+            "batch_net": [
+              2.71875,
+              2.53125,
+              2.5546875,
+              2.484375,
+              2.484375,
+              2.8515625,
+              2.6875,
+              2.4453125,
+              2.5390625,
+              2.453125,
+              2.71875,
+              2.4609375
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9998909725250763
+        },
+        "ERASE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6306_ERASE.npz",
+          "sha256": "ba410731b1ff13a288b84d7706a1f19b154f98402fd056d6615d2feb4ece0d42",
+          "metrics": {
+            "gross": 2.541015625,
+            "net": 2.541015625,
+            "mse_erased": 0.4131188988685608,
+            "repair": 0.48046875,
+            "accept_clear": 0.9378960709759189,
+            "batch_net": [
+              2.8515625,
+              2.421875,
+              2.6953125,
+              2.53125,
+              2.5625,
+              2.7265625,
+              2.4921875,
+              2.4765625,
+              2.453125,
+              2.3359375,
+              2.6875,
+              2.2578125
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9998907820008738
+        },
+        "RIDGE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6306_RIDGE.npz",
+          "sha256": "9309c0a0be98fb5f62a2fb7c729001d40cf7dd09100fea854e1eb29130cc227e",
+          "metrics": {
+            "gross": 2.5625,
+            "net": 2.5425000000000004,
+            "mse_erased": 0.019369399175047874,
+            "repair": 0.451171875,
+            "accept_clear": 1.0,
+            "batch_net": [
+              2.6128124999999995,
+              2.5112499999999995,
+              2.5346874999999995,
+              2.4721874999999995,
+              2.5034374999999995,
+              2.8315624999999995,
+              2.5424999999999995,
+              2.4409374999999995,
+              2.5190624999999995,
+              2.38625,
+              2.7143749999999995,
+              2.4409375
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9998913397805064
+        },
+        "RECONSTRUCTION": {
+          "path": "p5u_functional\\discovery\\artifacts\\6306_RECONSTRUCTION.npz",
+          "sha256": "3196e9be946c127a93b8276816371b56712736096e3f03a55730e7ebca0c1201",
+          "metrics": {
+            "gross": 2.57421875,
+            "net": 2.5542187500000004,
+            "mse_erased": 0.011681686155498028,
+            "repair": 0.4518229166666667,
+            "accept_clear": 1.0,
+            "batch_net": [
+              2.7534374999999995,
+              2.5112499999999995,
+              2.5346874999999995,
+              2.4643749999999995,
+              2.464375,
+              2.8315624999999995,
+              2.5424999999999995,
+              2.4409374999999995,
+              2.5190624999999995,
+              2.433125,
+              2.7143749999999995,
+              2.4409375
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9998908892525914
+        },
+        "FUNCTIONAL": {
+          "path": "p5u_functional\\discovery\\artifacts\\6306_FUNCTIONAL.npz",
+          "sha256": "446693e6e4d81f62d56e882b24ab62a4d886cc3db464a7bdec773765dee376c1",
+          "metrics": {
+            "gross": 2.5657552083333335,
+            "net": 2.545755208333334,
+            "mse_erased": 0.027801699936389923,
+            "repair": 0.4518229166666667,
+            "accept_clear": 1.0,
+            "batch_net": [
+              2.6128124999999995,
+              2.5112499999999995,
+              2.5346874999999995,
+              2.4643749999999995,
+              2.5034374999999995,
+              2.8315624999999995,
+              2.5424999999999995,
+              2.4409374999999995,
+              2.5190624999999995,
+              2.433125,
+              2.7143749999999995,
+              2.4409375
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9998911031253404
+        }
+      }
+    },
+    {
+      "seed": 6307,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6307_SELF_7200.pt",
+          "sha256": "c449cf8c88f5d9afebbd013d1b3c37390f969027760e5c8c49abb2a2968871fb",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "1188cd99df95480ac5c3dc7849e165bb83d801659dd05bbd047ccb8d9d68da2c",
+        "p5p_weights": "d1eef70176213b6626602bb6cdf957a9ea71e5711de8ce1a7283ea5e56e92d36",
+        "p5p_train": "0c899870533705f766055480264759c32a504d86cf6366dcfac54418f1237a57",
+        "readout_sha256": "31e0f9d473d107534009af7c0d5e5b33dfc3309124a061b5fa81950bd421b504"
+      },
+      "reference": "a3220c4ff6155b2103cb577d93e5ca46a4cff9725bb623b6a6c8b097ee9a8b8d",
+      "weight_file": "p5u_functional\\discovery\\artifacts\\6307_functional.pt",
+      "weight_sha256": "3e963f644a5b9cf12cb749e9879e5f8289cab6f7b84e7e743e42e6830429c7d4",
+      "arms": {
+        "INTACT": {
+          "path": "p5u_functional\\discovery\\artifacts\\6307_INTACT.npz",
+          "sha256": "9085ad516f6d092ee0308da13e316df5129952c1d811db97d823cc2973aef821",
+          "metrics": {
+            "gross": 2.7506510416666665,
+            "net": 2.7506510416666665,
+            "mse_erased": 0.0,
+            "repair": 0.4361979166666667,
+            "accept_clear": 0.9908376963350786,
+            "batch_net": [
+              2.8359375,
+              2.3515625,
+              2.4453125,
+              2.7265625,
+              2.78125,
+              2.6875,
+              3.140625,
+              2.859375,
+              2.8828125,
+              2.6640625,
+              2.9296875,
+              2.703125
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.999890362898805
+        },
+        "ERASE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6307_ERASE.npz",
+          "sha256": "786876dbc4c3aa693210af7c799302fd815476fb269326456b0ca147dd287f26",
+          "metrics": {
+            "gross": 2.5638020833333335,
+            "net": 2.5638020833333335,
+            "mse_erased": 0.38284069299697876,
+            "repair": 0.26171875,
+            "accept_clear": 0.48429319371727747,
+            "batch_net": [
+              2.40625,
+              2.3671875,
+              2.34375,
+              2.515625,
+              2.421875,
+              2.7421875,
+              3.0,
+              2.6171875,
+              2.671875,
+              2.4453125,
+              2.75,
+              2.484375
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9998955613577023
+        },
+        "RIDGE": {
+          "path": "p5u_functional\\discovery\\artifacts\\6307_RIDGE.npz",
+          "sha256": "3383c73dbcecc4f44b00b1cac0a0f9d4550c60eb3b3afbbfc28d67c478aa1bf6",
+          "metrics": {
+            "gross": 2.7395833333333335,
+            "net": 2.719583333333334,
+            "mse_erased": 0.026359330862760544,
+            "repair": 0.4322916666666667,
+            "accept_clear": 0.9908376963350786,
+            "batch_net": [
+              2.7299999999999995,
+              2.5346874999999995,
+              2.4643749999999995,
+              2.6674999999999995,
+              2.7768749999999995,
+              2.7378124999999995,
+              3.050312499999999,
+              2.8471874999999995,
+              2.8081249999999995,
+              2.6518749999999995,
+              2.6831249999999995,
+              2.6831249999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9998913515862669
+        },
+        "RECONSTRUCTION": {
+          "path": "p5u_functional\\discovery\\artifacts\\6307_RECONSTRUCTION.npz",
+          "sha256": "0fdf6ee22a4ad3afa4378a47f96d97441bcbf140d06622c2992a5275a804a483",
+          "metrics": {
+            "gross": 2.7337239583333335,
+            "net": 2.713723958333334,
+            "mse_erased": 0.02005746401846409,
+            "repair": 0.44140625,
+            "accept_clear": 0.9829842931937173,
+            "batch_net": [
+              2.7299999999999995,
+              2.5346874999999995,
+              2.4643749999999995,
+              2.7299999999999995,
+              2.7768749999999995,
+              2.6596874999999995,
+              3.050312499999999,
+              2.8471874999999995,
+              2.8628124999999995,
+              2.6128125,
+              2.6753124999999995,
+              2.6206249999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9998902425639337
+        },
+        "FUNCTIONAL": {
+          "path": "p5u_functional\\discovery\\artifacts\\6307_FUNCTIONAL.npz",
+          "sha256": "e3df7f9ae139b4ed095ec686809d387d15a001ede171086c9cd160b60bdb0fae",
+          "metrics": {
+            "gross": 2.720703125,
+            "net": 2.7007031250000004,
+            "mse_erased": 0.0420382022857666,
+            "repair": 0.4401041666666667,
+            "accept_clear": 0.9882198952879581,
+            "batch_net": [
+              2.8940624999999995,
+              2.5346874999999995,
+              2.26125,
+              2.7065624999999995,
+              2.7924999999999995,
+              2.6674999999999995,
+              2.9643749999999995,
+              2.8159374999999995,
+              2.8081249999999995,
+              2.6440624999999995,
+              2.6831249999999995,
+              2.6362499999999995
+            ]
+          },
+          "valid": true,
+          "donor_application": 0.9998907342657343
+        }
+      }
+    }
+  ],
+  "wall_seconds": 94.5781888999918
+}

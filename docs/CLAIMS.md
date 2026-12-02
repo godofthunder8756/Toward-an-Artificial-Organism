@@ -169,6 +169,25 @@ The credited historical learned results in section 2 use one family of systems:
      and four pass both transfer and the targeted intervention check.
      The joint gate requires six. Out-of-range perturbations motivate
      intact-state swaps and a second live consumer.
+   - [P5r](P5R_LIVE_CONSUMERS_RESULTS.md) shows useful dual access
+     with intact-state swaps in seven of eight. The same controller state
+     feeds repair and a later live accept-or-abstain action through
+     separately supplied readouts. Full-history linear estimators remain
+     competitive. This is partial evidence for ACO N2.
+   - [P5s](P5S_STREAMING_RESULTS.md) reproduces the two decision paths
+     with live recurrence and a two-probe suffix instead of raw-prefix
+     reconstruction. Resetting at repair reduces total payoff in eight
+     of eight, while only four pass direct choice dependence for both
+     outputs. The report head can compensate with recent evidence.
+   - [P5t](P5T_STATE_MAINTENANCE_RESULTS.md) erases half of the live
+     carrier. Seven of eight have measurable room for recovery. The
+     neural restorer sharply reduces coordinate error and clears the net
+     payoff gate in four of eight.
+   - [P5u](P5U_BEHAVIOR_RESTORATION_RESULTS.md) trains that same restorer
+     to preserve downstream decisions. All eight show measurable room
+     after erasure, but no substrate clears the joint gain over passive
+     erasure and reconstruction-only restoration. Payoff-dependent
+     selection of maintenance actions remains open.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

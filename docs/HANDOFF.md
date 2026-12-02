@@ -155,7 +155,7 @@ The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
 Use `--score` for the earlier local runners and `--verify` for exact
-P5n, P5o and P5p replay. Runners refuse overwriting existing raw data.
+replay of the recent P5 studies. Runners refuse overwriting existing raw data.
 Source/checkpoint hashes and design commit are in each raw.json.
 All 267 pre-existing tests passed in the first local cycle; 13 accumulation/
 confirmation tests and eight exact-room tests pass in this cycle.
