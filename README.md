@@ -57,6 +57,19 @@ the project's five necessary functional properties have bounded support.
   randomized outcomes and uses the rule at three opportunities. Full
   history wins descriptively in all eight agents, with five of eight
   clearing the strongest-rival margin required in six.
+- [P5r](docs/P5R_LIVE_CONSUMERS_RESULTS.md) shows two live uses of shared
+  evidence. [P5s](docs/P5S_STREAMING_RESULTS.md) carries that evidence
+  forward without retaining the full observation history. Early carry
+  matters more consistently for repair than for report release.
+- [P5t](docs/P5T_STATE_MAINTENANCE_RESULTS.md) and
+  [P5u](docs/P5U_BEHAVIOR_RESTORATION_RESULTS.md) sharply reduce coordinate
+  error. Recovery of task payoff falls short of the studies' criteria.
+  [P5v](docs/P5V_MAINTENANCE_ALLOCATION_RESULTS.md) finds no reliable
+  advantage from letting surviving state choose a restoration method.
+  [P5x](docs/P5X_ROW_LOCAL_REPLAY_RESULTS.md) establishes exact outcome
+  replay in a modified simulator with independent random streams.
+  [P5y](docs/P5Y_PAIRED_MAINTENANCE_RESULTS.md) uses paired outcomes to
+  train maintenance decisions and falls short of its joint payoff gate.
 
 ## History
 

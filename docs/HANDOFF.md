@@ -151,15 +151,37 @@ Independent substrates and matched repair rates among the learned rivals
 would sharpen the history claim. Shared access to learned evidence by
 another consumer is a separate research question.
 
+[P5r](P5R_LIVE_CONSUMERS_RESULTS.md) and [P5s](P5S_STREAMING_RESULTS.md)
+use two live consumers of the same carried state. P5t and P5u test
+restoration after erasure and show a gap between state reconstruction and
+behavioral recovery. [P5v](P5V_MAINTENANCE_ALLOCATION_RESULTS.md) tests
+near-term allocation among three supplied maintenance routes. Policies can
+interfere across lives through the simulator's original donor and world
+randomness, so analyze the legacy comparisons at the matched-batch level.
+[P5x](P5X_ROW_LOCAL_REPLAY_RESULTS.md) verifies that individual fixed-arm
+outcome tables can be used in the row-local simulator under its own
+damage and sampling laws. Its replay certifies attribution. Its
+hindsight scores use future outcomes to bound the payoff available to a
+deployable policy.
+[P5y](P5Y_PAIRED_MAINTENANCE_RESULTS.md) uses paired route contrasts in
+development. Its live comparisons still miss the joint value gate.
+Test a persistent maintainer under repeated wear and a shared budget
+before attributing any gain from route selection to organizational closure.
+
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
 Use `--score` for the earlier local runners and `--verify` for exact
 replay of the recent P5 studies. Runners refuse overwriting existing raw data.
 Source/checkpoint hashes and design commit are in each raw.json.
+The source hashes record local working-tree bytes. The P5r–P5y audit
+matched each hashed Git source either byte for byte or after switching
+between LF and CRLF. A checkout with different line endings can reject
+the byte-level source check even when its tracked source text matches.
 All 267 pre-existing tests passed in the first local cycle; 13 accumulation/
 confirmation tests and eight exact-room tests pass in this cycle.
 P5l adds eight passing small-fixture tests; all 16 checkpoints replay exactly.
+The full suite passed 334 tests after P5y.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

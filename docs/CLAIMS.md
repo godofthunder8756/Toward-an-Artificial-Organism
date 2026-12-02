@@ -186,8 +186,24 @@ The credited historical learned results in section 2 use one family of systems:
    - [P5u](P5U_BEHAVIOR_RESTORATION_RESULTS.md) trains that same restorer
      to preserve downstream decisions. All eight show measurable room
      after erasure, but no substrate clears the joint gain over passive
-     erasure and reconstruction-only restoration. Payoff-dependent
-     selection of maintenance actions remains open.
+     erasure and reconstruction-only restoration.
+   - [P5v](P5V_MAINTENANCE_ALLOCATION_RESULTS.md) learns which restoration
+     route to use from randomized interventions and live payoff. The
+     state-dependent rule frequently changes routes and passes the benefit
+     gate in 0/8. Fixed ridge usually beats it. Batch-level comparisons
+     remain valid, while individual fixed-route payoff replay fails.
+   - [P5w](P5W_INDEPENDENT_DAMAGE_RESULTS.md) removes live donors and
+     uses a row-local action sampler. It reproduces 4,073 of 4,096
+     individual payoffs, short of the exact gate.
+     [P5x](P5X_ROW_LOCAL_REPLAY_RESULTS.md) also isolates environmental
+     streams and reproduces all 4,096. The fixed-route data leave an
+     empirical hindsight gain of at least .01 in all eight substrates.
+   - [P5y](P5Y_PAIRED_MAINTENANCE_RESULTS.md) learns from paired outcomes in
+     the row-local world. All 49,152 checked payoff vectors match
+     exactly. The full-state policy passes the joint payoff gate in 0/8.
+     It beats the shuffled policy in 7/8 and severity in 3/8. This leaves
+     open active persistence under continuous wear and reconfiguration of
+     the machinery responsible for it.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

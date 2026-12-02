@@ -2,10 +2,12 @@
 
 2026-12-02. **CONTEXTUAL_MAINTENANCE_NOT_DEMONSTRATED**. The frozen design
 (`7fd0ff65`) learned policies from randomized maintenance actions and actual
-lifetime payoff. The policy that could read the surviving state and mask
-changed the selected route relative to the severity rule in a median 57.16%
-of lives. It cleared the required net payoff margin against all rivals in
-0/8 substrates and fell short of the best observed rival at every seed.
+post-decision payoff. The scored return sums original slots 10–17 in
+each lifetime and subtracts the route debit. The policy that could read
+the surviving state and mask changed the selected route relative to the
+severity rule in a median 57.16% of lives. It cleared the required net
+payoff margin against all rivals in 0/8 substrates and fell short of the
+best observed rival at every seed.
 
 | Rival | Median net difference, full minus rival | Seeds with positive difference |
 | --- | ---: | ---: |
