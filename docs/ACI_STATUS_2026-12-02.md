@@ -13,11 +13,11 @@ the evidence scopes and decision rules of the original studies.
 
 | ACO property | Current result and limitation | Next discriminator |
 | --- | --- | --- |
-| N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5s removes raw-prefix readback for the live carrier. P5t shows vulnerability to erasure and active reconstruction, with behavioral recovery below its study gate. P5u's readout-trained restorer misses its gain over reconstruction. P5v models costs as a debit at one supplied maintenance opportunity. | Withhold the maintainer under ongoing wear while holding input access fixed. Track decay of content and of its influence on both consumers under a shared budget. |
+| N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5s removes raw-prefix readback for the live carrier. P5t and P5u show limited behavioral recovery after erasure. P5z and P5zb show that withholding a powered maintainer reduces fidelity during sixteen wear ticks. Its six powered connections and 96 scheduled writes are supplied. | Couple ongoing wear and repair demand to a shared replenishable budget. Test how long both consumers remain dependent on the same state when upkeep is removed. |
 | N2, distinct specialist consumers | Earlier P1l/P3 showed bounded access by additional readouts. P5r shows useful readout by two live decisions with intact-state swaps in 7/8. P5s narrows direct dependence on earlier carry to 4/8. Readouts and their interfaces are supplied, and a full-history linear alternative remains viable. | Test acquisition and selective access of distinct consumers with the same actively maintained state, against equally informed alternatives. |
 | N3, endogenous regulation | Bounded support for own-memory upkeep. P0d acquired repair, P0e intervened on the learned integrity direction, and P5p learned repeated local decisions from randomized outcomes. World, windows, and interface remain supplied. P5p's strongest-rival gate passed in 5/8 against a requirement of 6/8. P5v and P5y both missed their gate for contextual maintenance selection. | Test matched rates and independent substrates, and remove the supplied collection-to-consumer boundary in a system that maintains its own evidence. |
 | N4, dissociable internal evaluation | Strongest functional self-monitoring evidence is P1g–P1p, with the P1h leakage bound and partial CIFG replication. It supports assessment of the reliability of the agent's own memory. A distinct higher-order computation beyond tested first-order confidence accounts remains unestablished. | Intervene separately on content, confidence and reliability while holding matched information fixed. |
-| N5, closure onto the maintaining organization | Repair restores wear and affects future memory performance. P5v selects among fixed maintenance routes. The experiments supply the machinery and how evidence reaches it. The causal cycle through a reconfigured maintainer remains unestablished. | Intervene on the representation and measure a persistent change in the maintainer's organization. Intervene separately on that change and measure the later availability of the representation for both consumers. Compare with fixed and yoked upkeep under the same budget. |
+| N5, closure onto the maintaining organization | Partial. P5z shows that a learned carrier sets the maintainer's connections over repeated wear and that restoring the original map after an input swap reproduces its late state and outputs. Its joint behavior gate passes in 2/8. P5za intervenes on both maps across two intervals. Effects on the second choice are smaller, and 0/8 pass its joint gate. P5zb expands possible routes, with useful fidelity and 1/8 on the joint behavior gate. | Test a maintainer that can learn its contacts across several iterations of the live cycle. Hold work fixed against fixed and yoked wiring and check direct effects on each consumer. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -33,6 +33,18 @@ which allows paired action-contrast development within that environment.
 [P5y](P5Y_PAIRED_MAINTENANCE_RESULTS.md) completes that paired training and
 live deployment test. Conditional selection changed routes, while
 the severity-only rule and fixed ridge remained competitive.
+
+[P5z](P5Z_PERSISTENT_MAINTAINER_RESULTS.md) moves from selecting a
+one-shot restorer to changing which state coordinates receive repeated
+upkeep. [P5za](P5ZA_RECURRING_MAINTAINER_RESULTS.md) shows measurable
+propagation into a later connection choice within the same life.
+[P5zb](P5ZB_EXPANDED_TOPOLOGY_RESULTS.md) separates limits imposed by the
+topology library from the router's ability to use it.
+[P5zc](P5ZC_DECISION_ROUTER_RESULTS.md) improves decision agreement by
+training with the frozen consumers' decisions. Its agreement gate
+passes in 4/8 and its joint cycle gate in 3/8. A stored address mask
+implements the same intervention. The present evidence concerns the
+functional relation between carrier and maintainer.
 
 For the current ledger and study-specific controls, see [CLAIMS](CLAIMS.md).
 For the PI's research orientation, see [RESEARCH_ORIENTATION](RESEARCH_ORIENTATION.md).

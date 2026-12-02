@@ -167,6 +167,19 @@ deployable policy.
 development. Its live comparisons still miss the joint value gate.
 Test a persistent maintainer under repeated wear and a shared budget
 before attributing any gain from route selection to organizational closure.
+[P5z](P5Z_PERSISTENT_MAINTAINER_RESULTS.md) implements a six-amplifier
+maintainer and a causal map rescue. Its two-choice gate passes in 2/8.
+[P5za](P5ZA_RECURRING_MAINTAINER_RESULTS.md) intervenes on two successive
+maps. It reproduces the intermediate-state dependency and misses the
+joint two-decision rule. [P5zb](P5ZB_EXPANDED_TOPOLOGY_RESULTS.md)
+holds the write budget fixed while increasing choice room from 4/8 to
+7/8. The ceilings read later observations and characterize the map bank.
+[P5zc](P5ZC_DECISION_ROUTER_RESULTS.md) trains the same bank to preserve
+actual decisions. Matched-world agreement improves in all eight over
+logit training, with four passing the agreement gate and three passing
+the cycle gate. The next recurrence discriminator should carry this
+objective across multiple interventions and trace when new observations
+attenuate the effect of the first topology change.
 
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
@@ -174,7 +187,7 @@ Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
 Use `--score` for the earlier local runners and `--verify` for exact
 replay of the recent P5 studies. Runners refuse overwriting existing raw data.
 Source/checkpoint hashes and design commit are in each raw.json.
-The source hashes record local working-tree bytes. The P5r–P5y audit
+The source hashes record local working-tree bytes. The P5r–P5zc audit
 matched each hashed Git source either byte for byte or after switching
 between LF and CRLF. A checkout with different line endings can reject
 the byte-level source check even when its tracked source text matches.
@@ -182,6 +195,7 @@ All 267 pre-existing tests passed in the first local cycle; 13 accumulation/
 confirmation tests and eight exact-room tests pass in this cycle.
 P5l adds eight passing small-fixture tests; all 16 checkpoints replay exactly.
 The full suite passed 334 tests after P5y.
+After P5zc, 29 focused tests passed and all four new archives replayed.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

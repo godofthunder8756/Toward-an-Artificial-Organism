@@ -204,6 +204,24 @@ The credited historical learned results in section 2 use one family of systems:
      It beats the shuffled policy in 7/8 and severity in 3/8. This leaves
      open active persistence under continuous wear and reconfiguration of
      the machinery responsible for it.
+   - [P5z](P5Z_PERSISTENT_MAINTAINER_RESULTS.md) installs a persistent
+     topology selected by the current state and tests the causal chain
+     with a routing-input swap, a map rescue and a matched first pulse.
+     Its two-choice gate passes in 2/8. Matched-context head fidelity
+     improves at the separate margin in 7/8.
+   - [P5za](P5ZA_RECURRING_MAINTAINER_RESULTS.md) finds that altering the
+     first map can steer the next map. The second-map intervention
+     rarely changes the decisions enough to pass the joint rule (0/8).
+   - [P5zb](P5ZB_EXPANDED_TOPOLOGY_RESULTS.md) gives six amplifiers more
+     possible connections. Available room for changing both decisions
+     increases from 4/8 to 7/8 under identical context. The learned
+     policy passes its behavioral criterion in 1/8 and its
+     readout-fidelity criterion in 8/8.
+   - [P5zc](P5ZC_DECISION_ROUTER_RESULTS.md) trains against the decisions
+     themselves. Agreement with both intact decisions improves in all
+     eight relative to same-world logit training, by a median 5.28
+     percentage points. Four of eight meet the full agreement gate and
+     three of eight meet the separate causal cycle gate.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

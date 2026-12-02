@@ -70,6 +70,16 @@ the project's five necessary functional properties have bounded support.
   replay in a modified simulator with independent random streams.
   [P5y](docs/P5Y_PAIRED_MAINTENANCE_RESULTS.md) uses paired outcomes to
   train maintenance decisions and falls short of its joint payoff gate.
+- [P5z](docs/P5Z_PERSISTENT_MAINTAINER_RESULTS.md) lets the live state set
+  persistent amplifier connections under repeat wear. The same map
+  restores both outputs after a routing-input swap. The joint behavioral
+  effect is limited across substrates. [P5za](docs/P5ZA_RECURRING_MAINTAINER_RESULTS.md)
+  finds weaker effects across a second reconfiguration.
+  [P5zb](docs/P5ZB_EXPANDED_TOPOLOGY_RESULTS.md) expands possible wiring
+  choices at unchanged maintenance capacity.
+  [P5zc](docs/P5ZC_DECISION_ROUTER_RESULTS.md) improves retention of both
+  decisions by training with the original choices and misses the joint
+  causal cycle gate.
 
 ## History
 
