@@ -1,0 +1,871 @@
+{
+  "provenance": {
+    "runner": "run_p5s_streaming",
+    "git_head": "33ea9f7cf3296d92208f736826613524ba2d9620",
+    "tracked_tree_clean": true,
+    "diff_sha256": null,
+    "untracked": [
+      "lab/p5r_consumers/discovery/verification.json",
+      "lab/p5s_console.log"
+    ],
+    "python": "3.13.14",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "modules_sha256": {
+      "run_p5q_shared.py": "e03b998374198deb2e5404c7d63c1277e89d39f295e1887e3089e54c141f2f79",
+      "run_p5r_consumers.py": "a10d2d04fb6e6515c6ccedf817e43c25683653afd03c7b2875450992f3bc2839",
+      "run_p5s_streaming.py": "28829f34ca70447f58d977cc469cc4592dcf55313557b54d5c0c0d9d3de7b8a0",
+      "tools\\provenance.py": "4a4261dd08667fcc212e1777e5e0aa2c39f6bfac5cc28986d8d4432e765282c7",
+      "trackc_swap\\__init__.py": "4af882a9eaee876aa001e93ab96219c22444e75da1c11096c6526bcff3673cf0",
+      "trackc_swap\\agent.py": "726ca65c007715e7c8ee73a93cb920a8a6cdab02fb988146ca2af39b21540046",
+      "trackc_swap\\env.py": "3fd3311c9e0c4c2e4e27922730ab30059c67be44ece94afa68998d86596f1d4c",
+      "trackc_swap\\evidence.py": "3fe8e040212ed4949b2f1a8ae7aa4e80c4d1125305b644df34892bc96eadad16",
+      "trackc_swap\\factorial.py": "220127591ee338254b00ad3781eee27408e57cdf829091d279f41e5e2988f97e",
+      "trackc_swap\\forecast_control.py": "7f4c41575484fdf983946c6e4ba8bb270133896f23342f4dc0b73fdcc1eed1c6",
+      "trackc_swap\\gradmon.py": "49d743469a019a660a66472d4e3b78e6a6704b1bdd12776c283012c0b9d5cbd7",
+      "trackc_swap\\learned_control.py": "ba55fba4d0b158df294892cf8ee41c7f759b2555a13d5984b4c22cd6599959e0",
+      "trackc_swap\\lifetime.py": "5eede468eeb95b12f32fb2d94509ea864676ca2317e0292feeef103234d7ec4a",
+      "trackc_swap\\monitor_bridge.py": "ce3cbf3e20ad08f7bc0512e6ddb01ad2abe0a7affcfcc731866d2b65955e1131",
+      "trackc_swap\\monitor_forecast.py": "37d031124ca9c429d7e3aed005ef3178189e9d25b0d4d8a5f3ebc3e6addbac68",
+      "trackc_swap\\necessity.py": "3a8538b4e248b6afc1eb1be0a7f116cc7459e2bddf58cff0246c4ac1cd4df34e",
+      "trackc_swap\\repair.py": "9c71a31ee314a625f3df7ac200e63505c7f0694e8dd804f927b94867c5aa3a7d",
+      "trackc_swap\\repair_cause.py": "c610bf84e3d8ed4391cd1f09d52237b97ada3bab5dc8e0f12732be765b00ee51",
+      "trackc_swap\\secondorder.py": "8375b9895dadb57c9372ef54907e5c69f86ebfefac76d3cdb6379124a840c2f1",
+      "trackc_swap\\selfcomp.py": "c6bd5291d0cb50f9ee5691963cf2f9b992c4be138bc09a3a17d20f02c2368eb3",
+      "trackc_swap\\selfeval.py": "0909b47b0af53d565c91c305c832ffc3642ca3335644d54ac18553d9b6f71ba4",
+      "trackc_swap\\selfmon.py": "89239ee9f7196daecf1e4c6e2d569f7b380af4189b26c87078c588895c7dc229",
+      "trackc_swap\\steerint.py": "0bfe47409bd65b8146841c19faec24347148039aee46ce361cc1114df123c87f",
+      "trackc_swap\\supplied.py": "7fc3abd8426b76669597cac736ed13913067bd5c74a4ae4afc2699b537cedf9a",
+      "trackc_swap\\train.py": "8fea57019161d224871e42d1090c1c2a5c10f5eaff7416ebfca2ecdc2917a63f",
+      "trackc_swap\\transfer.py": "df89f07285caeefb687717efc76a3e72e472bef8e857dce40a451525f0cd5b18"
+    },
+    "checkpoints_sha256": {}
+  },
+  "sources": {
+    "../docs/P5S_STREAMING_PROTOCOL.md": "803b8d02f008b0f8a20d16a073aa6dd108f74797d8311818a0e17db4d00b9a90",
+    "run_p5s_streaming.py": "28829f34ca70447f58d977cc469cc4592dcf55313557b54d5c0c0d9d3de7b8a0",
+    "test_p5s_streaming.py": "64cf220b3e82610beba3b14d52e615ed957b99a68fe61e2c06037194c3748f9e",
+    "p5r_consumers\\discovery\\raw.json": "045b4d202ca3e08439b9c92308895b2f0f4b8c1e55b7fd3e4fc2f66faad1b8c8",
+    "p5p_control\\discovery\\raw.json": "7edbb523357cd605c432f69204201ad0b8fcba1826eb7339db2e3da4e376cccf",
+    "p5m_bridge/discovery/raw.json": "165ba4d62a11ba6c7cc1e2a64082a837fae8edc81ecd667a1aed0a8dc742d800"
+  },
+  "runs": [
+    {
+      "seed": 6300,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6300_SELF_7200.pt",
+          "sha256": "e78241dab7be10efeb1a36b156a0c5764328fd483fedfd0d24ce7f8e939fdf80",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "15dbce7738fe88806eb0618392a70de92295ab3f892fa51531de8236a0d168a9",
+        "p5p_weights": "63ed78b2ed7d168ffcac4251803fef468d223d071f9104077f20c175a69cbde3",
+        "p5p_train": "7870256a10055991290743c83b2d1f5b33505e7204b4124e11580540753d94e6",
+        "readout_sha256": "6227e7d2edeeeded0539c1a98c3db63598ae213fa076a7d8bc4f297f5958a308"
+      },
+      "arms": {
+        "CARRY": {
+          "valid": true,
+          "donor_application": 0.9998889012331963,
+          "metrics": {
+            "total": 2.6848958333333335,
+            "report_payoff": 0.388671875,
+            "repair": 0.45703125,
+            "accept": 0.982620320855615,
+            "repair_flip": 0.3723958333333333,
+            "report_flip": 0.06550802139037433,
+            "batch_payoffs": [
+              2.875,
+              2.59375,
+              2.671875,
+              3.0703125,
+              2.859375,
+              2.484375,
+              2.3984375,
+              2.5,
+              2.78125,
+              2.5625,
+              2.46875,
+              2.953125
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6300_CARRY.npz",
+          "sha256": "00deee98b5261f3c02bacb0dd2e4611af950997a074c5da99ef946d618dc311f",
+          "replay_max": 2.384185791015625e-07,
+          "replay_changes": 0
+        },
+        "RESET": {
+          "valid": true,
+          "donor_application": 0.9998927958833619,
+          "metrics": {
+            "total": 2.5651041666666665,
+            "report_payoff": 0.33984375,
+            "repair": 0.470703125,
+            "accept": 0.910427807486631,
+            "repair_flip": 0.0,
+            "report_flip": 0.0,
+            "batch_payoffs": [
+              2.875,
+              2.5,
+              2.5859375,
+              2.5546875,
+              2.5078125,
+              2.5625,
+              2.390625,
+              2.6015625,
+              2.6875,
+              2.4765625,
+              2.34375,
+              2.6953125
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6300_RESET.npz",
+          "sha256": "db91d1f8f8b2ae162abb265dbdb71a2ea1c92fe0ce4e9fc88f0ea60cecab3842"
+        },
+        "SKIP": {
+          "valid": true,
+          "donor_application": 0.9998927613941019,
+          "metrics": {
+            "total": 2.6569010416666665,
+            "report_payoff": 0.3333333333333333,
+            "repair": 0.3151041666666667,
+            "accept": 0.963903743315508,
+            "repair_flip": 0.3177083333333333,
+            "report_flip": 0.0855614973262032,
+            "batch_payoffs": [
+              2.9375,
+              2.6328125,
+              2.5625,
+              2.734375,
+              2.65625,
+              2.53125,
+              2.484375,
+              2.7421875,
+              2.8125,
+              2.6328125,
+              2.390625,
+              2.765625
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6300_SKIP.npz",
+          "sha256": "32eca1f84b9951a6bd042e34bc85639146698cae8c6d94f0a628967c3626341a"
+        }
+      }
+    },
+    {
+      "seed": 6301,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6301_SELF_7200.pt",
+          "sha256": "873094e092d0b092b3b71e7908d55adf8720fceb4350ad97b1d4bbd095cba890",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "0a1c5311edb83f7f5611048a8b87b8bf99aaf96f508549cfb78fbacfde8c0562",
+        "p5p_weights": "f96ba698607c92448aa1e64a01a454e96bbca3fb842cb6467591f03dcfb57326",
+        "p5p_train": "1ac73ec369f036f0ffbafd950cb309f0830df21e2409574ccbc01eb23c558c0b",
+        "readout_sha256": "eb74b952b99225b237746dcad78b178aefcef911bea9dc9e7a990e7509354cbf"
+      },
+      "arms": {
+        "CARRY": {
+          "valid": true,
+          "donor_application": 1.0,
+          "metrics": {
+            "total": 2.5735677083333335,
+            "report_payoff": 0.3828125,
+            "repair": 0.49609375,
+            "accept": 0.9986541049798116,
+            "repair_flip": 0.3294270833333333,
+            "report_flip": 0.0013458950201884253,
+            "batch_payoffs": [
+              2.71875,
+              2.4609375,
+              2.4453125,
+              2.6484375,
+              2.5625,
+              2.6171875,
+              2.734375,
+              2.7421875,
+              2.5234375,
+              2.578125,
+              2.34375,
+              2.5078125
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6301_CARRY.npz",
+          "sha256": "244a5437a72f42a82127895dd28333de31ee74f876888b1bb90ffab4e3b85705",
+          "replay_max": 3.2782554626464844e-07,
+          "replay_changes": 0
+        },
+        "RESET": {
+          "valid": true,
+          "donor_application": 1.0,
+          "metrics": {
+            "total": 2.3795572916666665,
+            "report_payoff": 0.21419270833333334,
+            "repair": 0.23046875,
+            "accept": 1.0,
+            "repair_flip": 0.0,
+            "report_flip": 0.0,
+            "batch_payoffs": [
+              2.5,
+              2.3203125,
+              1.984375,
+              2.5546875,
+              2.296875,
+              2.3984375,
+              2.484375,
+              2.671875,
+              2.4140625,
+              2.3203125,
+              2.203125,
+              2.40625
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6301_RESET.npz",
+          "sha256": "bb9fb747bbda40f8e166663110aa6195578b58f2d2d109081e9ee907178e4c4a"
+        },
+        "SKIP": {
+          "valid": true,
+          "donor_application": 1.0,
+          "metrics": {
+            "total": 2.5494791666666665,
+            "report_payoff": 0.3723958333333333,
+            "repair": 0.4466145833333333,
+            "accept": 0.9973082099596231,
+            "repair_flip": 0.2864583333333333,
+            "report_flip": 0.0026917900403768506,
+            "batch_payoffs": [
+              2.5703125,
+              2.4921875,
+              2.40625,
+              2.640625,
+              2.5859375,
+              2.609375,
+              2.7578125,
+              2.7265625,
+              2.390625,
+              2.6015625,
+              2.3515625,
+              2.4609375
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6301_SKIP.npz",
+          "sha256": "e3b8d05b67328e483e03a44730fda14b8a295122b10c4bd068324a6a3a8c80cc"
+        }
+      }
+    },
+    {
+      "seed": 6302,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6302_SELF_7200.pt",
+          "sha256": "9563ebd263197c22714f3a523b8683a0ab056e55e0177010b0ca627add97103f",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "79a31e3c6122f7313976e6a5a573e65d00159156580838219b14b4ab63b6da62",
+        "p5p_weights": "73d49bc36c285274ea83dd7048ac729cb5a81297dd5a523bb208710ab8e77d10",
+        "p5p_train": "a20626b675f747daa1d84ef308129719c6699232b61d566fe0bcabd73f20892f",
+        "readout_sha256": "b261e6589479bcc21d98c6125fa48ae7fda2eae05ffb59acca33743b74cf3ceb"
+      },
+      "arms": {
+        "CARRY": {
+          "valid": true,
+          "donor_application": 0.9997846452029719,
+          "metrics": {
+            "total": 2.4967447916666665,
+            "report_payoff": 0.3307291666666667,
+            "repair": 0.3248697916666667,
+            "accept": 0.9920739762219286,
+            "repair_flip": 0.16861979166666666,
+            "report_flip": 0.007926023778071334,
+            "batch_payoffs": [
+              2.5234375,
+              2.453125,
+              2.46875,
+              2.578125,
+              2.4765625,
+              2.390625,
+              2.4375,
+              2.578125,
+              2.25,
+              2.5703125,
+              2.640625,
+              2.59375
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6302_CARRY.npz",
+          "sha256": "ee1c77d73d914986d8a03973822b79a646d8e7c9cb57d462add97f336dc97a3f",
+          "replay_max": 2.1606683731079102e-07,
+          "replay_changes": 0
+        },
+        "RESET": {
+          "valid": true,
+          "donor_application": 0.9997915363769022,
+          "metrics": {
+            "total": 2.43359375,
+            "report_payoff": 0.24088541666666666,
+            "repair": 0.166015625,
+            "accept": 1.0,
+            "repair_flip": 0.0,
+            "report_flip": 0.0,
+            "batch_payoffs": [
+              2.4140625,
+              2.296875,
+              2.3671875,
+              2.6171875,
+              2.5234375,
+              2.5546875,
+              2.3515625,
+              2.359375,
+              2.1953125,
+              2.296875,
+              2.59375,
+              2.6328125
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6302_RESET.npz",
+          "sha256": "a3770009236efce752ec37915f878a737fbfc320b8238e1ef74acf299f3a5052"
+        },
+        "SKIP": {
+          "valid": true,
+          "donor_application": 0.9997833622183708,
+          "metrics": {
+            "total": 2.5013020833333335,
+            "report_payoff": 0.3151041666666667,
+            "repair": 0.32421875,
+            "accept": 0.9788639365918098,
+            "repair_flip": 0.16015625,
+            "report_flip": 0.021136063408190225,
+            "batch_payoffs": [
+              2.5,
+              2.5859375,
+              2.3359375,
+              2.625,
+              2.5,
+              2.4375,
+              2.5,
+              2.6015625,
+              2.328125,
+              2.34375,
+              2.6328125,
+              2.625
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6302_SKIP.npz",
+          "sha256": "ede3b2f87c93a42a8d8451ec35efebc3378af06058bc88a2f6eea852a3a2f5ee"
+        }
+      }
+    },
+    {
+      "seed": 6303,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6303_SELF_7200.pt",
+          "sha256": "fcf26e232cf62a0476c1c26012eda6f14c2e84021a912779261e0ae47fdb2416",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "6216aa636f641b39640d5ae897715c0950d82ec85aab7cf9344d3c34a069f85e",
+        "p5p_weights": "17c5f055f2e8d895a128bfc5774c9444c5d6c42ba048141f23fcbcb890f561fa",
+        "p5p_train": "0e30c398942d9eb63826c5fbcfd82c24e8b9fef2f581b926fbafabe81875ff51",
+        "readout_sha256": "257288d36f359c8d28b1200fb5a1c4059c34b1374fd76d0d7de74adf67bb2478"
+      },
+      "arms": {
+        "CARRY": {
+          "valid": true,
+          "donor_application": 1.0,
+          "metrics": {
+            "total": 2.53515625,
+            "report_payoff": 0.3743489583333333,
+            "repair": 0.349609375,
+            "accept": 0.9082914572864321,
+            "repair_flip": 0.23958333333333334,
+            "report_flip": 0.09170854271356783,
+            "batch_payoffs": [
+              2.3515625,
+              2.59375,
+              2.2265625,
+              2.546875,
+              2.734375,
+              2.6484375,
+              2.640625,
+              2.484375,
+              2.578125,
+              2.40625,
+              2.5078125,
+              2.703125
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6303_CARRY.npz",
+          "sha256": "f3250f279a72d3402921eafaa6cfd8f738529ec2ac240d7f6811f75b6b1ef639",
+          "replay_max": 4.172325134277344e-07,
+          "replay_changes": 0
+        },
+        "RESET": {
+          "valid": true,
+          "donor_application": 1.0,
+          "metrics": {
+            "total": 2.4375,
+            "report_payoff": 0.2845052083333333,
+            "repair": 0.263671875,
+            "accept": 1.0,
+            "repair_flip": 0.0,
+            "report_flip": 0.0,
+            "batch_payoffs": [
+              2.375,
+              2.4375,
+              2.0859375,
+              2.421875,
+              2.6328125,
+              2.6171875,
+              2.5390625,
+              2.25,
+              2.59375,
+              2.0625,
+              2.4765625,
+              2.7578125
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6303_RESET.npz",
+          "sha256": "89a05f3449c8eaede62cc6d9ee50e03569740c52d759d856f7904cc90316c8cb"
+        },
+        "SKIP": {
+          "valid": true,
+          "donor_application": 1.0,
+          "metrics": {
+            "total": 2.5533854166666665,
+            "report_payoff": 0.3932291666666667,
+            "repair": 0.4075520833333333,
+            "accept": 0.9761306532663316,
+            "repair_flip": 0.2890625,
+            "report_flip": 0.02386934673366834,
+            "batch_payoffs": [
+              2.3125,
+              2.5078125,
+              2.34375,
+              2.640625,
+              2.703125,
+              2.6484375,
+              2.59375,
+              2.546875,
+              2.671875,
+              2.40625,
+              2.484375,
+              2.78125
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6303_SKIP.npz",
+          "sha256": "e808e4e7b4e292d3308954a8124731027c8066c27ea55a62bf4f7e8116d2d1dc"
+        }
+      }
+    },
+    {
+      "seed": 6304,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6304_SELF_7200.pt",
+          "sha256": "82bbab1c502914b4b0a376d786a05badfe7b8435a46c95b134f394c313248995",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "9b26881db68a15ba0fab6c2c29e5b535840c93cc5c60f14f167384c8821778a4",
+        "p5p_weights": "9fc9c1edb150a4dcf9068101fd588d60b02fa877784de2cea6d4b0030e1f55c0",
+        "p5p_train": "13604fbf4ca8f9b6d560fecc0f281a710c489c5e3333ba4503d5b94c18afc08e",
+        "readout_sha256": "8fbe6655eb9d1a18c2e73923198f1227235816e1ad8dd86c4b369ee883f4befa"
+      },
+      "arms": {
+        "CARRY": {
+          "valid": true,
+          "donor_application": 0.9998849781458478,
+          "metrics": {
+            "total": 2.6796875,
+            "report_payoff": 0.3951822916666667,
+            "repair": 0.4772135416666667,
+            "accept": 0.9906790945406125,
+            "repair_flip": 0.3177083333333333,
+            "report_flip": 0.009320905459387484,
+            "batch_payoffs": [
+              2.6796875,
+              2.453125,
+              2.7890625,
+              2.546875,
+              2.5390625,
+              2.765625,
+              2.6171875,
+              2.75,
+              2.703125,
+              2.7734375,
+              2.7421875,
+              2.796875
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6304_CARRY.npz",
+          "sha256": "ca44d052e87de56510c65c9cf8adffd8c8dbc9012600876930f2bc3c5cab491b",
+          "replay_max": 2.980232238769531e-07,
+          "replay_changes": 0
+        },
+        "RESET": {
+          "valid": true,
+          "donor_application": 0.999890590809628,
+          "metrics": {
+            "total": 2.5559895833333335,
+            "report_payoff": 0.3196614583333333,
+            "repair": 0.3483072916666667,
+            "accept": 1.0,
+            "repair_flip": 0.0,
+            "report_flip": 0.0,
+            "batch_payoffs": [
+              2.53125,
+              2.4765625,
+              2.625,
+              2.4921875,
+              2.1171875,
+              2.671875,
+              2.734375,
+              2.453125,
+              2.65625,
+              2.59375,
+              2.5703125,
+              2.75
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6304_RESET.npz",
+          "sha256": "a1ecccccd441241ba4da71385bc686ddef3639141cd10133a9d000270fbd1b1f"
+        },
+        "SKIP": {
+          "valid": true,
+          "donor_application": 0.9998873112463376,
+          "metrics": {
+            "total": 2.6536458333333335,
+            "report_payoff": 0.3756510416666667,
+            "repair": 0.412109375,
+            "accept": 0.9973368841544608,
+            "repair_flip": 0.2721354166666667,
+            "report_flip": 0.002663115845539281,
+            "batch_payoffs": [
+              2.640625,
+              2.5703125,
+              2.7578125,
+              2.5390625,
+              2.5,
+              2.6015625,
+              2.546875,
+              2.640625,
+              2.71875,
+              2.765625,
+              2.734375,
+              2.828125
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6304_SKIP.npz",
+          "sha256": "ed362427209c3e0053f4cde54f08e8d3610daf2ee768ef64020c8737df82d2a1"
+        }
+      }
+    },
+    {
+      "seed": 6305,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6305_SELF_7200.pt",
+          "sha256": "b8f6749869ef5ed3babaa45b796b6fef693f8543dd23a4c12a857aeebe3a9131",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "f84d97fe6ff014c313a17579a79d61c090cddffbf0228af4c19f4f8c04178a2a",
+        "p5p_weights": "cf446c542dbde2448686dcb93f40b8936bb771837413153707815b2fe8c2a5eb",
+        "p5p_train": "a450105e507ea62d4fc622487449f2d830b8edf3e623a83adaeec4bbc5a7abe7",
+        "readout_sha256": "86e6d072d92c0c801f7b7f682939249564c930e49222386b7cb04c9937c526ab"
+      },
+      "arms": {
+        "CARRY": {
+          "valid": true,
+          "donor_application": 0.9998881556872833,
+          "metrics": {
+            "total": 2.4166666666666665,
+            "report_payoff": 0.3287760416666667,
+            "repair": 0.4615885416666667,
+            "accept": 0.9836289222373806,
+            "repair_flip": 0.302734375,
+            "report_flip": 0.5934515688949522,
+            "batch_payoffs": [
+              2.390625,
+              2.4921875,
+              2.296875,
+              2.40625,
+              2.578125,
+              2.609375,
+              2.40625,
+              2.5625,
+              2.421875,
+              2.1796875,
+              2.2578125,
+              2.3984375
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6305_CARRY.npz",
+          "sha256": "bb3bb4a71f75991a280f5000678d7fcd5573d16a66bd45b91ded792ef84b4a84",
+          "replay_max": 2.384185791015625e-07,
+          "replay_changes": 0
+        },
+        "RESET": {
+          "valid": true,
+          "donor_application": 0.9998954412379757,
+          "metrics": {
+            "total": 2.1243489583333335,
+            "report_payoff": 0.035807291666666664,
+            "repair": 0.162109375,
+            "accept": 0.10368349249658936,
+            "repair_flip": 0.0,
+            "report_flip": 0.0,
+            "batch_payoffs": [
+              2.3203125,
+              2.140625,
+              1.8671875,
+              2.34375,
+              2.296875,
+              2.1171875,
+              1.9296875,
+              2.421875,
+              2.15625,
+              1.96875,
+              1.921875,
+              2.0078125
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6305_RESET.npz",
+          "sha256": "752701a792d6b913ea97012d147a97b2cedf7a811fec0288c0c66cb056ef66a3"
+        },
+        "SKIP": {
+          "valid": true,
+          "donor_application": 0.9998895515794124,
+          "metrics": {
+            "total": 2.404296875,
+            "report_payoff": 0.3177083333333333,
+            "repair": 0.439453125,
+            "accept": 0.9549795361527967,
+            "repair_flip": 0.2779947916666667,
+            "report_flip": 0.5934515688949522,
+            "batch_payoffs": [
+              2.421875,
+              2.453125,
+              2.1875,
+              2.4765625,
+              2.421875,
+              2.5859375,
+              2.359375,
+              2.6953125,
+              2.2890625,
+              2.3046875,
+              2.28125,
+              2.375
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6305_SKIP.npz",
+          "sha256": "9f0b0dc5a616b90e3eb38420d7d0839367d5a17bec12d8114f79814dead79917"
+        }
+      }
+    },
+    {
+      "seed": 6306,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6306_SELF_7200.pt",
+          "sha256": "577f9393ba76ab50ed7bb2a2da0334bf7dca500977125f20c538b8b1c7f7a060",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "b981bf4150a1c0a8167fa56d440a8dcad59058b3112111af1e6d9b04e4459bcf",
+        "p5p_weights": "32349b53929214bc223da98157b5a34e8106fd9f62aabd98001f6784d3ddde86",
+        "p5p_train": "82c16c7adf3873d01f49a6287bc140b34a102158804898e1d3d2dfc714afb3f6",
+        "readout_sha256": "9778450c9856d6a398188e2ea90de8fd33ebbd336ec6010f65117154788edf5d"
+      },
+      "arms": {
+        "CARRY": {
+          "valid": true,
+          "donor_application": 0.9998907700709995,
+          "metrics": {
+            "total": 2.486328125,
+            "report_payoff": 0.3619791666666667,
+            "repair": 0.4453125,
+            "accept": 0.997275204359673,
+            "repair_flip": 0.4388020833333333,
+            "report_flip": 0.008174386920980926,
+            "batch_payoffs": [
+              2.8046875,
+              2.5,
+              2.4375,
+              2.3125,
+              2.421875,
+              2.171875,
+              2.609375,
+              2.4296875,
+              2.8203125,
+              2.53125,
+              2.515625,
+              2.28125
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6306_CARRY.npz",
+          "sha256": "bd4a683b4bfa881d282e4fe1bb626e698967d69f72dd7baf2a34c068ae3c801d",
+          "replay_max": 2.980232238769531e-07,
+          "replay_changes": 0
+        },
+        "RESET": {
+          "valid": true,
+          "donor_application": 0.9998894783377542,
+          "metrics": {
+            "total": 2.38671875,
+            "report_payoff": 0.3606770833333333,
+            "repair": 0.638671875,
+            "accept": 1.0,
+            "repair_flip": 0.0,
+            "report_flip": 0.0,
+            "batch_payoffs": [
+              2.6484375,
+              2.5390625,
+              2.453125,
+              2.03125,
+              2.421875,
+              2.1171875,
+              2.6328125,
+              2.1953125,
+              2.5,
+              2.5078125,
+              2.421875,
+              2.171875
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6306_RESET.npz",
+          "sha256": "efb57f9a66e8a6ac9c3ae0b97415c6809d704d82d497a751464610fb02757cdd"
+        },
+        "SKIP": {
+          "valid": true,
+          "donor_application": 0.9998914223669924,
+          "metrics": {
+            "total": 2.4791666666666665,
+            "report_payoff": 0.349609375,
+            "repair": 0.4407552083333333,
+            "accept": 0.9918256130790191,
+            "repair_flip": 0.4381510416666667,
+            "report_flip": 0.013623978201634877,
+            "batch_payoffs": [
+              2.8125,
+              2.5,
+              2.4375,
+              2.140625,
+              2.421875,
+              2.2734375,
+              2.6328125,
+              2.390625,
+              2.8125,
+              2.53125,
+              2.5234375,
+              2.2734375
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6306_SKIP.npz",
+          "sha256": "cf49335355e7e20d2f94cf50e83cd28feab42ec1cfd8214babc7778ba5132d02"
+        }
+      }
+    },
+    {
+      "seed": 6307,
+      "source": {
+        "checkpoint": {
+          "path": "p0d_acquire/train_confirm/weights/seed6307_SELF_7200.pt",
+          "sha256": "c449cf8c88f5d9afebbd013d1b3c37390f969027760e5c8c49abb2a2968871fb",
+          "snapshot": "d1df09a"
+        },
+        "direction_hash": "1188cd99df95480ac5c3dc7849e165bb83d801659dd05bbd047ccb8d9d68da2c",
+        "p5p_weights": "d1eef70176213b6626602bb6cdf957a9ea71e5711de8ce1a7283ea5e56e92d36",
+        "p5p_train": "0c899870533705f766055480264759c32a504d86cf6366dcfac54418f1237a57",
+        "readout_sha256": "31e0f9d473d107534009af7c0d5e5b33dfc3309124a061b5fa81950bd421b504"
+      },
+      "arms": {
+        "CARRY": {
+          "valid": true,
+          "donor_application": 1.0,
+          "metrics": {
+            "total": 2.6725260416666665,
+            "report_payoff": 0.3880208333333333,
+            "repair": 0.44921875,
+            "accept": 0.9946808510638298,
+            "repair_flip": 0.345703125,
+            "report_flip": 0.6622340425531915,
+            "batch_payoffs": [
+              2.4375,
+              2.71875,
+              2.8828125,
+              2.6328125,
+              2.4140625,
+              2.6875,
+              2.6875,
+              2.90625,
+              2.5625,
+              2.7265625,
+              2.7421875,
+              2.671875
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6307_CARRY.npz",
+          "sha256": "9cc9044e822d162eeaf7c70e05e1e675e43057cd19bc1cec8b7c0d2ae2a19751",
+          "replay_max": 2.980232238769531e-07,
+          "replay_changes": 0
+        },
+        "RESET": {
+          "valid": true,
+          "donor_application": 1.0,
+          "metrics": {
+            "total": 2.3287760416666665,
+            "report_payoff": 0.050130208333333336,
+            "repair": 0.11197916666666667,
+            "accept": 0.10638297872340426,
+            "repair_flip": 0.0,
+            "report_flip": 0.0,
+            "batch_payoffs": [
+              2.3359375,
+              2.2890625,
+              2.3671875,
+              2.359375,
+              2.34375,
+              2.28125,
+              2.1640625,
+              2.484375,
+              2.3046875,
+              2.5625,
+              2.3046875,
+              2.1484375
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6307_RESET.npz",
+          "sha256": "6ca8d90fae4c30d294de88f258e0b366f82d0e4b97d969f90f87724c9f5f6526"
+        },
+        "SKIP": {
+          "valid": true,
+          "donor_application": 1.0,
+          "metrics": {
+            "total": 2.705078125,
+            "report_payoff": 0.3671875,
+            "repair": 0.3678385416666667,
+            "accept": 1.0,
+            "repair_flip": 0.2610677083333333,
+            "report_flip": 0.7127659574468085,
+            "batch_payoffs": [
+              2.5234375,
+              2.7109375,
+              2.7890625,
+              2.65625,
+              2.4765625,
+              2.5390625,
+              2.703125,
+              2.9453125,
+              2.5625,
+              2.875,
+              2.8984375,
+              2.78125
+            ]
+          },
+          "path": "p5s_streaming\\discovery\\artifacts\\6307_SKIP.npz",
+          "sha256": "b8563ad22eb799836fb165825bbbd8dc6dd572aad95fecfa9ec501bcb32bafdf"
+        }
+      }
+    }
+  ],
+  "wall_seconds": 58.36712370000896
+}

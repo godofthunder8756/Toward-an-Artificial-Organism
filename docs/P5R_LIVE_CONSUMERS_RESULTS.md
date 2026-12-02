@@ -52,6 +52,7 @@ estimator can realize the same roles.
 Each of the eight substrates has 24 developmental and 16 held-out donor
 batches per live policy. All study arms met validity. Fresh collection
 and evaluation took 157.28 seconds with four CPU workers. Twelve focused
-tests passed before collection. Use `python run_p5r_consumers.py --verify`
+tests passed before collection. All 40 decision and report replays matched.
+Use `python run_p5r_consumers.py --verify`
 from `lab/` to replay the saved evidence. All variables concern the
 simulated system. Operator control remains outside its world.
