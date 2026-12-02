@@ -17,7 +17,7 @@ the evidence scopes and decision rules of the original studies.
 | N2, distinct specialist consumers | Earlier P1l/P3 showed bounded access by additional readouts. P5r shows useful readout by two live decisions with intact-state swaps in 7/8. P5s narrows direct dependence on earlier carry to 4/8. Readouts and their interfaces are supplied, and a full-history linear alternative remains viable. | Test acquisition and selective access of distinct consumers with the same actively maintained state, against equally informed alternatives. |
 | N3, endogenous regulation | Bounded support for own-memory upkeep. P0d acquired repair, P0e intervened on the learned integrity direction, and P5p learned repeated local decisions from randomized outcomes. World, windows, and interface remain supplied. P5p's strongest-rival gate passed in 5/8 against a requirement of 6/8. P5v and P5y both missed their gate for contextual maintenance selection. | Test matched rates and independent substrates, and remove the supplied collection-to-consumer boundary in a system that maintains its own evidence. |
 | N4, dissociable internal evaluation | Strongest functional self-monitoring evidence is P1g–P1p, with the P1h leakage bound and partial CIFG replication. It supports assessment of the reliability of the agent's own memory. A distinct higher-order computation beyond tested first-order confidence accounts remains unestablished. | Intervene separately on content, confidence and reliability while holding matched information fixed. |
-| N5, closure onto the maintaining organization | Partial. P5z shows that a learned carrier sets the maintainer's connections over repeated wear and that restoring the original map after an input swap reproduces its late state and outputs. Its joint behavior gate passes in 2/8. P5za intervenes on both maps across two intervals. Effects on the second choice are smaller, and 0/8 pass its joint gate. P5zb expands possible routes, with useful fidelity and 1/8 on the joint behavior gate. | Test a maintainer that can learn its contacts across several iterations of the live cycle. Hold work fixed against fixed and yoked wiring and check direct effects on each consumer. |
+| N5, closure onto the maintaining organization | Partial. P5z shows that a learned carrier sets connections and that restoring the original map after a routing-input swap reproduces the late state and outputs. P5zd and P5ze distribute equal maintenance work across recurrent updates. The early intervention steers later connections more strongly in 8/8, including in live rollout. Direct effects from the resulting later map on the two consumers remain below the joint criterion. | Test how the maintainer can learn where to use its available contacts to preserve distinct decision-relevant contents in both consumers. Measure propagation and function separately, under fixed work and a common resource budget. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -45,6 +45,14 @@ training with the frozen consumers' decisions. Its agreement gate
 passes in 4/8 and its joint cycle gate in 3/8. A stored address mask
 implements the same intervention. The present evidence concerns the
 functional relation between carrier and maintainer.
+
+[P5zd](P5ZD_WIRING_THROUGH_UPDATES_RESULTS.md) and
+[P5ze](P5ZE_LIVE_WIRING_RESULTS.md) improve the recurrent carrier's
+influence on the next maintenance map by distributing upkeep in time.
+The live median map-change rate rises from 28.39% to 58.59% with equal
+writes. The distributed schedule scores below its fixed rival in
+median payoff and reaches neither the joint output nor the full ACO
+criterion.
 
 For the current ledger and study-specific controls, see [CLAIMS](CLAIMS.md).
 For the PI's research orientation, see [RESEARCH_ORIENTATION](RESEARCH_ORIENTATION.md).

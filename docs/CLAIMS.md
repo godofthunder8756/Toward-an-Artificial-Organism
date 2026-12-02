@@ -222,6 +222,14 @@ The credited historical learned results in section 2 use one family of systems:
      eight relative to same-world logit training, by a median 5.28
      percentage points. Four of eight meet the full agreement gate and
      three of eight meet the separate causal cycle gate.
+   - [P5zd](P5ZD_WIRING_THROUGH_UPDATES_RESULTS.md) places the same
+     maintenance work across ordinary recurrent updates. Propagation
+     into the second map improves in 8/8 in held-fixed replay.
+     [P5ze](P5ZE_LIVE_WIRING_RESULTS.md) reproduces the result in
+     8/8 live. Adding a connection-dependent update gate gives no
+     consistent advantage over distributing the writes. Joint recurrence
+     remains below the criterion in all eight and live payoff gains are
+     weak against fixed wiring.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

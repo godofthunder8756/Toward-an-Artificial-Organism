@@ -80,6 +80,11 @@ the project's five necessary functional properties have bounded support.
   [P5zc](docs/P5ZC_DECISION_ROUTER_RESULTS.md) improves retention of both
   decisions by training with the original choices and misses the joint
   causal cycle gate.
+- [P5zd](docs/P5ZD_WIRING_THROUGH_UPDATES_RESULTS.md) distributes the same
+  maintenance writes across recurrent updates and increases the first
+  map's effect on the next one. [P5ze](docs/P5ZE_LIVE_WIRING_RESULTS.md)
+  replicates this propagation during live control. Effects on the two
+  downstream decisions remain below the joint criterion.
 
 ## History
 

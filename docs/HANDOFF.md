@@ -180,6 +180,12 @@ logit training, with four passing the agreement gate and three passing
 the cycle gate. The next recurrence discriminator should carry this
 objective across multiple interventions and trace when new observations
 attenuate the effect of the first topology change.
+[P5zd](P5ZD_WIRING_THROUGH_UPDATES_RESULTS.md) and
+[P5ze](P5ZE_LIVE_WIRING_RESULTS.md) run that discriminator with matched
+timing alternatives. Use the distinction between changing a second map
+and requiring that map for two decisions. Distributed writing
+consistently increases the former. The latter and useful live gains
+over fixed maps remain uncredited.
 
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
