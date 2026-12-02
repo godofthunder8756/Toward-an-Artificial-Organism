@@ -133,6 +133,13 @@ The credited historical learned results in section 2 use one family of systems:
      supplied machine with supplied monitor emissions, not the GRU's own
      integrity or unchanged A2C transfer. Next: actual acquired-monitor
      evidence predicting its own memory reliability across repair.
+   - [P5m](P5M_BRIDGE_RESULTS.md) verifies that all eight archived acquired
+     P0d monitors retain their operational role under persistent hidden
+     susceptibility and imposed repair. The median post-repair target error
+     gap between susceptibility classes is 18.77 percentage points, and
+     each agent meets the target-sufficiency rule. Learning a forecast from
+     the acquired monitor remains open. The original base GRU can already
+     carry history through repair, which the full-suffix rival must reflect.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

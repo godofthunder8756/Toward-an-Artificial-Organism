@@ -42,7 +42,11 @@ separate measurement, and the hypothetical layer map may be revised.
   predictive value after wear is reset, against an optimal post-repair
   history/clock rival. [P5l](docs/P5L_RATE_RESULTS.md) learns that benefit
   in 8/8 discovery seeds using direct Brier prediction. Both use a supplied
-  reduced machine; actual-monitor transfer remains open.
+  reduced machine.
+- [P5m](docs/P5M_BRIDGE_RESULTS.md) finds that all eight acquired monitors
+  retain their role when the same agent's memory is subject to persistent
+  hidden susceptibility. The next question is how much new predictive
+  information earlier monitor evidence supplies after repair.
 
 ## History
 

@@ -128,6 +128,14 @@ development process, not A2C transfer, and still uses supplied machine/
 monitor laws. Actual acquired-monitor evidence predicting its own future
 memory errors is the next bridge; active maintenance remains open.
 
+[P5m on 2026-12-02](P5M_BRIDGE_RESULTS.md) admits that acquired monitor
+substrate in all eight preselected agents. The changed world preserves real
+donor overwrites of the base GRU memory and yields a substantial post-repair
+target-error gap by susceptibility. Its original state carries through
+repair in the main condition. Use fresh data for the temporal forecast
+study and keep the whole post-repair history as the comparison. P5m records
+readout clipping explicitly and does not test a propagated repair response.
+
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
