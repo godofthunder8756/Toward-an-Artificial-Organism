@@ -53,6 +53,13 @@ The live median map-change rate rises from 28.39% to 58.59% with equal
 writes. The distributed schedule scores below its fixed rival in
 median payoff and reaches neither the joint output nor the full ACO
 criterion.
+[P5zf](P5ZF_LATE_MAP_CAPACITY_RESULTS.md) finds that the late contact
+bank permits both registered decision margins in only five of eight
+distributed substrates. [P5zg](P5ZG_UPKEEP_TIMING_RESULTS.md) tests two
+intermediate timings at the same work budget. Both retain stronger
+propagation and neither restores the missing downstream capacity on
+six substrates. Future tests can change how the contacts retain
+decision-relevant state, while keeping timing and work as controls.
 
 For the current ledger and study-specific controls, see [CLAIMS](CLAIMS.md).
 For the PI's research orientation, see [RESEARCH_ORIENTATION](RESEARCH_ORIENTATION.md).

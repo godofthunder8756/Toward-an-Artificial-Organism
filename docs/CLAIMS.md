@@ -230,6 +230,12 @@ The credited historical learned results in section 2 use one family of systems:
      consistent advantage over distributing the writes. Joint recurrence
      remains below the criterion in all eight and live payoff gains are
      weak against fixed wiring.
+   - [P5zf](P5ZF_LATE_MAP_CAPACITY_RESULTS.md) enumerates the late map
+     bank on paired altered histories. Both decision margins have room
+     in 6/8 under burst work and 5/8 under distributed work.
+     [P5zg](P5ZG_UPKEEP_TIMING_RESULTS.md) finds that both intermediate
+     schedules improve propagation in 8/8 but leave downstream room
+     in only 5/8. Neither qualifies for fresh live follow-up.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

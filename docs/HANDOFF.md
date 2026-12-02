@@ -186,6 +186,11 @@ timing alternatives. Use the distinction between changing a second map
 and requiring that map for two decisions. Distributed writing
 consistently increases the former. The latter and useful live gains
 over fixed maps remain uncredited.
+[P5zf](P5ZF_LATE_MAP_CAPACITY_RESULTS.md) enumerates decision ceilings
+at altered late state. [P5zg](P5ZG_UPKEEP_TIMING_RESULTS.md) tests two
+intermediate budgets; neither qualifies. The next architectural test
+needs a different way of preserving decision-relevant content for
+each consumer at the same work level.
 
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
@@ -193,7 +198,7 @@ Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
 Use `--score` for the earlier local runners and `--verify` for exact
 replay of the recent P5 studies. Runners refuse overwriting existing raw data.
 Source/checkpoint hashes and design commit are in each raw.json.
-The source hashes record local working-tree bytes. The P5r–P5zc audit
+The source hashes record local working-tree bytes. The P5r–P5zg audit
 matched each hashed Git source either byte for byte or after switching
 between LF and CRLF. A checkout with different line endings can reject
 the byte-level source check even when its tracked source text matches.
@@ -202,6 +207,7 @@ confirmation tests and eight exact-room tests pass in this cycle.
 P5l adds eight passing small-fixture tests; all 16 checkpoints replay exactly.
 The full suite passed 334 tests after P5y.
 After P5zc, 29 focused tests passed and all four new archives replayed.
+After P5zg, 37 focused tests passed and all four new archives replayed.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

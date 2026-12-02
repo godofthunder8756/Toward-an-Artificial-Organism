@@ -85,6 +85,10 @@ the project's five necessary functional properties have bounded support.
   map's effect on the next one. [P5ze](docs/P5ZE_LIVE_WIRING_RESULTS.md)
   replicates this propagation during live control. Effects on the two
   downstream decisions remain below the joint criterion.
+  [P5zf](docs/P5ZF_LATE_MAP_CAPACITY_RESULTS.md) audits choice capacity.
+  Neither intermediate schedule in
+  [P5zg](docs/P5ZG_UPKEEP_TIMING_RESULTS.md) meets both criteria for
+  fresh live follow-up.
 
 ## History
 
