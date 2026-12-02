@@ -50,6 +50,10 @@ separate measurement, and the hypothetical layer map may be revised.
   substrates. [P5o](docs/P5O_CONTROL_RESULTS.md) connects that forecast to
   repair through a supplied interface. The connection changes choices,
   and a simpler estimator of the same history remains a strong rival.
+- [P5p](docs/P5P_LEARNED_CONTROL_RESULTS.md) learns repair decisions from
+  randomized outcomes and uses the rule at three opportunities. Full
+  history wins descriptively in all eight agents, with five of eight
+  clearing the strongest-rival margin required in six.
 
 ## History
 

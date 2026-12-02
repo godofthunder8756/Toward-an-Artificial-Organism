@@ -153,6 +153,14 @@ The credited historical learned results in section 2 use one family of systems:
      frozen strongest-rival gate passes in only 3/8. Causal composition is
      demonstrated. Learning the connection and establishing distinctive
      control value remain open.
+   - [P5p discovery](P5P_LEARNED_CONTROL_RESULTS.md) learns repair and
+     deferral payoff from randomized experience. Across three optional
+     decisions, full history beats the suffix-only learner, same-history
+     linear learner and stage-rate-matched random rule in all eight.
+     Median paired gains are +.06836, +.09489 and +.82194 respectively.
+     Five of eight meet the .04 margin over the strongest rival (six
+     required). The learned control role is bounded to these conditions.
+     Distinctive control value remains unconfirmed.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

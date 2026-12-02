@@ -142,14 +142,20 @@ The median Brier gain is .001007 and reverses in the equal-hazard diagnostic.
 interface. It changes choice in 8/8 and improves task payoff over suffix
 and random rules in all eight, including the skipped trial cost. The
 strongest-rival gate failed (3/8). Logistic was strongest in every agent.
-The next architectural question is acquisition of the forecast-to-control
-connection across repeated decisions. Retain the simpler history estimator.
+[P5p](P5P_LEARNED_CONTROL_RESULTS.md) trains action-payoff prediction from
+randomized repair and deferral outcomes. At three repeated test decisions
+the full-history learner beats suffix, linear and rate-matched random
+controls in 8/8 descriptively. Five of eight clear the strongest-rival
+margin, below the six required. Keep the margin and comparison intact.
+Independent substrates and matched repair rates among the learned rivals
+would sharpen the history claim. Shared access to learned evidence by
+another consumer is a separate research question.
 
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
 Use `--score` for the earlier local runners and `--verify` for exact
-P5n forecast replay. Runners refuse overwriting existing raw data.
+P5n, P5o and P5p replay. Runners refuse overwriting existing raw data.
 Source/checkpoint hashes and design commit are in each raw.json.
 All 267 pre-existing tests passed in the first local cycle; 13 accumulation/
 confirmation tests and eight exact-room tests pass in this cycle.
