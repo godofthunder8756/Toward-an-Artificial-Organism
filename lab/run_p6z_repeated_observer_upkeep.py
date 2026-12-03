@@ -186,9 +186,17 @@ def select_penalty(world, fitted, mode):
     return min(candidates, key=lambda p: (run(world, *fitted, mode, p)["cost"] @ WEIGHT).mean())
 
 
-def detector(tape, cfg, world, policy):
-    _, _, p, _, readout, _ = cfg
-    sensor_evidence = tape["raw"] - tape["bias"] - tape["current"] @ p.numpy()
+def archived_evidence(seed, tape, p, shifted):
+    stream = 33_500 if shifted else 33_400
+    _, _, original_bias, _, _, _, _ = memory.dual.mechanisms(seed, tape["batch"], stream, shifted)
+    discrepancy = tape["raw"] - tape["current"] @ p.numpy()
+    if not np.allclose(discrepancy, tape["residual"] + tape["calibration"], atol=1e-6):
+        raise ValueError("Archived raw evidence and calibrated discrepancy do not agree")
+    return discrepancy - original_bias.numpy()
+
+
+def detector(tape, cfg, world, policy, sensor_evidence):
+    _, _, _, _, readout, _ = cfg
     replacement = world["truth"][:, 2] - policy["states"][:, 2]
     r = np.abs(sensor_evidence + replacement)
     scores = paired.previous.witness.predict(r, readout["CALIBRATED"])
@@ -198,10 +206,11 @@ def detector(tape, cfg, world, policy):
 
 def evaluate(seed, tape, cfg, learned, penalty, shifted):
     events = weather(seed, tape["batch"], 34_300 if shifted else 34_200, shifted)
+    evidence = archived_evidence(seed, tape, cfg[2], shifted)
     v = {k: run(events, *learned, k, penalty.get(k, 0.)) for k in MODES}
     values, archive = {}, {}
     for k, t in v.items():
-        brier, accuracy = detector(tape, cfg, events, t)
+        brier, accuracy = detector(tape, cfg, events, t, evidence)
         count = (t["action"] != WAIT).sum(axis=1)
         if not np.array_equal(count + t["unspent"], 1 + events["replenish"]):
             raise ValueError("An upkeep policy exceeded the resource ledger")
