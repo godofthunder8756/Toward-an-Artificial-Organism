@@ -89,6 +89,16 @@ the project's five necessary functional properties have bounded support.
   Neither intermediate schedule in
   [P5zg](docs/P5ZG_UPKEEP_TIMING_RESULTS.md) meets both criteria for
   fresh live follow-up.
+- [P5zh](docs/P5ZH_SPECIALIST_CONTACTS_RESULTS.md) and
+  [P5zi](docs/P5ZI_LIVE_SPECIALIST_CONTACTS_RESULTS.md) give repair and
+  reporting separate protection priorities in one carrier. The live
+  selectivity criterion misses. [P5zj](docs/P5ZJ_MAINTAINED_SUBSPACES_RESULTS.md)
+  and [P5zk](docs/P5ZK_LIVE_SUBSPACE_RESULTS.md) preserve learned
+  directions at the same write budget and improve agreement.
+- [P5zl](docs/P5ZL_JOINT_CARRIER_RESULTS.md) learns the carrier under
+  active wear. Learning with static wiring keeps pace with dynamic
+  routing. [P5zm](docs/P5ZM_STATIC_TRANSFER_RESULTS.md) localizes part
+  of the retention gain to the later recurrent computation.
 
 ## History
 

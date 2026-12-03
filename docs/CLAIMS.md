@@ -236,6 +236,24 @@ The credited historical learned results in section 2 use one family of systems:
      [P5zg](P5ZG_UPKEEP_TIMING_RESULTS.md) finds that both intermediate
      schedules improve propagation in 8/8 but leave downstream room
      in only 5/8. Neither qualifies for fresh live follow-up.
+   - [P5zh](P5ZH_SPECIALIST_CONTACTS_RESULTS.md) tests separate scores
+     for repair and reporting under a shared contact budget.
+     [P5zi](P5ZI_LIVE_SPECIALIST_CONTACTS_RESULTS.md) tests the
+     intervention live. Neither objective passes the live specialist
+     gate. The trained controller scores above its late halt in all
+     eight, with an established fixed catalog remaining competitive.
+   - [P5zj](P5ZJ_MAINTAINED_SUBSPACES_RESULTS.md) learns a reversible
+     basis for maintaining task-aligned directions. Joint agreement
+     gains over both coordinate controls pass in 7/8 in replay and
+     5/8 in [P5zk live](P5ZK_LIVE_SUBSPACE_RESULTS.md). Live payoff
+     and selective-use gates remain below criterion.
+   - [P5zl](P5ZL_JOINT_CARRIER_RESULTS.md) trains the carrier and its
+     selectors together under wear. More agreement over FROZEN holds
+     in all eight. The joint criterion against trained static wiring
+     and FROZEN passes in 2/8 with six required. Active late dependence
+     passes in 7/8. [P5zm](P5ZM_STATIC_TRANSFER_RESULTS.md) crosses
+     the stored state and later reader, implicating the later recurrent
+     computation in six substrates.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

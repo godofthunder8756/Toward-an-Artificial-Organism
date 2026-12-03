@@ -13,8 +13,8 @@ the evidence scopes and decision rules of the original studies.
 
 | ACO property | Current result and limitation | Next discriminator |
 | --- | --- | --- |
-| N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5s removes raw-prefix readback for the live carrier. P5t and P5u show limited behavioral recovery after erasure. P5z and P5zb show that withholding a powered maintainer reduces fidelity during sixteen wear ticks. Its six powered connections and 96 scheduled writes are supplied. | Couple ongoing wear and repair demand to a shared replenishable budget. Test how long both consumers remain dependent on the same state when upkeep is removed. |
-| N2, distinct specialist consumers | Earlier P1l/P3 showed bounded access by additional readouts. P5r shows useful readout by two live decisions with intact-state swaps in 7/8. P5s narrows direct dependence on earlier carry to 4/8. Readouts and their interfaces are supplied, and a full-history linear alternative remains viable. | Test acquisition and selective access of distinct consumers with the same actively maintained state, against equally informed alternatives. |
+| N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5s removes raw-prefix readback for the live carrier. P5zi's powered coordinate policy beats its late halt on live payoff in 8/8. P5zl jointly trains the carrier and tests both readouts with the late amplifier off. Seven of eight meet the late active-dependence criterion. Work capacity and timing remain supplied. | Couple ongoing wear and repair demand to a shared replenishable budget. Test how long both consumers remain dependent on the same maintained state. |
+| N2, distinct specialist consumers | Earlier P1l/P3 showed bounded access by additional readouts. P5r shows useful readout by two live decisions with intact-state swaps in 7/8. P5s narrows direct dependence on earlier carry to 4/8. P5zi finds weak causal specialization through separate contact selectors. P5zj–P5zk improve fidelity with learned directions and leave the selective-use criterion unestablished. | Test acquisition and selective access of distinct consumers with the same actively maintained state, against equally informed alternatives. |
 | N3, endogenous regulation | Bounded support for own-memory upkeep. P0d acquired repair, P0e intervened on the learned integrity direction, and P5p learned repeated local decisions from randomized outcomes. World, windows, and interface remain supplied. P5p's strongest-rival gate passed in 5/8 against a requirement of 6/8. P5v and P5y both missed their gate for contextual maintenance selection. | Test matched rates and independent substrates, and remove the supplied collection-to-consumer boundary in a system that maintains its own evidence. |
 | N4, dissociable internal evaluation | Strongest functional self-monitoring evidence is P1g–P1p, with the P1h leakage bound and partial CIFG replication. It supports assessment of the reliability of the agent's own memory. A distinct higher-order computation beyond tested first-order confidence accounts remains unestablished. | Intervene separately on content, confidence and reliability while holding matched information fixed. |
 | N5, closure onto the maintaining organization | Partial. P5z shows that a learned carrier sets connections and that restoring the original map after a routing-input swap reproduces the late state and outputs. P5zd and P5ze distribute equal maintenance work across recurrent updates. The early intervention steers later connections more strongly in 8/8, including in live rollout. Direct effects from the resulting later map on the two consumers remain below the joint criterion. | Test how the maintainer can learn where to use its available contacts to preserve distinct decision-relevant contents in both consumers. Measure propagation and function separately, under fixed work and a common resource budget. |
@@ -60,6 +60,21 @@ intermediate timings at the same work budget. Both retain stronger
 propagation and neither restores the missing downstream capacity on
 six substrates. Future tests can change how the contacts retain
 decision-relevant state, while keeping timing and work as controls.
+
+[P5zh](P5ZH_SPECIALIST_CONTACTS_RESULTS.md) through
+[P5zk](P5ZK_LIVE_SUBSPACE_RESULTS.md) separate changing how contacts
+are chosen from changing the directions being maintained. Learned
+directions improve joint fidelity, with the live paired value and
+selectivity rules remaining unmet. [P5zl](P5ZL_JOINT_CARRIER_RESULTS.md)
+learns the carrier under the power constraint and improves over a
+frozen carrier. The matched trainable static controller remains
+competitive. [P5zm](P5ZM_STATIC_TRANSFER_RESULTS.md) shows that the
+learned updates after wear account for a measurable part of the
+static controller's benefit. A future recurrence test should vary
+which contacts are feasible within an episode, give the static
+alternative the same feasible set, and keep the time and writes
+matched. This tests a concrete role for state-dependent reorganization
+in the acquired carrier.
 
 For the current ledger and study-specific controls, see [CLAIMS](CLAIMS.md).
 For the PI's research orientation, see [RESEARCH_ORIENTATION](RESEARCH_ORIENTATION.md).
