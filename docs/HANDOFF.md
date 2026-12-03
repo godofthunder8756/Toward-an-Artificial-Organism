@@ -257,7 +257,11 @@ After P5zm, 52 focused tests passed and the new study archives replayed.
 After P5zr, 61 focused tests passed and all five study archives replayed.
 All six P5zs–P5zx archives replayed, including fitted bases and exact
 paired payoff tables. Their Git source provenance was audited with the
-same line-ending equivalence as the earlier runs.
+same line-ending equivalence as the earlier runs. All 74 focused tests
+passed. Full discovery ran 389 tests and found two legacy P1 checks that
+treated P5zh and P5zi batch offsets as earlier random seeds. Both checks
+passed when rerun after restricting each to the runner families that
+predate its study.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

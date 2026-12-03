@@ -179,13 +179,16 @@ class TestSeeds(unittest.TestCase):
     def test_seeds_disjoint_from_every_earlier_run(self):
         import glob
         import re
+        from pathlib import Path
+
         import run_p1b_selfcomp as R
         mine = set(R.FINAL_SEEDS) | set(R.CALIB_SEEDS) | {9000, 9001}
+        # Match the available runner families that predate P1b.
+        paths = ["run_p1_analytic.py", "run_p1_selfeval.py",
+                 *glob.glob("run_trackc_*.py"), *glob.glob("bridge/run_*.py")]
         earlier = set()
-        for path in glob.glob("run_*.py") + glob.glob("bridge/run_*.py"):
-            if path.endswith("run_p1b_selfcomp.py"):
-                continue
-            src = open(path).read()
+        for path in paths:
+            src = Path(path).read_text(encoding="utf-8")
             for a, b in re.findall(r"range\((\d+),\s*(\d+)\)", src):
                 if int(b) - int(a) <= 64:
                     earlier |= set(range(int(a), int(b)))
