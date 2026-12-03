@@ -1,8 +1,8 @@
 # P5zn changing contact availability
 
-**STATE-DEPENDENT GATE NOT MET.** The coupled selector failed the
+**STATE-DEPENDENT GATE NOT MET.** The coupled selector passed the
 relative decision agreement criterion in 0/8 at the training
-capacity of 12 usable contacts, and in 0/8 with nine. No substrate
+capacity of 12 usable contacts and in 0/8 with nine. No substrate
 passed the recurring cycle gate at either capacity. The registered
 design was frozen at `125bfe05`.
 
