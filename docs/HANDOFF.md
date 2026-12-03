@@ -260,6 +260,29 @@ Next distinguish protection during recurrent updates from
 protection across the interleaved wear, with equal-dimensional
 ordinary memory as a control.
 
+[P6e](P6E_PAID_CUE_PROTECTION_RESULTS.md) performs that distinction
+by remapping one powered contact into an existing carrier
+direction. Fourth-cue recall rises to .9995 median AUROC and
+strongly depends on power. A direct register matches the result.
+[P6f](P6F_DUAL_CUE_PROTECTION_RESULTS.md) adds two protected cue
+directions and refits the two-value integrity witness. The
+joint held-fixed reader gate passes in 7/8 and the legacy
+coexistence requirement in none.
+[P6g](P6G_LIVE_CUE_AND_REPAIR_RESULTS.md) brings both readers
+into the streaming simulator without prefix replay. Six pass
+the live reader criterion and none passes the same-budget
+repair value gate.
+[P6h](P6H_JOINT_REPAIR_ALLOCATION_RESULTS.md) finds only 3/8
+with room for one allocation to clear both value margins.
+Training the allowance from paired outcomes passes in none.
+[P6i](P6I_GUARDED_WITNESS_REPAIR_RESULTS.md) tries a different
+repair action at the same witness constraints and spend. It
+does not recover the legacy decisions beyond the paid rivals.
+The best established step is live transfer of both consumers.
+A new maintenance action or a second opportunity must test
+whether the first maintenance decision changes the reliability
+or organization of the later operation.
+
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
@@ -288,6 +311,9 @@ predate its study.
 Full discovery through P6b passed 398 tests. All 86 focused tests
 through P6d passed. The six P5zy–P6d archives replayed and their
 frozen Git source provenance was audited.
+Full discovery through P6h passed 410 tests. All 97 focused tests
+through P6i passed. All five P6e–P6i archives and their frozen
+Git source provenance passed replay and audit.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

@@ -143,6 +143,19 @@ the project's five necessary functional properties have bounded support.
   [P6d](docs/P6D_RECURRENT_CUE_HOLD_RESULTS.md) holds one learned
   direction during those recurrent writes at the same width and
   upkeep budget. The final recall gain falls short of the criterion.
+- [P6e](docs/P6E_PAID_CUE_PROTECTION_RESULTS.md) powers a retained
+  direction through wear as well as writes. Fourth-cue recall recovers
+  and depends on that power in all eight substrates. Direct storage
+  is equally effective. [P6f](docs/P6F_DUAL_CUE_PROTECTION_RESULTS.md)
+  protects two learned directions and adapts the integrity witness.
+  The existing held-fixed dual-reader criterion passes in seven.
+- [P6g](docs/P6G_LIVE_CUE_AND_REPAIR_RESULTS.md) transfers world
+  reports and integrity-driven upkeep to live episodes in six of
+  eight substrates. [P6h](docs/P6H_JOINT_REPAIR_ALLOCATION_RESULTS.md)
+  finds joint hindsight room in three and no learned allocation
+  meeting both margins. [P6i](docs/P6I_GUARDED_WITNESS_REPAIR_RESULTS.md)
+  changes the correction update while preserving its witness
+  constraints, with no benefit from the learned guard.
 
 ## History
 

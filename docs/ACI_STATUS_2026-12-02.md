@@ -13,11 +13,11 @@ the evidence scopes and decision rules of the original studies.
 
 | ACO property | Current result and limitation | Next discriminator |
 | --- | --- | --- |
-| N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5s removes raw-prefix readback for the live carrier. P5zi's powered coordinate policy beats its late halt on live payoff in 8/8. P5zl's carrier passes late active dependence in 7/8. P5zv finds that internal evaluation itself depends on witness upkeep in 8/8 under the supplied wear and readout-noise law. Work capacity and timing remain supplied. | Couple witness and carrier upkeep to a shared replenishable budget. Vary wear and measure continued reliability of both consumers. |
-| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8, with direct dependence on earlier carry in 4/8 in P5s. P6a learns one delayed world query and obtains selective carrier and integrity swaps in 6/8 with matched input access. P6b restores most previous decision fidelity. P6c–P6d locate loss of the second cue across recurrence, with a same-width write constraint yielding only a small gain. | Test protection through recurrent writes and intervening wear at the same budget. Then intervene on both readers in a single live maintenance loop. |
-| N3, endogenous regulation | P0d acquired repair, P0e intervened on the learned integrity direction, and P5p learned repeated local decisions from randomized outcomes. P5zu finds lower matched decision error from live witness allocation in 7/8 at the same spend. P5zu and P5zx miss the live payoff gate, and P5zx's hindsight bound has enough payoff room in only 1/8. The repair transform and expense interface remain supplied. | Change the set of repair effects or the opportunities for repair to influence later behavior. Check paired outcome room before another allocator fit. |
-| N4, dissociable internal evaluation | P1g–P1p support assessment of the reliability of the agent's own memory. P5zs constructs an integrity signal that changes in 8/8 when only its maintained witness is swapped. The current data carrier and both task logits are fixed. The partial-fault generalization gate passes in 2/8. The observer interface is supplied, with no demonstration of an acquired general self-model. | Test separate internal-state properties and newly encountered faults. Measure whether the reliability assessment adapts across a longer maintained history. |
-| N5, closure onto the maintaining organization | Partial. P5z shows a learned carrier sets connections and that restoring the original map reproduces the late state and outputs. P5zq and P5zr establish a live path through depletion of future usable contacts in 8/8. P5zy adds early witness-guided repair and finds a median late map change below 1%. P5zz finds room for both decision margins under one-contact exchanges in 1/8. | Couple a distinct world consumer and integrity reader to live maintenance. Test whether the first operation sustains or reconfigures the machinery used to perform the second. |
+| N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
+| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. The P6f world and integrity readers meet the held-fixed joint criterion in 7/8 on the same carrier and witness evidence. Both transfer to one live episode in P6g in 6/8. Legacy head compatibility remains weak and the new query is scored separately from the original task. | Test live readout interventions under competing access and changing query times. |
+| N3, endogenous regulation | P0d and P5p support bounded upkeep control. P6g issues actual local repair from learned integrity with slight query gains over no correction and parity with simple discrepancy. P6h's exact frontier meets both query and payoff margins in 3/8, and the matched learned allocator meets them in 0/8. P6i's guarded repair misses in 8/8. | Expand the available repair actions and compare their paired effects while keeping the internal evaluation and spending controlled. |
+| N4, dissociable internal evaluation | P1g–P1p support assessment of own-memory reliability. P5zs changes that alarm at fixed carrier and logits in 8/8. P6f learns new witness directions within two slots, raises accuracy for unseen erasure and passes the joint cue/integrity criterion in 7/8. The observer and fault interface are supplied. | Test robustness to new internal failure mechanisms and whether the observer learns which part of the carrier can be repaired. |
+| N5, closure onto the maintaining organization | Partial. P5zq and P5zr establish a live path through depleted contacts. P5zy finds under 1% late map changes after early witness-driven repair. P6g demonstrates both readers in one live opportunity. Effect on future maintenance capability still lacks a successful test with these readers. | Give the live carrier two upkeep opportunities. Intervene on the proposed effect of the first repair on the reliability or organization of the second. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -124,6 +124,22 @@ largest loss in readability over the next two recurrent updates.
 learned direction during those writes. Wear still affects the
 stored projection, and the held-out retention criterion remains
 unmet.
+
+[P6e](P6E_PAID_CUE_PROTECTION_RESULTS.md) remaps one existing paid
+contact onto an acquired cue direction. Fourth-cue recall depends
+on power in all eight, and a conventional direct register matches
+the effect. [P6f](P6F_DUAL_CUE_PROTECTION_RESULTS.md) expands this to
+two directions inside the same carrier and refits the two-value
+integrity witness. Seven substrates satisfy the joint held-fixed
+readout criterion.
+[P6g](P6G_LIVE_CUE_AND_REPAIR_RESULTS.md) deploys this carrier
+without prefix replay, and six pass live readout transfer. The
+same-budget correction comparison remains below the joint margin.
+[P6h](P6H_JOINT_REPAIR_ALLOCATION_RESULTS.md) locates that margin
+inside the exact joint outcome frontier in just three substrates.
+[P6i](P6I_GUARDED_WITNESS_REPAIR_RESULTS.md) adds a guard to protect
+the old decisions at identical witness reinstatement. The
+held-fixed benefit remains below criterion.
 
 ## Relation to subjective self-awareness
 

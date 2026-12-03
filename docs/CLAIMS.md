@@ -329,6 +329,29 @@ The credited historical learned results in section 2 use one family of systems:
      with equal width and upkeep. It misses the retention
      gate in all eight while preserving prior decision fidelity
      within the coexistence margin in all eight.
+   - [P6e](P6E_PAID_CUE_PROTECTION_RESULTS.md) reassigns an
+     already paid contact to the learned direction through
+     wear. Fourth-cue recall now depends on power in 8/8.
+     A direct register matches it under the same simulated
+     cost. The full comparative protection rule passes in 4/8.
+   - [P6f](P6F_DUAL_CUE_PROTECTION_RESULTS.md) uses two paid
+     cue directions and learns a new rank-two witness. Its
+     erasure-improvement rule passes in 8/8, and the combined
+     held-fixed world and integrity readout gate passes in 7/8.
+     The two-axis advantage over both controls is established
+     in 2/8 and the legacy coexistence margin passes in 0/8.
+   - [P6g](P6G_LIVE_CUE_AND_REPAIR_RESULTS.md) transfers both
+     readers into the original streaming simulator in 6/8.
+     Local correction ties a simple discrepancy ranking at
+     the paired median. The joint live repair value gate passes
+     in 0/8.
+   - [P6h](P6H_JOINT_REPAIR_ALLOCATION_RESULTS.md) finds
+     exact hindsight room under the same quotas for one
+     allocation to improve both readouts in 3/8. None of the
+     balanced learned allocations passes the joint gate.
+   - [P6i](P6I_GUARDED_WITNESS_REPAIR_RESULTS.md) adds a
+     same-witness correction guard for legacy-sensitive
+     directions. Its held-fixed value gate passes in 0/8.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
