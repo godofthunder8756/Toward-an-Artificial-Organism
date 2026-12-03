@@ -273,6 +273,34 @@ The credited historical learned results in section 2 use one family of systems:
      paths miss the joint recurrence gate. Active late power improves
      joint agreement and payoff, while the trained static and
      availability-only policies remain competitive.
+   - [P5zs](P5ZS_INTERNAL_WITNESS_RESULTS.md) changes the integrity
+     alarm in 8/8 by swapping two actively stored predictions. The
+     data carrier and both task logits remain identical. The partial
+     overwrite and unseen erasure detection gate passes in 2/8.
+     This supports a dissociable, supplied error-detection mechanism
+     for N4.
+   - [P5zt](P5ZT_WITNESS_GUIDED_REPAIR_RESULTS.md) allocates equal-cost
+     corrections using the witness and reduces decision errors relative
+     to state-only and yoked allocation in 8/8. A fixed discrepancy
+     score performs about as well as the learned allocator.
+     [P5zu](P5ZU_LIVE_WITNESS_REPAIR_RESULTS.md) reproduces matched
+     error reductions at the registered margin in 7/8 live. None meet
+     the separate live payoff criterion.
+   - [P5zv](P5ZV_WITNESS_POWER_RESULTS.md) interrupts witness power
+     while holding the carrier, task context and writes matched. The
+     active evaluation gate passes in 8/8 across both fault families,
+     including against recalibration and denoising. Restoring the
+     powered values rescues the signal exactly.
+   - [P5zw](P5ZW_TASK_ALIGNED_WITNESS_RESULTS.md) learns which two
+     directions to preserve. Matched error improves by .05 percentage
+     points over PCA and .78 over random directions at the paired median.
+     The joint gate misses in 8/8.
+   - [P5zx](P5ZX_OUTCOME_TRAINED_WITNESS_RESULTS.md) uses live payoff
+     to train equal-spend allocation. It ties discrepancy at the paired
+     median and misses the payoff gate in 8/8. The external hindsight
+     ceiling clears the same margin in only 1/8. These results bound
+     value for this correction mechanism and task. Organizational
+     closure and the full ACO conjunction remain open.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

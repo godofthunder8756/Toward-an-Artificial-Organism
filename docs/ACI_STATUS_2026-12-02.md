@@ -13,11 +13,11 @@ the evidence scopes and decision rules of the original studies.
 
 | ACO property | Current result and limitation | Next discriminator |
 | --- | --- | --- |
-| N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5s removes raw-prefix readback for the live carrier. P5zi's powered coordinate policy beats its late halt on live payoff in 8/8. P5zl jointly trains the carrier and tests both readouts with the late amplifier off. Seven of eight meet the late active-dependence criterion. Work capacity and timing remain supplied. | Couple ongoing wear and repair demand to a shared replenishable budget. Test how long both consumers remain dependent on the same maintained state. |
+| N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5s removes raw-prefix readback for the live carrier. P5zi's powered coordinate policy beats its late halt on live payoff in 8/8. P5zl's carrier passes late active dependence in 7/8. P5zv finds that internal evaluation itself depends on witness upkeep in 8/8 under the supplied wear and readout-noise law. Work capacity and timing remain supplied. | Couple witness and carrier upkeep to a shared replenishable budget. Vary wear and measure continued reliability of both consumers. |
 | N2, distinct specialist consumers | Earlier P1l/P3 showed bounded access by additional readouts. P5r shows useful readout by two live decisions with intact-state swaps in 7/8. P5s narrows direct dependence on earlier carry to 4/8. P5zi finds weak causal specialization through separate contact selectors. P5zj–P5zk improve fidelity with learned directions and leave the selective-use criterion unestablished. | Test acquisition and selective access of distinct consumers with the same actively maintained state, against equally informed alternatives. |
-| N3, endogenous regulation | Bounded support for own-memory upkeep. P0d acquired repair, P0e intervened on the learned integrity direction, and P5p learned repeated local decisions from randomized outcomes. World, windows, and interface remain supplied. P5p's strongest-rival gate passed in 5/8 against a requirement of 6/8. P5v and P5y both missed their gate for contextual maintenance selection. | Test matched rates and independent substrates, and remove the supplied collection-to-consumer boundary in a system that maintains its own evidence. |
-| N4, dissociable internal evaluation | Strongest functional self-monitoring evidence is P1g–P1p, with the P1h leakage bound and partial CIFG replication. It supports assessment of the reliability of the agent's own memory. A distinct higher-order computation beyond tested first-order confidence accounts remains unestablished. | Intervene separately on content, confidence and reliability while holding matched information fixed. |
-| N5, closure onto the maintaining organization | Partial. P5z shows that a learned carrier sets connections and that restoring the original map reproduces the late state and outputs. P5zd and P5ze strengthen propagation across ordinary updates. P5zq and P5zr establish a live path through depletion of future usable contacts, with a larger effect than the matched carrier-input intervention in 8/8. Both output tests remain below the recurrence criterion. | Couple feasible upkeep to changes in internal reliability that the system can evaluate separately from current task confidence. Test whether maintenance recovers the information needed by both consumers under a matched budget. |
+| N3, endogenous regulation | P0d acquired repair, P0e intervened on the learned integrity direction, and P5p learned repeated local decisions from randomized outcomes. P5zu finds lower matched decision error from live witness allocation in 7/8 at the same spend. P5zu and P5zx miss the live payoff gate, and P5zx's hindsight bound has enough payoff room in only 1/8. The repair transform and expense interface remain supplied. | Change the set of repair effects or the opportunities for repair to influence later behavior. Check paired outcome room before another allocator fit. |
+| N4, dissociable internal evaluation | P1g–P1p support assessment of the reliability of the agent's own memory. P5zs constructs an integrity signal that changes in 8/8 when only its maintained witness is swapped. The current data carrier and both task logits are fixed. The partial-fault generalization gate passes in 2/8. The observer interface is supplied, with no demonstration of an acquired general self-model. | Test separate internal-state properties and newly encountered faults. Measure whether the reliability assessment adapts across a longer maintained history. |
+| N5, closure onto the maintaining organization | Partial. P5z shows a learned carrier sets connections and that restoring the original map reproduces the late state and outputs. P5zd and P5ze strengthen propagation. P5zq and P5zr establish a live path through depletion of future usable contacts in 8/8. P5zs–P5zu add an integrity-to-correction path. The joint recurrence criterion remains unmet. | Test whether a repair preserves or changes the machine's ability to evaluate and maintain itself during a later cycle while work and incoming evidence are matched. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -90,6 +90,20 @@ replicates the resource mediation on fresh live trajectories
 and shows that it changes the late carrier under the same early history.
 The map-to-both-decisions effect and the state-dependent payoff
 advantage remain below their corresponding criteria.
+
+[P5zs](P5ZS_INTERNAL_WITNESS_RESULTS.md) and
+[P5zv](P5ZV_WITNESS_POWER_RESULTS.md) isolate an internal evaluation
+signal from current task state and show that the signal depends on
+maintenance. [P5zt](P5ZT_WITNESS_GUIDED_REPAIR_RESULTS.md) and
+[P5zu](P5ZU_LIVE_WITNESS_REPAIR_RESULTS.md) show that the signal helps
+assign a fixed number of local corrections. The simulator still supplies
+the update law, correction and later repair opportunity. Learning the
+witness directions in [P5zw](P5ZW_TASK_ALIGNED_WITNESS_RESULTS.md) gives a
+small matched-fidelity gain over PCA. Learning the allocator from actual
+payoff in [P5zx](P5ZX_OUTCOME_TRAINED_WITNESS_RESULTS.md) leaves the live
+payoff criterion unmet. The available equal-spend hindsight gain is
+sufficient in only one substrate, which limits what a better allocator
+could accomplish with these same correction outcomes.
 
 For the current ledger and study-specific controls, see [CLAIMS](CLAIMS.md).
 For the PI's research orientation, see [RESEARCH_ORIENTATION](RESEARCH_ORIENTATION.md).

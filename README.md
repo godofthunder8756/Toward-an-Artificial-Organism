@@ -108,6 +108,22 @@ the project's five necessary functional properties have bounded support.
   action depleted. [P5zr](docs/P5ZR_LIVE_CONTACT_RESERVE_RESULTS.md)
   verifies the reserve's causal influence on late wiring in live
   simulation. Its two downstream decision effects remain small.
+- [P5zs](docs/P5ZS_INTERNAL_WITNESS_RESULTS.md) changes the agent's
+  integrity alarm by swapping two maintained internal predictions
+  while leaving the carrier and both task logits fixed. The effect
+  holds in all eight substrates. Two meet the partial-fault detection
+  criterion. [P5zv](docs/P5ZV_WITNESS_POWER_RESULTS.md) shows that the
+  predictions themselves require upkeep under the modeled wear and noise.
+- [P5zt](docs/P5ZT_WITNESS_GUIDED_REPAIR_RESULTS.md) uses those internal
+  predictions to allocate rank-two corrections.
+  [P5zu](docs/P5ZU_LIVE_WITNESS_REPAIR_RESULTS.md) preserves more
+  decisions live at equal spend in seven of eight substrates, with zero
+  meeting the live payoff rule. Learning what to maintain in
+  [P5zw](docs/P5ZW_TASK_ALIGNED_WITNESS_RESULTS.md) yields a small
+  fidelity gain over PCA. [P5zx](docs/P5ZX_OUTCOME_TRAINED_WITNESS_RESULTS.md)
+  trains directly from paired payoff and ties the discrepancy rule.
+  Even hindsight has enough payoff room at the same budget in only one
+  substrate.
 
 ## History
 

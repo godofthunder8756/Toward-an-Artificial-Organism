@@ -216,6 +216,27 @@ causal role and incremental value of state-conditioned control
 remain separate. Test an independently perturbable integrity
 signal on the maintained carrier as a next discriminator.
 
+[P5zs](P5ZS_INTERNAL_WITNESS_RESULTS.md) supplies that discriminator
+with a two-value internal prediction. Swapping it independently of the
+carrier dissociates the alarm from task confidence in all eight
+substrates. Only two pass the joint partial-fault criterion.
+[P5zt](P5ZT_WITNESS_GUIDED_REPAIR_RESULTS.md) tests whether the witness
+can allocate an equal count of rank-two corrections. Discrepancy is
+competitive with learned allocation.
+[P5zu](P5ZU_LIVE_WITNESS_REPAIR_RESULTS.md) shows a matched decision
+recovery effect live in 7/8 with the payoff gate unmet.
+[P5zv](P5ZV_WITNESS_POWER_RESULTS.md) establishes dependence of the
+integrity signal on power in 8/8 under the modeled wear and noise.
+[P5zw](P5ZW_TASK_ALIGNED_WITNESS_RESULTS.md) changes the stored
+directions by learning from head fidelity. The joint comparative gate
+misses, chiefly because PCA is already close. [P5zx](P5ZX_OUTCOME_TRAINED_WITNESS_RESULTS.md)
+trains from paired live payoff and finds little value available even
+to hindsight at the same token budget. Before fitting another
+allocator for this path, assess the room under a repair mechanism
+that can affect later upkeep. A second cycle should check whether
+the first correction preserves the ability to evaluate and repair
+the carrier later.
+
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
@@ -234,6 +255,9 @@ After P5zc, 29 focused tests passed and all four new archives replayed.
 After P5zg, 37 focused tests passed and all four new archives replayed.
 After P5zm, 52 focused tests passed and the new study archives replayed.
 After P5zr, 61 focused tests passed and all five study archives replayed.
+All six P5zs–P5zx archives replayed, including fitted bases and exact
+paired payoff tables. Their Git source provenance was audited with the
+same line-ending equivalence as the earlier runs.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.
