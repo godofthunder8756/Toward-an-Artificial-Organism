@@ -301,6 +301,21 @@ The credited historical learned results in section 2 use one family of systems:
      ceiling clears the same margin in only 1/8. These results bound
      value for this correction mechanism and task. Organizational
      closure and the full ACO conjunction remain open.
+   - [P5zy](P5ZY_RECURRENT_WITNESS_RESULTS.md) adds an early repair
+     before three ordinary recurrent updates. Own- and yoked-witness
+     allocations differ in 48.83% of lives at the paired median.
+     Their late maps differ in .83%. Crossed-map and beneficial
+     recurrence gates both miss in all eight.
+   - [P5zz](P5ZZ_REPAIR_MAP_ROOM_RESULTS.md) enumerates every single
+     legal contact exchange at the later step. Hindsight can improve
+     the repair head, while the registered joint room criterion is
+     met in only 1/8. Even exact late carrier restoration has zero
+     median effect on the original report.
+   - [P6a](P6A_SELECTIVE_SELF_WORLD_RESULTS.md) fits readers that
+     share the carrier and witness evidence. Adaptation improves
+     recall of the first cue and yields selective swap effects in
+     6/8. A fourth-cue query remains at chance and the joint
+     performance-plus-selectivity gate misses in all eight.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

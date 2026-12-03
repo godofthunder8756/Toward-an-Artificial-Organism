@@ -14,10 +14,10 @@ the evidence scopes and decision rules of the original studies.
 | ACO property | Current result and limitation | Next discriminator |
 | --- | --- | --- |
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5s removes raw-prefix readback for the live carrier. P5zi's powered coordinate policy beats its late halt on live payoff in 8/8. P5zl's carrier passes late active dependence in 7/8. P5zv finds that internal evaluation itself depends on witness upkeep in 8/8 under the supplied wear and readout-noise law. Work capacity and timing remain supplied. | Couple witness and carrier upkeep to a shared replenishable budget. Vary wear and measure continued reliability of both consumers. |
-| N2, distinct specialist consumers | Earlier P1l/P3 showed bounded access by additional readouts. P5r shows useful readout by two live decisions with intact-state swaps in 7/8. P5s narrows direct dependence on earlier carry to 4/8. P5zi finds weak causal specialization through separate contact selectors. P5zj–P5zk improve fidelity with learned directions and leave the selective-use criterion unestablished. | Test acquisition and selective access of distinct consumers with the same actively maintained state, against equally informed alternatives. |
+| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8, with direct dependence on earlier carry in 4/8 in P5s. P6a learns one delayed world query and obtains selective carrier and integrity swaps in 6/8 at the same input access. The second world query remains near chance and the old decisions frequently change. | Test persistent access to multiple world observations while preserving the earlier uses and then intervene on both readers during live operation. |
 | N3, endogenous regulation | P0d acquired repair, P0e intervened on the learned integrity direction, and P5p learned repeated local decisions from randomized outcomes. P5zu finds lower matched decision error from live witness allocation in 7/8 at the same spend. P5zu and P5zx miss the live payoff gate, and P5zx's hindsight bound has enough payoff room in only 1/8. The repair transform and expense interface remain supplied. | Change the set of repair effects or the opportunities for repair to influence later behavior. Check paired outcome room before another allocator fit. |
 | N4, dissociable internal evaluation | P1g–P1p support assessment of the reliability of the agent's own memory. P5zs constructs an integrity signal that changes in 8/8 when only its maintained witness is swapped. The current data carrier and both task logits are fixed. The partial-fault generalization gate passes in 2/8. The observer interface is supplied, with no demonstration of an acquired general self-model. | Test separate internal-state properties and newly encountered faults. Measure whether the reliability assessment adapts across a longer maintained history. |
-| N5, closure onto the maintaining organization | Partial. P5z shows a learned carrier sets connections and that restoring the original map reproduces the late state and outputs. P5zd and P5ze strengthen propagation. P5zq and P5zr establish a live path through depletion of future usable contacts in 8/8. P5zs–P5zu add an integrity-to-correction path. The joint recurrence criterion remains unmet. | Test whether a repair preserves or changes the machine's ability to evaluate and maintain itself during a later cycle while work and incoming evidence are matched. |
+| N5, closure onto the maintaining organization | Partial. P5z shows a learned carrier sets connections and that restoring the original map reproduces the late state and outputs. P5zq and P5zr establish a live path through depletion of future usable contacts in 8/8. P5zy adds early witness-guided repair and finds a median late map change below 1%. P5zz finds room for both decision margins under one-contact exchanges in 1/8. | Couple a distinct world consumer and integrity reader to live maintenance. Test whether the first operation sustains or reconfigures the machinery used to perform the second. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -104,6 +104,42 @@ payoff in [P5zx](P5ZX_OUTCOME_TRAINED_WITNESS_RESULTS.md) leaves the live
 payoff criterion unmet. The available equal-spend hindsight gain is
 sufficient in only one substrate, which limits what a better allocator
 could accomplish with these same correction outcomes.
+
+[P5zy](P5ZY_RECURRENT_WITNESS_RESULTS.md) adds a repair before three
+normal recurrent updates. Early spending follows the witness but
+the downstream wiring and its contribution to the second repair
+change little. [P5zz](P5ZZ_REPAIR_MAP_ROOM_RESULTS.md) finds that
+the old report is already almost invariant across the second map's
+immediate feasible neighborhood. Perfect carrier restoration at
+the deployed map also gives zero median report improvement.
+[P6a](P6A_SELECTIVE_SELF_WORLD_RESULTS.md) adds an explicit earlier
+world query and a separate internal integrity decision. Both readers
+get the same inputs. Joint training enables a strong first-probe
+query and narrower discriminative readout roles. Retention of the
+fourth probe and preservation of the old decisions remain gaps
+at that stage.
+
+## Relation to subjective self-awareness
+
+An ACO conjunction would give a single causal architecture to
+test against competing accounts. The present assay measures
+evidence about one's own carrier and delayed access to world
+content. An ordinary internal error detector plus recurrent
+memory can explain those measurements. A theory-specific
+indicator would need an additional prediction that distinguishes
+the two accounts under matched access and activity, for example
+whether a higher-order representation of the ongoing estimate
+causally controls its broader use after first-order accuracy and
+confidence are matched. This is a proposed discriminator, with
+no validated bridge here from a positive result to phenomenal
+experience. [Butlin et al., theory-derived AI indicators](https://arxiv.org/abs/2308.08708)
+
+Theory-level tests can disagree even in human experiments.
+The Cogitate Consortium tested competing theories in a
+preregistered collaboration and found results that challenged
+predictions of both. A positive test of one proposed indicator
+should therefore be reported together with the theory and
+specific alternatives it addresses. [Cogitate Consortium, Nature](https://pubmed.ncbi.nlm.nih.gov/40307561/)
 
 For the current ledger and study-specific controls, see [CLAIMS](CLAIMS.md).
 For the PI's research orientation, see [RESEARCH_ORIENTATION](RESEARCH_ORIENTATION.md).

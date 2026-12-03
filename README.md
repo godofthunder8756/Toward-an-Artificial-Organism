@@ -124,6 +124,17 @@ the project's five necessary functional properties have bounded support.
   trains directly from paired payoff and ties the discrepancy rule.
   Even hindsight has enough payoff room at the same budget in only one
   substrate.
+- [P5zy](docs/P5ZY_RECURRENT_WITNESS_RESULTS.md) moves one
+  witness-guided repair earlier in the recurrence and crosses the
+  resulting late maps. Later wiring and its effect on correction
+  barely change. [P5zz](docs/P5ZZ_REPAIR_MAP_ROOM_RESULTS.md) tests
+  every one-contact alternative and finds room to improve both
+  old decisions in only one substrate.
+- [P6a](docs/P6A_SELECTIVE_SELF_WORLD_RESULTS.md) gives two new
+  readers the same carried state and integrity residuals. Adapting
+  the carrier enables one delayed world query and selective readout
+  interventions in six of eight substrates. The other world query
+  stays near chance and the original decisions change frequently.
 
 ## History
 
