@@ -308,7 +308,7 @@ def main():
             raw["runs"].append(f.result()[0])
     raw["runs"].sort(key=lambda r: r["seed"])
     (OUT / "raw.json").write_bytes((json.dumps(raw, indent=2) + "\n").encode())
-    (OUT / "REPORT.md").write_bytes(report(raw["runs"]))
+    (OUT / "REPORT.md").write_bytes(report(raw["runs"]).encode())
     print(report(raw["runs"]))
 
 
