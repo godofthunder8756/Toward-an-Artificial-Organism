@@ -352,6 +352,29 @@ The credited historical learned results in section 2 use one family of systems:
    - [P6i](P6I_GUARDED_WITNESS_REPAIR_RESULTS.md) adds a
      same-witness correction guard for legacy-sensitive
      directions. Its held-fixed value gate passes in 0/8.
+   - [P6j](P6J_LIVE_RECURRENT_UPKEEP_RESULTS.md) places two
+     upkeep opportunities in the same live world. Early
+     allocation changes 48.83% of recipients and 2.08% of
+     late maps. Both registered recurrence gates miss.
+   - [P6k](P6K_LATE_WITNESS_CAPACITY_RESULTS.md) finds
+     joint hindsight room in 6/8 by changing the rank-two
+     late witness basis. [P6l](P6L_PROSPECTIVE_WITNESS_ROUTING_RESULTS.md)
+     changes the prospective basis with early repair
+     history, but misses its comparative value and
+     crossed-route gates in all eight.
+   - [P6m](P6M_PERSISTENT_WEAR_EVIDENCE_RESULTS.md) supplies
+     persistent versus independent physical footprint modes.
+     Prior witness residuals provide limited information.
+     Both prior information and matched value gates miss.
+   - [P6n](P6N_REPAIRABLE_MONITOR_CALIBRATION_RESULTS.md) and
+     [P6o](P6O_LIVE_OBSERVER_UPKEEP_RESULTS.md) install a
+     repairable observer calibration within the carrier.
+     The joint observer gate passes in 8/8 in replay and
+     8/8 live. Swaps at fixed evidence transfer the effect
+     and change a median 11.72% of late recommendations live.
+     Joint legacy payoff and query benefit is 1/8. Late
+     remeasurement is competitive when measurements are
+     supplied. This establishes a bounded N5 dependency.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

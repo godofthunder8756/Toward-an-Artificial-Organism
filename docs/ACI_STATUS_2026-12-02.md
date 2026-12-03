@@ -17,7 +17,7 @@ the evidence scopes and decision rules of the original studies.
 | N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. The P6f world and integrity readers meet the held-fixed joint criterion in 7/8 on the same carrier and witness evidence. Both transfer to one live episode in P6g in 6/8. Legacy head compatibility remains weak and the new query is scored separately from the original task. | Test live readout interventions under competing access and changing query times. |
 | N3, endogenous regulation | P0d and P5p support bounded upkeep control. P6g issues actual local repair from learned integrity with slight query gains over no correction and parity with simple discrepancy. P6h's exact frontier meets both query and payoff margins in 3/8, and the matched learned allocator meets them in 0/8. P6i's guarded repair misses in 8/8. | Expand the available repair actions and compare their paired effects while keeping the internal evaluation and spending controlled. |
 | N4, dissociable internal evaluation | P1g–P1p support assessment of own-memory reliability. P5zs changes that alarm at fixed carrier and logits in 8/8. P6f learns new witness directions within two slots, raises accuracy for unseen erasure and passes the joint cue/integrity criterion in 7/8. The observer and fault interface are supplied. | Test robustness to new internal failure mechanisms and whether the observer learns which part of the carrier can be repaired. |
-| N5, closure onto the maintaining organization | Partial. P5zq and P5zr establish a live path through depleted contacts. P5zy finds under 1% late map changes after early witness-driven repair. P6g demonstrates both readers in one live opportunity. Effect on future maintenance capability still lacks a successful test with these readers. | Give the live carrier two upkeep opportunities. Intervene on the proposed effect of the first repair on the reliability or organization of the second. |
+| N5, closure onto the maintaining organization | P5zr establishes a live path through depleted contacts. P6j finds little later observer effect from contact-address changes. P6n–P6o establish a bounded causal path from early repair of a maintained calibration value to later integrity detection. The live observer criterion passes in 8/8, with jointly improved live outcomes in 1/8. The calibration mechanism, lesion and measurement availability are supplied. | Test acquisition of calibration upkeep under changing measurement access and wear, then assess whether the same system maintains its future observer through further cycles. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -140,6 +140,26 @@ inside the exact joint outcome frontier in just three substrates.
 [P6i](P6I_GUARDED_WITNESS_REPAIR_RESULTS.md) adds a guard to protect
 the old decisions at identical witness reinstatement. The
 held-fixed benefit remains below criterion.
+
+[P6j](P6J_LIVE_RECURRENT_UPKEEP_RESULTS.md) puts both repair
+opportunities in the same live carrier and finds little mediation
+through contact assignments. [P6k](P6K_LATE_WITNESS_CAPACITY_RESULTS.md)
+finds joint hindsight room by changing the two witness axes.
+[P6l](P6L_PROSPECTIVE_WITNESS_ROUTING_RESULTS.md) and
+[P6m](P6M_PERSISTENT_WEAR_EVIDENCE_RESULTS.md) test prospective
+selection from held state and prior evidence. The fixed controls
+remain competitive.
+
+[P6n](P6N_REPAIRABLE_MONITOR_CALIBRATION_RESULTS.md) makes a
+calibration parameter part of the maintained recurrent state.
+[P6o](P6O_LIVE_OBSERVER_UPKEEP_RESULTS.md) shows a live causal
+effect of early repair on the subsequent ability to interpret
+internal measurements in all eight substrates. Crossed
+calibration changes the later repair recommendation at fixed
+current data and raw witness measurement. New reference pulses
+at the later opportunity recover comparable function. The
+bounded N5 path depends on supplied measurement and repair
+opportunities. The complete ACO conjunction remains open.
 
 ## Relation to subjective self-awareness
 

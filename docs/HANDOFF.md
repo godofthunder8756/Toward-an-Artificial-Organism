@@ -283,6 +283,30 @@ A new maintenance action or a second opportunity must test
 whether the first maintenance decision changes the reliability
 or organization of the later operation.
 
+[P6j](P6J_LIVE_RECURRENT_UPKEEP_RESULTS.md) tests exactly
+that second repair through crossed contact addresses. Joint
+recurrence misses. [P6k](P6K_LATE_WITNESS_CAPACITY_RESULTS.md)
+finds room by changing the actual late witness geometry.
+[P6l](P6L_PROSPECTIVE_WITNESS_ROUTING_RESULTS.md) tests
+prospective routing through pre-fault state, and
+[P6m](P6M_PERSISTENT_WEAR_EVIDENCE_RESULTS.md) tests whether
+the first witness can inform routing under deliberately
+persistent physical damage. Both value gates miss.
+
+[P6n](P6N_REPAIRABLE_MONITOR_CALIBRATION_RESULTS.md) makes
+the later observer's calibration a maintained part of the
+carrier. [P6o](P6O_LIVE_OBSERVER_UPKEEP_RESULTS.md) verifies
+that early repair keeps the later observation function in
+live operation. The observer gate passes in 8/8 and changing
+only its recovered calibration changes 11.72% of late
+recommendations at the median. OWN applies those actions
+while controls use the same late recipients to isolate repair
+quality. Fresh late measurement is competitive when allowed.
+The next test should make reference access and repair
+opportunities variable and require the system to acquire
+which calibration to retain and when to spend on it. Keep the
+known-pulse remeasurement and fixed upkeep controls.
+
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
@@ -314,6 +338,9 @@ frozen Git source provenance was audited.
 Full discovery through P6h passed 410 tests. All 97 focused tests
 through P6i passed. All five P6e–P6i archives and their frozen
 Git source provenance passed replay and audit.
+Full discovery through P6n passed 426 tests. All 113 focused
+tests through P6o passed. All six P6j–P6o archives replayed and
+their frozen Git sources matched the recorded provenance.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

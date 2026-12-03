@@ -156,6 +156,22 @@ the project's five necessary functional properties have bounded support.
   meeting both margins. [P6i](docs/P6I_GUARDED_WITNESS_REPAIR_RESULTS.md)
   changes the correction update while preserving its witness
   constraints, with no benefit from the learned guard.
+- [P6j](docs/P6J_LIVE_RECURRENT_UPKEEP_RESULTS.md) adds an
+  early repair before the late use of the shared carrier.
+  Crossed contact maps have little effect on the later
+  integrity decision. [P6k](docs/P6K_LATE_WITNESS_CAPACITY_RESULTS.md)
+  finds that changing the late witness basis could help.
+  [P6l](docs/P6L_PROSPECTIVE_WITNESS_ROUTING_RESULTS.md) and
+  [P6m](docs/P6M_PERSISTENT_WEAR_EVIDENCE_RESULTS.md) find
+  fixed-basis controls competitive with prospective selection.
+- [P6n](docs/P6N_REPAIRABLE_MONITOR_CALIBRATION_RESULTS.md)
+  puts a vulnerable calibration value in the maintained
+  carrier. [P6o](docs/P6O_LIVE_OBSERVER_UPKEEP_RESULTS.md)
+  shows live in eight of eight substrates that repairing this
+  value improves the later integrity observer. Swapping only its
+  calibration changes 11.72% of late threshold recommendations
+  at equal work. Fresh late measurements remain competitive
+  when provided.
 
 ## History
 
