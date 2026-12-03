@@ -237,6 +237,29 @@ that can affect later upkeep. A second cycle should check whether
 the first correction preserves the ability to evaluate and repair
 the carrier later.
 
+[P5zy](P5ZY_RECURRENT_WITNESS_RESULTS.md) implements that earlier
+repair opportunity. Matched early allocation changes nearly half of
+assignments and less than one percent of the downstream maps.
+[P5zz](P5ZZ_REPAIR_MAP_ROOM_RESULTS.md) finds little report sensitivity
+across one-contact alternatives and under exact late state restoration.
+The joint recurrence criterion stays open.
+
+[P6a](P6A_SELECTIVE_SELF_WORLD_RESULTS.md) moves the reporting
+task to two queries about earlier world cues and gives the new
+integrity reader the same carrier and witness inputs. The first
+cue can be recalled, and the readers pass selective swaps in
+6/8. [P6b](P6B_TEMPORAL_CUE_TRAINING_RESULTS.md) distills the old
+decisions while retaining first-cue recall. More supervision
+does not recover the fourth cue.
+[P6c](P6C_CUE_RETENTION_AUDIT_RESULTS.md) locates a large
+drop across updates five and six. [P6d](P6D_RECURRENT_CUE_HOLD_RESULTS.md)
+preserves a learned direction during those writes without a
+larger carrier or a different power ledger. That hold still
+receives an already-worn value and yields a small final benefit.
+Next distinguish protection during recurrent updates from
+protection across the interleaved wear, with equal-dimensional
+ordinary memory as a control.
+
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
@@ -262,6 +285,9 @@ passed. Full discovery ran 389 tests and found two legacy P1 checks that
 treated P5zh and P5zi batch offsets as earlier random seeds. Both checks
 passed when rerun after restricting each to the runner families that
 predate its study.
+Full discovery through P6b passed 398 tests. All 86 focused tests
+through P6d passed. The six P5zy–P6d archives replayed and their
+frozen Git source provenance was audited.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

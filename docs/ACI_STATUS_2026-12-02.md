@@ -14,7 +14,7 @@ the evidence scopes and decision rules of the original studies.
 | ACO property | Current result and limitation | Next discriminator |
 | --- | --- | --- |
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5s removes raw-prefix readback for the live carrier. P5zi's powered coordinate policy beats its late halt on live payoff in 8/8. P5zl's carrier passes late active dependence in 7/8. P5zv finds that internal evaluation itself depends on witness upkeep in 8/8 under the supplied wear and readout-noise law. Work capacity and timing remain supplied. | Couple witness and carrier upkeep to a shared replenishable budget. Vary wear and measure continued reliability of both consumers. |
-| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8, with direct dependence on earlier carry in 4/8 in P5s. P6a learns one delayed world query and obtains selective carrier and integrity swaps in 6/8 at the same input access. The second world query remains near chance and the old decisions frequently change. | Test persistent access to multiple world observations while preserving the earlier uses and then intervene on both readers during live operation. |
+| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8, with direct dependence on earlier carry in 4/8 in P5s. P6a learns one delayed world query and obtains selective carrier and integrity swaps in 6/8 with matched input access. P6b restores most previous decision fidelity. P6c–P6d locate loss of the second cue across recurrence, with a same-width write constraint yielding only a small gain. | Test protection through recurrent writes and intervening wear at the same budget. Then intervene on both readers in a single live maintenance loop. |
 | N3, endogenous regulation | P0d acquired repair, P0e intervened on the learned integrity direction, and P5p learned repeated local decisions from randomized outcomes. P5zu finds lower matched decision error from live witness allocation in 7/8 at the same spend. P5zu and P5zx miss the live payoff gate, and P5zx's hindsight bound has enough payoff room in only 1/8. The repair transform and expense interface remain supplied. | Change the set of repair effects or the opportunities for repair to influence later behavior. Check paired outcome room before another allocator fit. |
 | N4, dissociable internal evaluation | P1g–P1p support assessment of the reliability of the agent's own memory. P5zs constructs an integrity signal that changes in 8/8 when only its maintained witness is swapped. The current data carrier and both task logits are fixed. The partial-fault generalization gate passes in 2/8. The observer interface is supplied, with no demonstration of an acquired general self-model. | Test separate internal-state properties and newly encountered faults. Measure whether the reliability assessment adapts across a longer maintained history. |
 | N5, closure onto the maintaining organization | Partial. P5z shows a learned carrier sets connections and that restoring the original map reproduces the late state and outputs. P5zq and P5zr establish a live path through depletion of future usable contacts in 8/8. P5zy adds early witness-guided repair and finds a median late map change below 1%. P5zz finds room for both decision margins under one-contact exchanges in 1/8. | Couple a distinct world consumer and integrity reader to live maintenance. Test whether the first operation sustains or reconfigures the machinery used to perform the second. |
@@ -115,9 +115,15 @@ the deployed map also gives zero median report improvement.
 [P6a](P6A_SELECTIVE_SELF_WORLD_RESULTS.md) adds an explicit earlier
 world query and a separate internal integrity decision. Both readers
 get the same inputs. Joint training enables a strong first-probe
-query and narrower discriminative readout roles. Retention of the
-fourth probe and preservation of the old decisions remain gaps
-at that stage.
+query and narrower discriminative readout roles.
+[P6b](P6B_TEMPORAL_CUE_TRAINING_RESULTS.md) preserves that first
+cue and most prior decision fidelity without recovering the
+fourth cue. [P6c](P6C_CUE_RETENTION_AUDIT_RESULTS.md) finds the
+largest loss in readability over the next two recurrent updates.
+[P6d](P6D_RECURRENT_CUE_HOLD_RESULTS.md) preserves a single
+learned direction during those writes. Wear still affects the
+stored projection, and the held-out retention criterion remains
+unmet.
 
 ## Relation to subjective self-awareness
 

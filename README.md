@@ -135,6 +135,14 @@ the project's five necessary functional properties have bounded support.
   the carrier enables one delayed world query and selective readout
   interventions in six of eight substrates. The other world query
   stays near chance and the original decisions change frequently.
+- [P6b](docs/P6B_TEMPORAL_CUE_TRAINING_RESULTS.md) recovers most
+  old decision fidelity while preserving the first delayed cue.
+  [P6c](docs/P6C_CUE_RETENTION_AUDIT_RESULTS.md) finds the second
+  cue is readable on arrival and becomes hard to decode over the
+  next two updates in all eight substrates.
+  [P6d](docs/P6D_RECURRENT_CUE_HOLD_RESULTS.md) holds one learned
+  direction during those recurrent writes at the same width and
+  upkeep budget. The final recall gain falls short of the criterion.
 
 ## History
 

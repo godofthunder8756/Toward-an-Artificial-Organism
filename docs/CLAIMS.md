@@ -316,6 +316,19 @@ The credited historical learned results in section 2 use one family of systems:
      recall of the first cue and yields selective swap effects in
      6/8. A fourth-cue query remains at chance and the joint
      performance-plus-selectivity gate misses in all eight.
+   - [P6b](P6B_TEMPORAL_CUE_TRAINING_RESULTS.md) improves retention
+     of the original decisions while preserving strong first-cue
+     recall. Giving the fourth cue additional supervision at its
+     arrival or reweighting it at the final reader leaves its
+     recall criterion unmet.
+   - [P6c](P6C_CUE_RETENTION_AUDIT_RESULTS.md) reads the fourth
+     cue at arrival in 8/8. Its readability falls by the
+     registered margin over the next two updates in 8/8.
+   - [P6d](P6D_RECURRENT_CUE_HOLD_RESULTS.md) preserves the
+     fourth-cue direction during those two recurrent writes
+     with equal width and upkeep. It misses the retention
+     gate in all eight while preserving prior decision fidelity
+     within the coexistence margin in all eight.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
