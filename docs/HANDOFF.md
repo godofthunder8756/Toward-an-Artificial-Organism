@@ -307,6 +307,33 @@ opportunities variable and require the system to acquire
 which calibration to retain and when to spend on it. Keep the
 known-pulse remeasurement and fixed upkeep controls.
 
+[P6p](P6P_LEARNED_CALIBRATION_TIMING_RESULTS.md) and
+[P6q](P6Q_LIVE_CALIBRATION_SCHEDULING_RESULTS.md) introduce
+uncertain access and a budgeted repair-or-wait choice. The
+agent uses both informative cues, and the gain from adding port
+information to damage evidence stays below the registered
+margin. [P6r](P6R_DRIFT_INVARIANT_WITNESS_RESULTS.md) reduces
+the one-offset observer to a same-readings bias cancellation.
+[P6s](P6S_TWO_CHANNEL_OBSERVER_RESULTS.md) introduces
+independent channel offsets and acquires a choice of two
+early component repairs or late remeasurement. Its action
+fit beats both fixed timing controls.
+
+[P6t](P6T_LIVE_TWO_CHANNEL_UPKEEP_RESULTS.md) transfers the
+two-channel allocation to live operation in 8/8 under both
+access laws. Closed-port detection beats the opportunistic
+reference control, even though direct measurement excels
+when available. Calibration-only intervention changes some
+later recommendations, with the full causal criterion in 5/8.
+[P6u](P6U_OBSERVER_UNCERTAINTY_RESULTS.md) finds that observer
+uncertainty affects later detection at fixed raw residual.
+The direct context and action-stratified alternatives
+outperform the structured forecast on fault Brier score.
+The existing early action and remeasurement latch gives a
+low-cost input to a live contextual detector. Compare that
+detector with raw evidence under repeated upkeep decisions
+and intervene on its context independently of the measurements.
+
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
@@ -341,6 +368,9 @@ Git source provenance passed replay and audit.
 Full discovery through P6n passed 426 tests. All 113 focused
 tests through P6o passed. All six P6j–P6o archives replayed and
 their frozen Git sources matched the recorded provenance.
+Full discovery through P6t passed 438 tests. All 125 focused
+tests through P6u passed. All six P6p–P6u archives and frozen
+source provenance replayed.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

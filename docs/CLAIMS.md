@@ -375,6 +375,33 @@ The credited historical learned results in section 2 use one family of systems:
      Joint legacy payoff and query benefit is 1/8. Late
      remeasurement is competitive when measurements are
      supplied. This establishes a bounded N5 dependency.
+   - [P6p](P6P_LEARNED_CALIBRATION_TIMING_RESULTS.md) and
+     [P6q](P6Q_LIVE_CALIBRATION_SCHEDULING_RESULTS.md) learn
+     one-token scheduling with uncertain future measurement
+     access. Both information sources affect actions.
+     Fixed-margin superiority and joint behavioral transfer
+     remain below criterion.
+   - [P6r](P6R_DRIFT_INVARIANT_WITNESS_RESULTS.md) cancels
+     common drift by summing the exact same measurements.
+     The invariant is equivalent at the registered margins
+     in 6/8 matched and 8/8 shifted substrates.
+   - [P6s](P6S_TWO_CHANNEL_OBSERVER_RESULTS.md) gives the
+     sensor two independent offsets. Same-readings controls
+     lack the earlier reduction. The learned scheduler meets
+     its timing criterion in 8/8 under each access law.
+     Supplied direct references produce still better readouts
+     in this assay.
+   - [P6t](P6T_LIVE_TWO_CHANNEL_UPKEEP_RESULTS.md) transfers
+     acquired scheduling to live operation in 8/8 under both
+     laws. Closed-port detection beats opportunistic direct
+     references in 7/8 and 6/8. The calibration-only cross
+     meets the live observer gate in 5/8 under both. Joint
+     live behavioral value remains below criterion.
+   - [P6u](P6U_OBSERVER_UNCERTAINTY_RESULTS.md) shows a
+     learned estimate of calibration uncertainty affects the
+     alarm at fixed raw discrepancy. Stratified variance and
+     direct contextual readers yield lower fault Brier loss.
+     The full comparative gate misses under both access laws.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

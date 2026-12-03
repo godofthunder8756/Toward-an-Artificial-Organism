@@ -15,9 +15,9 @@ the evidence scopes and decision rules of the original studies.
 | --- | --- | --- |
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
 | N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. The P6f world and integrity readers meet the held-fixed joint criterion in 7/8 on the same carrier and witness evidence. Both transfer to one live episode in P6g in 6/8. Legacy head compatibility remains weak and the new query is scored separately from the original task. | Test live readout interventions under competing access and changing query times. |
-| N3, endogenous regulation | P0d and P5p support bounded upkeep control. P6g issues actual local repair from learned integrity with slight query gains over no correction and parity with simple discrepancy. P6h's exact frontier meets both query and payoff margins in 3/8, and the matched learned allocator meets them in 0/8. P6i's guarded repair misses in 8/8. | Expand the available repair actions and compare their paired effects while keeping the internal evaluation and spending controlled. |
-| N4, dissociable internal evaluation | P1g–P1p support assessment of own-memory reliability. P5zs changes that alarm at fixed carrier and logits in 8/8. P6f learns new witness directions within two slots, raises accuracy for unseen erasure and passes the joint cue/integrity criterion in 7/8. The observer and fault interface are supplied. | Test robustness to new internal failure mechanisms and whether the observer learns which part of the carrier can be repaired. |
-| N5, closure onto the maintaining organization | P5zr establishes a live path through depleted contacts. P6j finds little later observer effect from contact-address changes. P6n–P6o establish a bounded causal path from early repair of a maintained calibration value to later integrity detection. The live observer criterion passes in 8/8, with jointly improved live outcomes in 1/8. The calibration mechanism, lesion and measurement availability are supplied. | Test acquisition of calibration upkeep under changing measurement access and wear, then assess whether the same system maintains its future observer through further cycles. |
+| N3, endogenous regulation | P0d and P5p support bounded upkeep control. P6g issues actual local repair from learned integrity. P6h's exact frontier meets both query and payoff margins in 3/8. P6t learns to allocate one token among two early repairs and deferral, clearing the live calibration improvement margin in 8/8 under both access laws. The joint live query and payoff gate misses. | Optimize multiple competing repair targets in the live loop and test budget replenishment beyond a single allocation. |
+| N4, dissociable internal evaluation | P1g–P1p support assessment of own-memory reliability. P5zs changes that alarm at fixed carrier and logits in 8/8. P6f's two-slot witness with cue readers passes its matched conjunction in 7/8. P6u finds a causal effect of learned observer uncertainty at the same measured discrepancy, and simpler control-context readouts detect faults better. | Use the action and remeasurement context inside the live observer, then test whether untrained sensing failures call for additional internal evidence. |
+| N5, closure onto the maintaining organization | P5zr establishes a live path through depleted contacts. P6o shows early repair of a calibration value causes better future evaluation in 8/8. P6r reduces its need under a single known offset direction. Under independent sensor offsets, P6t acquires live upkeep of two calibration components. Its observer intervention passes in 5/8 in each access law. Calibration slots, fault law and maintenance opportunities remain supplied. | Test repeated acquired upkeep when reference access, repair supply and sensing priorities change over time. Require configuration that changes later maintenance and controlled co-dependence of both live consumers. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -160,6 +160,27 @@ current data and raw witness measurement. New reference pulses
 at the later opportunity recover comparable function. The
 bounded N5 path depends on supplied measurement and repair
 opportunities. The complete ACO conjunction remains open.
+
+[P6p](P6P_LEARNED_CALIBRATION_TIMING_RESULTS.md) and
+[P6q](P6Q_LIVE_CALIBRATION_SCHEDULING_RESULTS.md) acquire
+one-token timing under uncertain reference access. Own damage
+evidence has a larger causal effect on the choice than the port
+cue, and the learned combined rules show small gains.
+[P6r](P6R_DRIFT_INVARIANT_WITNESS_RESULTS.md) demonstrates
+that the same two readings can cancel a single known offset,
+weakening the need for repairing calibration under that law.
+
+[P6s](P6S_TWO_CHANNEL_OBSERVER_RESULTS.md) tests two independent
+offsets. The acquired timing rule beats fixed schedulers with
+equal spend. [P6t](P6T_LIVE_TWO_CHANNEL_UPKEEP_RESULTS.md) reproduces
+the timing result in all eight live under both access laws.
+The observer can use the maintained calibration when the
+reference port is closed, while direct measurement performs
+better when available. [P6u](P6U_OBSERVER_UNCERTAINTY_RESULTS.md)
+separates current discrepancy from the monitor's predicted
+measurement reliability. The more elaborate forecast changes
+threshold actions at fixed residual and remains weaker than
+the simple context controls.
 
 ## Relation to subjective self-awareness
 

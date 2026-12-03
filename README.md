@@ -172,6 +172,24 @@ the project's five necessary functional properties have bounded support.
   calibration changes 11.72% of late threshold recommendations
   at equal work. Fresh late measurements remain competitive
   when provided.
+- [P6p](docs/P6P_LEARNED_CALIBRATION_TIMING_RESULTS.md) and
+  [P6q](docs/P6Q_LIVE_CALIBRATION_SCHEDULING_RESULTS.md) learn
+  when to repair or save a calibration token. Both miss the
+  comparative margin for one offset.
+  [P6r](docs/P6R_DRIFT_INVARIANT_WITNESS_RESULTS.md) shows
+  that the same two readings can cancel that offset at
+  lower effective rank and remain competitive.
+- [P6s](docs/P6S_TWO_CHANNEL_OBSERVER_RESULTS.md) and
+  [P6t](docs/P6T_LIVE_TWO_CHANNEL_UPKEEP_RESULTS.md) give
+  the observer two independent offsets and one timing token.
+  The acquired scheduler clears the live calibration margin
+  in all eight substrates under both access laws and improves
+  detection relative to opportunistic direct references when
+  the reference port is closed. Overall behavioral value
+  remains below the criterion.
+  [P6u](docs/P6U_OBSERVER_UNCERTAINTY_RESULTS.md) reads uncertainty
+  about those measurements. Simple contextual readers remain
+  competitive.
 
 ## History
 
