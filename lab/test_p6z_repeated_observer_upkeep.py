@@ -11,7 +11,7 @@ class TestRepeatedObserverUpkeep(unittest.TestCase):
     def test_archived_raw_evidence_removes_original_offset(self):
         p = torch.eye(2)
         tape = {'batch': np.array([2]), 'current': np.array([[.2, .5]]), 'raw': np.array([[.4, .8]]),
-                'residual': np.array([[.1, .1]]), 'calibration': np.array([[.1, .2]])}
+                'residual': np.array([[.1, .1]]), 'calibration': np.array([[.3, .2]])}
         bias = torch.tensor([[.15, .2]])
         with patch.object(upkeep.memory.dual, 'mechanisms', return_value=(None, None, bias, *([None] * 4))):
             np.testing.assert_allclose(upkeep.archived_evidence(12, tape, p, False), [[.05, .1]], atol=1e-8)

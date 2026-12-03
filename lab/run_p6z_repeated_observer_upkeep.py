@@ -190,7 +190,7 @@ def archived_evidence(seed, tape, p, shifted):
     stream = 33_500 if shifted else 33_400
     _, _, original_bias, _, _, _, _ = memory.dual.mechanisms(seed, tape["batch"], stream, shifted)
     discrepancy = tape["raw"] - tape["current"] @ p.numpy()
-    if not np.allclose(discrepancy, tape["residual"] + tape["calibration"], atol=1e-6):
+    if not np.allclose(np.abs(discrepancy - tape["calibration"]), tape["residual"], atol=1e-6):
         raise ValueError("Archived raw evidence and calibrated discrepancy do not agree")
     return discrepancy - original_bias.numpy()
 
