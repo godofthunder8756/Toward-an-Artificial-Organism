@@ -254,6 +254,25 @@ The credited historical learned results in section 2 use one family of systems:
      passes in 7/8. [P5zm](P5ZM_STATIC_TRANSFER_RESULTS.md) crosses
      the stored state and later reader, implicating the later recurrent
      computation in six substrates.
+   - [P5zn](P5ZN_MOVING_CONTACTS_RESULTS.md) jointly trains three
+     carriers under moving contact constraints.
+     [P5zo](P5ZO_LIVE_MOVING_CONTACTS_RESULTS.md) deploys them live.
+     STATE falls short of registered margins against availability-only
+     and static-priority controls. A late halt still reduces agreement.
+   - [P5zp](P5ZP_FEASIBLE_LATE_MAPS_RESULTS.md) enumerates all 84
+     late maps at the nine-contact setting. Six of eight have room
+     for the two separate decision margins under actual matched
+     context. This is an external ceiling using later observations.
+   - [P5zq](P5ZQ_ENDOGENOUS_CONTACT_RESERVE_RESULTS.md) allows early
+     wiring to change which addresses have charge at the next
+     opportunity. Restoring this reserve produces stronger late map
+     changes than restoring the input to the selector. Neither arm
+     reaches the original joint cycle criterion.
+   - [P5zr](P5ZR_LIVE_CONTACT_RESERVE_RESULTS.md) reproduces greater
+     reserve mediation in 8/8 substrates in live rollout. Both
+     paths miss the joint recurrence gate. Active late power improves
+     joint agreement and payoff, while the trained static and
+     availability-only policies remain competitive.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

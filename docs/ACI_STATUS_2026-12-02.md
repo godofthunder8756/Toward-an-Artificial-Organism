@@ -17,7 +17,7 @@ the evidence scopes and decision rules of the original studies.
 | N2, distinct specialist consumers | Earlier P1l/P3 showed bounded access by additional readouts. P5r shows useful readout by two live decisions with intact-state swaps in 7/8. P5s narrows direct dependence on earlier carry to 4/8. P5zi finds weak causal specialization through separate contact selectors. P5zj–P5zk improve fidelity with learned directions and leave the selective-use criterion unestablished. | Test acquisition and selective access of distinct consumers with the same actively maintained state, against equally informed alternatives. |
 | N3, endogenous regulation | Bounded support for own-memory upkeep. P0d acquired repair, P0e intervened on the learned integrity direction, and P5p learned repeated local decisions from randomized outcomes. World, windows, and interface remain supplied. P5p's strongest-rival gate passed in 5/8 against a requirement of 6/8. P5v and P5y both missed their gate for contextual maintenance selection. | Test matched rates and independent substrates, and remove the supplied collection-to-consumer boundary in a system that maintains its own evidence. |
 | N4, dissociable internal evaluation | Strongest functional self-monitoring evidence is P1g–P1p, with the P1h leakage bound and partial CIFG replication. It supports assessment of the reliability of the agent's own memory. A distinct higher-order computation beyond tested first-order confidence accounts remains unestablished. | Intervene separately on content, confidence and reliability while holding matched information fixed. |
-| N5, closure onto the maintaining organization | Partial. P5z shows that a learned carrier sets connections and that restoring the original map after a routing-input swap reproduces the late state and outputs. P5zd and P5ze distribute equal maintenance work across recurrent updates. The early intervention steers later connections more strongly in 8/8, including in live rollout. Direct effects from the resulting later map on the two consumers remain below the joint criterion. | Test how the maintainer can learn where to use its available contacts to preserve distinct decision-relevant contents in both consumers. Measure propagation and function separately, under fixed work and a common resource budget. |
+| N5, closure onto the maintaining organization | Partial. P5z shows that a learned carrier sets connections and that restoring the original map reproduces the late state and outputs. P5zd and P5ze strengthen propagation across ordinary updates. P5zq and P5zr establish a live path through depletion of future usable contacts, with a larger effect than the matched carrier-input intervention in 8/8. Both output tests remain below the recurrence criterion. | Couple feasible upkeep to changes in internal reliability that the system can evaluate separately from current task confidence. Test whether maintenance recovers the information needed by both consumers under a matched budget. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -75,6 +75,21 @@ which contacts are feasible within an episode, give the static
 alternative the same feasible set, and keep the time and writes
 matched. This tests a concrete role for state-dependent reorganization
 in the acquired carrier.
+
+[P5zn](P5ZN_MOVING_CONTACTS_RESULTS.md) and
+[P5zo](P5ZO_LIVE_MOVING_CONTACTS_RESULTS.md) perform the proposed
+moving-availability test. STATE falls short of the live payoff
+gate against both controls. [P5zp](P5ZP_FEASIBLE_LATE_MAPS_RESULTS.md)
+finds that six substrates have room for both decision margins at
+the nine-contact setting. [P5zq](P5ZQ_ENDOGENOUS_CONTACT_RESERVE_RESULTS.md)
+makes the early map deplete addresses that would otherwise be
+usable later. The reserve change produces more movement in the
+late map than the separate carrier-input restoration. The joint
+output criterion remains open. [P5zr](P5ZR_LIVE_CONTACT_RESERVE_RESULTS.md)
+replicates the resource mediation on fresh live trajectories
+and shows that it changes the late carrier under the same early history.
+The map-to-both-decisions effect and the state-dependent payoff
+advantage remain below their corresponding criteria.
 
 For the current ledger and study-specific controls, see [CLAIMS](CLAIMS.md).
 For the PI's research orientation, see [RESEARCH_ORIENTATION](RESEARCH_ORIENTATION.md).

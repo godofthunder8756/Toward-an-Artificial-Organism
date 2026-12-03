@@ -203,6 +203,18 @@ localizes part of that success to learned processing after wear.
 Evaluate the acquired models live and then test changes to feasible
 contacts under equal work, with a static-priority fallback that
 sees the same available contacts.
+[P5zn](P5ZN_MOVING_CONTACTS_RESULTS.md) and
+[P5zo](P5ZO_LIVE_MOVING_CONTACTS_RESULTS.md) execute that matched
+availability test. [P5zp](P5ZP_FEASIBLE_LATE_MAPS_RESULTS.md)
+finds room for both later effects under the shifted capacity.
+[P5zq](P5ZQ_ENDOGENOUS_CONTACT_RESERVE_RESULTS.md) and
+[P5zr](P5ZR_LIVE_CONTACT_RESERVE_RESULTS.md) make later feasibility
+depend on contacts spent earlier. Intervening on the reserve
+mediates changes to late topology and state with recipient history
+held fixed. The two decision effects remain small. The reserve's
+causal role and incremental value of state-conditioned control
+remain separate. Test an independently perturbable integrity
+signal on the maintained carrier as a next discriminator.
 
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
@@ -210,7 +222,7 @@ Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
 Use `--score` for the earlier local runners and `--verify` for exact
 replay of the recent P5 studies. Runners refuse overwriting existing raw data.
 Source/checkpoint hashes and design commit are in each raw.json.
-The source hashes record local working-tree bytes. The P5r–P5zm audit
+The source hashes record local working-tree bytes. The P5r–P5zr audit
 matched each hashed Git source either byte for byte or after switching
 between LF and CRLF. A checkout with different line endings can reject
 the byte-level source check even when its tracked source text matches.
@@ -221,6 +233,7 @@ The full suite passed 334 tests after P5y.
 After P5zc, 29 focused tests passed and all four new archives replayed.
 After P5zg, 37 focused tests passed and all four new archives replayed.
 After P5zm, 52 focused tests passed and the new study archives replayed.
+After P5zr, 61 focused tests passed and all five study archives replayed.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

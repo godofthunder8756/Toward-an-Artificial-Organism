@@ -99,6 +99,15 @@ the project's five necessary functional properties have bounded support.
   active wear. Learning with static wiring keeps pace with dynamic
   routing. [P5zm](docs/P5ZM_STATIC_TRANSFER_RESULTS.md) localizes part
   of the retention gain to the later recurrent computation.
+- [P5zn](docs/P5ZN_MOVING_CONTACTS_RESULTS.md) constrains upkeep to
+  different usable contacts at two intervals.
+  [P5zo](docs/P5ZO_LIVE_MOVING_CONTACTS_RESULTS.md) tests the learned
+  controllers live. Availability-only and static-priority controls
+  remain competitive. [P5zq](docs/P5ZQ_ENDOGENOUS_CONTACT_RESERVE_RESULTS.md)
+  links later contact availability to what the first maintenance
+  action depleted. [P5zr](docs/P5ZR_LIVE_CONTACT_RESERVE_RESULTS.md)
+  verifies the reserve's causal influence on late wiring in live
+  simulation. Its two downstream decision effects remain small.
 
 ## History
 
