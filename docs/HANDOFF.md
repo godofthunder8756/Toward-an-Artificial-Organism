@@ -329,10 +329,32 @@ later recommendations, with the full causal criterion in 5/8.
 uncertainty affects later detection at fixed raw residual.
 The direct context and action-stratified alternatives
 outperform the structured forecast on fault Brier score.
-The existing early action and remeasurement latch gives a
-low-cost input to a live contextual detector. Compare that
-detector with raw evidence under repeated upkeep decisions
-and intervene on its context independently of the measurements.
+[P6v](P6V_LIVE_LEDGER_CONDITIONED_OBSERVER_RESULTS.md) moves that
+context into the live observer. Context interventions move
+repair assignments at identical spend. Diagnosis improves in
+all eight under both laws. The joint query and payoff gate
+misses. [P6w](P6W_CONTEXTUAL_WITNESS_CORRECTION_RESULTS.md)
+improves the repaired projection using context versus the
+same write with swapped context. Behavioral utility is small.
+
+[P6x](P6X_PAID_MAINTENANCE_MEMORY_RESULTS.md) powers the earlier
+action record through recurrent wear within the existing
+contact budget. It exactly reproduces the actuator latch, and
+the token balance cue nearly reproduces fault scores. [P6y](P6Y_ACQUIRED_MAINTENANCE_MEMORY_RESULTS.md)
+tests a learned scalar in that direction and misses the
+comparative acquisition gate.
+
+[P6z](P6Z_REPEATED_OBSERVER_UPKEEP_RESULTS.md) and
+[P6za](P6ZA_REALIZED_UPKEEP_RETURN_RESULTS.md) test three
+upkeep windows with replenishment in branching replay.
+Reserve-one is stronger on the last calibration in both laws.
+Realized continuation targets spend more on earlier windows
+and improve weighted loss without passing the joint margin.
+Estimate prospective headroom from the current witness,
+port cue and ledger, with no access to the realized future
+when selecting actions. The existing exact tree also gives
+the separate hindsight control. The eventual live criterion
+still needs a benefit for both maintained consumers.
 
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
@@ -371,6 +393,10 @@ their frozen Git sources matched the recorded provenance.
 Full discovery through P6t passed 438 tests. All 125 focused
 tests through P6u passed. All six P6p–P6u archives and frozen
 source provenance replayed.
+Full discovery with the initial P6z tests passed 451 tests.
+All 139 focused tests through P6za passed. The six P6v–P6za
+archives were replayed, and source provenance matched the
+frozen Git trees with the documented line-ending equivalence.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

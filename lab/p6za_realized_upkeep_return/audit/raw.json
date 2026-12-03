@@ -1,0 +1,2617 @@
+{
+  "provenance": {
+    "runner": "run_p6za_realized_upkeep_return",
+    "git_head": "131a3d6612153790c6d3e71e9101458ff8eedf15",
+    "tracked_tree_clean": true,
+    "diff_sha256": null,
+    "untracked": [],
+    "python": "3.13.14",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4",
+    "modules_sha256": {
+      "live_calibration_carrier.py": "58a271390c82b5d2ffb4edb012db45fa481dc697305037416a71e4842f31dc84",
+      "run_p5q_shared.py": "e03b998374198deb2e5404c7d63c1277e89d39f295e1887e3089e54c141f2f79",
+      "run_p5r_consumers.py": "a10d2d04fb6e6515c6ccedf817e43c25683653afd03c7b2875450992f3bc2839",
+      "run_p5s_streaming.py": "28829f34ca70447f58d977cc469cc4592dcf55313557b54d5c0c0d9d3de7b8a0",
+      "run_p5t_restore.py": "91721f432313634d00b926752a6e758136788a3e681adc011d8abd153ec74acb",
+      "run_p5u_functional.py": "04b13d3e8d426786bf12b85c89b32d86b5378e881bff79d51db2295c2f4341b2",
+      "run_p5v_allocation.py": "8a4de275caa01c44719bdaab1c76629750a3bb7fb1da8f5faf2b61bd20980daf",
+      "run_p5w_independent.py": "0bfb20d6bb1ae0991e2b99987fbddcfd632e70ef0853a40a65718dfaabcc651b",
+      "run_p5x_row_local.py": "8bd02a2178b97896e4e1e79967aca0913fa2f6e46fb0c61153a019261e044892",
+      "run_p5z_maintainer.py": "097b23271c3db6a9556a06db9d128dd10f8f8b8849ac334f72e2db544ea55266",
+      "run_p5za_recurring.py": "7b14fef13a67b7f739607b4552663eff038feb58ad7537441e01f5fa82ad5e71",
+      "run_p5zb_expanded.py": "c9fc0bd4ee8ef1322464b51a1305188aa7b1eb4cd49156f72632a1c8fc097797",
+      "run_p5zc_decision.py": "00cfef66ab7d48429e2b534e33e6f307289720e6d92f91c28a26e714443a3cab",
+      "run_p5zd_updates.py": "2e97558567a73797c29dddf111f1944021efb193651ef254b495fed73a86f709",
+      "run_p5ze_live.py": "ee55174956fa43c95550188b06ae8d67436e8b366d48e38ea84e5dea26cca418",
+      "run_p5zh_specialists.py": "86b0a9e7e4a7d1b616ae9950b8c034f311568bc8bb09be20c494cc73d7845808",
+      "run_p5zi_live_specialists.py": "2a9c01a4bd74d5ba63a3469d4c743ae586000a672463f2591bd3db3c00e95151",
+      "run_p5zj_subspaces.py": "1aa879bd4899c0b10be32c5afb2b9832246ae1723ddedd1bddff532bd707a0d8",
+      "run_p5zk_live_subspaces.py": "1cf98ccf6d16fd5ef1a8a617b19e70534e0828e4eca0ad0666d185dd958df17e",
+      "run_p5zl_joint_carrier.py": "7c573628edbbea76d18a2c59286d660f38c923fb5520405e7cc56fed7e1f52e0",
+      "run_p5zn_moving_contacts.py": "557a358939ff6a70f4e747fbcd381e005da836a6179a1a8dcbbab03ac3b6e38d",
+      "run_p5zo_live_moving.py": "d670a737ceb26a530be91989033b10e8f53697f1f82ab8ff83fd6f84a8b74f49",
+      "run_p5zq_contact_reserve.py": "58eff040ce77cd0601fb773e9d2423e041afe540a53c2e3fa058e4cf75b1e9ae",
+      "run_p5zr_live_reserve.py": "57c2711d3a37230e3ec68d57153afbe05817b47843434889eaf4177e6bc64e14",
+      "run_p5zs_internal_witness.py": "fa94b3d84f47aafecbaa42690865fb734ebf40ba82cdad583a70aae3dbad6814",
+      "run_p5zt_witness_repair.py": "95c462808e1d17cfd3d6fd5e88939505ca67dc62abea2ff029e1cd61c11e7dd5",
+      "run_p5zu_live_witness.py": "e3762fb92eeac71807207094b89f969b675820cb6dc6378bfb8509986bf76a32",
+      "run_p5zw_task_aligned_witness.py": "fe4965edde61d85b19d1f2ebf62a231184e8b7a62c133babccf64adef81a9e69",
+      "run_p5zy_recurrent_witness.py": "56aea30ae58cb8b95f57beb0a478496cddccb9503545499aeaafe0dc859b71ef",
+      "run_p6a_selective_self_world.py": "552a7cb5c545f9b2f9874a52c824ea2d4074d6394d901c16ea07a177444b53ff",
+      "run_p6b_temporal_cue.py": "63c5bd2f3232937f8fe793c9d93520ceca760a4edc460529532450b386859f22",
+      "run_p6c_cue_retention_audit.py": "77ddb5e1d9a5edc7391fd8e23ddc9c0498e7fd2d6cb14cc453e10488455b1f27",
+      "run_p6d_recurrent_cue_hold.py": "41b7ce7e9ea45ae50d227b4ac5a3c55c4656f2be17c9b33430526c661f44adce",
+      "run_p6e_paid_cue_protection.py": "b3382c19a9427ab5fe5a1c123b9937aab17af127084741bcc63ae9d34ac57041",
+      "run_p6f_dual_cue_protection.py": "cad79a4cbe28244e05578d409a7fb187b418402a658414fd58b1df5beffc1b67",
+      "run_p6g_live_cue_and_repair.py": "1da8bcbb90f1db96150cba8174bfc0e76f5ffe392a3c3ad77f50476715815ed3",
+      "run_p6h_joint_repair_allocation.py": "af5f9675214fff3d595f0f5dcde63b9b457d1a47cc391d5ad91cef5432012d9d",
+      "run_p6i_guarded_witness_repair.py": "924b8404645d6e66f4e6d02fff6f10fc502de7b2f1b91772d300f20a4e7fe4f4",
+      "run_p6j_live_recurrent_upkeep.py": "517361458673387c5bac5211c4efeef58bf4ba4c1bf72977689c825c12323c89",
+      "run_p6k_late_witness_capacity.py": "d25a2b224f21d7158592b1562b066d88c241d0b3fcc3f8b0ce63bbbb61f624b1",
+      "run_p6l_prospective_witness_routing.py": "602f3a76851b1731ebeacd37b3851af2961174a9a8a533e3dd3e1e6315b6d460",
+      "run_p6m_persistent_wear_evidence.py": "ab1195c04ee548e9eea3df41bd8666ee361c43ef736f4bd94a71c1f1ccfc233c",
+      "run_p6n_repairable_monitor_calibration.py": "f9d10019a8c86454c739cf53d1285100f50e54cfa6d1207b38c0fb73c2fb5c3f",
+      "run_p6o_live_observer_upkeep.py": "a169e7762a17b603f4e3c15ac8b0c7fcc389301a164c28130fd7bd5b07253721",
+      "run_p6p_learned_calibration_timing.py": "efa037bfa8133c8f1a3e0803a2ebc15e6b049ac60f477664b201548c0d44bacf",
+      "run_p6q_live_calibration_scheduling.py": "1e030b41bed025bade407a1cd2e717df5371378a518a82d9b26cdc41f15418e2",
+      "run_p6r_drift_invariant_witness.py": "625d9fe835b781ba7cf06226721e28c0792bad657d8d7ac01e3fc8e85ae05aea",
+      "run_p6s_two_channel_observer.py": "6fce170d92d35c5b52108079e0b75b4f165a9c544ba4b7a05c74b5a66aaafb46",
+      "run_p6t_live_two_channel_upkeep.py": "c9047a40cd7bf26993db4546c42b2fe5c5be43076e5d3152cf8203645b4fc32d",
+      "run_p6u_observer_uncertainty.py": "5c873fa8200baa1a7b8bae7ce5020b2c9cbd76bf6b55f2e67f6668b535e1207f",
+      "run_p6v_live_ledger_conditioned_observer.py": "848e5d0ec9f0c1dbe7a72be13b104057ae29125968c7755f9b5987e9fd4d5f0b",
+      "run_p6x_paid_maintenance_memory.py": "69bf3aab3bfad241879dea8b576f0e710ed61ed6e32d85423fd85530bdcef3a1",
+      "run_p6y_acquired_maintenance_memory.py": "b0b14db465345598e6eb9793d7f3c23077147b32c4dfcefb0a618bf98c10b01d",
+      "run_p6z_repeated_observer_upkeep.py": "2b8aad7c5a823b8b3a515049a02e5358fe299f5a7737e92f47236d0251dc0cce",
+      "run_p6za_realized_upkeep_return.py": "e071564788fe69fc201acaf07cf54fe5672a18a1a5f53dae6d1b1246fe1c5c5e",
+      "tools\\provenance.py": "4a4261dd08667fcc212e1777e5e0aa2c39f6bfac5cc28986d8d4432e765282c7",
+      "trackc_swap\\__init__.py": "4af882a9eaee876aa001e93ab96219c22444e75da1c11096c6526bcff3673cf0",
+      "trackc_swap\\agent.py": "726ca65c007715e7c8ee73a93cb920a8a6cdab02fb988146ca2af39b21540046",
+      "trackc_swap\\calibdisc.py": "c33a9768adaa70ae7baf19e2a7f5099cb73234ece60a7391459d309d2bad666d",
+      "trackc_swap\\env.py": "3fd3311c9e0c4c2e4e27922730ab30059c67be44ece94afa68998d86596f1d4c",
+      "trackc_swap\\evidence.py": "3fe8e040212ed4949b2f1a8ae7aa4e80c4d1125305b644df34892bc96eadad16",
+      "trackc_swap\\factorial.py": "220127591ee338254b00ad3781eee27408e57cdf829091d279f41e5e2988f97e",
+      "trackc_swap\\forecast_control.py": "7f4c41575484fdf983946c6e4ba8bb270133896f23342f4dc0b73fdcc1eed1c6",
+      "trackc_swap\\gradmon.py": "49d743469a019a660a66472d4e3b78e6a6704b1bdd12776c283012c0b9d5cbd7",
+      "trackc_swap\\learned_control.py": "ba55fba4d0b158df294892cf8ee41c7f759b2555a13d5984b4c22cd6599959e0",
+      "trackc_swap\\lifetime.py": "5eede468eeb95b12f32fb2d94509ea864676ca2317e0292feeef103234d7ec4a",
+      "trackc_swap\\monitor_bridge.py": "ce3cbf3e20ad08f7bc0512e6ddb01ad2abe0a7affcfcc731866d2b65955e1131",
+      "trackc_swap\\monitor_forecast.py": "37d031124ca9c429d7e3aed005ef3178189e9d25b0d4d8a5f3ebc3e6addbac68",
+      "trackc_swap\\necessity.py": "3a8538b4e248b6afc1eb1be0a7f116cc7459e2bddf58cff0246c4ac1cd4df34e",
+      "trackc_swap\\repair.py": "9c71a31ee314a625f3df7ac200e63505c7f0694e8dd804f927b94867c5aa3a7d",
+      "trackc_swap\\repair_cause.py": "c610bf84e3d8ed4391cd1f09d52237b97ada3bab5dc8e0f12732be765b00ee51",
+      "trackc_swap\\secondorder.py": "8375b9895dadb57c9372ef54907e5c69f86ebfefac76d3cdb6379124a840c2f1",
+      "trackc_swap\\selfcomp.py": "c6bd5291d0cb50f9ee5691963cf2f9b992c4be138bc09a3a17d20f02c2368eb3",
+      "trackc_swap\\selfeval.py": "0909b47b0af53d565c91c305c832ffc3642ca3335644d54ac18553d9b6f71ba4",
+      "trackc_swap\\selfmon.py": "89239ee9f7196daecf1e4c6e2d569f7b380af4189b26c87078c588895c7dc229",
+      "trackc_swap\\steerint.py": "0bfe47409bd65b8146841c19faec24347148039aee46ce361cc1114df123c87f",
+      "trackc_swap\\supplied.py": "7fc3abd8426b76669597cac736ed13913067bd5c74a4ae4afc2699b537cedf9a",
+      "trackc_swap\\train.py": "8fea57019161d224871e42d1090c1c2a5c10f5eaff7416ebfca2ecdc2917a63f",
+      "trackc_swap\\transfer.py": "df89f07285caeefb687717efc76a3e72e472bef8e857dce40a451525f0cd5b18"
+    },
+    "checkpoints_sha256": {}
+  },
+  "sources": {
+    "../docs/P6ZA_REALIZED_UPKEEP_RETURN_PROTOCOL.md": "e932b7a99af39c7fe3775846517df11fda129ceaabcd3857e57440dfe0a90ec4",
+    "run_p6za_realized_upkeep_return.py": "e071564788fe69fc201acaf07cf54fe5672a18a1a5f53dae6d1b1246fe1c5c5e",
+    "test_p6za_realized_upkeep_return.py": "bcf0ef9d799fedf9922eff981617ab728bbf26855e87805c9b7b4d6ab66cd54f",
+    "p6z_repeated_observer_upkeep\\audit\\raw.json": "46e8e212db534c513946b1d6b8e7a0c922dbeb38fcc8072ee793ac4370154845",
+    "../docs/P6Z_REPEATED_OBSERVER_UPKEEP_PROTOCOL.md": "791ccdce845b2239abff2e9156ff1be21b7d26b1be175e2e5e07e3524105a6e0",
+    "run_p6z_repeated_observer_upkeep.py": "2b8aad7c5a823b8b3a515049a02e5358fe299f5a7737e92f47236d0251dc0cce",
+    "test_p6z_repeated_observer_upkeep.py": "cedffbb0c1480bcb2208d9c111f3d719275b1595bf386b78754425f3bbf79f78",
+    "p6y_acquired_maintenance_memory\\audit\\raw.json": "2be0545ec69cb4ce47187a220253085771e7a8b265a6827432c8747041656666",
+    "../docs/P6Y_ACQUIRED_MAINTENANCE_MEMORY_PROTOCOL.md": "d707ade0289940063a62cf33feb0c9d1a92577fcaee480b81ec94e8e0f14f4fe",
+    "run_p6y_acquired_maintenance_memory.py": "b0b14db465345598e6eb9793d7f3c23077147b32c4dfcefb0a618bf98c10b01d",
+    "test_p6y_acquired_maintenance_memory.py": "7d6651c4092e11860d51bd5b682c1af8845c66d2de03fd86ff2181817a4a0cb5",
+    "p6x_paid_maintenance_memory\\discovery\\raw.json": "3c7cd806d1b589bd88c896e69a125638d6ef8f6bfcb3b9a0d830d029ebe2d7fe",
+    "../docs/P6X_PAID_MAINTENANCE_MEMORY_PROTOCOL.md": "c9b32e46c16dbde967073882381b2ae882a6cc229eb25639983574524dd316d7",
+    "run_p6x_paid_maintenance_memory.py": "69bf3aab3bfad241879dea8b576f0e710ed61ed6e32d85423fd85530bdcef3a1",
+    "test_p6x_paid_maintenance_memory.py": "a9224aaf3b6d7219d81ab056eb9d89554d6b890b3dcd7896142c8775c2beeae1",
+    "p6v_live_ledger_conditioned_observer\\discovery\\raw.json": "cd5bdde4be8468dca382073ed107bfdec15d1d4bf0c47ab7c4c936193a871937",
+    "../docs/P6V_LIVE_LEDGER_CONDITIONED_OBSERVER_PROTOCOL.md": "669a917781d3c9a7ae80bcc9e8178048188ee80542aabd05075696758a1b7853",
+    "run_p6v_live_ledger_conditioned_observer.py": "848e5d0ec9f0c1dbe7a72be13b104057ae29125968c7755f9b5987e9fd4d5f0b",
+    "test_p6v_live_ledger_conditioned_observer.py": "be01e6633541010502d29d36ccdc52d01d6eeaffe4f9aea3bf2b0ca669c0d533",
+    "live_calibration_carrier.py": "58a271390c82b5d2ffb4edb012db45fa481dc697305037416a71e4842f31dc84",
+    "p6u_observer_uncertainty\\audit\\raw.json": "ddf77eda3a45d1c0323295209cbea575b1e90b95371eef0db3926958550ee14c",
+    "../docs/P6U_OBSERVER_UNCERTAINTY_PROTOCOL.md": "34b066d169f74b3cba0d3f9de8c60a774476c7a8f95dfb73517436d80c8d6925",
+    "run_p6u_observer_uncertainty.py": "5c873fa8200baa1a7b8bae7ce5020b2c9cbd76bf6b55f2e67f6668b535e1207f",
+    "test_p6u_observer_uncertainty.py": "9e45d5c7c45e540ab37e702a0a021a7381f15f149981077d36227d9769e6dbbf",
+    "p6t_live_two_channel_upkeep\\discovery\\raw.json": "d8ec26fed10cbfcc34055592e3cee7c54ff1d785a4dba3773893377506c21bc6",
+    "../docs/P6T_LIVE_TWO_CHANNEL_UPKEEP_PROTOCOL.md": "7ff9db26f877773577ab080ce8d254553f0829cb333f06e42cab9144744fd0dd",
+    "run_p6t_live_two_channel_upkeep.py": "c9047a40cd7bf26993db4546c42b2fe5c5be43076e5d3152cf8203645b4fc32d",
+    "test_p6t_live_two_channel_upkeep.py": "1376262795e7d756d3c6f54de0ed683968de8621396ea03b1f27880cfc1cf11d",
+    "p6s_two_channel_observer\\audit\\raw.json": "01ad7324788c994f91ba3fd6bea96d7c26c85ca9260b01b3deaa1cbfa21f8224",
+    "../docs/P6S_TWO_CHANNEL_OBSERVER_PROTOCOL.md": "9ba7322a8744fe985d0c341e4bd3a812ddc5f9e9cec32f47303c27b61bfff51d",
+    "run_p6s_two_channel_observer.py": "6fce170d92d35c5b52108079e0b75b4f165a9c544ba4b7a05c74b5a66aaafb46",
+    "test_p6s_two_channel_observer.py": "05ec51a33e8ab3c2b7dcd4ed405baffa2ed0ab4784607f3530e2b0994e472675",
+    "p6r_drift_invariant_witness\\audit\\raw.json": "aca6b6e886ac308dd38ab2db4941181d8623693a44c2d14a792562e34ce7f798",
+    "../docs/P6R_DRIFT_INVARIANT_WITNESS_PROTOCOL.md": "5d7a8adb2ca864c1e8b26759205bf7cd766426fc3b966a1de29a6743ef8de5de",
+    "run_p6r_drift_invariant_witness.py": "625d9fe835b781ba7cf06226721e28c0792bad657d8d7ac01e3fc8e85ae05aea",
+    "test_p6r_drift_invariant_witness.py": "383f9e79f1f83c40b15dfb4a7e09b4a3c2a80966bd74fe2f1b617659c9263e5e",
+    "p6q_live_calibration_scheduling\\discovery\\raw.json": "c0a4739581581386550c1c6c63e975739cdebb181f912a19796cae679bb7521c",
+    "../docs/P6Q_LIVE_CALIBRATION_SCHEDULING_PROTOCOL.md": "12b490e7a43a17578986dcc0f6319325019daf8f20b70bfe78a0cb3f0f3fc375",
+    "run_p6q_live_calibration_scheduling.py": "1e030b41bed025bade407a1cd2e717df5371378a518a82d9b26cdc41f15418e2",
+    "test_p6q_live_calibration_scheduling.py": "bff77f13e6b0506a51cfa3bdf2abce37728885d3a9fc583d41b17bee191fce4e",
+    "p6p_learned_calibration_timing\\discovery\\raw.json": "ef744c6d09bbf821da8dcfc454514a61716649d97102230e9576859b97bdb2fa",
+    "../docs/P6P_LEARNED_CALIBRATION_TIMING_PROTOCOL.md": "a963c29b3517f09f924ef2408ab6f9f859b879f578cbaafebeabc43e29eb534a",
+    "run_p6p_learned_calibration_timing.py": "efa037bfa8133c8f1a3e0803a2ebc15e6b049ac60f477664b201548c0d44bacf",
+    "test_p6p_learned_calibration_timing.py": "770aae50bd472afe1cbaf894210e8fa427877f48b3e83bf6c09aa9155c0ced08",
+    "p6o_live_observer_upkeep\\discovery\\raw.json": "fd8fdf093a7c02b4fcc339e14733c82a40e0d4410fa8b2dff91b2400afb90b2f",
+    "../docs/P6O_LIVE_OBSERVER_UPKEEP_PROTOCOL.md": "87b0b212321a4aa260b9647819fbc176611cdb660e7aa021d12bda86b13395bc",
+    "run_p6o_live_observer_upkeep.py": "a169e7762a17b603f4e3c15ac8b0c7fcc389301a164c28130fd7bd5b07253721",
+    "test_p6o_live_observer_upkeep.py": "68b38f9fa47f23c4a382fb423be4cc89eb5dd4e0f63c0de586c75ff72f0dd27c",
+    "p6n_repairable_monitor_calibration\\discovery\\raw.json": "cad83a9fef28f8a1c10487d210749f1a49f9b782872a6ec2782771f8dd4d3953",
+    "../docs/P6N_REPAIRABLE_MONITOR_CALIBRATION_PROTOCOL.md": "ebf104b0cd574dea4c682916f0a82da4f2433050bacffe07f66f75814eb29deb",
+    "run_p6n_repairable_monitor_calibration.py": "f9d10019a8c86454c739cf53d1285100f50e54cfa6d1207b38c0fb73c2fb5c3f",
+    "test_p6n_repairable_monitor_calibration.py": "bac858b73289476c4aa3360af95691687ef0be3c3799157ac2902586aa7bdd4e",
+    "p6m_persistent_wear_evidence\\audit\\raw.json": "18a33638f000ed536a47f58dacab59bc2f244a2f67362afc119e8b727b6f1f95",
+    "../docs/P6M_PERSISTENT_WEAR_EVIDENCE_PROTOCOL.md": "58b80b828d407b6dace60fb67d6a9c0324e978412e280c12d534c7349a1e8527",
+    "run_p6m_persistent_wear_evidence.py": "ab1195c04ee548e9eea3df41bd8666ee361c43ef736f4bd94a71c1f1ccfc233c",
+    "test_p6m_persistent_wear_evidence.py": "e029daeb85ed79ac89d3cbe12b8d905f718030e87df709413d87b07c2907150c",
+    "p6l_prospective_witness_routing\\discovery\\raw.json": "184959683938ab3c163057af372911956f77fdc23745994300195deedd5a2091",
+    "../docs/P6L_PROSPECTIVE_WITNESS_ROUTING_PROTOCOL.md": "66b7d5fe065de4f36a32ebe2db6e369ff6b91cd0b8f7fad2c0bfb5919516de1c",
+    "run_p6l_prospective_witness_routing.py": "602f3a76851b1731ebeacd37b3851af2961174a9a8a533e3dd3e1e6315b6d460",
+    "test_p6l_prospective_witness_routing.py": "7fe0cdd71534a2085136f1a9c8b99241633ab1d808d61b29569b3317f09f3392",
+    "p6k_late_witness_capacity\\audit\\raw.json": "507e1d9a30413d44346ed9e423e7cda75c89623d4f169b07495464770a24003c",
+    "../docs/P6K_LATE_WITNESS_CAPACITY_PROTOCOL.md": "f3dc8b62e9985ac5d109028350d351e0393a2b91992a01067fe80baaf6938c2c",
+    "run_p6k_late_witness_capacity.py": "d25a2b224f21d7158592b1562b066d88c241d0b3fcc3f8b0ce63bbbb61f624b1",
+    "test_p6k_late_witness_capacity.py": "1f5013a8805de6f4c956ebe3f7fa5fc9db3a90d41c160a5bd3424820840b8aca",
+    "p6j_live_recurrent_upkeep\\discovery\\raw.json": "8b921c6ed813d591441f72dd1c9c4ed4caa8d5654bcd99d8b616dad54d6ad96d",
+    "../docs/P6J_LIVE_RECURRENT_UPKEEP_PROTOCOL.md": "71a1d7f4d2d3bb990b8a41eec65e64359b01d4d1641df9329e75bd6cfe22588c",
+    "run_p6j_live_recurrent_upkeep.py": "517361458673387c5bac5211c4efeef58bf4ba4c1bf72977689c825c12323c89",
+    "test_p6j_live_recurrent_upkeep.py": "bbf6676bddb10b7a0fa5fc9811bfd66c6f073594a3e30bf9f393e89f6cc25cf7",
+    "p6g_live_cue_and_repair\\discovery\\raw.json": "886cd8bf695bf87ca92891e676a5c7283db9ce145f43912c01d3a6d22931cc77",
+    "../docs/P6G_LIVE_CUE_AND_REPAIR_PROTOCOL.md": "027add52a3335b8861b3a47aa30af856bb8e1e4c18df737e41ffe1adbe136fb8",
+    "run_p6g_live_cue_and_repair.py": "1da8bcbb90f1db96150cba8174bfc0e76f5ffe392a3c3ad77f50476715815ed3",
+    "test_p6g_live_cue_and_repair.py": "e120f50f6809172ac832b5643f9896ecf98b6602ff198d234a05d661611ecec6",
+    "p6f_dual_cue_protection\\discovery\\raw.json": "ee09bb7ad88d40cca86c186570eb5950870cbabf1f64b22916add193dafe866e",
+    "../docs/P6F_DUAL_CUE_PROTECTION_PROTOCOL.md": "6e6e39d06262bde3db567f3658696c1aacf7b99c7dc714ca47e2c288e085e99f",
+    "run_p6f_dual_cue_protection.py": "cad79a4cbe28244e05578d409a7fb187b418402a658414fd58b1df5beffc1b67",
+    "test_p6f_dual_cue_protection.py": "6ec66438649f1a2a003369e29dbc61ac1de34b48098fe4c2a139e1e2ecb3e235",
+    "../docs/P6E_PAID_CUE_PROTECTION_PROTOCOL.md": "bbc8d24c5dd1fb311fe7572d414615ab7c4d11d739db9d6c97810330cfa83703",
+    "run_p6e_paid_cue_protection.py": "b3382c19a9427ab5fe5a1c123b9937aab17af127084741bcc63ae9d34ac57041",
+    "test_p6e_paid_cue_protection.py": "3fc8f4e091eb9df49609bf44c2cd3a46ffbd3a94f3a20923d45c7b4555bb6e1c",
+    "../docs/P6D_RECURRENT_CUE_HOLD_PROTOCOL.md": "002b32b51bcb56cc8e29be07ea346ccb6e189845c8ac039b830e8d0a361784d5",
+    "run_p6d_recurrent_cue_hold.py": "41b7ce7e9ea45ae50d227b4ac5a3c55c4656f2be17c9b33430526c661f44adce",
+    "test_p6d_recurrent_cue_hold.py": "de2f7c57ff375bc4f079b0c4135b471b07b839836020d2bc0fc98f495b0a6a4b",
+    "p6b_temporal_cue\\discovery\\raw.json": "989bae5c9f1958a970b3853a2927036917993a404714e26e0f55268d4378f669",
+    "../docs/P6C_CUE_RETENTION_AUDIT_PROTOCOL.md": "73f581b417201fcde12a2bab558e36f8fee9b6b1d842cfc871b02c06c6211ec1",
+    "run_p6c_cue_retention_audit.py": "77ddb5e1d9a5edc7391fd8e23ddc9c0498e7fd2d6cb14cc453e10488455b1f27",
+    "test_p6c_cue_retention_audit.py": "22e4e1ac8238b632cd58d26769dff20afd5e2fe4437837fa11b3b0b67e1abdd8",
+    "../docs/P6B_TEMPORAL_CUE_TRAINING_PROTOCOL.md": "484ead9183d16d5a59c83d948965dac8260d32b428e2d896665b75c02811dc79",
+    "run_p6b_temporal_cue.py": "63c5bd2f3232937f8fe793c9d93520ceca760a4edc460529532450b386859f22",
+    "test_p6b_temporal_cue.py": "941b67b78d56036086537f2b68294e1dd0953e5374441365121164b110ae0c2b",
+    "p6a_selective_self_world\\discovery\\raw.json": "55d99dd480f3478f027df621b4b335d6e5749cfb867bda3bf86157ca5b8ec041",
+    "../docs/P6A_SELECTIVE_SELF_WORLD_PROTOCOL.md": "0544d6d6f457385e3f587cf927e523dec675000b45c325308006ebcd7646b816",
+    "run_p6a_selective_self_world.py": "552a7cb5c545f9b2f9874a52c824ea2d4074d6394d901c16ea07a177444b53ff",
+    "test_p6a_selective_self_world.py": "b0107360b64d97a7018d8cf628960f997765f8be9e27358622367908e60ebafb",
+    "../docs/P5ZY_RECURRENT_WITNESS_PROTOCOL.md": "63167f4473449256cd3be51c2a7bd44281783948428a571c904a98298d5e143d",
+    "run_p5zy_recurrent_witness.py": "56aea30ae58cb8b95f57beb0a478496cddccb9503545499aeaafe0dc859b71ef",
+    "test_p5zy_recurrent_witness.py": "8faeb9fcf441ba85ed8e18195768eab39a8f75255a8c0f2dc494a517f06864b5",
+    "../docs/P5ZU_LIVE_WITNESS_REPAIR_PROTOCOL.md": "f97d90c1180987433c6bdcf733cffcd8c938ae223d00d61544f96b43987d07cf",
+    "run_p5zu_live_witness.py": "e3762fb92eeac71807207094b89f969b675820cb6dc6378bfb8509986bf76a32",
+    "test_p5zu_live_witness.py": "6e0df037977869fe560865dd378c896eca2c98c872732e2ad57bde9a00ca816b",
+    "p5zt_witness_repair\\discovery\\raw.json": "bedc1885527f5b87760473afd55ff4d599e0254a8bb3e4d06aabe19b2567c411",
+    "../docs/P5ZT_WITNESS_GUIDED_REPAIR_PROTOCOL.md": "eaa0f25af17049e56c686d53135867b29a34fd0714b65bc1abe858aee1d34aee",
+    "run_p5zt_witness_repair.py": "95c462808e1d17cfd3d6fd5e88939505ca67dc62abea2ff029e1cd61c11e7dd5",
+    "test_p5zt_witness_repair.py": "8c302f38462373f674b74a28289320f0b6769e89179d91a8056694f4a6e11c3b",
+    "p5zs_internal_witness\\discovery\\raw.json": "bfdf6f97159f87cace56efd5ef6fcfdbd28a0266e0f7ddfb272b538899884cc4",
+    "../docs/P5ZS_INTERNAL_WITNESS_PROTOCOL.md": "1b90efd635172a1f27567433295e7f04363c2e83b0d329259482bd17c4bbe8e0",
+    "run_p5zs_internal_witness.py": "fa94b3d84f47aafecbaa42690865fb734ebf40ba82cdad583a70aae3dbad6814",
+    "test_p5zs_internal_witness.py": "c3cce4062928a195730b90d5e253f71935d054502d1ebe220b2f46018369e6a4",
+    "p5zq_contact_reserve\\discovery\\raw.json": "29eeaedf15b6f9acd0699e951ff9e541c692f9adc127f46a6e25ca55a4b26ae5",
+    "../docs/P5ZQ_ENDOGENOUS_CONTACT_RESERVE_PROTOCOL.md": "4d7bebb9e426ab4530900df2d5ccc79a81d9ce9fbf4d512b43da72079d2e5799",
+    "run_p5zq_contact_reserve.py": "58eff040ce77cd0601fb773e9d2423e041afe540a53c2e3fa058e4cf75b1e9ae",
+    "test_p5zq_contact_reserve.py": "2a0675b05b15b732a913c3a231e6797478bbae8257851e51d2e2d4fabf13e41e",
+    "../docs/P5ZN_MOVING_CONTACTS_PROTOCOL.md": "99235beca6254fdc63e8fda80877a5321c3cf8e167b959dfe3a4a5f8f19ea799",
+    "run_p5zn_moving_contacts.py": "557a358939ff6a70f4e747fbcd381e005da836a6179a1a8dcbbab03ac3b6e38d",
+    "test_p5zn_moving_contacts.py": "8bb7a86ad1533d62bb63036908bf96185cf159ff3322f23c73f6a3d9dfbdbf64",
+    "../docs/P5ZL_JOINT_CARRIER_PROTOCOL.md": "e1fdeae1853b2c907117e7fafa442ea365259939aa14f0c83af69dc0f5e75bb1",
+    "run_p5zl_joint_carrier.py": "7c573628edbbea76d18a2c59286d660f38c923fb5520405e7cc56fed7e1f52e0",
+    "test_p5zl_joint_carrier.py": "035c7ee3c7b6a4235ef892937215fee743e622e0444f13bf54851f1ad4e5248a",
+    "p5zj_subspaces\\discovery\\raw.json": "da83135524500976d61ad560e57e82ee1500098749c2eca4e10aae8f27b77a90",
+    "../docs/P5ZH_SPECIALIST_CONTACTS_PROTOCOL.md": "e582dbd90146ee2a90470fbaee3879129f11319aac73dfc1625ec64d250dc44d",
+    "run_p5zh_specialists.py": "86b0a9e7e4a7d1b616ae9950b8c034f311568bc8bb09be20c494cc73d7845808",
+    "test_p5zh_specialists.py": "65fe218e92e923a50762debce46a1ec9820aa79b4d0ba04759066f5248c32c57",
+    "p5zd_updates\\discovery\\raw.json": "cecf3eb838ddf0ac6ac30b335f6942b480c4d2ff5f8582ef08d9215ca530449d",
+    "../docs/P5Z_PERSISTENT_MAINTAINER_PROTOCOL.md": "769a0d03da60bc70d4e6ee55df8857df69feeb247450b433a332384657346d1b",
+    "run_p5z_maintainer.py": "097b23271c3db6a9556a06db9d128dd10f8f8b8849ac334f72e2db544ea55266",
+    "test_p5z_maintainer.py": "a22ba32c585c15d8011e26aa6c9671bd2ce581cf8bc65fbfac860a6d310a5028",
+    "p5r_consumers\\discovery\\raw.json": "045b4d202ca3e08439b9c92308895b2f0f4b8c1e55b7fd3e4fc2f66faad1b8c8",
+    "p5p_control\\discovery\\raw.json": "7edbb523357cd605c432f69204201ad0b8fcba1826eb7339db2e3da4e376cccf",
+    "p5m_bridge/discovery/raw.json": "165ba4d62a11ba6c7cc1e2a64082a837fae8edc81ecd667a1aed0a8dc742d800",
+    "../docs/P6I_GUARDED_WITNESS_REPAIR_PROTOCOL.md": "324ee5f0922682762c5df10615d540471e05f2b4e6bc9f195a39a44662f4d61c",
+    "run_p6i_guarded_witness_repair.py": "924b8404645d6e66f4e6d02fff6f10fc502de7b2f1b91772d300f20a4e7fe4f4",
+    "test_p6i_guarded_witness_repair.py": "8a684692a26a0545ee3b1ead9b9cab662955c6b83cb08449362e8053422ecccf",
+    "p6h_joint_repair_allocation\\discovery\\raw.json": "84ad53aef89894566c24e94347dbb0f3ef52e341f114982ddd28f2fc917e5312",
+    "../docs/P6H_JOINT_REPAIR_ALLOCATION_PROTOCOL.md": "500b0f6ae68c648aaf33c2bd1474bb9406565c6a17e30eea1e5ccb1684cc7be6",
+    "run_p6h_joint_repair_allocation.py": "af5f9675214fff3d595f0f5dcde63b9b457d1a47cc391d5ad91cef5432012d9d",
+    "test_p6h_joint_repair_allocation.py": "70f5b098fd09221b19d5281f816fb2d17f439a6787f91d2b4eeebe69789f5e6c"
+  },
+  "runs": [
+    {
+      "seed": 6300,
+      "lineage": [
+        {
+          "checkpoint": {
+            "path": "p0d_acquire/train_confirm/weights/seed6300_SELF_7200.pt",
+            "sha256": "e78241dab7be10efeb1a36b156a0c5764328fd483fedfd0d24ce7f8e939fdf80",
+            "snapshot": "d1df09a"
+          },
+          "direction_hash": "15dbce7738fe88806eb0618392a70de92295ab3f892fa51531de8236a0d168a9",
+          "p5p_weights": "63ed78b2ed7d168ffcac4251803fef468d223d071f9104077f20c175a69cbde3",
+          "p5p_train": "7870256a10055991290743c83b2d1f5b33505e7204b4124e11580540753d94e6",
+          "readout_sha256": "6227e7d2edeeeded0539c1a98c3db63598ae213fa076a7d8bc4f297f5958a308"
+        },
+        "cbead81218b69afebdc073306e32acb39a61af13770a7d95fe4ac5978ea6cea0",
+        "78ba22315de46f223643b1d0a4d8e9126ba99a9b56e67e15420ce50716fb2ea8",
+        "a5f29f914bfda537b5e165260bd91aeb754324dfa97fed46c93d6fc81e7b8760",
+        "6227e7d2edeeeded0539c1a98c3db63598ae213fa076a7d8bc4f297f5958a308"
+      ],
+      "penalties": {
+        "GREEDY": 0.05,
+        "RESERVE": 0.0
+      },
+      "result": {
+        "MATCHED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.04768241211162753,
+              "windows": [
+                0.026498171004638155,
+                0.03741969135790273,
+                0.05725460603576025
+              ],
+              "spent": 1.53515625,
+              "brier": 0.25319572990608286,
+              "auc": [
+                0.5830984024701302,
+                0.6095090595104301
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.04780621080991206,
+              "windows": [
+                0.027079088820840046,
+                0.040002349269751054,
+                0.056239600282247164
+              ],
+              "spent": 1.55078125,
+              "brier": 0.25265406347592373,
+              "auc": [
+                0.5916096120284602,
+                0.6167731147720731
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.051638460000964746,
+              "windows": [
+                0.05347018283249624,
+                0.05641475973542643,
+                0.04919040440372283
+              ],
+              "spent": 1.4674479166666667,
+              "brier": 0.24526480513675128,
+              "auc": [
+                0.6377903074238153,
+                0.6356870699816343
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.05074418584230087,
+              "windows": [
+                0.019566210274072845,
+                0.03488260506159009,
+                0.0651476717263207
+              ],
+              "spent": 1.2981770833333333,
+              "brier": 0.25499076369978163,
+              "auc": [
+                0.5679554302590952,
+                0.5972149886242153
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.05793437281846716,
+              "windows": [
+                0.07075683862904304,
+                0.0696941260564136,
+                0.0498288591833455
+              ],
+              "spent": 1.3385416666666667,
+              "brier": 0.24920553007684756,
+              "auc": [
+                0.6362330514162975,
+                0.6331377977577369
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.029566734146064862,
+              "windows": [
+                0.02711989169994589,
+                0.03151559412408835,
+                0.029366419766751518
+              ],
+              "spent": 1.6484375,
+              "brier": 0.23958768880320955,
+              "auc": [
+                0.653040676600886,
+                0.6590142814067597
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.003061773730673345,
+              "final_gain": -0.008064201632037415,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 676,
+                  "weighted": -0.0016226467206406031,
+                  "final": -0.014548820090195124
+                },
+                "GREEDY": {
+                  "rows": 568,
+                  "weighted": 0.0033950288734084597,
+                  "final": 0.008818832848313371
+                },
+                "RESERVE": {
+                  "rows": 560,
+                  "weighted": -0.002328235925469926,
+                  "final": -0.022314284740010917
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.0029379750323888093,
+              "final_gain": -0.007049195878524331,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 667,
+                  "weighted": -0.0007530062197838294,
+                  "final": -0.012363352899795376
+                },
+                "GREEDY": {
+                  "rows": 573,
+                  "weighted": 0.0037180709258696574,
+                  "final": 0.011266187458306282
+                },
+                "RESERVE": {
+                  "rows": 541,
+                  "weighted": -0.0013733531490428385,
+                  "final": -0.02020727829847174
+                }
+              }
+            }
+          }
+        },
+        "SHIFTED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.09438284981412015,
+              "windows": [
+                0.0411560941488646,
+                0.07716193184597427,
+                0.11486492121716142
+              ],
+              "spent": 1.4010416666666667,
+              "brier": 0.27519029241243237,
+              "auc": [
+                0.5322788807425104,
+                0.5320735416834909
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.0948433677117031,
+              "windows": [
+                0.04425515972404747,
+                0.07956501138274995,
+                0.11385640151234745
+              ],
+              "spent": 1.4309895833333333,
+              "brier": 0.27484963682725866,
+              "auc": [
+                0.5365763242441717,
+                0.5329483969958815
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.09667800783276832,
+              "windows": [
+                0.0804199726258429,
+                0.10171954210207344,
+                0.0986418773556225
+              ],
+              "spent": 1.2604166666666667,
+              "brier": 0.2723672521412036,
+              "auc": [
+                0.5638849987643134,
+                0.5416700314947912
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.10122442043417564,
+              "windows": [
+                0.03482661926044093,
+                0.07685472341908932,
+                0.12797791115056192
+              ],
+              "spent": 1.2109375,
+              "brier": 0.271189417330439,
+              "auc": [
+                0.5580635417524782,
+                0.5388839538076395
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.10161648028494202,
+              "windows": [
+                0.1060324046138517,
+                0.12330779997620979,
+                0.09147444933135301
+              ],
+              "spent": 1.0625,
+              "brier": 0.269667915086852,
+              "auc": [
+                0.5745668231869732,
+                0.5562195483054726
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.06391848278449615,
+              "windows": [
+                0.05584720462837386,
+                0.06262057806485276,
+                0.06647709595671157
+              ],
+              "spent": 1.4947916666666667,
+              "brier": 0.2586515108552277,
+              "auc": [
+                0.6010105170662053,
+                0.5644297289294463
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.002295158018648172,
+              "final_gain": -0.02339047188580841,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 615,
+                  "weighted": -0.004840680070549422,
+                  "final": -0.0243926889375072
+                },
+                "GREEDY": {
+                  "rows": 616,
+                  "weighted": 0.00734260986063805,
+                  "final": 0.014913924470492178
+                },
+                "RESERVE": {
+                  "rows": 500,
+                  "weighted": -0.014029963466444874,
+                  "final": -0.04952196425938659
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.0018346401210652258,
+              "final_gain": -0.02238195218099444,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 603,
+                  "weighted": -0.005183286259406229,
+                  "final": -0.023379942065591176
+                },
+                "GREEDY": {
+                  "rows": 602,
+                  "weighted": 0.007392248621029218,
+                  "final": 0.017242166206271208
+                },
+                "RESERVE": {
+                  "rows": 479,
+                  "weighted": -0.01584935775025623,
+                  "final": -0.051484796409056566
+                }
+              }
+            }
+          }
+        }
+      },
+      "archive": {
+        "path": "p6za_realized_upkeep_return\\audit\\artifacts\\6300_returns.npz",
+        "sha256": "30d6e97ba71a551ecfcd734bec722d05880db507abe71a231e016ae1f1730163"
+      }
+    },
+    {
+      "seed": 6301,
+      "lineage": [
+        {
+          "checkpoint": {
+            "path": "p0d_acquire/train_confirm/weights/seed6301_SELF_7200.pt",
+            "sha256": "873094e092d0b092b3b71e7908d55adf8720fceb4350ad97b1d4bbd095cba890",
+            "snapshot": "d1df09a"
+          },
+          "direction_hash": "0a1c5311edb83f7f5611048a8b87b8bf99aaf96f508549cfb78fbacfde8c0562",
+          "p5p_weights": "f96ba698607c92448aa1e64a01a454e96bbca3fb842cb6467591f03dcfb57326",
+          "p5p_train": "1ac73ec369f036f0ffbafd950cb309f0830df21e2409574ccbc01eb23c558c0b",
+          "readout_sha256": "eb74b952b99225b237746dcad78b178aefcef911bea9dc9e7a990e7509354cbf"
+        },
+        "23a7f482e24a56c431d5720fbca808d2429e6a9342c9b287b97312fc3941e17e",
+        "d163c93303d06dd54b8d6c410f53566306d27c30ba9fdde316abb7d327452d61",
+        "dc631ec16c9719390186c89fd46b2a8a19c02fb3db2125e34ccab86f1c8c4fe1",
+        "eb74b952b99225b237746dcad78b178aefcef911bea9dc9e7a990e7509354cbf"
+      ],
+      "penalties": {
+        "GREEDY": 0.05,
+        "RESERVE": 0.012
+      },
+      "result": {
+        "MATCHED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.05079505661820554,
+              "windows": [
+                0.027403090791339835,
+                0.040485746108114284,
+                0.06093859412079327
+              ],
+              "spent": 1.4869791666666667,
+              "brier": 0.23082574962864602,
+              "auc": [
+                0.7121356691220437,
+                0.695969575100542
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.05181501803183419,
+              "windows": [
+                0.029856021362187124,
+                0.04226699937789574,
+                0.06128310830505355
+              ],
+              "spent": 1.515625,
+              "brier": 0.2309021652251463,
+              "auc": [
+                0.710163734208618,
+                0.6953867226205047
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.05495426949512355,
+              "windows": [
+                0.0528689841919594,
+                0.05948114150501727,
+                0.053589394150125536
+              ],
+              "spent": 1.4088541666666667,
+              "brier": 0.22623305466884494,
+              "auc": [
+                0.7161177054310904,
+                0.7136591478696742
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.053342233935901075,
+              "windows": [
+                0.01966661248480234,
+                0.03670762317448597,
+                0.06869222711593197
+              ],
+              "spent": 1.2708333333333333,
+              "brier": 0.23869999999194833,
+              "auc": [
+                0.6970853529763495,
+                0.6729469021390686
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.06088132103419409,
+              "windows": [
+                0.07113792656507033,
+                0.07436849265092729,
+                0.05269751481116955
+              ],
+              "spent": 1.109375,
+              "brier": 0.21882376802584533,
+              "auc": [
+                0.7265880437133443,
+                0.7345106953430087
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.03378671545581641,
+              "windows": [
+                0.030229996856265397,
+                0.03637145830347647,
+                0.03359891891917919
+              ],
+              "spent": 1.6106770833333333,
+              "brier": 0.2078448648508158,
+              "auc": [
+                0.7468035571161407,
+                0.7500582852480038
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.0025471773176955342,
+              "final_gain": -0.008241079309623721,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 666,
+                  "weighted": -0.0018839224590891854,
+                  "final": -0.013693484376242545
+                },
+                "GREEDY": {
+                  "rows": 592,
+                  "weighted": 0.0035215894604375057,
+                  "final": 0.010230430409035299
+                },
+                "RESERVE": {
+                  "rows": 499,
+                  "weighted": -0.005299507035111428,
+                  "final": -0.026814024967931865
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.0015272159040668823,
+              "final_gain": -0.008585593493883999,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 617,
+                  "weighted": -0.003348363108919136,
+                  "final": -0.014959158538475032
+                },
+                "GREEDY": {
+                  "rows": 581,
+                  "weighted": 0.0030462558036920854,
+                  "final": 0.010993306784739571
+                },
+                "RESERVE": {
+                  "rows": 483,
+                  "weighted": -0.0060324577033884505,
+                  "final": -0.02701525842878601
+                }
+              }
+            }
+          }
+        },
+        "SHIFTED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.09877061475264749,
+              "windows": [
+                0.049276749995735857,
+                0.08373365376490538,
+                0.11740948135343482
+              ],
+              "spent": 1.3645833333333333,
+              "brier": 0.28070859071769344,
+              "auc": [
+                0.6364726218356195,
+                0.6109892143385852
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.09929722188040425,
+              "windows": [
+                0.05233720379140283,
+                0.08538473295146988,
+                0.11683409678971078
+              ],
+              "spent": 1.4010416666666667,
+              "brier": 0.2788351556959464,
+              "auc": [
+                0.6388981822237092,
+                0.6154435867611293
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.10327885149274844,
+              "windows": [
+                0.08592584698866924,
+                0.11019850875961142,
+                0.10473391209090872
+              ],
+              "spent": 1.21484375,
+              "brier": 0.26646607920465165,
+              "auc": [
+                0.6411982825917252,
+                0.6575816855239505
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.10495254651058643,
+              "windows": [
+                0.036550852641017546,
+                0.07792697194079773,
+                0.13331362604872407
+              ],
+              "spent": 1.2239583333333333,
+              "brier": 0.29268031570006453,
+              "auc": [
+                0.6255715400914464,
+                0.5912287194670615
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.1102904346707415,
+              "windows": [
+                0.11502168792147655,
+                0.1363198888225426,
+                0.09826201546147388
+              ],
+              "spent": 0.8880208333333334,
+              "brier": 0.2588949395181359,
+              "auc": [
+                0.6517648042823687,
+                0.6726895421380987
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.07003830511643734,
+              "windows": [
+                0.059028448846928115,
+                0.07754515993966707,
+                0.06966291300746891
+              ],
+              "spent": 1.4713541666666667,
+              "brier": 0.24460520953816586,
+              "auc": [
+                0.6706953273112524,
+                0.679364491910754
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.0045082367401009515,
+              "final_gain": -0.019147465891960938,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 616,
+                  "weighted": -0.006036699138839656,
+                  "final": -0.025242833900012394
+                },
+                "GREEDY": {
+                  "rows": 623,
+                  "weighted": 0.007991571007871968,
+                  "final": 0.018773737510084734
+                },
+                "RESERVE": {
+                  "rows": 447,
+                  "weighted": -0.020175198892808346,
+                  "final": -0.06059695559370545
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.00398162961234419,
+              "final_gain": -0.0185720813282369,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 595,
+                  "weighted": -0.006636415728204318,
+                  "final": -0.024914394011291426
+                },
+                "GREEDY": {
+                  "rows": 618,
+                  "weighted": 0.007191573804080442,
+                  "final": 0.01979461695817586
+                },
+                "RESERVE": {
+                  "rows": 427,
+                  "weighted": -0.020795531004429962,
+                  "final": -0.06144150749245402
+                }
+              }
+            }
+          }
+        }
+      },
+      "archive": {
+        "path": "p6za_realized_upkeep_return\\audit\\artifacts\\6301_returns.npz",
+        "sha256": "552aeacd6aceef88bceacc7360a5cc3050dbf317aa5e04f37fe5b35f4b02fd6e"
+      }
+    },
+    {
+      "seed": 6302,
+      "lineage": [
+        {
+          "checkpoint": {
+            "path": "p0d_acquire/train_confirm/weights/seed6302_SELF_7200.pt",
+            "sha256": "9563ebd263197c22714f3a523b8683a0ab056e55e0177010b0ca627add97103f",
+            "snapshot": "d1df09a"
+          },
+          "direction_hash": "79a31e3c6122f7313976e6a5a573e65d00159156580838219b14b4ab63b6da62",
+          "p5p_weights": "73d49bc36c285274ea83dd7048ac729cb5a81297dd5a523bb208710ab8e77d10",
+          "p5p_train": "a20626b675f747daa1d84ef308129719c6699232b61d566fe0bcabd73f20892f",
+          "readout_sha256": "b261e6589479bcc21d98c6125fa48ae7fda2eae05ffb59acca33743b74cf3ceb"
+        },
+        "0ba1d8e1c174096c05e2ac98031abf442587d0f32280e3ed8ddd393a199dbb38",
+        "ccd1e7ca932ea73cf5a5b6d75433c1ec140bec9d1366bd34250bb9733b261b42",
+        "2992417996231977b9f41f322da0f9b3bdb013a802e5a981fe4d6c3f3b4d889c",
+        "b261e6589479bcc21d98c6125fa48ae7fda2eae05ffb59acca33743b74cf3ceb"
+      ],
+      "penalties": {
+        "GREEDY": 0.05,
+        "RESERVE": 0.006
+      },
+      "result": {
+        "MATCHED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.052667759937501474,
+              "windows": [
+                0.027102985780080555,
+                0.03980233295097631,
+                0.06441954805457555
+              ],
+              "spent": 1.53515625,
+              "brier": 0.21003063805872121,
+              "auc": [
+                0.7640828677839852,
+                0.7553226626016261
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.0517397104706954,
+              "windows": [
+                0.029708969265496373,
+                0.041615201270624264,
+                0.061465941272024816
+              ],
+              "spent": 1.5651041666666667,
+              "brier": 0.20327352657567974,
+              "auc": [
+                0.775125116387337,
+                0.7691819105691057
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.054641539828894435,
+              "windows": [
+                0.049222620566755276,
+                0.055501375735602716,
+                0.055638004683300844
+              ],
+              "spent": 1.44921875,
+              "brier": 0.19928571451016144,
+              "auc": [
+                0.78111906424581,
+                0.7795858739837398
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.05708828804480359,
+              "windows": [
+                0.01849772018872251,
+                0.037336296071182266,
+                0.07496592666449943
+              ],
+              "spent": 1.2994791666666667,
+              "brier": 0.22360777330506285,
+              "auc": [
+                0.7565467877094972,
+                0.7267784552845529
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.061351040539969225,
+              "windows": [
+                0.0728692294695161,
+                0.0744723484840459,
+                0.053004281664217286
+              ],
+              "spent": 1.19921875,
+              "brier": 0.19226184826024117,
+              "auc": [
+                0.7868511405959032,
+                0.8000508130081301
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.0340166315741826,
+              "windows": [
+                0.03371798748136694,
+                0.0325504918930799,
+                0.03470218413117933
+              ],
+              "spent": 1.6080729166666667,
+              "brier": 0.16973415908665648,
+              "auc": [
+                0.8044692737430168,
+                0.8561483739837399
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.0019737798913929613,
+              "final_gain": -0.01141526639035826,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 664,
+                  "weighted": -0.002359412069417302,
+                  "final": -0.012572416160346577
+                },
+                "GREEDY": {
+                  "rows": 588,
+                  "weighted": 0.005238177965926304,
+                  "final": 0.012811396593510986
+                },
+                "RESERVE": {
+                  "rows": 533,
+                  "weighted": -0.0066104329531939485,
+                  "final": -0.02871247145960237
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.0029018293581990345,
+              "final_gain": -0.00846165960780753,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 645,
+                  "weighted": -0.0008594142888309667,
+                  "final": -0.009029145797670517
+                },
+                "GREEDY": {
+                  "rows": 577,
+                  "weighted": 0.0067650229113654994,
+                  "final": 0.01704073580956992
+                },
+                "RESERVE": {
+                  "rows": 513,
+                  "weighted": -0.005483579792563229,
+                  "final": -0.025487017161981495
+                }
+              }
+            }
+          }
+        },
+        "SHIFTED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.09770619064438167,
+              "windows": [
+                0.043140426463415545,
+                0.07569358218184959,
+                0.12051955188234491
+              ],
+              "spent": 1.4036458333333333,
+              "brier": 0.25550462893103765,
+              "auc": [
+                0.7009784371593417,
+                0.7277547960798467
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.09728295753476657,
+              "windows": [
+                0.046260501741912236,
+                0.0781022911376231,
+                0.11803051581512318
+              ],
+              "spent": 1.4388020833333333,
+              "brier": 0.2494245799491682,
+              "auc": [
+                0.7064954401637819,
+                0.7402620839001638
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.10638688976145128,
+              "windows": [
+                0.0759276972894017,
+                0.10422573778024197,
+                0.1149021678716342
+              ],
+              "spent": 1.2252604166666667,
+              "brier": 0.23999140345807282,
+              "auc": [
+                0.7189120204195582,
+                0.7402898470251812
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.10420928469481672,
+              "windows": [
+                0.034650074386275063,
+                0.07538058687933119,
+                0.13361104469507104
+              ],
+              "spent": 1.2213541666666667,
+              "brier": 0.27522790340007974,
+              "auc": [
+                0.6772619712318205,
+                0.6974513451234071
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.11312830108793366,
+              "windows": [
+                0.11196549918660657,
+                0.12686444885684633,
+                0.10769560665955193
+              ],
+              "spent": 0.9114583333333334,
+              "brier": 0.2249089124196412,
+              "auc": [
+                0.7487304246098216,
+                0.7580860101613037
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.0699122499213559,
+              "windows": [
+                0.057961286955775765,
+                0.06657965741041898,
+                0.07428857087564124
+              ],
+              "spent": 1.4752604166666667,
+              "brier": 0.20389571304803664,
+              "auc": [
+                0.7615458243598947,
+                0.8004247758127655
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.006503094050435046,
+              "final_gain": -0.012823945222792982,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 609,
+                  "weighted": -0.0024231762289136276,
+                  "final": -0.01716478135777495
+                },
+                "GREEDY": {
+                  "rows": 621,
+                  "weighted": 0.007869121352470925,
+                  "final": 0.015476418432999461
+                },
+                "RESERVE": {
+                  "rows": 442,
+                  "weighted": -0.011386090811985982,
+                  "final": -0.04542412775610876
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.00692632716005015,
+              "final_gain": -0.010334909155571254,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 582,
+                  "weighted": -0.0016758357460604704,
+                  "final": -0.014523991729834273
+                },
+                "GREEDY": {
+                  "rows": 603,
+                  "weighted": 0.008921950069019047,
+                  "final": 0.019321082859612603
+                },
+                "RESERVE": {
+                  "rows": 427,
+                  "weighted": -0.010368377732066772,
+                  "final": -0.04212804935480142
+                }
+              }
+            }
+          }
+        }
+      },
+      "archive": {
+        "path": "p6za_realized_upkeep_return\\audit\\artifacts\\6302_returns.npz",
+        "sha256": "c9f82b680ffa22f0017ca353bd2e171fa142f5c038e2d1ff1f72f29b7a75d3d4"
+      }
+    },
+    {
+      "seed": 6303,
+      "lineage": [
+        {
+          "checkpoint": {
+            "path": "p0d_acquire/train_confirm/weights/seed6303_SELF_7200.pt",
+            "sha256": "fcf26e232cf62a0476c1c26012eda6f14c2e84021a912779261e0ae47fdb2416",
+            "snapshot": "d1df09a"
+          },
+          "direction_hash": "6216aa636f641b39640d5ae897715c0950d82ec85aab7cf9344d3c34a069f85e",
+          "p5p_weights": "17c5f055f2e8d895a128bfc5774c9444c5d6c42ba048141f23fcbcb890f561fa",
+          "p5p_train": "0e30c398942d9eb63826c5fbcfd82c24e8b9fef2f581b926fbafabe81875ff51",
+          "readout_sha256": "257288d36f359c8d28b1200fb5a1c4059c34b1374fd76d0d7de74adf67bb2478"
+        },
+        "080c64e6bff48eed7455699c0215bf4beb74dfe2b3b06a140ba4175b1d3fa867",
+        "ff45464ef97bc77698d5d61d29b38acdef0fdcaf96815f580a7a2479bbcaac7a",
+        "e718177ab1f0599b0b14d0d00d9f3c20542f80cd007f8030933c2a8c4a491ee1",
+        "257288d36f359c8d28b1200fb5a1c4059c34b1374fd76d0d7de74adf67bb2478"
+      ],
+      "penalties": {
+        "GREEDY": 0.05,
+        "RESERVE": 0.006
+      },
+      "result": {
+        "MATCHED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.04964808308592037,
+              "windows": [
+                0.028693012630138102,
+                0.04102618904929098,
+                0.058479306548461556
+              ],
+              "spent": 1.5091145833333333,
+              "brier": 0.20238976749775037,
+              "auc": [
+                0.7806122448979592,
+                0.7708583433373349
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.05101416538470347,
+              "windows": [
+                0.030971537342348296,
+                0.043829649114863735,
+                0.059018370841058855
+              ],
+              "spent": 1.5794270833333333,
+              "brier": 0.20310403167260296,
+              "auc": [
+                0.7807902230659706,
+                0.7686824729891957
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.05502531383451428,
+              "windows": [
+                0.059921706184613475,
+                0.06147249000555156,
+                0.05111489234239066
+              ],
+              "spent": 1.4401041666666667,
+              "brier": 0.19074919563703022,
+              "auc": [
+                0.7887992406264831,
+                0.8056347539015606
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.05372663099175385,
+              "windows": [
+                0.019626003231021493,
+                0.03768178015524354,
+                0.06893714244714964
+              ],
+              "spent": 1.328125,
+              "brier": 0.2189418546444429,
+              "auc": [
+                0.764905671570954,
+                0.7366696678671468
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.05815291763567396,
+              "windows": [
+                0.0768605075677372,
+                0.07268890730112952,
+                0.04741935779205175
+              ],
+              "spent": 1.1888020833333333,
+              "brier": 0.18627393124127378,
+              "auc": [
+                0.7957255576649265,
+                0.8178021208483394
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.03178182713996819,
+              "windows": [
+                0.03197180478011764,
+                0.03474244575278492,
+                0.030500741641257195
+              ],
+              "spent": 1.6276041666666667,
+              "brier": 0.16167168719657862,
+              "auc": [
+                0.8319441148552444,
+                0.8622073829531812
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.0040785479058334795,
+              "final_gain": -0.011059948756409803,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 657,
+                  "weighted": -0.0017399979258169464,
+                  "final": -0.014957870562383851
+                },
+                "GREEDY": {
+                  "rows": 610,
+                  "weighted": 0.005257296767279266,
+                  "final": 0.013060951634688137
+                },
+                "RESERVE": {
+                  "rows": 531,
+                  "weighted": -0.007136926844955038,
+                  "final": -0.028501895229554385
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.0027124656070503794,
+              "final_gain": -0.011599013049007102,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 637,
+                  "weighted": -0.003037481237064723,
+                  "final": -0.015553590930073533
+                },
+                "GREEDY": {
+                  "rows": 597,
+                  "weighted": 0.0030731086394402323,
+                  "final": 0.012074819681211105
+                },
+                "RESERVE": {
+                  "rows": 493,
+                  "weighted": -0.00820496002477256,
+                  "final": -0.02951318784546849
+                }
+              }
+            }
+          }
+        },
+        "SHIFTED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.10034350481727994,
+              "windows": [
+                0.05025479362205301,
+                0.08176274213322525,
+                0.12060766706777613
+              ],
+              "spent": 1.3958333333333333,
+              "brier": 0.27705238712991176,
+              "auc": [
+                0.6765729690117253,
+                0.6792671221274914
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.10067132901643461,
+              "windows": [
+                0.053996405018194964,
+                0.08399677981653032,
+                0.11928778884928799
+              ],
+              "spent": 1.4544270833333333,
+              "brier": 0.27455556156040534,
+              "auc": [
+                0.6792818257956449,
+                0.6846169047484614
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.10506493959890767,
+              "windows": [
+                0.08847612253350129,
+                0.11048932839528734,
+                0.1069519818667678
+              ],
+              "spent": 1.203125,
+              "brier": 0.2517581093857589,
+              "auc": [
+                0.708961474036851,
+                0.7221077296595336
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.10694032221225823,
+              "windows": [
+                0.035670512561661025,
+                0.07938670626986138,
+                0.13623844793423956
+              ],
+              "spent": 1.2565104166666667,
+              "brier": 0.2861102798046119,
+              "auc": [
+                0.6791117043551089,
+                0.6753006606064028
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.1108102842610444,
+              "windows": [
+                0.10753885362255132,
+                0.1283273013765853,
+                0.10432938478919235
+              ],
+              "spent": 0.9309895833333334,
+              "brier": 0.2397021345307164,
+              "auc": [
+                0.7258165829145728,
+                0.7370137202868274
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.06960310376286932,
+              "windows": [
+                0.0552465850885295,
+                0.0646166781727336,
+                0.07526991076067749
+              ],
+              "spent": 1.4830729166666667,
+              "brier": 0.21339531405317014,
+              "auc": [
+                0.7558103015075377,
+                0.7818728473829823
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.004721434781627731,
+              "final_gain": -0.016278282278583786,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 578,
+                  "weighted": -0.006994052968142278,
+                  "final": -0.026749709975282924
+                },
+                "GREEDY": {
+                  "rows": 639,
+                  "weighted": 0.00810497844230225,
+                  "final": 0.017900166777457146
+                },
+                "RESERVE": {
+                  "rows": 447,
+                  "weighted": -0.013754393233347147,
+                  "final": -0.04622707019192295
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.004393610582473062,
+              "final_gain": -0.014958404060095645,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 567,
+                  "weighted": -0.00828132614710917,
+                  "final": -0.026678451497507073
+                },
+                "GREEDY": {
+                  "rows": 623,
+                  "weighted": 0.007173402627721689,
+                  "final": 0.01954137494930124
+                },
+                "RESERVE": {
+                  "rows": 420,
+                  "weighted": -0.01516745178311841,
+                  "final": -0.04754353464265494
+                }
+              }
+            }
+          }
+        }
+      },
+      "archive": {
+        "path": "p6za_realized_upkeep_return\\audit\\artifacts\\6303_returns.npz",
+        "sha256": "da9056c3695c8cdd57db0a1b7d8f5c3aee32f0f1e7c123ac5b23bacc504c5da8"
+      }
+    },
+    {
+      "seed": 6304,
+      "lineage": [
+        {
+          "checkpoint": {
+            "path": "p0d_acquire/train_confirm/weights/seed6304_SELF_7200.pt",
+            "sha256": "82bbab1c502914b4b0a376d786a05badfe7b8435a46c95b134f394c313248995",
+            "snapshot": "d1df09a"
+          },
+          "direction_hash": "9b26881db68a15ba0fab6c2c29e5b535840c93cc5c60f14f167384c8821778a4",
+          "p5p_weights": "9fc9c1edb150a4dcf9068101fd588d60b02fa877784de2cea6d4b0030e1f55c0",
+          "p5p_train": "13604fbf4ca8f9b6d560fecc0f281a710c489c5e3333ba4503d5b94c18afc08e",
+          "readout_sha256": "8fbe6655eb9d1a18c2e73923198f1227235816e1ad8dd86c4b369ee883f4befa"
+        },
+        "676bfcd1f2621e77420a19ef45d92b6166c33a044d26ee18717aa7780dfee18c",
+        "6b6058f87dc6b8805794558091c1d7bc97e84046fe98837897b66ad9e9c49f7d",
+        "5f42c80376540997e2e4fd4f16651b516f990d2c8bf8d545cbecdb7610dca213",
+        "8fbe6655eb9d1a18c2e73923198f1227235816e1ad8dd86c4b369ee883f4befa"
+      ],
+      "penalties": {
+        "GREEDY": 0.05,
+        "RESERVE": 0.006
+      },
+      "result": {
+        "MATCHED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.046127788195216325,
+              "windows": [
+                0.02811379244516493,
+                0.03612952983025518,
+                0.054797228118129614
+              ],
+              "spent": 1.5533854166666667,
+              "brier": 0.24400922109021975,
+              "auc": [
+                0.669211229946524,
+                0.6505386740331491
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.0465866644723504,
+              "windows": [
+                0.02897094943367802,
+                0.039172562618167754,
+                0.05407980233792786
+              ],
+              "spent": 1.5859375,
+              "brier": 0.24380090954341135,
+              "auc": [
+                0.6729946524064171,
+                0.649267955801105
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.05271677068435845,
+              "windows": [
+                0.05541047047905254,
+                0.056125190650889355,
+                0.05062317074963036
+              ],
+              "spent": 1.48046875,
+              "brier": 0.23785089543520235,
+              "auc": [
+                0.6914973262032086,
+                0.6755939226519337
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.050887280004977976,
+              "windows": [
+                0.018609871486428956,
+                0.032865128569592,
+                0.0664658618993594
+              ],
+              "spent": 1.2604166666666667,
+              "brier": 0.2509524438309531,
+              "auc": [
+                0.645307486631016,
+                0.638950276243094
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.05898844526776679,
+              "windows": [
+                0.07667494952209417,
+                0.06876016131983219,
+                0.0504952708491577
+              ],
+              "spent": 1.21875,
+              "brier": 0.24175705727777194,
+              "auc": [
+                0.688355614973262,
+                0.6683839779005525
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.02985397120545542,
+              "windows": [
+                0.030057425389927037,
+                0.03246932549121235,
+                0.02871337670693878
+              ],
+              "spent": 1.6497395833333333,
+              "brier": 0.22406769219680536,
+              "auc": [
+                0.7376604278074866,
+                0.6883977900552486
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.004759491809761651,
+              "final_gain": -0.004301957268971916,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 678,
+                  "weighted": 0.001643538746755315,
+                  "final": -0.009707204017987081
+                },
+                "GREEDY": {
+                  "rows": 552,
+                  "weighted": 0.005911347604714615,
+                  "final": 0.01495927275600206
+                },
+                "RESERVE": {
+                  "rows": 526,
+                  "weighted": -0.0007812039645638292,
+                  "final": -0.02015683359588962
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.004300615532627575,
+              "final_gain": -0.003584531488770165,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 659,
+                  "weighted": 0.0007277504374415502,
+                  "final": -0.009721548703908093
+                },
+                "GREEDY": {
+                  "rows": 539,
+                  "weighted": 0.004905080706643237,
+                  "final": 0.015941417916164876
+                },
+                "RESERVE": {
+                  "rows": 504,
+                  "weighted": -0.0007543692922790922,
+                  "final": -0.01916939874349351
+                }
+              }
+            }
+          }
+        },
+        "SHIFTED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.09611114173701348,
+              "windows": [
+                0.04628762053383927,
+                0.07502367595000788,
+                0.11735346611572622
+              ],
+              "spent": 1.3684895833333333,
+              "brier": 0.2768000210697544,
+              "auc": [
+                0.6244076402321083,
+                0.5699839188520535
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.09623490337519415,
+              "windows": [
+                0.04880266301989252,
+                0.07782666186464025,
+                0.11576306409341713
+              ],
+              "spent": 1.4153645833333333,
+              "brier": 0.27716896335570573,
+              "auc": [
+                0.6199588974854933,
+                0.5720249876298862
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.0986208077257442,
+              "windows": [
+                0.07834255624786281,
+                0.10028726452535319,
+                0.10299601359537756
+              ],
+              "spent": 1.1927083333333333,
+              "brier": 0.2673848097208685,
+              "auc": [
+                0.6464941972920696,
+                0.5870701385452746
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.10280367971255022,
+              "windows": [
+                0.03591290598618905,
+                0.07561607069433036,
+                0.13085454356839898
+              ],
+              "spent": 1.1940104166666667,
+              "brier": 0.28700343757267754,
+              "auc": [
+                0.5978481624758221,
+                0.5645410687778327
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.10701127731752826,
+              "windows": [
+                0.10483724350631564,
+                0.12300951032458769,
+                0.10088885535072338
+              ],
+              "spent": 0.90625,
+              "brier": 0.2668131820384638,
+              "auc": [
+                0.641779497098646,
+                0.596904379020287
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.06722681773317,
+              "windows": [
+                0.05526836582812466,
+                0.06793330643365736,
+                0.06992206041756169
+              ],
+              "spent": 1.44140625,
+              "brier": 0.25009839694142016,
+              "auc": [
+                0.6716997098646035,
+                0.6062747402276101
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.0025096659887307304,
+              "final_gain": -0.016464610765002843,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 613,
+                  "weighted": -0.006513652534568727,
+                  "final": -0.02377765999290284
+                },
+                "GREEDY": {
+                  "rows": 622,
+                  "weighted": 0.007976011493726887,
+                  "final": 0.015609604924103609
+                },
+                "RESERVE": {
+                  "rows": 453,
+                  "weighted": -0.015710818364172756,
+                  "final": -0.04924794924647066
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.0023859043505500555,
+              "final_gain": -0.014874208742693754,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 583,
+                  "weighted": -0.006159527498587821,
+                  "final": -0.022209965624626276
+                },
+                "GREEDY": {
+                  "rows": 612,
+                  "weighted": 0.007922063663682304,
+                  "final": 0.018399811386698453
+                },
+                "RESERVE": {
+                  "rows": 424,
+                  "weighted": -0.015356432569158057,
+                  "final": -0.04812014681128445
+                }
+              }
+            }
+          }
+        }
+      },
+      "archive": {
+        "path": "p6za_realized_upkeep_return\\audit\\artifacts\\6304_returns.npz",
+        "sha256": "c9ffc83a2c2f3f5fa14707af6fe47a09c4cbc05eef4b71458c8ac559675e65b9"
+      }
+    },
+    {
+      "seed": 6305,
+      "lineage": [
+        {
+          "checkpoint": {
+            "path": "p0d_acquire/train_confirm/weights/seed6305_SELF_7200.pt",
+            "sha256": "b8f6749869ef5ed3babaa45b796b6fef693f8543dd23a4c12a857aeebe3a9131",
+            "snapshot": "d1df09a"
+          },
+          "direction_hash": "f84d97fe6ff014c313a17579a79d61c090cddffbf0228af4c19f4f8c04178a2a",
+          "p5p_weights": "cf446c542dbde2448686dcb93f40b8936bb771837413153707815b2fe8c2a5eb",
+          "p5p_train": "a450105e507ea62d4fc622487449f2d830b8edf3e623a83adaeec4bbc5a7abe7",
+          "readout_sha256": "86e6d072d92c0c801f7b7f682939249564c930e49222386b7cb04c9937c526ab"
+        },
+        "e206e71d4d2e6cd24238f58982757e4a6ef41cd82507d9216bf7def96a04c2d5",
+        "77700deee74510fd4093d2a27ed66f52d57a137cea4a8c5c1117cdf21e44a058",
+        "1e72c2706caf28312477d7016f4a58a17587c5511e5d714ffe1eecb08898f805",
+        "86e6d072d92c0c801f7b7f682939249564c930e49222386b7cb04c9937c526ab"
+      ],
+      "penalties": {
+        "GREEDY": 0.05,
+        "RESERVE": 0.0
+      },
+      "result": {
+        "MATCHED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.04577549250271649,
+              "windows": [
+                0.02837091880072799,
+                0.03953282806927596,
+                0.05272774610881387
+              ],
+              "spent": 1.5143229166666667,
+              "brier": 0.20956489090293598,
+              "auc": [
+                0.7533973823447507,
+                0.7701005025125628
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.0458623438452869,
+              "windows": [
+                0.027977669912576993,
+                0.04010350239073744,
+                0.052733029601193394
+              ],
+              "spent": 1.5286458333333333,
+              "brier": 0.2069501100337882,
+              "auc": [
+                0.7614592035644667,
+                0.7748346998148637
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.05226070962713001,
+              "windows": [
+                0.05934840627186241,
+                0.0590282188976357,
+                0.047668989936569546
+              ],
+              "spent": 1.4270833333333333,
+              "brier": 0.19716681665597813,
+              "auc": [
+                0.7720829852408799,
+                0.7980163977783655
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.04957810165608443,
+              "windows": [
+                0.018779661513272133,
+                0.033562013842701265,
+                0.06395108161403057
+              ],
+              "spent": 1.2734375,
+              "brier": 0.22569657187389383,
+              "auc": [
+                0.7327067669172932,
+                0.7373446178259719
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.059048352150446376,
+              "windows": [
+                0.07058319795162502,
+                0.07436751582470057,
+                0.04978165583587917
+              ],
+              "spent": 1.2981770833333333,
+              "brier": 0.19436543098121903,
+              "auc": [
+                0.7802979671400724,
+                0.8052102618354933
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.029865788839521863,
+              "windows": [
+                0.027890146932055434,
+                0.033887920567901055,
+                0.02868381109623046
+              ],
+              "spent": 1.6315104166666667,
+              "brier": 0.17393561431003182,
+              "auc": [
+                0.7920913394597605,
+                0.8549986775985189
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.003802609153367942,
+              "final_gain": -0.0050587561722443206,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 659,
+                  "weighted": -0.000825616435206678,
+                  "final": -0.013203214168242253
+                },
+                "GREEDY": {
+                  "rows": 574,
+                  "weighted": 0.0044605051990517074,
+                  "final": 0.013262660082137499
+                },
+                "RESERVE": {
+                  "rows": 551,
+                  "weighted": -0.000925772655934288,
+                  "final": -0.019015560135391647
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.0037157578107975264,
+              "final_gain": -0.005064039664623848,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 644,
+                  "weighted": -0.0006535097382045249,
+                  "final": -0.013096939096882781
+                },
+                "GREEDY": {
+                  "rows": 568,
+                  "weighted": 0.004773939159178164,
+                  "final": 0.013811567560262797
+                },
+                "RESERVE": {
+                  "rows": 525,
+                  "weighted": -0.0010235315152192454,
+                  "final": -0.019761387040151387
+                }
+              }
+            }
+          }
+        },
+        "SHIFTED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.10231482425419432,
+              "windows": [
+                0.049185659429864054,
+                0.0828770800192952,
+                0.1236961755581516
+              ],
+              "spent": 1.3723958333333333,
+              "brier": 0.28239874624335476,
+              "auc": [
+                0.6911586374159409,
+                0.6502590673575129
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.10152642958349971,
+              "windows": [
+                0.05084526663140202,
+                0.08482652653118435,
+                0.12115501325998891
+              ],
+              "spent": 1.4049479166666667,
+              "brier": 0.27856436947918267,
+              "auc": [
+                0.6973321574247602,
+                0.6525693071951285
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.10421866447191308,
+              "windows": [
+                0.08761398107159256,
+                0.1091912161814665,
+                0.10629793877634604
+              ],
+              "spent": 1.2239583333333333,
+              "brier": 0.2532946525337404,
+              "auc": [
+                0.7109469738727814,
+                0.694100208322205
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.11102654883724396,
+              "windows": [
+                0.03640535510088148,
+                0.08286863896732317,
+                0.14141430971713512
+              ],
+              "spent": 1.21875,
+              "brier": 0.29209385796746906,
+              "auc": [
+                0.6914893617021277,
+                0.6288392714064419
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.11012615319301627,
+              "windows": [
+                0.11253767879489439,
+                0.12564323394404256,
+                0.10305782147961913
+              ],
+              "spent": 1.0481770833333333,
+              "brier": 0.2463001949139867,
+              "auc": [
+                0.7167070885238672,
+                0.7090032583729502
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.07130491896567186,
+              "windows": [
+                0.056554860790022976,
+                0.07235340698279226,
+                0.07455556350245059
+              ],
+              "spent": 1.4752604166666667,
+              "brier": 0.2196093291037756,
+              "auc": [
+                0.7379974644471392,
+                0.7627263500881363
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.0019038402177187636,
+              "final_gain": -0.02063835407853247,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 618,
+                  "weighted": -0.007108576896047308,
+                  "final": -0.02788492146284768
+                },
+                "GREEDY": {
+                  "rows": 612,
+                  "weighted": 0.009326609941683777,
+                  "final": 0.019625450579593168
+                },
+                "RESERVE": {
+                  "rows": 508,
+                  "weighted": -0.01247270425094626,
+                  "final": -0.04499446626426134
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.0026922348884133723,
+              "final_gain": -0.01809719178036978,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 590,
+                  "weighted": -0.006457170648517722,
+                  "final": -0.025895643032993743
+                },
+                "GREEDY": {
+                  "rows": 603,
+                  "weighted": 0.010255376772088324,
+                  "final": 0.02286053525977051
+                },
+                "RESERVE": {
+                  "rows": 479,
+                  "weighted": -0.012111742823024135,
+                  "final": -0.04417558462275775
+                }
+              }
+            }
+          }
+        }
+      },
+      "archive": {
+        "path": "p6za_realized_upkeep_return\\audit\\artifacts\\6305_returns.npz",
+        "sha256": "fc53924a23841736a5cfdd92c7974272291544db53acdf46b6d8cb55170e1c55"
+      }
+    },
+    {
+      "seed": 6306,
+      "lineage": [
+        {
+          "checkpoint": {
+            "path": "p0d_acquire/train_confirm/weights/seed6306_SELF_7200.pt",
+            "sha256": "577f9393ba76ab50ed7bb2a2da0334bf7dca500977125f20c538b8b1c7f7a060",
+            "snapshot": "d1df09a"
+          },
+          "direction_hash": "b981bf4150a1c0a8167fa56d440a8dcad59058b3112111af1e6d9b04e4459bcf",
+          "p5p_weights": "32349b53929214bc223da98157b5a34e8106fd9f62aabd98001f6784d3ddde86",
+          "p5p_train": "82c16c7adf3873d01f49a6287bc140b34a102158804898e1d3d2dfc714afb3f6",
+          "readout_sha256": "9778450c9856d6a398188e2ea90de8fd33ebbd336ec6010f65117154788edf5d"
+        },
+        "a46ef778c43851f047e9be7933fc9ca33d761e5c54403ddc5720fc102915c881",
+        "d33d0e3d92cd085c59ddc35ac4427098e85b6e444ff76eca329240584e4df89b",
+        "0615c2dc33c00bd2fee60273d428f30ca734ac448dd1bb982285a547166f4f31",
+        "9778450c9856d6a398188e2ea90de8fd33ebbd336ec6010f65117154788edf5d"
+      ],
+      "penalties": {
+        "GREEDY": 0.05,
+        "RESERVE": 0.006
+      },
+      "result": {
+        "MATCHED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.04375461510524515,
+              "windows": [
+                0.02759298891137829,
+                0.03410625941292948,
+                0.051815169858843414
+              ],
+              "spent": 1.5208333333333333,
+              "brier": 0.24580014554958787,
+              "auc": [
+                0.6128735026984335,
+                0.6063840328402577
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.04368707236699062,
+              "windows": [
+                0.028767533860774408,
+                0.03430640774027779,
+                0.05132556725467507
+              ],
+              "spent": 1.5533854166666667,
+              "brier": 0.2463474159926541,
+              "auc": [
+                0.6075556140581808,
+                0.6084931700757308
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.047467138650118,
+              "windows": [
+                0.053774082676618616,
+                0.04983422794663456,
+                0.044904115436610985
+              ],
+              "spent": 1.4401041666666667,
+              "brier": 0.24254964692506017,
+              "auc": [
+                0.6202053442148217,
+                0.633944369736004
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.04905521035480948,
+              "windows": [
+                0.018153291506670544,
+                0.02958898460024388,
+                0.06489161746457987
+              ],
+              "spent": 1.3177083333333333,
+              "brier": 0.24936576655428333,
+              "auc": [
+                0.5924575490325128,
+                0.5922570599476255
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.05406238253205672,
+              "windows": [
+                0.06784027765257418,
+                0.06515731126032002,
+                0.045995021781817656
+              ],
+              "spent": 1.1796875,
+              "brier": 0.24314116071025715,
+              "auc": [
+                0.6190075029616954,
+                0.6402434708755043
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.02822524492490096,
+              "windows": [
+                0.027410189351988776,
+                0.02942466373549993,
+                0.027929250980379433
+              ],
+              "spent": 1.6341145833333333,
+              "brier": 0.2394589854705785,
+              "auc": [
+                0.6441621692773464,
+                0.65173756104466
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.0037125235448728505,
+              "final_gain": -0.006911054422232429,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 650,
+                  "weighted": -0.0015487492250696635,
+                  "final": -0.012437437261928993
+                },
+                "GREEDY": {
+                  "rows": 590,
+                  "weighted": 0.006099272644018301,
+                  "final": 0.015386356715886236
+                },
+                "RESERVE": {
+                  "rows": 520,
+                  "weighted": -0.004325692101638298,
+                  "final": -0.020836011670138092
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.0037800662831273812,
+              "final_gain": -0.006421451818064083,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 635,
+                  "weighted": -0.0016427736993202293,
+                  "final": -0.012183177872549886
+                },
+                "GREEDY": {
+                  "rows": 581,
+                  "weighted": 0.005778383388319426,
+                  "final": 0.015985294801225906
+                },
+                "RESERVE": {
+                  "rows": 498,
+                  "weighted": -0.003662489745593883,
+                  "final": -0.02033299126860837
+                }
+              }
+            }
+          }
+        },
+        "SHIFTED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.10339675749435961,
+              "windows": [
+                0.046262900725855094,
+                0.08136302091967532,
+                0.1268609452592708
+              ],
+              "spent": 1.3815104166666667,
+              "brier": 0.275188306034595,
+              "auc": [
+                0.5884829553171261,
+                0.5203857123455113
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.10511151817565284,
+              "windows": [
+                0.04748297075087424,
+                0.08463742904226074,
+                0.1280495255040941
+              ],
+              "spent": 1.4127604166666667,
+              "brier": 0.276510908021458,
+              "auc": [
+                0.5850061116392775,
+                0.5206709221784599
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.10612843856863223,
+              "windows": [
+                0.08131682930930524,
+                0.10730485705090659,
+                0.11184116651584956
+              ],
+              "spent": 1.1953125,
+              "brier": 0.27027116483249897,
+              "auc": [
+                0.5974874371859297,
+                0.5492190683145457
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.10834863782511661,
+              "windows": [
+                0.03500460991748172,
+                0.08083782247878032,
+                0.13814748452966544
+              ],
+              "spent": 1.23046875,
+              "brier": 0.2777366622502683,
+              "auc": [
+                0.587342115985332,
+                0.5168817058264294
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.11123822896887613,
+              "windows": [
+                0.10712109136286924,
+                0.12933138888181156,
+                0.10472869673998812
+              ],
+              "spent": 0.8997395833333334,
+              "brier": 0.2719883802264096,
+              "auc": [
+                0.5828738286024718,
+                0.5567431753361402
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.07212232652062761,
+              "windows": [
+                0.057261664841867906,
+                0.06316396933014061,
+                0.07957014076968713
+              ],
+              "spent": 1.46875,
+              "brier": 0.26254397504604937,
+              "auc": [
+                0.5996197202227354,
+                0.5511340486214859
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.0027316810742726155,
+              "final_gain": -0.02213224851928268,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 595,
+                  "weighted": -0.007963157694280474,
+                  "final": -0.02670308764660113
+                },
+                "GREEDY": {
+                  "rows": 627,
+                  "weighted": 0.0060717382295694565,
+                  "final": 0.01343078182302711
+                },
+                "RESERVE": {
+                  "rows": 450,
+                  "weighted": -0.020620552949987537,
+                  "final": -0.05751812145276893
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.0010169203929793896,
+              "final_gain": -0.023320828764105975,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 576,
+                  "weighted": -0.01098572458078167,
+                  "final": -0.02990620182631667
+                },
+                "GREEDY": {
+                  "rows": 629,
+                  "weighted": 0.002760315936877296,
+                  "final": 0.011051102014305926
+                },
+                "RESERVE": {
+                  "rows": 431,
+                  "weighted": -0.025325450265090855,
+                  "final": -0.06364095293084747
+                }
+              }
+            }
+          }
+        }
+      },
+      "archive": {
+        "path": "p6za_realized_upkeep_return\\audit\\artifacts\\6306_returns.npz",
+        "sha256": "5dd2339bb6dde60f4ce187502c43e1ea922894b43ee0a1bd316ce5a6e7a3765f"
+      }
+    },
+    {
+      "seed": 6307,
+      "lineage": [
+        {
+          "checkpoint": {
+            "path": "p0d_acquire/train_confirm/weights/seed6307_SELF_7200.pt",
+            "sha256": "c449cf8c88f5d9afebbd013d1b3c37390f969027760e5c8c49abb2a2968871fb",
+            "snapshot": "d1df09a"
+          },
+          "direction_hash": "1188cd99df95480ac5c3dc7849e165bb83d801659dd05bbd047ccb8d9d68da2c",
+          "p5p_weights": "d1eef70176213b6626602bb6cdf957a9ea71e5711de8ce1a7283ea5e56e92d36",
+          "p5p_train": "0c899870533705f766055480264759c32a504d86cf6366dcfac54418f1237a57",
+          "readout_sha256": "31e0f9d473d107534009af7c0d5e5b33dfc3309124a061b5fa81950bd421b504"
+        },
+        "62aa325054e8a1ef61590e04f872609dc46c27ddc5b527ac92921b21b3615f29",
+        "daaa7a18e877e358655de41a71b6171578ab5ff0b7ee1d5b86800e1a8576e9d6",
+        "c6457e8746835bfb2138fb4cc0629f9c4f67731e0af3ae4bbfb53a188aa8a20f",
+        "31e0f9d473d107534009af7c0d5e5b33dfc3309124a061b5fa81950bd421b504"
+      ],
+      "penalties": {
+        "GREEDY": 0.05,
+        "RESERVE": 0.006
+      },
+      "result": {
+        "MATCHED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.047256608043651005,
+              "windows": [
+                0.027472383311726897,
+                0.03756265075157635,
+                0.05624181309832977
+              ],
+              "spent": 1.51953125,
+              "brier": 0.18170085197600264,
+              "auc": [
+                0.754053979771328,
+                0.8641495787739577
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.04792732757776702,
+              "windows": [
+                0.028654869476930186,
+                0.04009174927243838,
+                0.05601026639686313
+              ],
+              "spent": 1.57421875,
+              "brier": 0.18215123430642807,
+              "auc": [
+                0.755620602462621,
+                0.8619664358517606
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.05369271967390558,
+              "windows": [
+                0.049551563796267024,
+                0.05793903025722128,
+                0.05295871256693358
+              ],
+              "spent": 1.45703125,
+              "brier": 0.1691810897998305,
+              "auc": [
+                0.7709020448548812,
+                0.88492292032198
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.052517996567557436,
+              "windows": [
+                0.02023176590608905,
+                0.03266365481834963,
+                0.06886219662842774
+              ],
+              "spent": 1.2838541666666667,
+              "brier": 0.19518834594376813,
+              "auc": [
+                0.7470591468777484,
+                0.8376304193509503
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.05683350688808611,
+              "windows": [
+                0.06991948609927727,
+                0.06673829393820305,
+                0.049435017481072846
+              ],
+              "spent": 1.1796875,
+              "brier": 0.16425380145808946,
+              "auc": [
+                0.7828028803869833,
+                0.8899588819093794
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.030737532220155933,
+              "windows": [
+                0.030773813809691516,
+                0.029818315944988707,
+                0.031111468604091714
+              ],
+              "spent": 1.6419270833333333,
+              "brier": 0.14795655553329223,
+              "auc": [
+                0.7904573438874231,
+                0.9275812651514137
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": 0.005261388523906431,
+              "final_gain": -0.0068067956172569236,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 660,
+                  "weighted": 0.0012538263930211445,
+                  "final": -0.009714129432484769
+                },
+                "GREEDY": {
+                  "rows": 574,
+                  "weighted": 0.005593430162268132,
+                  "final": 0.013479485488924433
+                },
+                "RESERVE": {
+                  "rows": 526,
+                  "weighted": -0.005401988656780613,
+                  "final": -0.024436480092207002
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": 0.004590668989790415,
+              "final_gain": -0.006575248915790283,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 644,
+                  "weighted": 0.0005165190897768567,
+                  "final": -0.00957562462253155
+                },
+                "GREEDY": {
+                  "rows": 553,
+                  "weighted": 0.0042668714278904386,
+                  "final": 0.014119113614030138
+                },
+                "RESERVE": {
+                  "rows": 492,
+                  "weighted": -0.006815313712714321,
+                  "final": -0.026180436489318407
+                }
+              }
+            }
+          }
+        },
+        "SHIFTED": {
+          "arms": {
+            "ROLLOUT": {
+              "weighted": 0.09762792966289773,
+              "windows": [
+                0.04694958457507017,
+                0.07586346772264978,
+                0.1193660417432913
+              ],
+              "spent": 1.4205729166666667,
+              "brier": 0.23719407805961965,
+              "auc": [
+                0.728026463963964,
+                0.7470086591445815
+              ]
+            },
+            "PAIRED_RETURN": {
+              "weighted": 0.09905340856339657,
+              "windows": [
+                0.05006803007102054,
+                0.07954191244350653,
+                0.11942954323644484
+              ],
+              "spent": 1.46875,
+              "brier": 0.23452590204256882,
+              "auc": [
+                0.7310951576576576,
+                0.7543164523747048
+              ]
+            },
+            "HORIZON": {
+              "weighted": 0.0962794948086233,
+              "windows": [
+                0.07656083528203214,
+                0.09573794849829886,
+                0.10143480398623965
+              ],
+              "spent": 1.2877604166666667,
+              "brier": 0.22071347254374965,
+              "auc": [
+                0.7359797297297297,
+                0.7853975334557859
+              ]
+            },
+            "GREEDY": {
+              "weighted": 0.10222224680894014,
+              "windows": [
+                0.03579981208192649,
+                0.07306360511868731,
+                0.13097728952829898
+              ],
+              "spent": 1.2747395833333333,
+              "brier": 0.24495785801497658,
+              "auc": [
+                0.7340793918918919,
+                0.7290606140120703
+              ]
+            },
+            "RESERVE": {
+              "weighted": 0.10248933779469649,
+              "windows": [
+                0.1110278665521068,
+                0.11856471084218258,
+                0.09365663350222471
+              ],
+              "spent": 0.9791666666666666,
+              "brier": 0.21255827645207068,
+              "auc": [
+                0.7415399774774775,
+                0.7971398583049069
+              ]
+            },
+            "HINDSIGHT": {
+              "weighted": 0.06711112246879791,
+              "windows": [
+                0.05552562901219837,
+                0.0632803502589423,
+                0.07160365092038766
+              ],
+              "spent": 1.5,
+              "brier": 0.18406386605173505,
+              "auc": [
+                0.7744087837837837,
+                0.8425216478614537
+              ]
+            }
+          },
+          "tests": {
+            "ROLLOUT": {
+              "gate": false,
+              "weighted_gain": -0.0013484348542744246,
+              "final_gain": -0.025709408241066586,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 618,
+                  "weighted": -0.00762159737794127,
+                  "final": -0.024530512252089357
+                },
+                "GREEDY": {
+                  "rows": 634,
+                  "weighted": 0.0075810566532636976,
+                  "final": 0.01536488814592482
+                },
+                "RESERVE": {
+                  "rows": 457,
+                  "weighted": -0.015183498202587966,
+                  "final": -0.0505669467529458
+                }
+              }
+            },
+            "PAIRED_RETURN": {
+              "gate": false,
+              "weighted_gain": -0.0027739137547732745,
+              "final_gain": -0.025772909734220126,
+              "equal_spend": {
+                "HORIZON": {
+                  "rows": 605,
+                  "weighted": -0.00846428201084811,
+                  "final": -0.02436270459687897
+                },
+                "GREEDY": {
+                  "rows": 621,
+                  "weighted": 0.005289044383871235,
+                  "final": 0.01536341286370684
+                },
+                "RESERVE": {
+                  "rows": 430,
+                  "weighted": -0.01693180170476464,
+                  "final": -0.052962701118014176
+                }
+              }
+            }
+          }
+        }
+      },
+      "archive": {
+        "path": "p6za_realized_upkeep_return\\audit\\artifacts\\6307_returns.npz",
+        "sha256": "8a83181e0093751a5fc973f6fc4f184d7b7fc5df38e3277a76052f1781350ee8"
+      }
+    }
+  ]
+}

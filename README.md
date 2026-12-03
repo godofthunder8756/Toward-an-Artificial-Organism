@@ -190,6 +190,22 @@ the project's five necessary functional properties have bounded support.
   [P6u](docs/P6U_OBSERVER_UNCERTAINTY_RESULTS.md) reads uncertainty
   about those measurements. Simple contextual readers remain
   competitive.
+- [P6v](docs/P6V_LIVE_LEDGER_CONDITIONED_OBSERVER_RESULTS.md) uses
+  earlier action and current remeasurement in live fault assessment.
+  Detection improves in 8/8 under both access laws. The joint query
+  and payoff criterion still misses. [P6w](docs/P6W_CONTEXTUAL_WITNESS_CORRECTION_RESULTS.md)
+  uses that context to improve the repaired projection in 8/8
+  against swapped context.
+- [P6x](docs/P6X_PAID_MAINTENANCE_MEMORY_RESULTS.md) maintains the
+  earlier action in the powered recurrent carrier and reproduces
+  the actuator latch's scores. [P6y](docs/P6Y_ACQUIRED_MAINTENANCE_MEMORY_RESULTS.md)
+  finds no reliable gain from learning the content of that one
+  scalar.
+- [P6z](docs/P6Z_REPEATED_OBSERVER_UPKEEP_RESULTS.md) and
+  [P6za](docs/P6ZA_REALIZED_UPKEEP_RETURN_RESULTS.md) compare learned
+  timing and simpler policies over three replayed upkeep windows.
+  A rule that reserves a final token remains stronger at final
+  calibration and late fault detection.
 
 ## History
 

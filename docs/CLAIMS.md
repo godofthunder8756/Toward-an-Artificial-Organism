@@ -402,6 +402,26 @@ The credited historical learned results in section 2 use one family of systems:
      alarm at fixed raw discrepancy. Stratified variance and
      direct contextual readers yield lower fault Brier loss.
      The full comparative gate misses under both access laws.
+   - [P6v](P6V_LIVE_LEDGER_CONDITIONED_OBSERVER_RESULTS.md) transfers
+     action and remeasurement context to the live detector in 8/8
+     under both laws. At matched late spend the joint query and
+     payoff gate misses in all eight. [P6w](P6W_CONTEXTUAL_WITNESS_CORRECTION_RESULTS.md)
+     improves the actual witness projection against swapped
+     context in 8/8. The shifted joint readout gate misses.
+   - [P6x](P6X_PAID_MAINTENANCE_MEMORY_RESULTS.md) localizes the
+     earlier action record to a powered carrier direction within
+     the existing contact budget. The original action decodes
+     exactly and matches the actuator latch. The token balance
+     cue approaches the same fault scores. [P6y](P6Y_ACQUIRED_MAINTENANCE_MEMORY_RESULTS.md)
+     misses the comparative learned scalar gate under both laws.
+   - [P6z](P6Z_REPEATED_OBSERVER_UPKEEP_RESULTS.md) carries repairs
+     and a replenishing budget through three replayed windows.
+     Hiding the balance changes timing. [P6za](P6ZA_REALIZED_UPKEEP_RETURN_RESULTS.md)
+     improves weighted loss with realized continuation targets,
+     while final calibration degrades relative to reserving a
+     token. Both miss the combined gate in both laws. The
+     supervised future-event bound leaves prospective headroom
+     unresolved.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
