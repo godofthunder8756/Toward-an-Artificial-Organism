@@ -6,6 +6,10 @@ import run_p6zn_route_order_reduction as audit
 
 
 class TestRouteOrderReduction(unittest.TestCase):
+    def test_physical_audit_fields_are_in_the_timed_archive(self):
+        fields = {*audit.FLOAT, *audit.FIELDS, *audit.EXACT, 'now_cal', 'now_cue', 'first_drop', 'drop'}
+        self.assertTrue(fields <= set(audit.timed.KEEP), fields - set(audit.timed.KEEP))
+
     def test_coupling_is_required_for_this_constructed_order_effect(self):
         state = np.array([[.5, .25], [-.5, .2], [0., .5]])
         d = .7

@@ -11,7 +11,9 @@ states differ.
 
 Compare the two actual live forced orders `01` and `10` in each
 P6zk law and substrate. Require the same batch, query, target,
-pricing, reference success and physical work. Measure maximum
+pricing, reference success and archived active-contact count.
+P6zk's live verifier already checks the remaining work totals.
+Measure maximum
 absolute differences of intermediate and final cache and calibration
 states. Test final readouts at absolute tolerance .00001 and verify
 binary query outputs, selected action and world payoff exactly.

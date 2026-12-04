@@ -16,7 +16,7 @@ OUT = Path('p6zn_route_order_reduction/audit')
 SOURCES = ('../docs/P6ZN_ROUTE_ORDER_REDUCTION_PROTOCOL.md', 'run_p6zn_route_order_reduction.py',
            'test_p6zn_route_order_reduction.py', *grouped.SOURCES)
 FLOAT = ('held_state', 'calibration', 'cache_read', 'fault_probability', 'risk_live', 'answers')
-FIELDS = ('batch', 'query', 'setting', 'target', 'fresh', 'remeasured', 'work', 'active_contacts',
+FIELDS = ('batch', 'query', 'setting', 'target', 'fresh', 'remeasured', 'active_contacts',
           'component', 'precision', 'cue', 'cal_early')
 EXACT = ('selected', 'payoff')
 
