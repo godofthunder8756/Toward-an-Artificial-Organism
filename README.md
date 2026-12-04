@@ -288,6 +288,10 @@ the project's five necessary functional properties have bounded support.
   rule on fresh trials. It meets the selective spending criterion in
   7/8 shifted substrates. The comparison against a separately fitted
   raw-ADC threshold meets the margin in 4/8 shifted substrates.
+- [P7b](docs/P7B_POWERED_FORECAST_CONJUNCTION_RESULTS.md) reroutes one
+  physical contact from the retained forecast to a dummy at equal work.
+  The cut changes later integrity reports and actual upkeep. Too few
+  world-query choices change to clear the joint gate.
 
 ## History
 

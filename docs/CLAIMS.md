@@ -555,6 +555,12 @@ The credited historical learned results in section 2 use one family of systems:
      shifted substrates. Compared with an independently trained raw
      threshold, the advantage is smaller and clears its separate gate in
      5/8 matched and 4/8 shifted substrates.
+   - [P7b](P7B_POWERED_FORECAST_CONJUNCTION_RESULTS.md) cuts physical
+     support for the retained analog forecast at matched contact work.
+     The forecast error and later report and upkeep decisions change.
+     Paired analog restoration restores the actual decisions and payoffs.
+     The supplied query specialist rarely changes choice. The joint
+     behavioral gate passes in 1/8 matched and 0/8 shifted substrates.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

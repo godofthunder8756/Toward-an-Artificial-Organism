@@ -296,12 +296,18 @@ under shift on fresh panels. The main advantage over calibrated raw
 sensing varies by substrate. Both the reference schedule and the
 local cost of upkeep are supplied.
 
-The joint architecture test still needs to interrupt the paid support of
-the same retained estimate and trace the effects through distinct
-consumers and a later upkeep decision. An informative disturbance would
-match the initial residual while varying whether the change originated
-inside the maintained register or outside it. That tests whether the
-observer can direct distinct actions from evidence about its own state.
+[P7b](P7B_POWERED_FORECAST_CONJUNCTION_RESULTS.md) cuts the paid support
+of the analog forecast and restores the paired observation at fusion.
+Under shift the cut changes actual report acceptance in 2.73% and
+later upkeep in 8.96% of eligible lives at paired medians. It changes
+just 0.20% of query choices. Matching payoffs in the analog rescue
+and the raw-bypass controls isolates the source-dependent path. The
+full behavioral conjunction remains open.
+
+An informative disturbance would match the initial residual while
+varying whether the change originated inside the maintained register
+or outside it. That tests whether its observer can direct distinct
+actions from evidence about its own state.
 
 ## Relation to subjective self-awareness
 
