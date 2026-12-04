@@ -31,5 +31,13 @@ wear. The measured order effect is specific to this changed
 physical state. It leaves the question of when to use the cue to
 choose the write open.
 
+In a secondary paired comparison, always writing when offered
+beat skipping on the combined score in seven of eight shifted
+substrates. Its paired median gain was .00329 after charging the
+write. On offered lives without a later refresh, the median fault
+Brier improved by .02707. The evidence supports the physical
+update as a useful option, with weaker evidence for the learned
+choice of when to use it.
+
 [Frozen protocol](P6ZO_MIDPOINT_COUPLED_UPKEEP_PROTOCOL.md) ·
 [Full report](../lab/p6zo_midpoint_coupled_upkeep/discovery/REPORT.md)
