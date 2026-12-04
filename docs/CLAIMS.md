@@ -544,6 +544,11 @@ The credited historical learned results in section 2 use one family of systems:
      the fused feature changes 22.40% of shifted gain choices and
      18.71% of realized registers by at least .01 at paired medians.
      Comparative target-error value passes in 0/8 under both laws.
+   - [P6zz](P6ZZ_SELECTIVE_RECURRENT_UPKEEP_RESULTS.md) learns whether
+     to pay for the second write from paired developments. Substitution
+     of its fused estimate changes 13.60% of shifted schedules. A simple
+     threshold on fused state versus current reference gives the better
+     net score. The learned comparative gate passes in 0/8 under each law.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

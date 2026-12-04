@@ -280,6 +280,10 @@ the project's five necessary functional properties have bounded support.
   choose the strength of the added correction. The retained estimate
   changes live actuation, with little comparative benefit over simpler
   gain rules at equal write work.
+  [P6zz](docs/P6ZZ_SELECTIVE_RECURRENT_UPKEEP_RESULTS.md) lets the
+  carrier spend or withhold the write itself. Changing the scheduling
+  input changes real paid work. A simple threshold on the fused
+  estimate gives better net maintenance loss than the fitted scheduler.
 
 ## History
 
