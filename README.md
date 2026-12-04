@@ -254,6 +254,17 @@ the project's five necessary functional properties have bounded support.
   uses it for signed physical correction. [P6zs](docs/P6ZS_CORRECTION_EVIDENCE_LIMITS_RESULTS.md)
   locates greater calibration headroom in the estimate of the
   correct offset and in the final sensor read.
+- [P6zt](docs/P6ZT_SHARED_SENSING_BUDGET_RESULTS.md) spends the same
+  extra observation on a fresh reference or a second terminal read.
+  Actual confirmation changes allocation, with weak joint gains.
+  [P6zu](docs/P6ZU_LATE_OBSERVER_FUSION_RESULTS.md) uses the existing
+  read and actual write history to recover the observer's own state.
+  It passes the physical-state and causal tests in all eight substrates
+  under both laws. Simple readers still match the task-level utility.
+  [P6zv](docs/P6ZV_SHARED_STATE_CONSUMERS_RESULTS.md) adapts both live
+  consumers to the fused reading. Joint utility improves over the
+  original specialists, and the direct reference remains competitive
+  with equally adapted consumers.
 
 ## History
 

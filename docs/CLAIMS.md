@@ -511,6 +511,21 @@ The credited historical learned results in section 2 use one family of systems:
      The exact target and terminal read each provide substantial
      headroom under shift. Supply of the exact current state adds
      little in the tested correction geometry.
+   - [P6zt](P6ZT_SHARED_SENSING_BUDGET_RESULTS.md) lets actual write
+     confirmation influence where the carrier spends an extra sensing
+     token. It changes 18.54% of eligible shifted choices at the paired
+     median, with the comparative utility gate met in 0/8 under each law.
+   - [P6zu](P6ZU_LATE_OBSERVER_FUSION_RESULTS.md) fuses the existing
+     terminal read with a forecast from actual confirmation and the
+     executed correction. It clears the register estimation and causal
+     gates in 8/8 matched and shifted substrates. Its task-level value
+     over raw ADC follows mainly from better fault detection. A direct
+     reference or command-based estimate can match the joint outcome.
+   - [P6zv](P6ZV_SHARED_STATE_CONSUMERS_RESULTS.md) adapts both actual
+     specialist consumers under matched training. The adapted pair
+     improves over frozen specialists on the fused state. Against
+     equally adapted alternatives, the declared task advantage is
+     unresolved and the joint gate passes in 0/8 under both laws.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
