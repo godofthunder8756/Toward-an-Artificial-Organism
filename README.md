@@ -284,6 +284,10 @@ the project's five necessary functional properties have bounded support.
   carrier spend or withhold the write itself. Changing the scheduling
   input changes real paid work. A simple threshold on the fused
   estimate gives better net maintenance loss than the fitted scheduler.
+- [P7a](docs/P7A_FUSED_THRESHOLD_UPKEEP_RESULTS.md) tests that simpler
+  rule on fresh trials. It meets the selective spending criterion in
+  7/8 shifted substrates. The comparison against a separately fitted
+  raw-ADC threshold meets the margin in 4/8 shifted substrates.
 
 ## History
 

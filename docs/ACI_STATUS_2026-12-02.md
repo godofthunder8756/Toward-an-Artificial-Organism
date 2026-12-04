@@ -15,7 +15,7 @@ the evidence scopes and decision rules of the original studies.
 | --- | --- | --- |
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
 | N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. The P6f world and integrity readers meet the held-fixed joint criterion in 7/8 on the same carrier and witness evidence. Both transfer to one live episode in P6g in 6/8. Legacy head compatibility remains weak and the new query is scored separately from the original task. P6zv improves both shifted metrics over frozen specialists on the fused read. An equally adapted direct-reference rival remains competitive. | Test live readout interventions under competing access and changing query times. |
-| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6h's exact frontier meets both query and payoff margins in 3/8. P6t clears the one-token live calibration margin in 8/8 under both access laws. P6z–P6zb miss the timing gate in repeated replay. P6zz changes real spending in the second observer loop. A simple fused-state threshold outperforms the fitted scheduler on the maintenance objective. | Confirm the threshold on fresh trials with equally calibrated raw input, then test who initiates access to the reference and upkeep. |
+| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6h's exact frontier meets both query and payoff margins in 3/8. P6t clears the one-token live calibration margin in 8/8 under both access laws. P6z–P6zb miss the timing gate in repeated replay. P6zz changes real spending in the second observer loop. P7a shows useful selective spending in 7/8 shifted substrates, with a smaller advantage over the independently calibrated raw threshold. | Test selective upkeep when actual internal wear and external changes require different actions, then test who initiates reference acquisition. |
 | N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 in both laws. P6zh uses a paid cue at fixed first-order decisions and clears the live reliability and utility gate in 5/8 matched and 7/8 shifted. P6zu and P6zw causally dissociate the estimate of a written register from the action that was commanded. | Test whether the same evaluation transfers to fresh failure mechanisms and reliably changes distinct live behaviors. |
 | N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zj–P6zk give the cue and reference status effects on power assignment. P6zo breaks the exposure-count reduction with a physical intermediate write. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zw carries the resulting forecast on the paid ledger. P6zx verifies a second estimate-to-write-to-estimate recurrence and clears comparative physical upkeep in 7/8 matched and 6/8 shifted substrates with a supplied gain and added sensing. | Test acquired control through the loop and selection of when upkeep should occur. |
 
@@ -291,6 +291,17 @@ corrections, with weak comparative value.
 [P6zz](P6ZZ_SELECTIVE_RECURRENT_UPKEEP_RESULTS.md) allows the system to
 withhold the write. A simpler threshold on its fused estimate shows
 stronger cost-adjusted maintenance under the supplied price.
+[P7a](P7A_FUSED_THRESHOLD_UPKEEP_RESULTS.md) confirms selective value
+under shift on fresh panels. The main advantage over calibrated raw
+sensing varies by substrate. Both the reference schedule and the
+local cost of upkeep are supplied.
+
+The joint architecture test still needs to interrupt the paid support of
+the same retained estimate and trace the effects through distinct
+consumers and a later upkeep decision. An informative disturbance would
+match the initial residual while varying whether the change originated
+inside the maintained register or outside it. That tests whether the
+observer can direct distinct actions from evidence about its own state.
 
 ## Relation to subjective self-awareness
 

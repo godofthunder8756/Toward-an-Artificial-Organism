@@ -17,6 +17,11 @@ eight substrates under both laws. It missed the full comparative gate
 in every substrate. Under shift the simple threshold improved net loss
 over forced write by .002665 and over forced skip by .007905 at paired
 medians, with gains in eight of eight substrates in both comparisons.
+The coin's rate was set on matched development. In shifted evaluation
+the learned policy spent 9.34 percentage points more than the coin at
+the paired median. Rescoring the frozen threshold at zero write price
+gives .001768 higher shifted physical target MSE than forced write.
+At price .003 the same choices give .000397 lower shifted net loss.
 
 An exploratory substitution in the archived threshold branches changed
 15.98% of shifted decisions at the paired median. Supplying the raw ADC
