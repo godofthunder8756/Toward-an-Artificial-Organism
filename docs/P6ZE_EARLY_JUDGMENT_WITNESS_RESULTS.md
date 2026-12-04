@@ -29,5 +29,13 @@ untested. The next study constrains both error estimates to one
 target posterior, concentrating on cases where a repair changes
 the answer.
 
+A post hoc outcome-informed bound leaves .01039 mean utility on
+the shifted table at the substrate median, compared with the
+late-only reader. Both answers were wrong in 1.69% of shifted
+lives at the median. Those cases alone account for .00218 of lost
+utility. Recovering only cases where the write changes the answer
+leaves a role for a separate decision to defer. The analysis
+is reproducible with `audit_p6ze_utility_headroom.py`.
+
 [Frozen protocol](P6ZE_EARLY_JUDGMENT_WITNESS_PROTOCOL.md) ·
 [Full report](../lab/p6ze_early_judgment_witness/discovery/REPORT.md)
