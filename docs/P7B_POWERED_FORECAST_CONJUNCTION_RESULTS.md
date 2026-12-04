@@ -23,6 +23,12 @@ legacy payoff relative to leaving the original gate alone. The query
 decision was the weak branch in the full behavioral conjunction. The
 joint gate passed in 1/8 matched and 0/8 shifted substrates.
 
+In an exploratory row-level comparison the cut changed both report
+acceptance and paid upkeep on the same life 15 times under each law.
+There were zero lives with changes in all three decisions together.
+The median substrate had 7.5 eligible conflicting-answer lives under the
+matched law and 12.5 under shift out of the 640 total trials per law.
+
 The result isolates an actively supported forecast as a common cause of
 later report and upkeep behavior. It also shows why robust estimation
 and changes to a fault probability alone are insufficient evidence of
