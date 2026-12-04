@@ -11,7 +11,7 @@ class TestRouteOrderReduction(unittest.TestCase):
         self.assertTrue(fields <= set(audit.timed.KEEP), fields - set(audit.timed.KEEP))
 
     def test_coupling_is_required_for_this_constructed_order_effect(self):
-        state = np.array([[.5, .25], [-.5, .2], [0., .5]])
+        state = np.array([[.5, .25], [-.5, .2], [0., .5]], dtype=np.float32)
         d = .7
         zero, _ = audit.coupling_example(state, d, amount=0.)
         np.testing.assert_array_equal(zero, np.zeros_like(zero))

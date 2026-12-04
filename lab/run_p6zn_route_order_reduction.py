@@ -23,6 +23,7 @@ EXACT = ('selected', 'payoff')
 
 def coupling_example(initial, d, amount=.05):
     """In cue/calibration coordinates, test a shear between the two wear intervals."""
+    initial = np.asarray(initial, dtype=np.float64)
     cue_loss = np.diag([d, 1.])
     sensor_loss = np.diag([1., d])
     update = np.array([[1., 0.], [amount, 1.]])
