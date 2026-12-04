@@ -206,6 +206,14 @@ the project's five necessary functional properties have bounded support.
   timing and simpler policies over three replayed upkeep windows.
   A rule that reserves a final token remains stronger at final
   calibration and late fault detection.
+- [P6zb](docs/P6ZB_PROSPECTIVE_UPKEEP_RESULTS.md) applies an explicit
+  model of future wear and access. Under shift, reserving a token
+  still gives lower final error, even against a planner supplied
+  with the current true offset.
+- [P6zc](docs/P6ZC_CONSUMER_EFFECT_ROUTING_RESULTS.md) previews
+  which late repairs could change the query. The learned ranking
+  misses the joint query and payoff margin despite remaining
+  room for better allocation at the same spend.
 
 ## History
 

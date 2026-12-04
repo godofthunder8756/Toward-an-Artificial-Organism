@@ -350,11 +350,21 @@ upkeep windows with replenishment in branching replay.
 Reserve-one is stronger on the last calibration in both laws.
 Realized continuation targets spend more on earlier windows
 and improve weighted loss without passing the joint margin.
-Estimate prospective headroom from the current witness,
-port cue and ledger, with no access to the realized future
-when selecting actions. The existing exact tree also gives
-the separate hindsight control. The eventual live criterion
-still needs a benefit for both maintained consumers.
+[P6zb](P6ZB_PROSPECTIVE_UPKEEP_RESULTS.md) plans from belief about
+offsets and port access. It lowers weighted replay error while
+still missing the timing margin. Under shift, reserve-one also
+beats its version with access to the current true offsets on
+final calibration. History of port access changes few choices.
+The eventual live criterion still needs a benefit for both
+maintained consumers.
+
+[P6zc](P6ZC_CONSUMER_EFFECT_ROUTING_RESULTS.md) acquires an
+equal-spend allocator from candidate effects on both consumers.
+Its query preview agrees with actual paired arms, and restricting
+predicted query gain to possible flips improves selection in
+some cases. The combined value gate misses. The exact frontier
+has room in 7/8 matched and 6/8 shifted substrates, so the
+available write repertoire still leaves useful assignment room.
 
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.

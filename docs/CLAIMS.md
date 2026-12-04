@@ -422,6 +422,17 @@ The credited historical learned results in section 2 use one family of systems:
      token. Both miss the combined gate in both laws. The
      supervised future-event bound leaves prospective headroom
      unresolved.
+   - [P6zb](P6ZB_PROSPECTIVE_UPKEEP_RESULTS.md) lowers weighted
+     loss using a supplied prospective model. The joint timing
+     margin still misses in 8/8 under both laws. In shift the
+     reserve rule beats the final calibration of the same
+     planner with a privileged current offset. Historical
+     port evidence has a small causal effect on middle timing.
+   - [P6zc](P6ZC_CONSUMER_EFFECT_ROUTING_RESULTS.md) verifies
+     exact query previews on live outcome pairs. A fit constrained
+     to actual query flips changes equal-spend allocations while
+     missing both-law joint value. The outcome-informed frontier
+     meets the margins in 7/8 matched and 6/8 shifted.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

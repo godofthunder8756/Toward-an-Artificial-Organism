@@ -15,7 +15,7 @@ the evidence scopes and decision rules of the original studies.
 | --- | --- | --- |
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
 | N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. The P6f world and integrity readers meet the held-fixed joint criterion in 7/8 on the same carrier and witness evidence. Both transfer to one live episode in P6g in 6/8. Legacy head compatibility remains weak and the new query is scored separately from the original task. | Test live readout interventions under competing access and changing query times. |
-| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6h's exact frontier meets both query and payoff margins in 3/8. P6t clears the one-token live calibration margin in 8/8 under both access laws. P6z and P6za miss the timing gate in repeated replay. The joint live query and payoff gate remains open. | Measure the timing headroom from available cues before moving repeated repairs into the live loop. |
+| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6h's exact frontier meets both query and payoff margins in 3/8. P6t clears the one-token live calibration margin in 8/8 under both access laws. P6z–P6zb miss the timing gate in repeated replay. | Test whether predicting the usefulness of a feasible repair can improve both live consumers at the same spend. |
 | N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6f's two-slot witness passes its matched conjunction in 7/8. P6v uses action and remeasurement context in the live observer and passes its fault detection gate in 8/8 in both laws. | Test whether unseen sensing failures call for additional internal evidence and a changed decision at matched first-order evidence. |
 | N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6t acquires live upkeep of independent calibration offsets. Its observer intervention passes in 5/8 in each law. P6x keeps the earlier action in powered carrier state and matches an external latch. Calibration slots, fault law and maintenance opportunities remain supplied. | Require repeated live adjustment that changes later maintenance and controlled co-dependence of both live consumers. |
 
@@ -201,6 +201,18 @@ over three branching windows in replay. Both miss the combined
 timing gate. Reserving a token remains stronger at final
 calibration under both access laws.
 
+[P6zb](P6ZB_PROSPECTIVE_UPKEEP_RESULTS.md) tests explicit
+prospective planning using available sensor evidence and a
+supplied physical model. The planner improves weighted replay
+loss. Under shift, reserving one token still gives better final
+error, even against the same planner with current true offsets.
+
+[P6zc](P6ZC_CONSUMER_EFFECT_ROUTING_RESULTS.md) scores feasible
+repair assignments using live paired outcomes. A constrained
+consumer preview changes allocation and misses joint behavioral
+value. The exact frontier still has sufficient room in six of
+eight shifted substrates if outcomes are supplied.
+
 ## Relation to subjective self-awareness
 
 An ACO conjunction would give a single causal architecture to
@@ -215,6 +227,19 @@ causally controls its broader use after first-order accuracy and
 confidence are matched. This is a proposed discriminator, with
 no validated bridge here from a positive result to phenomenal
 experience. [Butlin et al., theory-derived AI indicators](https://arxiv.org/abs/2308.08708)
+
+Matching first-order accuracy is a starting control. Lau and
+Passingham reported different awareness judgments at matched
+visual discrimination. Jannati and Di Lollo found that the
+result depended on how subjects set their reporting criterion.
+For this project, a sharper functional test would hold the
+first-order content and confidence fixed, intervene on what the
+system knows about that estimate's reliability, and test both
+its willingness to rely on the estimate and its choice of
+maintenance. Vary the cost of checking or deferring so a fixed
+threshold cannot explain the effect. The human experiments
+motivate the controls for such an intervention. [Lau and Passingham](https://pubmed.ncbi.nlm.nih.gov/17124173/) ·
+[Jannati and Di Lollo](https://pubmed.ncbi.nlm.nih.gov/22051554/)
 
 Theory-level tests can disagree even in human experiments.
 The Cogitate Consortium tested competing theories in a
