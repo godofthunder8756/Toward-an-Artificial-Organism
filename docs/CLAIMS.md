@@ -526,6 +526,12 @@ The credited historical learned results in section 2 use one family of systems:
      improves over frozen specialists on the fused state. Against
      equally adapted alternatives, the declared task advantage is
      unresolved and the joint gate passes in 0/8 under both laws.
+   - [P6zw](P6ZW_PHYSICAL_FORECAST_MEMORY_RESULTS.md) puts the forecast
+     into the paid ledger itself at wider signal spacing. The terminal
+     reader recovers it from the same noisy sample as the digital ledger
+     action. Physical estimate and causal gates pass in 7/8 under both
+     laws with the original sensing budget. Equally provisioned practical
+     alternatives still match its task utility.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

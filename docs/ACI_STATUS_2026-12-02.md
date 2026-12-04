@@ -17,7 +17,7 @@ the evidence scopes and decision rules of the original studies.
 | N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. The P6f world and integrity readers meet the held-fixed joint criterion in 7/8 on the same carrier and witness evidence. Both transfer to one live episode in P6g in 6/8. Legacy head compatibility remains weak and the new query is scored separately from the original task. | Test live readout interventions under competing access and changing query times. |
 | N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6h's exact frontier meets both query and payoff margins in 3/8. P6t clears the one-token live calibration margin in 8/8 under both access laws. P6z–P6zb miss the timing gate in repeated replay. | Test whether predicting the usefulness of a feasible repair can improve both live consumers at the same spend. |
 | N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 in both laws. P6zh uses a paid cue at fixed first-order decisions and clears the live reliability and utility gate in 5/8 matched and 7/8 shifted. | Test whether the same evaluation transfers to fresh failure mechanisms and reliably changes distinct live behaviors. |
-| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zj–P6zk give the cue and reference status effects on power assignment. P6zo breaks the exposure-count reduction with a physical intermediate write. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zu uses that confirmation to improve the final read at the original sensing budget. Comparative regulation remains weak. | Test whether the better late estimate can govern a further upkeep action and be corrected by its physical outcome. |
+| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zj–P6zk give the cue and reference status effects on power assignment. P6zo breaks the exposure-count reduction with a physical intermediate write. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zw carries the resulting forecast on the paid ledger and recovers it at the original sensing budget with wider signal range. Comparative regulation remains weak. | Test whether the retained estimate governs a further physical upkeep action and is corrected by that action's outcome. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -275,6 +275,12 @@ write history. Simple inputs still explain comparable joint utility.
 specialists to the new estimate. Both improve over their original
 shifted performance on the fused reader, while the full reader and
 direct reference remain close after equal training.
+[P6zw](P6ZW_PHYSICAL_FORECAST_MEMORY_RESULTS.md) replaces the study
+buffer with active retention on the carrier's paid ledger. The state
+estimation and causal tests pass in 7/8 under both laws. This shows
+physical persistence of part of the self-state estimate at the original
+sensing budget using greater signal range. A second recurrence from
+estimate to actual upkeep to updated estimate remains open.
 
 ## Relation to subjective self-awareness
 

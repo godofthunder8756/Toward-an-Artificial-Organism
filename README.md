@@ -265,6 +265,11 @@ the project's five necessary functional properties have bounded support.
   consumers to the fused reading. Joint utility improves over the
   original specialists, and the direct reference remains competitive
   with equally adapted consumers.
+- [P6zw](docs/P6ZW_PHYSICAL_FORECAST_MEMORY_RESULTS.md) stores the
+  forecast on the actual paid ledger and recovers it from the existing
+  noisy ledger read. The register estimation and causal gates pass in
+  7/8 under both laws with wider signal spacing and the original sensing
+  budget. The matched task-utility gate passes in 0/8 under each law.
 
 ## History
 
