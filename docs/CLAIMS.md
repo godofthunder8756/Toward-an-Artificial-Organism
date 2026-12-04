@@ -466,6 +466,29 @@ The credited historical learned results in section 2 use one family of systems:
      which archived paths keep the witness powered. Intervening on
      the early code changes the assignments. At matched power the
      learned allocator misses the utility gate under both laws.
+   - [P6zj](P6ZJ_COMPETING_WITNESS_UPKEEP_RESULTS.md) makes that
+     choice in the live carrier with a competing calibration axis.
+     A change to the early stored cue moves 14.36% of shifted routes
+     without a reliable utility gain. The matched-resource joint
+     gate passes in 0/8 under either law.
+   - [P6zk](P6ZK_TIMED_WITNESS_UPKEEP_RESULTS.md) gives the live
+     carrier a second resource decision after reference status
+     becomes known. It clears the joint gate in 1/8 under each
+     law. Hiding the reference bit changes some second routes with
+     no reliable gain from access to it.
+   - [P6zl](P6ZL_OBSERVABLE_UPKEEP_HEADROOM_RESULTS.md) computes a
+     large outcome-informed ceiling and a much smaller within-class
+     ceiling for policies using the declared physical observation
+     groups. The held grouped estimator misses the performance gate.
+   - [P6zm](P6ZM_POWER_AWARE_JUDGMENT_RESULTS.md) refits confidence
+     given the known power history of both routes. It misses the
+     value and causal criteria on both held evaluations.
+   - [P6zn](P6ZN_ROUTE_ORDER_REDUCTION_RESULTS.md) checks 8,192
+     actual forced pairs. Different orders of identical exposure
+     change the intermediate state but give identical final discrete
+     decisions and payoffs. The mechanism reduces to exposure counts
+     because its two fixed wear operators commute and an intermediate
+     update excludes both contested pathways.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

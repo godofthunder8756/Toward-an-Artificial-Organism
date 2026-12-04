@@ -234,6 +234,16 @@ the project's five necessary functional properties have bounded support.
   of eight under each law. [P6zi](docs/P6ZI_SELECTIVE_WITNESS_UPKEEP_RESULTS.md)
   finds that the cue's contents alone do not select more useful
   assignments of its own power at a fixed quota.
+- [P6zj](docs/P6ZJ_COMPETING_WITNESS_UPKEEP_RESULTS.md) puts the
+  cue and calibration in direct competition for power. The cue
+  changes actual route assignments, with small or negative value
+  against prospective controls. [P6zk](docs/P6ZK_TIMED_WITNESS_UPKEEP_RESULTS.md)
+  lets the live carrier revise that route after reference status
+  becomes known. [P6zn](docs/P6ZN_ROUTE_ORDER_REDUCTION_RESULTS.md)
+  shows that opposing orders with the same total power exposure
+  yield the same final outcomes in all 8,192 actual live pairs.
+  Testing stronger closure requires one pathway to update another
+  between protection windows.
 
 ## History
 

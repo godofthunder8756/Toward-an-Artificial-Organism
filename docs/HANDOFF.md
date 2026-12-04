@@ -392,10 +392,27 @@ choices agree exactly. Compensated interruption degrades the
 priced choices. Live value passes in 5/8 matched and 7/8 shifted,
 with regulating use in 4/8 in both laws. [P6zi](P6ZI_SELECTIVE_WITNESS_UPKEEP_RESULTS.md)
 finds no value advantage for a held-batch allocator of cache
-power. Its assignments respond to the early cue. A useful next
-test would compete for physical preservation of the cue and an
-observer calibration component, with causal intervention on the
-controller's early forecast at matched work.
+power. Its assignments respond to the early cue.
+
+[P6zj](P6ZJ_COMPETING_WITNESS_UPKEEP_RESULTS.md) puts calibration
+and the cue in live competition. Cue magnitude enters the actual
+routing decision at fixed total work. The paired utility gain
+misses its criterion. [P6zk](P6ZK_TIMED_WITNESS_UPKEEP_RESULTS.md)
+opens a second decision at known reference status. Live switching
+occurs and clears value in only one substrate in each law.
+[P6zl](P6ZL_OBSERVABLE_UPKEEP_HEADROOM_RESULTS.md) finds much less
+room for the defined observable policy class than for the
+individual hindsight oracle. [P6zm](P6ZM_POWER_AWARE_JUDGMENT_RESULTS.md)
+finds no consistent advantage from supplying physical power history
+to the existing judgment reader.
+
+[P6zn](P6ZN_ROUTE_ORDER_REDUCTION_RESULTS.md) proves and audits
+the exposure-count reduction. The fixed-frame contractions commute,
+and the intervening recurrent update excludes both contested states.
+Test an inter-window update that uses the retained cue to alter a
+real observer state, then let the changed observer inform future
+upkeep. Include equal-dose order swaps and an uncoupled reference
+update at the same resources as distinct controls.
 
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
@@ -444,6 +461,9 @@ scores and fits replayed. Hashed sources matched the frozen
 Git trees after checking the documented line-ending equivalence.
 Full discovery through P6ze passed 464 tests. The focused suite
 through P6zi passed 157 tests. P6ze–P6zi replayed and their frozen
+source trees matched the recorded provenance.
+Full discovery through P6zj passed 474 tests. The focused suite
+through P6zn passed 167 tests. P6zj–P6zn replayed and their frozen
 source trees matched the recorded provenance.
 
 The following bullets preserve the earlier PI handoff. The minimal

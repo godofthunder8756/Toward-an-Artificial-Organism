@@ -17,7 +17,7 @@ the evidence scopes and decision rules of the original studies.
 | N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. The P6f world and integrity readers meet the held-fixed joint criterion in 7/8 on the same carrier and witness evidence. Both transfer to one live episode in P6g in 6/8. Legacy head compatibility remains weak and the new query is scored separately from the original task. | Test live readout interventions under competing access and changing query times. |
 | N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6h's exact frontier meets both query and payoff margins in 3/8. P6t clears the one-token live calibration margin in 8/8 under both access laws. P6z–P6zb miss the timing gate in repeated replay. | Test whether predicting the usefulness of a feasible repair can improve both live consumers at the same spend. |
 | N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 in both laws. P6zh uses a paid cue at fixed first-order decisions and clears the live reliability and utility gate in 5/8 matched and 7/8 shifted. | Test whether the same evaluation transfers to fresh failure mechanisms and reliably changes distinct live behaviors. |
-| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6t acquires live upkeep of independent calibration offsets. P6zh's powered witness changes actual repair in a subset of substrates with protection scheduled. P6zi changes which replayed lives receive power without clearing comparative value. | Let actual need select which process to maintain under the same physical budget, and test controlled co-dependence with both live consumers. |
+| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zh's powered witness changes actual repair in a subset of substrates. P6zj–P6zk give the cue and reference status live effects on power assignment, with weak comparative value. P6zn shows that the final state reduces to cumulative exposure because the contested pathways are isolated between wear windows. | Couple an actual intermediate observer update to the maintained cue, then test the reciprocal effect on future upkeep at equal exposure and work. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -240,6 +240,19 @@ criterion passes in 4/8 under each law. [P6zi](P6ZI_SELECTIVE_WITNESS_UPKEEP_RES
 uses the cue to assign continued power in replay and misses the
 comparative gate. The maintenance policy protecting the witness
 in the strongest live configuration was supplied.
+
+[P6zj](P6ZJ_COMPETING_WITNESS_UPKEEP_RESULTS.md) moves power
+between the witness and observer calibration in the live carrier.
+The maintained cue causally influences assignment. [P6zk](P6ZK_TIMED_WITNESS_UPKEEP_RESULTS.md)
+revises that route after the status of a previously reserved
+measurement becomes known. Comparative live value remains weak.
+[P6zl](P6ZL_OBSERVABLE_UPKEEP_HEADROOM_RESULTS.md) finds that most
+individual hindsight room falls outside the specified coarse
+observable classes. [P6zm](P6ZM_POWER_AWARE_JUDGMENT_RESULTS.md)
+tests explicit noise consequences of power allocation in the
+judgment readout and misses its gate. [P6zn](P6ZN_ROUTE_ORDER_REDUCTION_RESULTS.md)
+identifies the current count-only mechanism. Stronger causal
+closure requires a consequential intermediate physical update.
 
 ## Relation to subjective self-awareness
 

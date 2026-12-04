@@ -2,8 +2,9 @@
 
 The route-aware reader missed the joint reliability and utility
 criterion in all eight substrates in both laws, for both the
-balanced set of forced routes and the learned route. The protocol
-was frozen at `c59c3edb` after archiving its upstream analysis.
+balanced set of forced routes and the learned route. The design
+was frozen at `d776d44b` and evaluated at `c59c3edb` after its
+upstream analysis was archived.
 
 | Shifted reader on the learned route | Brier | Conflict Brier | Query utility |
 | --- | ---: | ---: | ---: |
