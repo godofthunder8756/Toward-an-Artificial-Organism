@@ -385,6 +385,18 @@ adds reliable information under this readout. [P6zg](P6ZG_JUDGMENT_REFERENCE_RES
 finds no added benefit from rechecking the offset after forming
 both candidate answers.
 
+[P6zh](P6ZH_LIVE_COHERENT_WITNESS_RESULTS.md) implements the
+shared target posterior and cue cache in the live 24-dimensional
+carrier, using the sixth paid direction. Powered read and latch
+choices agree exactly. Compensated interruption degrades the
+priced choices. Live value passes in 5/8 matched and 7/8 shifted,
+with regulating use in 4/8 in both laws. [P6zi](P6ZI_SELECTIVE_WITNESS_UPKEEP_RESULTS.md)
+finds no value advantage for a held-batch allocator of cache
+power. Its assignments respond to the early cue. A useful next
+test would compete for physical preservation of the cue and an
+observer calibration component, with causal intervention on the
+controller's early forecast at matched work.
+
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
@@ -430,6 +442,9 @@ Full discovery through P6zb passed 457 tests. The focused
 suite through P6zd passed 147 tests. P6zb–P6zd archived decisions,
 scores and fits replayed. Hashed sources matched the frozen
 Git trees after checking the documented line-ending equivalence.
+Full discovery through P6ze passed 464 tests. The focused suite
+through P6zi passed 157 tests. P6ze–P6zi replayed and their frozen
+source trees matched the recorded provenance.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

@@ -227,6 +227,13 @@ the project's five necessary functional properties have bounded support.
   substrates. [P6zg](docs/P6ZG_JUDGMENT_REFERENCE_RESULTS.md)
   finds that rechecking the observer's calibration fails to add
   comparable decision utility.
+- [P6zh](docs/P6ZH_LIVE_COHERENT_WITNESS_RESULTS.md) implements the
+  cue cache on the sixth paid contact. It matches an ideal latch's
+  choices and clears the live value criterion in seven of eight
+  shifted substrates. The regulating-use criterion passes in four
+  of eight under each law. [P6zi](docs/P6ZI_SELECTIVE_WITNESS_UPKEEP_RESULTS.md)
+  finds that the cue's contents alone do not select more useful
+  assignments of its own power at a fixed quota.
 
 ## History
 

@@ -16,8 +16,8 @@ the evidence scopes and decision rules of the original studies.
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
 | N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. The P6f world and integrity readers meet the held-fixed joint criterion in 7/8 on the same carrier and witness evidence. Both transfer to one live episode in P6g in 6/8. Legacy head compatibility remains weak and the new query is scored separately from the original task. | Test live readout interventions under competing access and changing query times. |
 | N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6h's exact frontier meets both query and payoff margins in 3/8. P6t clears the one-token live calibration margin in 8/8 under both access laws. P6z–P6zb miss the timing gate in repeated replay. | Test whether predicting the usefulness of a feasible repair can improve both live consumers at the same spend. |
-| N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6f's two-slot witness passes its matched conjunction in 7/8. P6v uses action and remeasurement context in the live observer and passes its fault detection gate in 8/8 in both laws. | Test whether unseen sensing failures call for additional internal evidence and a changed decision at matched first-order evidence. |
-| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6t acquires live upkeep of independent calibration offsets. Its observer intervention passes in 5/8 in each law. P6x keeps the earlier action in powered carrier state and matches an external latch. Calibration slots, fault law and maintenance opportunities remain supplied. | Require repeated live adjustment that changes later maintenance and controlled co-dependence of both live consumers. |
+| N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 in both laws. P6zh uses a paid cue at fixed first-order decisions and clears the live reliability and utility gate in 5/8 matched and 7/8 shifted. | Test whether the same evaluation transfers to fresh failure mechanisms and reliably changes distinct live behaviors. |
+| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6t acquires live upkeep of independent calibration offsets. P6zh's powered witness changes actual repair in a subset of substrates with protection scheduled. P6zi changes which replayed lives receive power without clearing comparative value. | Let actual need select which process to maintain under the same physical budget, and test controlled co-dependence with both live consumers. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -230,6 +230,16 @@ passes in four of eight matched and six of eight shifted
 substrates. [P6zg](P6ZG_JUDGMENT_REFERENCE_RESULTS.md) replicates
 the physical calibration channel in a separate optional check.
 The added calibration reference misses the decision gate.
+
+[P6zh](P6ZH_LIVE_COHERENT_WITNESS_RESULTS.md) carries the cue on
+an existing paid contact and feeds it into actual late choices.
+Powered and ideal-latch assignments agree. Compensated interruption
+diminishes reliability under shift at fixed first-order answers.
+Live value passes in 7/8 shifted and 5/8 matched. The repair-use
+criterion passes in 4/8 under each law. [P6zi](P6ZI_SELECTIVE_WITNESS_UPKEEP_RESULTS.md)
+uses the cue to assign continued power in replay and misses the
+comparative gate. The maintenance policy protecting the witness
+in the strongest live configuration was supplied.
 
 ## Relation to subjective self-awareness
 

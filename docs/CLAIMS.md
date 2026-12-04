@@ -455,6 +455,17 @@ The credited historical learned results in section 2 use one family of systems:
      replay. The request does not meet the net utility margin
      even with an outcome-informed recipient ranking near the
      fitted base decision quality. No robust value gate passes.
+   - [P6zh](P6ZH_LIVE_COHERENT_WITNESS_RESULTS.md) stores the cue
+     on the physical sixth direction under existing contact work.
+     It produces the ideal latch's choices, and compensated power
+     interruption reduces judgment utility. Live value passes in
+     5/8 matched and 7/8 shifted. Regulating use passes in 4/8
+     under both laws. It uses scheduled power and the original
+     payoff gain remains unresolved.
+   - [P6zi](P6ZI_SELECTIVE_WITNESS_UPKEEP_RESULTS.md) selects
+     which archived paths keep the witness powered. Intervening on
+     the early code changes the assignments. At matched power the
+     learned allocator misses the utility gate under both laws.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
