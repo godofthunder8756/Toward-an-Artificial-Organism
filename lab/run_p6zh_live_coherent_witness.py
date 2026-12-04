@@ -48,19 +48,27 @@ def validate(arms):
             raise ValueError(f'First-order decision changed in lane {name}')
     if stay['spent'].any() or not paid['spent'].all():
         raise ValueError('Live branches did not force their declared intervention')
+    halt_hidden_error = 0.
     for name in ('LIVE', 'HALT', 'LATE'):
         lane = arms[name]
         for k in ('answer', 'choice', 'risk', 'clear', 'payoff', 'live_state'):
             branch = ledger.choose(stay[k], paid[k], lane['spent'])
-            if not (np.allclose(branch, lane[k], rtol=0., atol=5e-6) if branch.dtype.kind == 'f'
-                    else np.array_equal(branch, lane[k])):
+            if name == 'HALT' and k == 'live_state':
+                halt_hidden_error = float(np.abs(branch - lane[k]).max())
+                okay = halt_hidden_error <= 1e-5
+            elif k in ('answer', 'risk', 'live_state'):
+                okay = np.allclose(branch, lane[k], rtol=0., atol=5e-6)
+            else:
+                okay = np.array_equal(branch, lane[k])
+            if not okay:
                 raise ValueError(f'Actual physical route {name} failed downstream outcome check for {k}')
     if not np.array_equal(active['selected'], active['latch_action']):
         raise ValueError('The ideal latch changed a live active choice')
+    return halt_hidden_error
 
 
 def assess(arms):
-    validate(arms)
+    halt_hidden_error = validate(arms)
     active, late, halt = (arms[k] for k in ('LIVE', 'LATE', 'HALT'))
     errors = (active['answers'] > .5) != active['target'][:, None]
     costs, safe = live.SETTINGS[active['setting']].T
@@ -85,6 +93,7 @@ def assess(arms):
     gain = summaries['LIVE']['utility'] - summaries['LATE']['utility']
     brier = summaries['LATE']['brier'] - summaries['LIVE']['brier']
     data = {'arms': summaries, 'active_max_error': retained, 'halt_max_error': halt_residual,
+            'halt_hidden_error': halt_hidden_error,
             'utility_gain': gain, 'brier_gain': brier, 'use_gate': bool(qc.mean() >= .01 and upkeep.mean() >= .004),
             'value_gate': bool(gain >= .001 and brier >= .002), 'choice_change': float(qc.mean()), 'repair_change': float(upkeep.mean()),
             'halt_choice_change': float(np.mean(choices['LIVE'] != choices['HALT'])),

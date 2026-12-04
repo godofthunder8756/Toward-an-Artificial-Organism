@@ -218,6 +218,15 @@ the project's five necessary functional properties have bounded support.
   to trust an answer, repair it or defer at varying prices.
   The maintenance record changes some choices at fixed answer and
   confidence. It adds no reliable benefit over simpler readouts.
+- [P6ze](docs/P6ZE_EARLY_JUDGMENT_WITNESS_RESULTS.md) captures the
+  actual earlier recurrent state. A learned scalar shows useful
+  judgment evidence in two of eight substrates. [P6zf](docs/P6ZF_COHERENT_JUDGMENT_RISK_RESULTS.md)
+  shares one posterior across the current and repaired answers.
+  With the earlier cue cache, it improves reliability on conflicting
+  answers in seven of eight matched and six of eight shifted
+  substrates. [P6zg](docs/P6ZG_JUDGMENT_REFERENCE_RESULTS.md)
+  finds that rechecking the observer's calibration fails to add
+  comparable decision utility.
 
 ## History
 

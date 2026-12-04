@@ -438,6 +438,23 @@ The credited historical learned results in section 2 use one family of systems:
      what the reliability model sees about prior maintenance.
      Context changes some priced choices. The conditional risk
      and utility margins miss against confidence and fault readers.
+   - [P6ze](P6ZE_EARLY_JUDGMENT_WITNESS_RESULTS.md) passively
+     captures the earlier recurrent state without changing the
+     paired live traces. A bounded learned witness clears its
+     information and cache gates in 2/8 in both laws. Its
+     decision value gate misses.
+   - [P6zf](P6ZF_COHERENT_JUDGMENT_RISK_RESULTS.md) uses one
+     posterior for both answers. A cached earlier cue improves
+     risk on conflicting answers in 7/8 matched and 6/8 shifted.
+     The utility gate passes in 4/8 and 6/8. Holding all late
+     evidence fixed, swapping the cue harms reliability. An
+     ordinary earlier world-content cache is a supported
+     explanation. Its reuse in context is consequential.
+   - [P6zg](P6ZG_JUDGMENT_REFERENCE_RESULTS.md) buys an extra
+     physical calibration reference at matched check budgets in
+     replay. The request does not meet the net utility margin
+     even with an outcome-informed recipient ranking near the
+     fitted base decision quality. No robust value gate passes.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

@@ -220,6 +220,17 @@ fixed answers and confidence. The maintained action does not
 improve reliability or utility against first-order confidence
 and the fault score at the registered margins.
 
+[P6ze](P6ZE_EARLY_JUDGMENT_WITNESS_RESULTS.md) finds a narrow
+early signal that helps later reliability in two substrates
+under both laws. [P6zf](P6ZF_COHERENT_JUDGMENT_RISK_RESULTS.md)
+models the queried target once and derives both error risks
+from that shared estimate. An earlier content cache helps separate wrong and
+correct alternatives at fixed late evidence. The value gate
+passes in four of eight matched and six of eight shifted
+substrates. [P6zg](P6ZG_JUDGMENT_REFERENCE_RESULTS.md) replicates
+the physical calibration channel in a separate optional check.
+The added calibration reference misses the decision gate.
+
 ## Relation to subjective self-awareness
 
 An ACO conjunction would give a single causal architecture to
@@ -247,6 +258,16 @@ maintenance. Vary the cost of checking or deferring so a fixed
 threshold cannot explain the effect. The human experiments
 motivate the controls for such an intervention. [Lau and Passingham](https://pubmed.ncbi.nlm.nih.gov/17124173/) ·
 [Jannati and Di Lollo](https://pubmed.ncbi.nlm.nih.gov/22051554/)
+
+In perceptual experiments, Murphy and colleagues found evidence
+of continued accumulation after an initial choice. Desender and
+colleagues found that people sought extra information more often
+at lower reported confidence under matched accuracy. The
+architectural implication to test here is whether a physically
+distinct evidence path causally changes the system's decision to
+pay for information or upkeep after its initial answer is fixed.
+[Murphy et al.](https://elifesciences.org/articles/11946) ·
+[Desender et al.](https://doi.org/10.1177/0956797617744771)
 
 Theory-level tests can disagree even in human experiments.
 The Cogitate Consortium tested competing theories in a

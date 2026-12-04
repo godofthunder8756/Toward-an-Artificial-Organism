@@ -375,6 +375,16 @@ The next useful architecture test should give judgment-specific
 reliability its own perturbable evidence channel and require it
 to affect both use of the judgment and upkeep of the pathway.
 
+[P6ze](P6ZE_EARLY_JUDGMENT_WITNESS_RESULTS.md) captures causal
+earlier recurrent state. Its learned code passes the information
+and matched-cache criteria only in two substrates. [P6zf](P6ZF_COHERENT_JUDGMENT_RISK_RESULTS.md)
+uses one posterior across both repair branches, with a bounded
+cue cache as early evidence. It clears the conflict gate in 7/8
+matched and 6/8 shifted and value in 4/8 and 6/8. Early content
+adds reliable information under this readout. [P6zg](P6ZG_JUDGMENT_REFERENCE_RESULTS.md)
+finds no added benefit from rechecking the offset after forming
+both candidate answers.
+
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.

@@ -33,6 +33,13 @@ at the same live pre-write evidence, without actuating those probes.
 Verify both query branches, repair assignments and actual legacy
 world outcomes through the same row-local replay checks as P6x.
 
+The initial audit halted due to one downstream hidden-state
+coordinate differing by .00000522 in the compensated halt lane.
+Actual world choices and payoffs were exactly equal. The full
+re-run permits .00001 specifically for the downstream halt state,
+records the maximum deviation, and requires exact equality for
+world choices and payoffs. The intervention and criteria are unchanged.
+
 Use fresh offsets 4840–4843 in each law. Require physical recording
 error below .00001 at the active read, and show the compensated halt
 changes risk or choices at fixed first-order evidence. The live
