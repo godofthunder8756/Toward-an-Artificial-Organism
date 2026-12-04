@@ -3,7 +3,8 @@
 The coherent reader with the earlier cache met the focused
 reliability gate in seven of eight matched and six of eight
 shifted substrates. Its price-based value gate passed in four
-of eight matched and six of eight shifted substrates. This
+of eight matched and six of eight shifted substrates. Five
+shifted substrates passed both gates. This
 supports useful judgment-specific evidence under the declared
 conditions. The protocol was frozen at `aecd18d2`.
 
