@@ -31,5 +31,16 @@ eligible life. The extra write is charged separately. Tests of acquired
 control and internally chosen opportunities remain distinct. The
 protocol was frozen at `36a592f8`.
 
+An exploratory replay asked whether the carrier could decide to obtain
+that reference using only its prior ledger and ADC readings. In a nested
+held-offset check, a second rule chose whether to write after receiving
+the reference. Across five illustrative reference prices from .0005 to
+.006, the median selective policy lost to the better constant
+acquisition choice under both laws. At price .004 the shifted median
+gap was .000276, with the reference requested on 53.5% of eligible
+lives. The analysis uses archived physical branches. Live selective
+acquisition remains untested.
+[Reproducible replay](../lab/audit_recurrent_reference_acquisition.py)
+
 [Frozen protocol](P6ZX_RECURRENT_OBSERVER_UPKEEP_PROTOCOL.md) ·
 [Full report](../lab/p6zx_recurrent_observer_upkeep/discovery/REPORT.md)
