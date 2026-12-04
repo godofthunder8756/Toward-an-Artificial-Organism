@@ -26,6 +26,12 @@ raw and alternative inference arms used the same enlarged coding bounds.
 The analog forecast therefore trades additional signal range for physical
 persistence within the existing contact and sensing budgets.
 
+An exploratory split of the shifted trials locates the largest effect
+where late wear attenuated the noisy calibration channel. Across 496
+such trials the median substrate's MSE reduction over raw ADC was
+.186706. With the quieter, protected calibration channel the median
+reduction was .000047 across 479 trials.
+
 The shift in the late read after confirmation replacement raised physical
 MSE by .000966 at the paired median under shift. The same substrate,
 6307, missed both the state and causal gates across both laws. In its
