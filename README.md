@@ -214,6 +214,10 @@ the project's five necessary functional properties have bounded support.
   which late repairs could change the query. The learned ranking
   misses the joint query and payoff margin despite remaining
   room for better allocation at the same spend.
+- [P6zd](docs/P6ZD_JUDGMENT_RELIABILITY_RESULTS.md) tests when
+  to trust an answer, repair it or defer at varying prices.
+  The maintenance record changes some choices at fixed answer and
+  confidence. It adds no reliable benefit over simpler readouts.
 
 ## History
 

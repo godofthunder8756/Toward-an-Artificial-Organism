@@ -366,6 +366,15 @@ some cases. The combined value gate misses. The exact frontier
 has room in 7/8 matched and 6/8 shifted substrates, so the
 available write repertoire still leaves useful assignment room.
 
+[P6zd](P6ZD_JUDGMENT_RELIABILITY_RESULTS.md) trains reliability
+readers for both possible query answers, before and after the
+proposed correction. The powered action record changes some
+priced trust, repair and defer choices at fixed first-order
+confidence. It adds no comparative reliability or utility.
+The next useful architecture test should give judgment-specific
+reliability its own perturbable evidence channel and require it
+to affect both use of the judgment and upkeep of the pathway.
+
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
@@ -407,6 +416,10 @@ Full discovery with the initial P6z tests passed 451 tests.
 All 139 focused tests through P6za passed. The six P6v–P6za
 archives were replayed, and source provenance matched the
 frozen Git trees with the documented line-ending equivalence.
+Full discovery through P6zb passed 457 tests. The focused
+suite through P6zd passed 147 tests. P6zb–P6zd archived decisions,
+scores and fits replayed. Hashed sources matched the frozen
+Git trees after checking the documented line-ending equivalence.
 
 The following bullets preserve the earlier PI handoff. The minimal
 accumulation diagnostic they proposed has since been run as described above.

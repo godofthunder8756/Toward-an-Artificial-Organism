@@ -433,6 +433,11 @@ The credited historical learned results in section 2 use one family of systems:
      to actual query flips changes equal-spend allocations while
      missing both-law joint value. The outcome-informed frontier
      meets the margins in 7/8 matched and 6/8 shifted.
+   - [P6zd](P6ZD_JUDGMENT_RELIABILITY_RESULTS.md) matches the
+     first-order answers and their confidence while modifying
+     what the reliability model sees about prior maintenance.
+     Context changes some priced choices. The conditional risk
+     and utility margins miss against confidence and fault readers.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

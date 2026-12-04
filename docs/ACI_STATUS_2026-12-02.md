@@ -213,6 +213,13 @@ consumer preview changes allocation and misses joint behavioral
 value. The exact frontier still has sufficient room in six of
 eight shifted substrates if outcomes are supplied.
 
+[P6zd](P6ZD_JUDGMENT_RELIABILITY_RESULTS.md) tests the reliability
+of a particular query before and after correction. A maintenance
+context swap changes prospective trust or repair decisions at
+fixed answers and confidence. The maintained action does not
+improve reliability or utility against first-order confidence
+and the fault score at the registered margins.
+
 ## Relation to subjective self-awareness
 
 An ACO conjunction would give a single causal architecture to
