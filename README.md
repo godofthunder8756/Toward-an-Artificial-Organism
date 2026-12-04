@@ -276,6 +276,10 @@ the project's five necessary functional properties have bounded support.
   action and readback gates pass in 8/8 under both laws. Comparative
   upkeep passes in 7/8 matched and 6/8 shifted substrates under a
   supplied gain, added reference and later readings.
+  [P6zy](docs/P6ZY_LEARNED_RECURRENT_CORRECTION_RESULTS.md) learns to
+  choose the strength of the added correction. The retained estimate
+  changes live actuation, with little comparative benefit over simpler
+  gain rules at equal write work.
 
 ## History
 

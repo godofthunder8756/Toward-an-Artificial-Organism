@@ -539,6 +539,11 @@ The credited historical learned results in section 2 use one family of systems:
      fixed actuation. The action and readback gates pass in 8/8 under
      both laws. Comparative upkeep passes in 7/8 matched and 6/8 shifted
      substrates. The extra reference, sensing schedule and gain are supplied.
+   - [P6zy](P6ZY_LEARNED_RECURRENT_CORRECTION_RESULTS.md) learns the
+     strength of that correction from past physical trajectories. Replacing
+     the fused feature changes 22.40% of shifted gain choices and
+     18.71% of realized registers by at least .01 at paired medians.
+     Comparative target-error value passes in 0/8 under both laws.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
