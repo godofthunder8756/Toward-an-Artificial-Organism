@@ -414,6 +414,27 @@ real observer state, then let the changed observer inform future
 upkeep. Include equal-dose order swaps and an uncoupled reference
 update at the same resources as distinct controls.
 
+[P6zo](P6ZO_MIDPOINT_COUPLED_UPKEEP_RESULTS.md) implements that
+intermediate write. At equal exposure all eight substrates pass
+the order-effect gate under both laws. A midpoint write improves
+the shifted fault estimate. The cue-aware scheduler misses joint
+value. [P6zp](P6ZP_CLOSED_MIDPOINT_FEEDBACK_RESULTS.md) uses the
+observed consequence of a noisy write to choose the next protected
+direction and alter actual retained cue evidence. The live joint
+value gate misses. [P6zq](P6ZQ_PHYSICAL_POSTWRITE_MODEL_RESULTS.md)
+predicts the actual written state accurately from the command and
+confirmation. [P6zr](P6ZR_SIGNED_OBSERVER_SELF_CORRECTION_RESULTS.md)
+uses the self-estimate for an actual signed correction. It again
+misses comparative performance despite physical dependence.
+
+[P6zs](P6ZS_CORRECTION_EVIDENCE_LIMITS_RESULTS.md) isolates the
+missing information. Under shift an exact target helps more than
+an exact state, and an exact terminal read gives the largest
+calibration gain. The next architecture test should couple selection
+of reference evidence with protection against late read noise,
+under an explicit shared resource limit. Continue to hold fixed
+the real write and direct-reference controls where applicable.
+
 The local Windows environment is `.venv/Scripts/python.exe`; bare `python`
 resolves to a Store stub. Dependencies: `requirements-local-cpu.txt`.
 Run from `lab/`, using `../.venv/Scripts/python.exe` on Windows.
@@ -464,6 +485,9 @@ through P6zi passed 157 tests. P6ze–P6zi replayed and their frozen
 source trees matched the recorded provenance.
 Full discovery through P6zj passed 474 tests. The focused suite
 through P6zn passed 167 tests. P6zj–P6zn replayed and their frozen
+source trees matched the recorded provenance.
+Full discovery through P6zo passed 484 tests. The focused suite
+through P6zs passed 177 tests. P6zo–P6zs replayed and their frozen
 source trees matched the recorded provenance.
 
 The following bullets preserve the earlier PI handoff. The minimal

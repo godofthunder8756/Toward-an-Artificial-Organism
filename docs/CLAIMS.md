@@ -489,6 +489,28 @@ The credited historical learned results in section 2 use one family of systems:
      decisions and payoffs. The mechanism reduces to exposure counts
      because its two fixed wear operators commute and an intermediate
      update excludes both contested pathways.
+   - [P6zo](P6ZO_MIDPOINT_COUPLED_UPKEEP_RESULTS.md) makes a real
+     inter-window write to a calibration coordinate. The former
+     order reduction breaks in 8/8 under both laws. Using the cue
+     to choose the write changes decisions, with no reliable gain
+     over prospective controls.
+   - [P6zp](P6ZP_CLOSED_MIDPOINT_FEEDBACK_RESULTS.md) uses a real
+     write confirmation to select the next physical route. Replacing
+     it at fixed first write changes 5.96% of shifted routes and
+     the held cue in the same fraction. Comparative value misses in
+     all eight. This establishes causal feedback from the write
+     outcome to subsequent retention in the measured interval.
+   - [P6zq](P6ZQ_PHYSICAL_POSTWRITE_MODEL_RESULTS.md) estimates the
+     actual written state from the command and readback. Physical
+     reconstruction passes in 8/8 under both access laws. Value for
+     reallocating power misses in all eight. [P6zr](P6ZR_SIGNED_OBSERVER_SELF_CORRECTION_RESULTS.md)
+     uses the estimate to change the actual signed amendment of
+     the same register. The joint and calibration margins miss.
+   - [P6zs](P6ZS_CORRECTION_EVIDENCE_LIMITS_RESULTS.md) reproduces the
+     late sensor state and isolates remaining calibration error.
+     The exact target and terminal read each provide substantial
+     headroom under shift. Supply of the exact current state adds
+     little in the tested correction geometry.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

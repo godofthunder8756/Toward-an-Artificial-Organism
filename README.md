@@ -244,6 +244,16 @@ the project's five necessary functional properties have bounded support.
   yield the same final outcomes in all 8,192 actual live pairs.
   Testing stronger closure requires one pathway to update another
   between protection windows.
+- [P6zo](docs/P6ZO_MIDPOINT_COUPLED_UPKEEP_RESULTS.md) makes an
+  intermediate physical write and breaks the order reduction in
+  all eight substrates. [P6zp](docs/P6ZP_CLOSED_MIDPOINT_FEEDBACK_RESULTS.md)
+  lets its confirmation change the next protection route and the
+  cue that survives. Reliable gains over simple controllers remain
+  open. [P6zq](docs/P6ZQ_PHYSICAL_POSTWRITE_MODEL_RESULTS.md) estimates
+  the actual post-write state, and [P6zr](docs/P6ZR_SIGNED_OBSERVER_SELF_CORRECTION_RESULTS.md)
+  uses it for signed physical correction. [P6zs](docs/P6ZS_CORRECTION_EVIDENCE_LIMITS_RESULTS.md)
+  locates greater calibration headroom in the estimate of the
+  correct offset and in the final sensor read.
 
 ## History
 
