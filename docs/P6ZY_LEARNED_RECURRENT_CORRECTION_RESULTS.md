@@ -24,5 +24,12 @@ available observations can predict before the write. The gain experiment
 keeps the write opportunity and its use fixed, including on trials with
 a zero commanded increment. The protocol was frozen at `a354303a`.
 
+An exploratory check fit gain choices by observable groups on three
+already measured evaluation offsets and scored the fourth in rotation.
+Grouping by ADC precision and attenuation, absolute reference innovation, or
+the direction of ADC disagreement gave shifted paired improvements of
+−.000335, −.000215 and −.000277 against .55, respectively. These coarse
+groupings recovered little of the perfect-outcome branch ceiling.
+
 [Frozen protocol](P6ZY_LEARNED_RECURRENT_CORRECTION_PROTOCOL.md) ·
 [Full report](../lab/p6zy_learned_recurrent_correction/discovery/REPORT.md)
