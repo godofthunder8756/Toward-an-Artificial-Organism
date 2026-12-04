@@ -532,6 +532,13 @@ The credited historical learned results in section 2 use one family of systems:
      action. Physical estimate and causal gates pass in 7/8 under both
      laws with the original sensing budget. Equally provisioned practical
      alternatives still match its task utility.
+   - [P6zx](P6ZX_RECURRENT_OBSERVER_UPKEEP_RESULTS.md) closes another
+     physical update within the same episode. The retained estimate
+     drives a paid signed write, the new forecast is stored on the
+     ledger, and actual readback improves the subsequent estimate at
+     fixed actuation. The action and readback gates pass in 8/8 under
+     both laws. Comparative upkeep passes in 7/8 matched and 6/8 shifted
+     substrates. The extra reference, sensing schedule and gain are supplied.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

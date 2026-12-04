@@ -270,6 +270,12 @@ the project's five necessary functional properties have bounded support.
   noisy ledger read. The register estimation and causal gates pass in
   7/8 under both laws with wider signal spacing and the original sensing
   budget. The matched task-utility gate passes in 0/8 under each law.
+- [P6zx](docs/P6ZX_RECURRENT_OBSERVER_UPKEEP_RESULTS.md) uses the
+  retained estimate to make a second physical upkeep write and reads
+  back its actual result before the existing recommendation. The
+  action and readback gates pass in 8/8 under both laws. Comparative
+  upkeep passes in 7/8 matched and 6/8 shifted substrates under a
+  supplied gain, added reference and later readings.
 
 ## History
 
