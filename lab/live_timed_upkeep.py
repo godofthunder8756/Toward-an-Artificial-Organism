@@ -116,5 +116,7 @@ def batch(seed, offset, config, grouped, detectors, cutoff, reads, shifted, deci
             or not np.array_equal(early['reserve'] & port['open'], tape['remeasured'])):
         raise ValueError('Timed protection failed the physical or prospective timing audit')
     observed = before_second(early, mid, drops[0] != contest.CACHE, tape['remeasured'])
+    cache_read = tape['read'] / stages_decayed(drops, [5])[:, 0]
     return tape | observed | {'drop': drops[1], 'first_drop': drops[0], 'held_state': held, 'truth': true.numpy(),
+                              'cal_held': held[:, :2], 'cache_read': cache_read,
                               'active_contacts': np.full(size, 6 if decisions is None else 5)}
