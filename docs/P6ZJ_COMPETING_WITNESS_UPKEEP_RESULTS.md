@@ -31,5 +31,11 @@ was audited against its corresponding forced branch. The route
 was fixed at slot five through both wear windows. Changes in
 knowledge about the later measurement could not revise it.
 
+A post hoc comparison of the forced shifted routes grounds the
+role of the later bit. When a fresh reference succeeded, the
+paired median fault Brier difference was zero. When no fresh
+reference arrived, protecting the witness increased fault Brier
+by .03677 with low read noise and by .10859 with high noise.
+
 [Frozen protocol](P6ZJ_COMPETING_WITNESS_UPKEEP_PROTOCOL.md) ·
 [Full report](../lab/p6zj_competing_witness_upkeep/discovery/REPORT.md)
