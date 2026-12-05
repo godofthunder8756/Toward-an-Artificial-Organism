@@ -304,10 +304,17 @@ just 0.20% of query choices. Matching payoffs in the analog rescue
 and the raw-bypass controls isolates the source-dependent path. The
 full behavioral conjunction remains open.
 
-An informative disturbance would match the initial residual while
+[P7c](P7C_ACQUIRED_POWERED_SPECIALISTS_RESULTS.md) learns the query
+and integrity outputs separately. It improves on the fixed alarm
+with weak gains over independently calibrated ADC controls.
+[P7d](P7D_CONFLICT_ROUTED_QUERY_RESULTS.md) conditionally dispatches
+the acquired query in conflicting cases. Too few such choices change
+when forecast power is cut. The joint architecture remains open.
+
+The next disturbance assay holds the initial residual constant while
 varying whether the change originated inside the maintained register
-or outside it. That tests whether its observer can direct distinct
-actions from evidence about its own state.
+or outside it. It asks whether the observer uses evidence about its
+own state to select between physically distinct corrections.
 
 ## Relation to subjective self-awareness
 
