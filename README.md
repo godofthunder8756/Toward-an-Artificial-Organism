@@ -311,6 +311,17 @@ the project's five necessary functional properties have bounded support.
   place the write from its actual physical consequences. The body
   forecast has useful causal impact in 8/8 under both laws, with a
   weaker comparison against the strongest complete alternatives.
+- [P7h](docs/P7H_LIVE_DELAYED_WORLD_RELAY_RESULTS.md) lets the updated
+  world coordinate drive a later external action. The update improves
+  the action in 8/8 under both laws, while shared forecast power changes
+  too few dispatches to clear the joint gate.
+  [P7i](docs/P7I_OUTCOME_TRAINED_RELAY_ACQUISITION_RESULTS.md) learns to
+  choose memory or a fresh sensor on the public cues. The old acceptance
+  bit adds little during this choice.
+  [P7j](docs/P7J_WORLD_POWERED_CONTINUATION_RESULTS.md) routes earned
+  world power back into the same recurrent coordinate. Charge rescue
+  verifies the loop. Yoking the same resources to other lives changes
+  aggregate payoff little.
 
 ## History
 

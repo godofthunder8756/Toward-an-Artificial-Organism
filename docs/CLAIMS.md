@@ -586,6 +586,21 @@ The credited historical learned results in section 2 use one family of systems:
      passes the causal-use test in 8/8 under both laws at fixed sensing
      and action work. The comparative physical gate passes in 4/8
      under both laws. Label accuracy and maintenance value diverge.
+   - [P7h](P7H_LIVE_DELAYED_WORLD_RELAY_RESULTS.md) uses the physical
+     external coordinate to drive a later world token. The prewrite
+     intervention clears the world-update gate in 8/8 under both laws.
+     The three-output dependence on the earlier forecast contact clears
+     its gate in 0/8 under both laws. The fresh port remains competitive.
+   - [P7i](P7I_OUTCOME_TRAINED_RELAY_ACQUISITION_RESULTS.md) acquires
+     one of two matched observations from paired action outcomes. A
+     public cue policy improves on its fitted fixed preference at the
+     median. Using the legacy gate bit adds no median value at equal
+     work and clears the integrity gate in 1/8 matched and 2/8 shifted.
+   - [P7j](P7J_WORLD_POWERED_CONTINUATION_RESULTS.md) returns a real
+     world payment as maintenance power for the same world coordinate.
+     A charge rescue reproduces the later state and outcome. The path
+     gate passes in 7/8 matched and 8/8 shifted. Paid wear protection
+     helps, with small aggregate advantages over an equal-charge yoke.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

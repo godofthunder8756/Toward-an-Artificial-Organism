@@ -14,10 +14,10 @@ the evidence scopes and decision rules of the original studies.
 | ACO property | Current result and limitation | Next discriminator |
 | --- | --- | --- |
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. P7b removes physical support from the same analog forecast at matched contact work and impairs later estimation in all eight substrates under both laws. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
-| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. The P6f world and integrity readers meet the held-fixed joint criterion in 7/8 on the same carrier and witness evidence. Both transfer to one live episode in P6g in 6/8. Legacy head compatibility remains weak and the new query is scored separately from the original task. P6zv improves both shifted metrics over frozen specialists on the fused read. An equally adapted direct-reference rival remains competitive. P7b–P7d find weak dependence of the actual query action on forecast support. P7f finds joint effects on other local decisions under shift. | Test a separate delayed world consumer that uses the same representation after the body or world coordinate is updated. |
+| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. The P6f world and integrity readers meet the held-fixed joint criterion in 7/8 on the same carrier and witness evidence. Both transfer to one live episode in P6g in 6/8. Legacy head compatibility remains weak. P6zv improves both shifted metrics on the fused read while an adapted direct-reference rival remains competitive. P7h's distinct world relay uses the updated coordinate in 8/8 under both laws. Too few world dispatches depend on the earlier shared analog contact to clear the joint gate. | Test whether the common evidence can support several tasks across different demands while matching the first-order sample. |
 | N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6h's exact frontier meets both query and payoff margins in 3/8. P6t clears the one-token live calibration margin in 8/8 under both access laws. P6z–P6zb miss the timing gate in repeated replay. P6zz changes real spending in the second observer loop. P7a shows useful selective spending in 7/8 shifted substrates, with a smaller advantage over the independently calibrated raw threshold. | Test selective upkeep when actual internal wear and external changes require different actions, then test who initiates reference acquisition. |
 | N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 in both laws. P6zh uses a paid cue at fixed first-order decisions and clears the live reliability and utility gate in 5/8 matched and 7/8 shifted. P6zu and P6zw causally dissociate the estimate of a written register from the action that was commanded. P7e uses carried evidence to distinguish a body shift from a world shift at the same initial residual, with viable analytic alternatives. | Test whether the same evaluation transfers to fresh failure mechanisms and reliably changes distinct live behaviors. |
-| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zj–P6zk give the cue and reference status effects on power assignment. P6zo breaks the exposure-count reduction with a physical intermediate write. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zw carries the resulting forecast on the paid ledger. P6zx verifies a second estimate-to-write-to-estimate recurrence and clears comparative physical upkeep in 7/8 matched and 6/8 shifted substrates with a supplied gain and added sensing. | Test acquired control through the loop and selection of when upkeep should occur. |
+| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zj–P6zk give the cue and reference status effects on power assignment. P6zo breaks the exposure-count reduction with a physical intermediate write. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zw carries the resulting forecast on the paid ledger. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7j closes a world-mediated loop with paid protection of the same coordinate. Yoked energy does almost as well at matched work. | Test repeated variable opportunities in which the system actively chooses which contact to fund and adapts that decision to changing demand. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -327,9 +327,24 @@ remain open.
 of a physical correction from observed outcomes. The original body
 forecast lowers physical error under substitution in all eight
 substrates at the declared causal margin. The strongest complete
-comparators leave the main value gate unresolved. A distinct delayed
-world decision still needs to use the updated external representation
+comparators leave the main value gate unresolved. This motivates a
+distinct delayed world decision on the updated external representation
 while the body forecast continues to support integrity and upkeep.
+
+[P7h](P7H_LIVE_DELAYED_WORLD_RELAY_RESULTS.md) realizes that delayed
+world action. The physical post-correction coordinate outperforms the
+prewrite read in all eight substrates under both laws after an extra
+wear interval. The contact cut has a small effect on actual dispatch
+and misses the registered joint criterion. An exploratory analysis
+locates most of the action effect near the query boundary.
+[P7i](P7I_OUTCOME_TRAINED_RELAY_ACQUISITION_RESULTS.md) shows that public
+cues support learned acquisition under a one-read budget. The earlier
+acceptance bit adds little. [P7j](P7J_WORLD_POWERED_CONTINUATION_RESULTS.md)
+realizes a physical path from the world action back into maintenance.
+The first act earns a token that can fund the next protection of its
+own evidence. The contact to fund and the transfer from tokens to
+power are supplied. Same-budget yoking shows only a small aggregate
+advantage for own-action-dependent delivery.
 
 ## Relation to subjective self-awareness
 
