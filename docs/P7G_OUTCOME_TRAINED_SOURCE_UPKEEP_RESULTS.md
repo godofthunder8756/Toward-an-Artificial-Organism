@@ -35,7 +35,13 @@ disturbances, the updated representation improves answer accuracy by
 6.83 points overall and 9.68 points within .20 of a threshold. Against
 the analytic controller the gains are .51 and zero points, respectively.
 The computations use archived physical outputs. A live decision driven
-by the updated representation remains to be tested.
+by the updated representation remains to be tested. At the shifted
+external change, a fresh hypothetical observation with .24 noise
+standard deviation still improves overall query accuracy by 1.48
+points relative to the maintained read. Under internal disturbances,
+the maintained read improves by 2.33 points over always updating the
+world coordinate. Those results identify two strong controls for a
+live world decision.
 [Reproducible readout audit](../lab/audit_updated_world_readout.py)
 
 [Frozen protocol](P7G_OUTCOME_TRAINED_SOURCE_UPKEEP_PROTOCOL.md) ·
