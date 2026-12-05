@@ -15,9 +15,9 @@ the evidence scopes and decision rules of the original studies.
 | --- | --- | --- |
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. P7b removes physical support from the same analog forecast at matched contact work and impairs later estimation in all eight substrates under both laws. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
 | N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7l interrupts one reliability channel and changes acquisition plus protection while holding both first-order branches fixed. P7o traces the effect to a real world response. | Test separately acquired consumers of a common representation on new tasks and compare with state-blind and raw-history controllers at matched information. |
-| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6t clears its live calibration margin in both laws in 8/8. P6z–P6zb miss the upkeep timing gate. P7a shows selective spending and P7k learns to choose between competing contacts. P7m actively restores selected content across three rounds. P7n improves the decision fit at matched work, while raw and public cues remain competitive. | Let the system learn when to keep a charge, when to spend it and how to allocate it across unannounced changes in need. |
-| N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 under both laws. P6zu and P6zw dissociate a written-register estimate from the command. P7l acquires separate reliability judgments and changes actions under a physical cut at fixed first-order readings. The learned probability offers little comparative value over direct checksum discrepancy in P7n. | Test dissociation in both directions in the continuing carrier and compare with a first-order-only controller at matched information and maintenance. |
-| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7m restores data through acquired sensing. P7o traces external payment into subsequent allocation. P7r changes actual repair with a persistent route under matched energy in 8/8 under both laws. P7s connects the map to world-earned power with sparse acquired use. P7t detects the earlier reliability input's effect on the route and later data in 6/8 matched and 5/8 shifted. | Test regeneration of the repair route after loss using fresh evidence and maintained traces, with matched direct recomputation and data protection. |
+| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6t clears its live calibration margin in both laws in 8/8. P6z–P6zb miss the upkeep timing gate. P7m actively restores selected content across three rounds. P7w learns to spend earned power on rebuilding in some lives. P7z trains increased rebuilding in 8/8 under both laws and misses its persistence margin. | Test whether one learned allocator can choose when to pay for diagnosis, rebuild its route, protect content or keep its charge through unannounced changes. |
+| N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 under both laws. P6zu and P6zw dissociate a written-register estimate from the command. P7l acquires separate reliability judgments and changes actions under a physical cut at fixed first-order readings. P7y uses a corrective pulse to obtain an actuator observation that changes its future route. | Test dissociation in both directions in the continuing carrier and compare with a first-order-only controller at matched information and maintenance. |
+| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7o traces external payment into subsequent allocation. P7r changes actual repair through a persistent route. P7x and P7y regenerate the route after erasure using fresh repair evidence. The intervention gates pass in 8/8 under both laws. | Join active diagnosis, configuration rebuilding and repeated self-funded maintenance in a single life with variable wear and no externally scheduled reconstruction window. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -414,19 +414,48 @@ at fixed continued charge. The same switch can change both a later
 decision and the condition of the maintained data. The held gate
 misses under shift. Raw readback gives nearly the same configuration
 on these tasks, so an explicit calibrated probability has little
-demonstrated role beyond that local evidence. The map's role in
-reconstructing data differs from the map's own reconstruction after
-wear or failure. The first now has a direct physical intervention in
-the architecture. The second remains unresolved.
+demonstrated role beyond that local evidence.
 
-The scalar calibration in P7t is a deterministic function of the
-current register's addressed discrepancy. The raw selector can recover
-its information in principle. A stronger self-evaluation test would
-match current discrepancy and first-order content while changing the
-carrier's earlier record of whether its own repair worked. If that
-history changes which maintenance route it rebuilds after loss, a
-current-sample-only controller cannot explain the effect. A matched
-history controller remains a separate rival for that comparison.
+[P7u](P7U_REPAIR_HISTORY_REGENERATION_RESULTS.md) physically clears the
+route and uses two retained observations of actual earlier corrective
+movement to build another. Direct comparison identifies the stronger
+actuator more reliably than the learned selector. With the route fixed,
+[P7v](P7V_RECEIPT_CALIBRATED_REPAIR_RESULTS.md) changes the retained
+observations and finds a change in chosen correction magnitude. The
+physical gain over simpler controls remains weak.
+
+[P7w](P7W_EARNED_CONFIGURATION_RECONSTRUCTION_RESULTS.md) lets the
+carrier spend a world-earned token on rebuilding or direct protection.
+Diverting purchases in the learned arm changes 433 repair addresses and
+17 final answers. On the same funded first-round state, buying a map
+reduces register error and net task reward at the paired substrate
+medians. A joint assay must track both outcomes when one
+resource funds several needs.
+
+[P7x](P7X_RECURRING_RECEIPT_REVISION_RESULTS.md) records a later repair
+response and shows that it causally changes a second rebuilt route.
+Routine short commands provide weak evidence when the actuator gains
+change. [P7y](P7Y_ACTIVE_REPAIR_DIAGNOSIS_RESULTS.md) learns to strengthen
+some commands and follows the resulting observation through a subsequent
+route write and repair. The information and causal-use gates pass in
+8/8 under both laws. Probe timing, available actions and the developmental
+gain target are supplied. The stronger pulse pays a separate cost from
+the token in P7w. The experiments leave open whether the same carrier
+will allocate its earned energy to each operation in one continuing life.
+
+[P7z](P7Z_DEVELOPMENTAL_REPAIR_PRIORITY_RESULTS.md) changes the learning
+target while holding development experience, available inputs and the
+world payment rule fixed. The persistence-trained arm learns to buy substantially
+more map writes. The purchased-route intervention clears in 7/8 matched
+and 6/8 shifted substrates. The selected training loss improves by less
+than the registered margin in every substrate. Task payoff falls at the
+paired medians. This supplies evidence for learned internal allocation
+under an earned budget. The next test should join plain repair, funded
+diagnosis, route rebuilding, data protection and deferred spending in
+one recurrent economy. Develop the allocator from how well subsequent
+physical checks preserve access to the data over several rounds. Keep
+pre-wear reconstruction and simulator truth as comparison targets and
+keep the amount earned from the world identical at each paired decision.
 
 ## Relation to subjective self-awareness
 

@@ -380,6 +380,11 @@ the project's five necessary functional properties have bounded support.
   rebuild the route. The information and causal-use criteria pass in
   all eight substrates under both laws. Fixed alternatives remain
   competitive on the training objective.
+  [P7z](docs/P7Z_DEVELOPMENTAL_REPAIR_PRIORITY_RESULTS.md) changes the
+  training target with the same development experience and payment rule.
+  Optimizing physical persistence increases actual map purchases in all
+  eight substrates under both laws, with causal use in 7/8 and 6/8.
+  The gain in physical persistence misses the registered margin.
 
 ## History
 

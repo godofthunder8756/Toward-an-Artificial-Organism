@@ -682,6 +682,13 @@ The credited historical learned results in section 2 use one family of systems:
      same preceding work. Both the information and causal-use gates pass
      in 8/8 under both laws. The comparative value gate passes in 1/8
      matched and 0/8 shifted.
+   - [P7z](P7Z_DEVELOPMENTAL_REPAIR_PRIORITY_RESULTS.md) learns different
+     allocation priorities from the same paired experience. A supplied
+     persistence target increases earned purchases of map writes at the
+     registered margin in 8/8 under both laws. Diverting the new writes
+     passes the causal-use gate in 7/8 matched and 6/8 shifted. It changes
+     1,259 physical repair addresses and 43 final answers across both
+     laws. The persistence gain passes its margin in 0/8 under both laws.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
