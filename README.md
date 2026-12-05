@@ -303,6 +303,10 @@ the project's five necessary functional properties have bounded support.
   shift. With both maintained estimates the observer learns which
   physical coordinate to correct. The comparative gate passes in
   8/8 matched and 6/8 shifted substrates.
+  [P7f](docs/P7F_POWERED_SOURCE_ATTRIBUTION_RESULTS.md) traces the
+  paid forecast into the earlier write, integrity report and new
+  source-specific write. The path gate passes in 6/8 shifted
+  substrates and remains weaker under matched conditions.
 
 ## History
 

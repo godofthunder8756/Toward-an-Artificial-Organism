@@ -315,9 +315,14 @@ when forecast power is cut. The joint architecture remains open.
 residual constant across internal and external shifts and measures
 physically distinct corrections. The full observations support better
 attribution and maintenance than residual or body ADC alone. The
-analytic comparator yields lower joint physical error. The effect of
-physically supporting the earlier forecast across all these roles
-remains to be tested.
+analytic comparator yields lower joint physical error.
+[P7f](P7F_POWERED_SOURCE_ATTRIBUTION_RESULTS.md) cuts the paid support
+at matched work and restores the paired ADC edge. In shifted trials the
+same source intervention changes 9.01% of source-specific actions,
+3.10% of report acceptances and 9.33% of earlier upkeep decisions at
+paired medians. This passes the three-path gate in 6/8 shifted and 3/8
+matched substrates. The world-query and overall comparative tests
+remain open.
 
 ## Relation to subjective self-awareness
 

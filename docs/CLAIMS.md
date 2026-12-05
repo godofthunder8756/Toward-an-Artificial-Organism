@@ -573,6 +573,13 @@ The credited historical learned results in section 2 use one family of systems:
      correction. Comparison against restricted observations passes in
      8/8 matched and 6/8 shifted substrates. Replacing the self forecast
      changes many actual choices, with a smaller effect on attribution.
+   - [P7f](P7F_POWERED_SOURCE_ATTRIBUTION_RESULTS.md) cuts and restores
+     actual support for the earlier forecast on fresh source pairs. The
+     cut changes the prior upkeep choice, integrity report and new
+     source-specific target. The shared behavioral path passes in 3/8
+     matched and 6/8 shifted substrates. The value gate passes in 5/8
+     matched and 4/8 shifted substrates. Original query behavior changes
+     too rarely for the stronger world-query conjunction.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
