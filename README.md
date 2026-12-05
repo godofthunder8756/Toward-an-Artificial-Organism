@@ -342,6 +342,22 @@ the project's five necessary functional properties have bounded support.
   interruption of register confidence through a world action, earned
   power and later regulated behavior. It finds the full path in
   individual lives but falls short of the cross-substrate criterion.
+- [P7p](docs/P7P_PERSISTENT_MAINTENANCE_MAP_RESULTS.md) carries a physical
+  switch address that routes an auxiliary continuity check. The new
+  check improves the estimate of error while the route has a weak
+  effect on behavior. [P7q](docs/P7Q_EARNED_MAP_SUPPORT_RESULTS.md)
+  makes the address compete with data memory for earned power. The
+  learned controller usually protects data directly.
+  [P7r](docs/P7R_ROUTED_STATE_REPAIR_RESULTS.md) uses the same persistent
+  address to direct an actual corrective write. Changing the address
+  changes later choices and final errors in all eight substrates under
+  both laws at the registered margins. The fixed and reactive maps
+  remain strong equal-work task comparators.
+  [P7s](docs/P7S_EARNED_ROUTED_REPAIR_RESULTS.md) funds this repair
+  map with the world payment. With fixed map protection, transferring
+  power changes the actual repair address and data in 262 lives.
+  The acquired controller seldom spends on the map and misses the
+  registered gates.
 
 ## History
 

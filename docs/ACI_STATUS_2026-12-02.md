@@ -17,7 +17,7 @@ the evidence scopes and decision rules of the original studies.
 | N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7l interrupts one reliability channel and changes acquisition plus protection while holding both first-order branches fixed. P7o traces the effect to a real world response. | Test separately acquired consumers of a common representation on new tasks and compare with state-blind and raw-history controllers at matched information. |
 | N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6t clears its live calibration margin in both laws in 8/8. P6z–P6zb miss the upkeep timing gate. P7a shows selective spending and P7k learns to choose between competing contacts. P7m actively restores selected content across three rounds. P7n improves the decision fit at matched work, while raw and public cues remain competitive. | Let the system learn when to keep a charge, when to spend it and how to allocate it across unannounced changes in need. |
 | N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 under both laws. P6zu and P6zw dissociate a written-register estimate from the command. P7l acquires separate reliability judgments and changes actions under a physical cut at fixed first-order readings. The learned probability offers little comparative value over direct checksum discrepancy in P7n. | Test dissociation in both directions in the continuing carrier and compare with a first-order-only controller at matched information and maintenance. |
-| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zj–P6zk give cue and reference status effects on power assignment. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7j closes a limited world-mediated loop. P7m restores the data through acquired sensing and P7o isolates the effect of world payment on a subsequent physical allocation. The checking and protection maps remain supplied. | Test whether acquired evidence changes how the maintainer itself is organized and whether this reconfiguration then determines future availability of the same evidence. |
+| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7m restores data through acquired sensing. P7o traces an external payment into a subsequent physical allocation. P7r stores a selected map and changes where the continuing repair apparatus acts under matched later energy, passing its causal gate in 8/8 under both laws. P7s connects that map to world-earned power in some individual lives, with sparse voluntary use and weak held behavioral leverage. | Test whether the own-monitoring and repair circuit can regenerate its route after loss from fresh evidence and maintained traces, while matching direct recomputation and data protection. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -384,14 +384,29 @@ N5 question is whether carried evidence changes which ongoing
 maintenance processes are configured, and whether that change in turn
 keeps the same representation available.
 
-The next N5 discriminator is a persistent contact assignment. At equal
-future charge, change the earlier estimate and test whether it causes
-a different routing map that carries over after the allocating act.
-Then clamp just that map and test the effect on the original estimate's
-future readability. A fixed map and a freshly computed map with the
-same contacts, observations and power would test whether the persistent
-assignment adds a causal role. This moves the outcome beyond a change
-in how many units of power arrive from the world.
+[P7p](P7P_PERSISTENT_MAINTENANCE_MAP_RESULTS.md) carries a physical
+contact assignment across two later rounds at equal charge. The
+assigned diagnostic route rarely changes behavior. [P7q](P7Q_EARNED_MAP_SUPPORT_RESULTS.md)
+makes that address compete for the same earned token as direct data
+protection. The learned rule purchases map support in few funded lives.
+[P7r](P7R_ROUTED_STATE_REPAIR_RESULTS.md) gives the route a real repair
+actuator and meets the causal map criterion in all eight substrates
+under both laws. The acquired write reduces pre-wear reconstruction
+error under a dummy-contact comparison. Fixed and freshly computed
+maps remain competitive in payoff. This passes a bounded test of an
+address changing the actual processes that keep the carrier readable,
+with the switch bank and its available routes supplied.
+
+[P7s](P7S_EARNED_ROUTED_REPAIR_RESULTS.md) couples the repair map to
+world-earned power. Across both laws, the forced support diversion
+changes 262 later repairs and 11 final answers. Voluntary allocation
+puts little power into retaining the map and changes no final answers
+when transferred in the learned arm. The programmed .8 powered gain
+and continuing noise also make the initial address approach chance
+over extended time under constant support. The open design question
+is how the system can rebuild its maintenance assignment after an
+erasure, using information generated by its own earlier repair and
+evaluation rather than a retained copy of the intended address.
 
 ## Relation to subjective self-awareness
 

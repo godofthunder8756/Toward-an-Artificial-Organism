@@ -629,6 +629,27 @@ The credited historical learned results in section 2 use one family of systems:
      a late answer in 64 of 8,998 lives and meets its feedback gate
      in 5/8 under both laws. A persistent reconfiguration of the
      maintaining organization remains to be demonstrated.
+   - [P7p](P7P_PERSISTENT_MAINTENANCE_MAP_RESULTS.md) puts a persistent
+     auxiliary-read configuration in the carrier. The same powered
+     opportunities produce different physical routing under a clamp.
+     Effects on behavior fall short under both laws.
+   - [P7q](P7Q_EARNED_MAP_SUPPORT_RESULTS.md) links the diagnostic map's
+     readability to paid support. The acquired allocator seldom powers
+     it and meets none of the three registered gates. Direct data
+     support remains the stronger fixed baseline.
+   - [P7r](P7R_ROUTED_STATE_REPAIR_RESULTS.md) routes both a shared
+     detector and the actual corrective pulse using the maintained
+     address. Its local repair criterion passes in 6/8 matched and
+     8/8 shifted, and the map criterion passes in 8/8 under both laws
+     at matched power. The switch rescue reproduces the later state
+     and decisions. The comparative payoff criterion remains unmet.
+   - [P7s](P7S_EARNED_ROUTED_REPAIR_RESULTS.md) lets actual world
+     rewards maintain the routed repair address. A work-matched
+     transfer changes the address and later data in 262 forced
+     map-support lives. In 11 of them a final answer also changes.
+     Support, acquisition and value gates pass in 0/8 under both laws.
+     Constant-powered retention analytically loses the initial address
+     over longer periods without a restorative write.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
