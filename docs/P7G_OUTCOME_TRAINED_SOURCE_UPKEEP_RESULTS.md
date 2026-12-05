@@ -28,5 +28,15 @@ coordinates and fully observed development outcomes. Whether the
 updated world coordinate feeds a useful separate world decision remains
 open. The design was frozen at `19cf7734`.
 
+An exploratory readout adds the same simulated ADC noise before and
+after the actual write, then tests three fixed questions about which
+side of a threshold the external value lies. On shifted external
+disturbances, the updated representation improves answer accuracy by
+6.83 points overall and 9.68 points within .20 of a threshold. Against
+the analytic controller the gains are .51 and zero points, respectively.
+The computations use archived physical outputs. A live decision driven
+by the updated representation remains to be tested.
+[Reproducible readout audit](../lab/audit_updated_world_readout.py)
+
 [Frozen protocol](P7G_OUTCOME_TRAINED_SOURCE_UPKEEP_PROTOCOL.md) ·
 [Full report](../lab/p7g_outcome_trained_source_upkeep/discovery/REPORT.md)
