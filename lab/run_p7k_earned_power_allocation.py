@@ -145,10 +145,10 @@ def assess(lanes):
     own = arms['SELF']['weighted']
     gain = own - max(static, arms['PUBLIC']['weighted'])
     useful = own - arms['INVERTED']['weighted']
-    flip = (lanes['SELF']['selected'][funded] != lanes['INVERTED']['selected'][funded]).mean()
+    flip = float((lanes['SELF']['selected'][funded] != lanes['INVERTED']['selected'][funded]).mean())
     ceiling = np.maximum(lanes['BODY']['weighted'][funded], lanes['WORLD']['weighted'][funded]).mean()
     return {'arms': arms, 'funded': int(funded.sum()), 'opportunities': len(funded), 'value_gain': gain,
-            'public_gain': arms['PUBLIC']['weighted'] - static, 'integrity_gain': useful, 'flip': float(flip),
+            'public_gain': arms['PUBLIC']['weighted'] - static, 'integrity_gain': useful, 'flip': flip,
             'ceiling': float(ceiling), 'value_gate': round(gain, 12) >= .02,
             'integrity_gate': flip >= .01 and round(useful, 12) >= .01}
 
