@@ -1,0 +1,32 @@
+# P7g learning from physical outcomes makes the retained self forecast useful
+
+The outcome-trained observer directed a real paid write to its body or
+world representation. Its decision used the conditional difference
+between past physical outcomes of both writes. Every live selected
+trajectory reproduced its corresponding forced branch. Substituting the
+world estimate for the body forecast in the policy alone passed the
+causal-use gate in 8/8 matched and 8/8 shifted substrates.
+
+| Paired median measure | Matched | Shifted |
+| --- | ---: | ---: |
+| Combined MSE reduction against the equal-training world-only reader | .002649 | .004018 |
+| Combined MSE reduction against source-label training | .004530 | .005394 |
+| Combined MSE reduction against the analytic comparator | .001005 | .001499 |
+| Combined MSE increase under body-forecast substitution | .005070 | .006403 |
+| Paid target choices changed under body-forecast substitution | 18.46% | 19.59% |
+
+The registered comparative value gate passes in 4/8 under both laws.
+Under shift, replacing the body forecast increased source-label accuracy
+by 4.48 percentage points while making both maintained coordinates less
+accurate at the paired medians. The lower-error action and correct
+disturbance label are different objectives. The result supports a causal
+role of the maintained estimate in physical maintenance under the
+imposed cost and target geometry.
+
+The experiment uses supplied sensors, disturbance pairs, two writable
+coordinates and fully observed development outcomes. Whether the
+updated world coordinate feeds a useful separate world decision remains
+open. The design was frozen at `19cf7734`.
+
+[Frozen protocol](P7G_OUTCOME_TRAINED_SOURCE_UPKEEP_PROTOCOL.md) ·
+[Full report](../lab/p7g_outcome_trained_source_upkeep/discovery/REPORT.md)

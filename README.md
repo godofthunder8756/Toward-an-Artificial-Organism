@@ -307,6 +307,10 @@ the project's five necessary functional properties have bounded support.
   paid forecast into the earlier write, integrity report and new
   source-specific write. The path gate passes in 6/8 shifted
   substrates and remains weaker under matched conditions.
+  [P7g](docs/P7G_OUTCOME_TRAINED_SOURCE_UPKEEP_RESULTS.md) learns to
+  place the write from its actual physical consequences. The body
+  forecast has useful causal impact in 8/8 under both laws, with a
+  weaker comparison against the strongest complete alternatives.
 
 ## History
 

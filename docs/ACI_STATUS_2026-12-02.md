@@ -323,6 +323,13 @@ same source intervention changes 9.01% of source-specific actions,
 paired medians. This passes the three-path gate in 6/8 shifted and 3/8
 matched substrates. The world-query and overall comparative tests
 remain open.
+[P7g](P7G_OUTCOME_TRAINED_SOURCE_UPKEEP_RESULTS.md) learns the target
+of a physical correction from observed outcomes. The original body
+forecast lowers physical error under substitution in all eight
+substrates at the declared causal margin. The strongest complete
+comparators leave the main value gate unresolved. A distinct delayed
+world decision still needs to use the updated external representation
+while the body forecast continues to support integrity and upkeep.
 
 ## Relation to subjective self-awareness
 

@@ -580,6 +580,12 @@ The credited historical learned results in section 2 use one family of systems:
      matched and 6/8 shifted substrates. The value gate passes in 5/8
      matched and 4/8 shifted substrates. Original query behavior changes
      too rarely for the stronger world-query conjunction.
+   - [P7g](P7G_OUTCOME_TRAINED_SOURCE_UPKEEP_RESULTS.md) learns whether
+     to write to the body or the world memory from paired physical
+     consequences. Substituting world evidence for the body forecast
+     passes the causal-use test in 8/8 under both laws at fixed sensing
+     and action work. The comparative physical gate passes in 4/8
+     under both laws. Label accuracy and maintenance value diverge.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
