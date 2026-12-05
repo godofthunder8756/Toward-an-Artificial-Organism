@@ -292,6 +292,12 @@ the project's five necessary functional properties have bounded support.
   physical contact from the retained forecast to a dummy at equal work.
   The cut changes later integrity reports and actual upkeep. Too few
   world-query choices change to clear the joint gate.
+  [P7c](docs/P7C_ACQUIRED_POWERED_SPECIALISTS_RESULTS.md) trains the two
+  specialist decisions separately. The integrity reader improves on the
+  fixed alarm while the matched ADC-only reader remains competitive.
+  [P7d](docs/P7D_CONFLICT_ROUTED_QUERY_RESULTS.md) routes the acquired
+  query only to conflicting answers. The conditional causal gate misses
+  in all eight substrates under both laws.
 
 ## History
 

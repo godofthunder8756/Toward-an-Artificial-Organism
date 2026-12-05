@@ -561,6 +561,12 @@ The credited historical learned results in section 2 use one family of systems:
      Paired analog restoration restores the actual decisions and payoffs.
      The supplied query specialist rarely changes choice. The joint
      behavioral gate passes in 1/8 matched and 0/8 shifted substrates.
+   - [P7c](P7C_ACQUIRED_POWERED_SPECIALISTS_RESULTS.md) acquires the
+     world-query and own-prediction integrity rules. The new integrity
+     decision improves on the fixed alarm. Equal-training ADC controls
+     remain competitive. [P7d](P7D_CONFLICT_ROUTED_QUERY_RESULTS.md)
+     isolates a fixed conditional conflict route. It leaves the live
+     query contribution and the joint gate unresolved.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
