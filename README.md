@@ -358,6 +358,10 @@ the project's five necessary functional properties have bounded support.
   power changes the actual repair address and data in 262 lives.
   The acquired controller seldom spends on the map and misses the
   registered gates.
+  [P7t](docs/P7T_EVIDENCE_TO_REPAIR_LOOP_RESULTS.md) changes the earlier
+  reliability input at equal energy and follows the altered route to a
+  later physical repair. Its causal gate passes in 6/8 matched and 5/8
+  shifted substrates. The raw readback selects nearly the same routes.
 
 ## History
 

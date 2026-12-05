@@ -650,6 +650,12 @@ The credited historical learned results in section 2 use one family of systems:
      Support, acquisition and value gates pass in 0/8 under both laws.
      Constant-powered retention analytically loses the initial address
      over longer periods without a restorative write.
+   - [P7t](P7T_EVIDENCE_TO_REPAIR_LOOP_RESULTS.md) intervenes on earlier
+     internal reliability evidence and keeps the first-order input and
+     both later energy opportunities paired. The same-life route,
+     choice and data path clears its gate in 6/8 matched and 5/8 shifted.
+     The raw readback reproduces nearly all assignments and the
+     stronger task-value gate remains unmet.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

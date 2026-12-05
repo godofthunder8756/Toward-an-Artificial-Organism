@@ -23,6 +23,11 @@ def examine(row, law):
     preferred_gap = read('probe_gap').argmax(1)
     high = np.where(prone == 1, world, body)
     low = np.where(prone == 0, world, body)
+    body_error = read('BODY_terminal_error')[:, -1].mean(1)
+    world_error = read('WORLD_terminal_error')[:, -1].mean(1)
+    best_fixed_error = min(body_error.mean(), world_error.mean())
+    prone_error = np.where(prone == 1, world_error, body_error).mean()
+    other_error = np.where(prone == 1, body_error, world_error).mean()
 
     # An in-sample oracle can choose the better fixed map within each latent class.
     contextual = sum(max(body[prone == side].sum(), world[prone == side].sum()) for side in range(2)) / len(prone)
@@ -32,14 +37,16 @@ def examine(row, law):
             'Force prone register, net minus fixed': float(high.mean() - fixed),
             'Force less prone register, net minus fixed': float(low.mean() - fixed),
             'Best in-sample hazard-conditioned map, net minus fixed': float(contextual - fixed),
-            'Better actual branch in hindsight, net minus fixed': float(np.maximum(body, world).mean() - fixed)}
+            'Better actual branch in hindsight, net minus fixed': float(np.maximum(body, world).mean() - fixed),
+            'Force prone register, terminal error reduction': float(best_fixed_error - prone_error),
+            'Force less prone register, terminal error reduction': float(best_fixed_error - other_error)}
 
 
 def main():
     saved = json.loads((study.OUT / 'raw.json').read_text(encoding='utf-8'))['runs']
     laws = [[examine(row, law) for row in saved] for law, _ in study.relay.LAWS]
     print('# P7r exploratory routing context\n')
-    print('The first three rows are accuracies. The remainder are paired gains in net tokens over the stronger fixed map.')
+    print('The first three rows are accuracies. Each gain compares with the stronger fixed map on its own metric.')
     print('The hidden hazard and the future branch outcomes are only available to this audit.\n')
     print('| Measure | Matched | Shifted |')
     print('| --- | ---: | ---: |')
