@@ -30,4 +30,5 @@ unverified. The design was frozen at `de7cf171` and the evaluation source
 snapshot was `ae8267f0`.
 
 [Frozen protocol](P7F_POWERED_SOURCE_ATTRIBUTION_PROTOCOL.md) ·
-[Full report](../lab/p7f_powered_source_attribution/discovery/REPORT.md)
+[Full report](../lab/p7f_powered_source_attribution/discovery/REPORT.md) ·
+[Reproducible matched-input audit](../lab/audit_powered_source_dependency.py)
