@@ -322,6 +322,10 @@ the project's five necessary functional properties have bounded support.
   world power back into the same recurrent coordinate. Charge rescue
   verifies the loop. Yoking the same resources to other lives changes
   aggregate payoff little.
+  [P7k](docs/P7K_EARNED_POWER_ALLOCATION_RESULTS.md) learns which of two
+  real directions to protect with the earned power. Reversing the prior
+  acceptance bit switches about 28% of placements. The learned rule
+  misses the value margin against simple threat and priority policies.
 
 ## History
 

@@ -44,4 +44,5 @@ at `924ba302`.
 
 [Frozen protocol](P7H_LIVE_DELAYED_WORLD_RELAY_PROTOCOL.md) ·
 [Full report](../lab/p7h_live_delayed_world_relay/discovery/REPORT.md) ·
-[Mediation calculations](../lab/p7h_live_delayed_world_relay/discovery/MEDIATION.md)
+[Mediation calculations](../lab/p7h_live_delayed_world_relay/discovery/MEDIATION.md) ·
+[Exploratory estimate-specific reliability](../lab/p7h_live_delayed_world_relay/discovery/REPORT_READBACK.md)

@@ -601,6 +601,13 @@ The credited historical learned results in section 2 use one family of systems:
      A charge rescue reproduces the later state and outcome. The path
      gate passes in 7/8 matched and 8/8 shifted. Paid wear protection
      helps, with small aggregate advantages over an equal-charge yoke.
+   - [P7k](P7K_EARNED_POWER_ALLOCATION_RESULTS.md) learns to allocate
+     the earned power across body and world memory. Reversing the old
+     report bit changes 27.83% matched and 28.91% shifted of placements
+     at the paired medians. The stronger comparative value gate passes
+     in 0/8 under both laws, and the integrity-use gate passes in 3/8
+     under both. The earlier assessment is causally used in this local
+     choice with little established benefit under the supplied tasks.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
