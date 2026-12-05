@@ -311,10 +311,13 @@ with weak gains over independently calibrated ADC controls.
 the acquired query in conflicting cases. Too few such choices change
 when forecast power is cut. The joint architecture remains open.
 
-The next disturbance assay holds the initial residual constant while
-varying whether the change originated inside the maintained register
-or outside it. It asks whether the observer uses evidence about its
-own state to select between physically distinct corrections.
+[P7e](P7E_MATCHED_SELF_WORLD_DISTURBANCE_RESULTS.md) holds the initial
+residual constant across internal and external shifts and measures
+physically distinct corrections. The full observations support better
+attribution and maintenance than residual or body ADC alone. The
+analytic comparator yields lower joint physical error. The effect of
+physically supporting the earlier forecast across all these roles
+remains to be tested.
 
 ## Relation to subjective self-awareness
 

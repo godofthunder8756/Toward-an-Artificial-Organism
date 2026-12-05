@@ -298,6 +298,11 @@ the project's five necessary functional properties have bounded support.
   [P7d](docs/P7D_CONFLICT_ROUTED_QUERY_RESULTS.md) routes the acquired
   query only to conflicting answers. The conditional causal gate misses
   in all eight substrates under both laws.
+- [P7e](docs/P7E_MATCHED_SELF_WORLD_DISTURBANCE_RESULTS.md) presents
+  the same observed discrepancy from an internal shift or a world
+  shift. With both maintained estimates the observer learns which
+  physical coordinate to correct. The comparative gate passes in
+  8/8 matched and 6/8 shifted substrates.
 
 ## History
 

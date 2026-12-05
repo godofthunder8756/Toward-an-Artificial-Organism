@@ -567,6 +567,12 @@ The credited historical learned results in section 2 use one family of systems:
      remain competitive. [P7d](P7D_CONFLICT_ROUTED_QUERY_RESULTS.md)
      isolates a fixed conditional conflict route. It leaves the live
      query contribution and the joint gate unresolved.
+   - [P7e](P7E_MATCHED_SELF_WORLD_DISTURBANCE_RESULTS.md) distinguishes
+     a simulated shift inside the registered body from an external shift
+     at bitwise matched residual and applies one physically targeted
+     correction. Comparison against restricted observations passes in
+     8/8 matched and 6/8 shifted substrates. Replacing the self forecast
+     changes many actual choices, with a smaller effect on attribution.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
