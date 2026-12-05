@@ -689,6 +689,19 @@ The credited historical learned results in section 2 use one family of systems:
      passes the causal-use gate in 7/8 matched and 6/8 shifted. It changes
      1,259 physical repair addresses and 43 final answers across both
      laws. The persistence gain passes its margin in 0/8 under both laws.
+   - [P7aa](P7AA_SHARED_REPAIR_BUDGET_RESULTS.md) uses one bank of actual
+     world payments for diagnostic repair, route rebuilding, physical
+     data protection and saving. The acquired allocator uses every
+     alternative at its margin in 8/8 under both laws. Diverting probe
+     receipts changes 201 later purchased repair routes and 35 error
+     patterns. The learned path passes in 3/8 matched and 6/8 shifted.
+     No substrate meets the comparative continuity margin in either law.
+   - [P7ab](P7AB_RECEIPT_CONTROLS_ALLOCATION_RESULTS.md) independently
+     restores a diverted probe receipt to the acquired allocator and the
+     route writer. Altering only the allocator's input changes 578 earned
+     spending decisions and 63 later answers. Allocation and physical
+     criteria pass in 8/8 and 7/8 in each law. The comparative benefit
+     criterion passes in 1/8 under each law.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

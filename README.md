@@ -385,6 +385,16 @@ the project's five necessary functional properties have bounded support.
   Optimizing physical persistence increases actual map purchases in all
   eight substrates under both laws, with causal use in 7/8 and 6/8.
   The gain in physical persistence misses the registered margin.
+  [P7aa](docs/P7AA_SHARED_REPAIR_BUDGET_RESULTS.md) gives the same carrier
+  one budget for probing, rebuilding, data protection and deferred
+  spending. The learned allocator uses all four choices under both laws.
+  Its probe-to-rebuild path clears the causal margin under shift and
+  falls short in matched conditions. The continuity gain remains open.
+  [P7ab](docs/P7AB_RECEIPT_CONTROLS_ALLOCATION_RESULTS.md) separates
+  how the carrier's paid observation changes what the learned allocator
+  buys from how it sets a purchased route. The isolated input changes
+  578 allocations, with physical effects at the margin in 7/8 under
+  both laws. Consistent adaptive benefit remains open.
 
 ## History
 

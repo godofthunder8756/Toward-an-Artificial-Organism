@@ -31,6 +31,13 @@ the substrate medians. The scheduled probe-and-map policy had lower
 final register error at both medians. Those controls leave open how
 the carrier could learn when the information is worth purchasing.
 
+In an exploratory analysis, the latest receipt readout pointed to the
+stronger actuator in 77.71% of matched and 59.81% of shifted linked
+purchases if the gains stayed stable. Accuracy dropped to 26.67% and
+35.90% when gains reversed again between the probe and the rebuild.
+The reversal was hidden from the allocator. This limits how long a
+real diagnostic observation can guide a later purchase in this world.
+
 The receipt cut held the next actual purchase fixed to isolate the
 route writer. A separate test can recompute the purchase after the
 cut to determine whether the acquired allocator also relies on the
@@ -38,4 +45,5 @@ new repair observation. The bank, choice set, startup diagnostics,
 route decoder and checksum objective were supplied.
 
 [Frozen protocol](P7AA_SHARED_REPAIR_BUDGET_PROTOCOL.md) ·
-[Full report](../lab/p7aa_shared_repair_budget/discovery/REPORT.md)
+[Full report](../lab/p7aa_shared_repair_budget/discovery/REPORT.md) ·
+[Exploratory receipt freshness](../lab/p7aa_shared_repair_budget/discovery/FRESHNESS.md)
