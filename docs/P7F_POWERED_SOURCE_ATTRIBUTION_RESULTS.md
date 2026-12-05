@@ -21,7 +21,11 @@ The physical value gate passes in 5/8 matched and 4/8 shifted
 substrates. The contact can affect the earlier write itself, so the
 measured effects include the later observer's response to the preceding
 upkeep outcome. The two causes have identical residual transcripts
-within each live arm. The stronger original query contribution remains
+within each live arm. In an exploratory comparison, 183 of the 295
+changed shifted source choices occurred where the pre-disturbance body
+state, residual, body ADC and world prediction all matched within
+5×10⁻⁶. The carried body prediction changed by at least .01 in 178 of
+those cases. The stronger original query contribution remains
 unverified. The design was frozen at `de7cf171` and the evaluation source
 snapshot was `ae8267f0`.
 
