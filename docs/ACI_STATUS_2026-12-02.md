@@ -14,10 +14,10 @@ the evidence scopes and decision rules of the original studies.
 | ACO property | Current result and limitation | Next discriminator |
 | --- | --- | --- |
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. P7b removes physical support from the same analog forecast at matched contact work and impairs later estimation in all eight substrates under both laws. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
-| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. The P6f world and integrity readers meet the held-fixed joint criterion in 7/8 on the same carrier and witness evidence. Both transfer to one live episode in P6g in 6/8. Legacy head compatibility remains weak. P6zv improves both shifted metrics on the fused read while an adapted direct-reference rival remains competitive. P7h's distinct world relay uses the updated coordinate in 8/8 under both laws. Too few world dispatches depend on the earlier shared analog contact to clear the joint gate. | Test whether the common evidence can support several tasks across different demands while matching the first-order sample. |
-| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6h's exact frontier meets both query and payoff margins in 3/8. P6t clears the one-token live calibration margin in 8/8 under both access laws. P6z–P6zb miss the timing gate in repeated replay. P6zz changes real spending in the second observer loop. P7a shows useful selective spending in 7/8 shifted substrates. P7k learns to distribute earned power across competing contacts, with stronger supplied comparators on the held tasks. | Test learned regulation across a changing sequence of maintenance and acquisition opportunities at one shared budget. |
-| N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 in both laws. P6zh uses a paid cue at fixed first-order decisions and clears the live reliability and utility gate in 5/8 matched and 7/8 shifted. P6zu and P6zw dissociate a written-register estimate from the command. P7e distinguishes matched body and world shifts. The general acceptance bit has little value for P7i acquisition and changes many P7k placements with little payoff effect. | Learn a register-specific reliability estimate under independent memory faults. Intervene on the estimate while matching first-order content and test its utility for both acquisition and power allocation. |
-| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zj–P6zk give the cue and reference status effects on power assignment. P6zo breaks the exposure-count reduction with a physical intermediate write. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zw carries the resulting forecast on the paid ledger. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7j closes a world-mediated loop with paid protection of the same coordinate. Yoked energy does almost as well at matched work. | Test repeated variable opportunities in which the system actively chooses which contact to fund and adapts that decision to changing demand. |
+| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7l interrupts one reliability channel and changes acquisition plus protection while holding both first-order branches fixed. P7o traces the effect to a real world response. | Test separately acquired consumers of a common representation on new tasks and compare with state-blind and raw-history controllers at matched information. |
+| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6t clears its live calibration margin in both laws in 8/8. P6z–P6zb miss the upkeep timing gate. P7a shows selective spending and P7k learns to choose between competing contacts. P7m actively restores selected content across three rounds. P7n improves the decision fit at matched work, while raw and public cues remain competitive. | Let the system learn when to keep a charge, when to spend it and how to allocate it across unannounced changes in need. |
+| N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 under both laws. P6zu and P6zw dissociate a written-register estimate from the command. P7l acquires separate reliability judgments and changes actions under a physical cut at fixed first-order readings. The learned probability offers little comparative value over direct checksum discrepancy in P7n. | Test dissociation in both directions in the continuing carrier and compare with a first-order-only controller at matched information and maintenance. |
+| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zj–P6zk give cue and reference status effects on power assignment. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7j closes a limited world-mediated loop. P7m restores the data through acquired sensing and P7o isolates the effect of world payment on a subsequent physical allocation. The checking and protection maps remain supplied. | Test whether acquired evidence changes how the maintainer itself is organized and whether this reconfiguration then determines future availability of the same evidence. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -355,6 +355,34 @@ from adding the current writer's readback features to a first-order
 world-margin predictor. The next discriminating experiment needs an
 estimate of the reliability of the particular register, with faults
 and availability varied at matched first-order evidence.
+
+[P7l](P7L_REGISTER_RELIABILITY_RESULTS.md) calibrates separate register
+risks under independent faults. A checksum power cut changes real
+acquisition and upkeep while preserving all forced first-order answers.
+The physical co-use criterion passes in 6/8 matched and 8/8 shifted
+substrates. The address swap and comparisons with public selection
+remain weaker. [P7m](P7M_RECURRING_REGISTER_RENEWAL_RESULTS.md) closes a
+repeated world-funded loop in which active acquisition restores actual
+recurrent contents. Diverting the postwrite checksum alone changes
+later decisions with a small payoff effect. [P7n](P7N_FACTORED_CONFIDENCE_RESULTS.md)
+predicts each consumer's success and composes those values to choose
+what to read or protect. This improves on fitting each joint reward
+independently in 8/8 under both laws. Calibrating the discrepancy to a
+separate error probability does not provide a reliable gain over a
+factored raw-discrepancy controller.
+
+[P7o](P7O_MONITOR_TO_EARNED_POWER_RESULTS.md) joins these interventions
+within three rounds of one continuously carried state. At fixed
+first-order outcomes, a transient check interruption changes the
+external action and its next payment. A charge-only intervention
+then changes protection in 264 lives and a later answer in 64. A
+matched witness rescue reproduces the original actions and payoff.
+The registered feedback gate passes in 5/8 under both laws. This
+leaves the conjunction unresolved. The supplied contact map makes
+the result a test of changed allocation on that map. The stronger
+N5 question is whether carried evidence changes which ongoing
+maintenance processes are configured, and whether that change in turn
+keeps the same representation available.
 
 ## Relation to subjective self-awareness
 

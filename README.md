@@ -326,6 +326,22 @@ the project's five necessary functional properties have bounded support.
   real directions to protect with the earned power. Reversing the prior
   acceptance bit switches about 28% of placements. The learned rule
   misses the value margin against simple threat and priority policies.
+- [P7l](docs/P7L_REGISTER_RELIABILITY_RESULTS.md) learns an error
+  estimate for each register. Cutting power to the checksum contacts
+  changes both actual reference use and protection. A paired input
+  rescue restores both behaviors.
+  [P7m](docs/P7M_RECURRING_REGISTER_RENEWAL_RESULTS.md) writes the fresh
+  reading back to the carrier and improves later payoff across all
+  eight substrates under both laws. Updating its checksum matters less
+  for payoff.
+  [P7n](docs/P7N_FACTORED_CONFIDENCE_RESULTS.md) learns per-consumer
+  outcome probabilities. The resulting choices beat the earlier joint
+  fitting approach at equal information and work. Raw discrepancies
+  remain competitive with the calculated confidence signal.
+  [P7o](docs/P7O_MONITOR_TO_EARNED_POWER_RESULTS.md) traces a physical
+  interruption of register confidence through a world action, earned
+  power and later regulated behavior. It finds the full path in
+  individual lives but falls short of the cross-substrate criterion.
 
 ## History
 

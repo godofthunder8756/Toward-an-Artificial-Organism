@@ -608,6 +608,27 @@ The credited historical learned results in section 2 use one family of systems:
      in 0/8 under both laws, and the integrity-use gate passes in 3/8
      under both. The earlier assessment is causally used in this local
      choice with little established benefit under the supplied tasks.
+   - [P7l](P7L_REGISTER_RELIABILITY_RESULTS.md) calibrates separate
+     estimates of register error from paid continuity checks. At fixed
+     first-order potential outcomes the same physical cut affects
+     acquisition and allocation. The physical co-use criterion passes
+     in 6/8 matched and 8/8 shifted. Comparative value remains open.
+   - [P7m](P7M_RECURRING_REGISTER_RENEWAL_RESULTS.md) writes evidence and
+     its receipt back into a continually carried tensor. Renewing the
+     data helps later payoff in 8/8 under both laws. Routing only the
+     receipt to a dummy changes later choices and has a much smaller
+     demonstrated payoff effect.
+   - [P7n](P7N_FACTORED_CONFIDENCE_RESULTS.md) selects power and fresh
+     reads from separate estimates of each consumer's outcomes. The
+     same-information joint reward head loses the registered margin in
+     8/8 under both laws. A factored head using raw discrepancies
+     remains competitive with the calibrated-risk representation.
+   - [P7o](P7O_MONITOR_TO_EARNED_POWER_RESULTS.md) cuts the supported
+     reliability read during one decision and isolates the ensuing
+     change in world payment with a charge-only reroute. It changes
+     a late answer in 64 of 8,998 lives and meets its feedback gate
+     in 5/8 under both laws. A persistent reconfiguration of the
+     maintaining organization remains to be demonstrated.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
