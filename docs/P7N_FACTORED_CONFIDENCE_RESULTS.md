@@ -22,12 +22,14 @@ score relative to margin-only under both laws. It did not show the
 same reliable improvement for unpowered and fresh observations.
 
 The raw discrepancy model was competitive with the calibrated
-probability model. The result supports task-specific reuse of addressed
-information in an architecture with individually predicted outcomes.
-It favors an explanation in terms of the computation and available
+probability model. An exploratory same-life comparison found that they
+differed on 1.41% and 1.90% of power choices, 1.51% and 1.77% of fresh
+choices, and .41% and .87% of final answers at the paired medians. It
+favors an explanation in terms of the computation and available
 signals shared with a simpler raw controller. The factorization and
 first-order ADC access were supplied. The probabilities and the joint
 comparison were fitted on paired executed outcomes.
 
 [Frozen protocol](P7N_FACTORED_CONFIDENCE_PROTOCOL.md) ·
-[Full report](../lab/p7n_factored_confidence/discovery/REPORT.md)
+[Full report](../lab/p7n_factored_confidence/discovery/REPORT.md) ·
+[Decision parity audit](../lab/audit_factored_raw_parity.py)

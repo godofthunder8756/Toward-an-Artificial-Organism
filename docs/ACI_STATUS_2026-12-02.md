@@ -384,6 +384,15 @@ N5 question is whether carried evidence changes which ongoing
 maintenance processes are configured, and whether that change in turn
 keeps the same representation available.
 
+The next N5 discriminator is a persistent contact assignment. At equal
+future charge, change the earlier estimate and test whether it causes
+a different routing map that carries over after the allocating act.
+Then clamp just that map and test the effect on the original estimate's
+future readability. A fixed map and a freshly computed map with the
+same contacts, observations and power would test whether the persistent
+assignment adds a causal role. This moves the outcome beyond a change
+in how many units of power arrive from the world.
+
 ## Relation to subjective self-awareness
 
 An ACO conjunction would give a single causal architecture to
