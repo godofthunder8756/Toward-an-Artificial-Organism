@@ -362,6 +362,24 @@ the project's five necessary functional properties have bounded support.
   reliability input at equal energy and follows the altered route to a
   later physical repair. Its causal gate passes in 6/8 matched and 5/8
   shifted substrates. The raw readback selects nearly the same routes.
+- [P7u](docs/P7U_REPAIR_HISTORY_REGENERATION_RESULTS.md) rebuilds a
+  cleared physical map using two actual before-and-after repair
+  observations. Direct comparison extracts actuator information more
+  effectively than the learned selector.
+  [P7v](docs/P7V_RECEIPT_CALIBRATED_REPAIR_RESULTS.md) uses those same
+  receipts to alter actual repair magnitude, with a stronger causal
+  effect in matched than shifted substrates.
+  [P7w](docs/P7W_EARNED_CONFIGURATION_RECONSTRUCTION_RESULTS.md) lets
+  earned power pay for rebuilding. Diverting the acquired map purchases
+  changes 433 repair addresses and 17 later answers across both laws.
+  [P7x](docs/P7X_RECURRING_RECEIPT_REVISION_RESULTS.md) uses a new real
+  repair to refresh its own evidence for the next rebuild. The update
+  has a causal effect in 8/8 under both laws and adaptation remains weak.
+  [P7y](docs/P7Y_ACTIVE_REPAIR_DIAGNOSIS_RESULTS.md) learns when to apply
+  a stronger corrective pulse and uses the resulting observation to
+  rebuild the route. The information and causal-use criteria pass in
+  all eight substrates under both laws. Fixed alternatives remain
+  competitive on the training objective.
 
 ## History
 

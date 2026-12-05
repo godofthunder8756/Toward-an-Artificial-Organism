@@ -29,5 +29,14 @@ comparison with direct data protection on net task return. The
 outcome holds under a supplied currency, switch family, two recovery
 rounds and initial paired diagnostic opportunities.
 
+An exploratory one-round analysis pairs the initial funded lives
+before either arm can earn a different later payment. Rebuilding
+reduces terminal register error by 3.45 and 4.28 percentage points
+at the paired medians while reducing task return by .198 and .137 net
+tokens. About two-thirds of the lives that preserve more data earn
+less task reward under rebuilding. There is a measurable tradeoff
+between the two uses of the same energy.
+
 [Frozen protocol](P7W_EARNED_CONFIGURATION_RECONSTRUCTION_PROTOCOL.md) ·
-[Full report](../lab/p7w_earned_configuration_reconstruction/discovery/REPORT.md)
+[Full report](../lab/p7w_earned_configuration_reconstruction/discovery/REPORT.md) ·
+[Same-state resource tradeoff](../lab/p7w_earned_configuration_reconstruction/discovery/TRADEOFF.md)

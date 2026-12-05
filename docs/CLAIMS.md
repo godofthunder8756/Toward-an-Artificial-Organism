@@ -656,6 +656,32 @@ The credited historical learned results in section 2 use one family of systems:
      choice and data path clears its gate in 6/8 matched and 5/8 shifted.
      The raw readback reproduces nearly all assignments and the
      stronger task-value gate remains unmet.
+   - [P7u](P7U_REPAIR_HISTORY_REGENERATION_RESULTS.md) physically rebuilds
+     the erased repair address from actual earlier movement observations.
+     Directly comparing those observations identifies the stronger
+     contact in 89.71% and 70.63% of lives at the paired medians. The
+     acquired history-conditioned causal gate passes in 4/8 and 3/8.
+   - [P7v](P7V_RECEIPT_CALIBRATED_REPAIR_RESULTS.md) uses the earlier
+     addressed response for the next actual command magnitude while
+     holding the map and power fixed. Its paired history substitution
+     gate passes in 6/8 matched and 2/8 shifted. Control rules remain
+     competitive on overall reconstruction.
+   - [P7w](P7W_EARNED_CONFIGURATION_RECONSTRUCTION_RESULTS.md) lets the
+     actual prior world payment fund an active replacement of the route.
+     The acquired rebuild contact transfer changes the physical repair
+     in 433 lives and final answers in 17. Learned use reaches its
+     gate in 2/8 matched and 6/8 shifted. Net value remains unestablished.
+   - [P7x](P7X_RECURRING_RECEIPT_REVISION_RESULTS.md) writes the actual
+     subsequent repair observation into the addressed history. Removing
+     just that write changes the next rebuilt map and final integrity
+     at the margin in 8/8 under both laws. Adaptation to hidden gain
+     changes and comparative reconstruction remain weak.
+   - [P7y](P7Y_ACTIVE_REPAIR_DIAGNOSIS_RESULTS.md) learns to use a
+     stronger actual correction to gather evidence about its actuator.
+     The new observation causally affects the next rebuilt route at the
+     same preceding work. Both the information and causal-use gates pass
+     in 8/8 under both laws. The comparative value gate passes in 1/8
+     matched and 0/8 shifted.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
