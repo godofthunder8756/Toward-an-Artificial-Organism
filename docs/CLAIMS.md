@@ -818,6 +818,23 @@ The credited historical learned results in section 2 use one family of systems:
      later allocation and independently affects the world earnings that
      determine the next maintenance selection. The joint closure and
      comparative continuation gates pass in 0/8 in all contexts.
+   - [P7as](P7AS_CALIBRATION_RELIABILITY_RESULTS.md) learns a separate
+     error alarm from the disagreement between repeats of a paid probe.
+     The witness-only exchange at fixed signed correction and bank
+     dissociates alarm from error in 8/8 scheduled substrates under both
+     laws. A supplied reliance rule changes 313 repairs and 37 final
+     error patterns across both booking contexts. The learned forecast
+     with the witness misses the registered predictive criterion.
+   - [P7at](P7AT_RELIABILITY_GUIDED_UPKEEP_RESULTS.md) selectively
+     exchanges the forecast at fixed physical evidence and resources.
+     The registered purchase and final-data criterion passes in 8/8
+     scheduled substrates under both laws and 2/8 after acquired booking.
+     Cutting just the paid reliability write changes the next renewal
+     and final data in 11 traces, all recovered by the original next
+     decision. Restoring only the forecast recovers two of those traces.
+     Restoring only direct witness input recovers nine, including those
+     two. Forecast value over the direct-input control and the acquired
+     recurrence criterion remain open.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

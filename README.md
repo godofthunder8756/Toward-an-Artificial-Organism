@@ -469,6 +469,15 @@ the project's five necessary functional properties have bounded support.
   bookings. A complete individual return path through earnings appears
   after a scheduled booking. The replication and continuing benefit
   criteria miss.
+  [P7as](docs/P7AS_CALIBRATION_RELIABILITY_RESULTS.md) learns an error
+  forecast from a separately stored measurement of sensor variability.
+  It changes repairs at paired primary readings and spending. The added
+  measurement misses the predictive criterion in both booking contexts.
+  [P7at](docs/P7AT_RELIABILITY_GUIDED_UPKEEP_RESULTS.md) uses the frozen
+  estimate in paid maintenance decisions. An altered reliability write
+  changes the next purchase decision and final data in 11 booking-context
+  traces. Restoring the original decision rescues final data. The acquired
+  recurrence and comparative benefit criteria miss.
 
 ## History
 
