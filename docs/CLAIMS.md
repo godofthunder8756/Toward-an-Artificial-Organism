@@ -771,6 +771,21 @@ The credited historical learned results in section 2 use one family of systems:
      occur in the branch where the first diversion induces the second
      refresh. The acquired repeat gate and comparative continuity pass
      in 0/8 under each law.
+   - [P7am](P7AM_SIGNED_CALIBRATION_RESULTS.md) stores signed gain and
+     bias from known references measured through the same fault as the
+     primary read. The acquired immediate and aged write diversions
+     alter 191 and 113 commands. The learned correction misses the
+     cross-substrate criteria. The conventional inverse using the same
+     measured record reduces independent continuing verification loss
+     relative to the learned correction in all eight substrates under
+     both laws and booking modes.
+   - [P7an](P7AN_SIGNED_MAINTENANCE_CHOICE_RESULTS.md) lets the carrier
+     choose when to pay for that signed calibration. The causal use and
+     feedback gates pass under both laws after scheduled bookings.
+     Physical write diversion changes 68 subsequent acquired refreshes
+     in 401 paid cases. Applying just the original next purchase rescues
+     six final error patterns. The acquired gates and continuing value
+     do not replicate across the required substrates.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

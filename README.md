@@ -438,6 +438,16 @@ the project's five necessary functional properties have bounded support.
   lives, applying only the original third purchase restored the final
   data after a second calibration diversion. The recurrence fell short
   of the replication criterion.
+  [P7am](docs/P7AM_SIGNED_CALIBRATION_RESULTS.md) measures signed gain
+  and offset from the carrier's own read circuit. The retained write
+  changes 113 later acquired repair commands. A supplied affine inverse
+  using the same measurements improves continuing data more than the
+  learned correction.
+  [P7an](docs/P7AN_SIGNED_MAINTENANCE_CHOICE_RESULTS.md) learns when to
+  buy that calibration. The feedback criterion passes in 7/8 matched and
+  6/8 shifted substrates after scheduled bookings. Six individual final
+  error patterns are recovered by purchase-only rescue after acquired
+  bookings. The acquired replication and continuing value gates miss.
 
 ## History
 
