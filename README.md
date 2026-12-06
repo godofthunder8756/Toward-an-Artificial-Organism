@@ -403,6 +403,10 @@ the project's five necessary functional properties have bounded support.
   rebuilt route through actual world earnings into another repair choice.
   The acquired receipt intervention changes 280 routes and five later
   bank balances. Learned organizational feedback falls short of its margin.
+  [P7ae](docs/P7AE_NEED_CONDITIONED_REPAIR_ROUTE_RESULTS.md) learns a
+  paid route from current register need and actuator response. Receipt
+  diversion changes 110 routes in naturally acquired rebuilds. The
+  comparative continuity criterion remains open.
 
 ## History
 

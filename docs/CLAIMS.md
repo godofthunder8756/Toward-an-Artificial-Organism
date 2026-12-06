@@ -715,6 +715,12 @@ The credited historical learned results in section 2 use one family of systems:
      later purchases and actual maintenance operations in the intact
      carrier. All acquired feedback gates pass in 0/8 under both laws.
      The forced controller changes 47 banks after 1,696 route changes.
+   - [P7ae](P7AE_NEED_CONDITIONED_REPAIR_ROUTE_RESULTS.md) combines
+     a live read of both damaged registers with the fresh actuator
+     receipt to choose the paid route. Acquired receipt use changes
+     110 repair addresses, 35 final error patterns and two later
+     balances. Its causal gate passes in 6/8 matched and 4/8 shifted
+     substrates. Comparative continuity passes in 0/8 under each law.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

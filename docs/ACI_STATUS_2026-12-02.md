@@ -492,6 +492,18 @@ gate misses in every substrate under both laws. A useful learned route
 choice must make enough of a difference to the continuing data and
 environmental response to influence future available upkeep.
 
+[P7ae](P7AE_NEED_CONDITIONED_REPAIR_ROUTE_RESULTS.md) lets the learned
+route writer compare the needs of both registers using current
+measurements as well as its acquired actuator response. Work-matched
+history diversion changes 110 routes and 35 final error patterns
+among 871 naturally purchased reconstructions. The learned choice
+misses the continuity margin. In an exploratory comparison with both
+actual repair routes available, closeness to the original noisy reading
+and final truth-relative error favored the same route in roughly half
+of cases where both measures distinguished the alternatives. This
+limits the use of immediate restoration as a training substitute for
+the stronger delayed requirement.
+
 ## Relation to subjective self-awareness
 
 An ACO conjunction would give a single causal architecture to
