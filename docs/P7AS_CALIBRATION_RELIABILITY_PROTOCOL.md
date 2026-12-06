@@ -1,0 +1,36 @@
+# P7as protocol for a dissociable estimate of calibration reliability
+
+P7ar uses a signed calibration to correct a reading and to guide spending. This assay adds a second, separately stored measurement whose prediction target is the error of the already corrected read. It tests whether the physical estimate of recent instability predicts this error and can change how the carrier relies on its own reading. A coupled but distinct inference about another decision process is the motivating comparison with second-order accounts of confidence. [Fleming and Daw, 2017](https://discovery.ucl.ac.uk/id/eprint/1535601/)
+
+## Measurement, comparison and intervention
+
+- Use the same acquired timing and routing controller as P7ar for the intact history and the round-eight maintenance expenditure. Add a hidden sensor variability regime shared by the two addresses. It persists between rounds with a smaller chance of replacement under the matched law than under shift. In unstable periods independent stochastic error increases in each primary motor read and the repeated pilot reads. The ordinary signed estimator continues to use the mean response at the two drive levels. The latent regime and independent verification sensor are unavailable to the acting heads.
+- At an actually bought reference, store the log-transformed same-level disagreement on the otherwise idle pilot contact. Both estimates use the same measurements and work. Taking a difference within the same known level discards the level mean and measures repeat variability. The witness decays by .87 per round and sometimes loses its charge independently of the signed coefficients. World study observations and financial rules remain inherited. A separate challenge can perturb the primary ADC with the stored witness and signed record unchanged.
+- Fit two-branch probabilities for whether the corrected read differs by more than .23 from a separate, noisy measurement of the current damaged contact. Train on matched booked offsets 5880–5885. All fitted heads see the same factual states, training labels, and elapsed time since the latest measurement. RAW sees first-order evidence and timing. SIGNED additionally sees the signed calibration, its corrected read and its discrepancy from the earlier sensor. WITNESS adds the separately stored repeat variability. Use the development prevalence as each address's alarm threshold, clamped to [.18, .72]. The labels and thresholds never update during the held assay. Evaluate disjoint offsets 5890–5896 across eight substrates, both laws and both initial booking contexts. Score recent booked cases with a measurement from the last three rounds.
+- At the held round-eight state exchange only the physical witness across booked cases with the same offered bank and recent measurement age group. Hold the primary read, signed record, known clock, price and booked expense fixed. Measure changes to the predicted alarm and later behavior under a common supplied reliance rule. Higher estimated error shifts the motor input toward the inherited earlier reading on unrefreshed lanes. The newly acquired signed coefficients take precedence where the intact action buys a new measurement. The world policy still reads its own signed record, with any effect through the motor measured as a downstream consequence. Restore the original witness and replay the exact action.
+- In the other causal direction, independently alter the primary ADC signal by a fixed .42 in one of the two signs per address. Measure changed corrected errors where the learned alarm stays fixed, while requiring the witness, signed record and balance to remain unchanged. Report false alarms and misses on the intact held states as separate phenomena. They do not establish validity of the witness without the held predictive comparison and selective intervention.
+- Run an additional scheduled comparison in which both sensors have constant variance with the same mixture-averaged energy. Train its learners from scratch on the same developmental offsets and apply the same held offsets. This checks whether the architecture only finds an apparent benefit from fitting and using a redundant statistic when variance has no latent persistence. The comparison is reported separately from the two variable laws.
+
+## Registered tests
+
+1. **Prediction.** With at least 25 recent booked cases, improve the held Brier score by at least .002 over both learned controls.
+2. **Dissociation.** With at least 25 such cases, the witness-only exchange at fixed primary reading changes the alarm in at least 5% and the primary-only challenge changes an error without changing its alarm in at least 10%. Observe at least two intact false alarms and two intact misses over the evaluated addresses.
+3. **Motor use.** With at least 25 cases, the isolated witness exchange changes at least 3% of actual repair commands and at least one final error pattern while the paid operation and ordinary signed estimate remain paired. Restoring the evidence recovers the intact command and data.
+
+Require six of eight substrates under both variable laws in the same booking context. Expectations of meeting the criteria are .65, .80 and .55 after scheduled and .50, .60 and .35 after acquired bookings. Expect constant-variance scheduled training to fail the prediction comparison across substrates. This project separates internal evaluation, useful action and general self-awareness. The purchase decision remains inherited in this assay and the direct role of learned reliability in upkeep remains a separate question.
+
+| Admission | Answer |
+| --- | --- |
+| Q1 | Can the carrier predict errors of its own already corrected read from evidence stored independently of that correction? |
+| Q2 | Same-level disagreement survives where the signed correction can be held fixed and changes the learned error estimate and motor use. |
+| Q3 | The signed or current-input rival explains prediction, or the intervention cannot dissociate error from alarm at paired work. |
+| Q4 | Current read, elapsed probe age and direct signed calibration, plus an equal-variance control with no persistent variability regime. |
+| Q5 | P7ar gives the signed record causal roles in timing and wiring without independently assessing that record's own reliability. |
+| Q6 | Compare resource choices with and without the learned reliability while holding the first-order capture and actual spending options fixed. |
+| Q7 | Inspect which part failed among physical witness retention, predictive increment, alarm dissociation and causal reliance. |
+| Q8 | A simulated continuing sensor with two known levels, a separate witness contact, a shared paid reference and an independent error scorer. |
+| Q9 | Corrected-value error and learned reliability are tested separately from their economic value. |
+| Q10 | Bounded operational self-evaluation in a specified simulated sensor under two variability laws. |
+| Q11 | Tests an N4 property on the N3 and N5 carrier. Their closed conjunction with evaluation remains open. |
+| Q12 | The physical signal, noise family, age and wear, initial booking and fixed reliance interface are supplied. |
+| Q13 | A positive selective result distinguishes evaluating a read's reliability from simply correcting a known offset or copying the corrected value. |
