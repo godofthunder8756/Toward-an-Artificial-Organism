@@ -721,6 +721,13 @@ The credited historical learned results in section 2 use one family of systems:
      110 repair addresses, 35 final error patterns and two later
      balances. Its causal gate passes in 6/8 matched and 4/8 shifted
      substrates. Comparative continuity passes in 0/8 under each law.
+   - [P7af](P7AF_EXPECTED_REPAIR_EFFECT_RESULTS.md) predicts the actual
+     effect of candidate signed repairs using the same current readings
+     and independently changed probe history. Its forecast gate passes
+     in 8/8 matched and 3/8 shifted substrates on acquired purchases.
+     The receipt intervention changes 48 acquired repairs and 14 final
+     error patterns. Final continuity remains below the margin in all
+     substrates under both laws.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

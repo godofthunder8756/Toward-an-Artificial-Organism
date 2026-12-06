@@ -407,6 +407,10 @@ the project's five necessary functional properties have bounded support.
   paid route from current register need and actuator response. Receipt
   diversion changes 110 routes in naturally acquired rebuilds. The
   comparative continuity criterion remains open.
+  [P7af](docs/P7AF_EXPECTED_REPAIR_EFFECT_RESULTS.md) predicts the
+  movement from each candidate signed repair. Receipt history improves
+  forecasts across matched substrates. Changing the history alters 48
+  acquired repairs, with weaker forecast benefit and causal use under shift.
 
 ## History
 

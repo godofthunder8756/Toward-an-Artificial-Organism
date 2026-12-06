@@ -16,7 +16,7 @@ the evidence scopes and decision rules of the original studies.
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. P7b removes physical support from the same analog forecast at matched contact work and impairs later estimation in all eight substrates under both laws. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
 | N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7l interrupts one reliability channel and changes acquisition plus protection while holding both first-order branches fixed. P7ab selectively restores the same probe observation to two distinct maintenance decisions, with the route decoder supplied. | Test separately acquired consumers of a common representation on new tasks and compare with state-blind and raw-history controllers at matched information. |
 | N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6t clears its live calibration margin in both laws in 8/8. P6z–P6zb miss the upkeep timing gate. P7m actively restores selected content across three rounds. P7aa learns to distribute recurring earned power among four possible uses in 8/8 under both laws. P7ac acquires deferral to fund a compound repair in 7/8 under both laws while falling short of the continuity margin. | Learn the value of applying a timed repair to the register that needs it, using the carrier's own later data and energy outcomes. |
-| N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 under both laws. P6zu and P6zw dissociate a written-register estimate from the command. P7y uses a corrective pulse to obtain an observation that changes its future route. P7ab changes earned allocation via that observation with current first-order readings and power fixed, in 8/8 under both laws. | Test how the carrier estimates the continued validity of its own probe evidence and compare against a current-only allocator and a direct history controller. |
+| N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 under both laws. P7ab changes earned allocation via the observed response at fixed first-order readings and power in 8/8 under both laws. P7af learns to forecast the signed effects of its own correction, with a forecast gain in 8/8 matched and 3/8 shifted on acquired purchases. | Track independently observed agreement across repeats and test whether a retained forecast can guide reliance and upkeep at fixed first-order readings. |
 | N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7x and P7y regenerate the route after erasure using fresh repair evidence in 8/8 under both laws. P7aa learns a probe-to-rebuild path within a single budget. P7ac improves the timeliness of reconstruction. P7ad traces circuit effects through five changed earned banks in the acquired arm and misses the feedback gate. | Learn and intervene on route outcomes that couple first-order access to later earned maintenance in the same carrier. |
 
 The current work supports operational self-monitoring: a system evaluates
@@ -503,6 +503,19 @@ and final truth-relative error favored the same route in roughly half
 of cases where both measures distinguished the alternatives. This
 limits the use of immediate restoration as a training substitute for
 the stronger delayed requirement.
+
+[P7af](P7AF_EXPECTED_REPAIR_EFFECT_RESULTS.md) learns a forward
+prediction of the immediate effects of each candidate actuator and
+command sign from actual observations. It improves the forecast with
+the probe history on matched substrates. The receipt changes 48
+acquired repairs and 14 final error patterns. The continuity criterion
+misses under both laws. In the paired forecast audit, errors common
+to both signs account for more than 99.7% of overall movement forecast
+error, concentrated in the worst 5% of booked lives. The next
+discriminator is whether the carrier can identify unreliable cases
+before acting, pay for a separate observation when it is useful, and
+improve later access at paired initial content and energy. Local
+restoration provides a separate early measure.
 
 ## Relation to subjective self-awareness
 
