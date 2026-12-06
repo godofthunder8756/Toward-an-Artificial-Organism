@@ -755,6 +755,22 @@ The credited historical learned results in section 2 use one family of systems:
      patterns. Refit history helps predict disagreement on aged states.
      The confirmation's information gate passes in 0/8 matched and 1/8
      shifted substrates in acquired bookings. Continuing value misses.
+   - [P7ak](P7AK_REFRESH_ACTION_VALUE_RESULTS.md) learns the marginal
+     value of a paid refresh using physically paired alternatives. A
+     targeted benefit exchange changes 308 acquired refresh decisions,
+     10 repairs or routes, and six final error patterns. Forcing refresh
+     versus save under fixed weighted reliance changes 72 of 861 acquired
+     commands and 14 final error patterns. The richer forecast and
+     continuing performance miss their registered criteria in both laws.
+   - [P7al](P7AL_REPEATED_PAID_CALIBRATION_FEEDBACK_RESULTS.md) follows
+     the calibration and earned bank for four paid rounds. The first
+     write diversion switches the second refresh decision in 35 of 337
+     acquired cases. A nested diversion switches the third refresh in
+     11 of those. Restoring the third purchase alone rescues two final
+     error patterns on two acquired matched-law substrates. Both cases
+     occur in the branch where the first diversion induces the second
+     refresh. The acquired repeat gate and comparative continuity pass
+     in 0/8 under each law.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

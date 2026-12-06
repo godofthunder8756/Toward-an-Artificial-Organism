@@ -16,8 +16,8 @@ the evidence scopes and decision rules of the original studies.
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. P7b removes physical support from the same analog forecast at matched contact work and impairs later estimation in all eight substrates under both laws. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
 | N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7ab selectively restores the same probe observation to two distinct maintenance decisions. P7ah separates the effects of calibration on purchased observations and the signed repair at a fixed purchase, with supplied reliance weighting. | Learn both acquisition and reliance, then compare them at fixed primary content, calibration and paid options. |
 | N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6t clears its live calibration margin in both laws in 8/8. P6z–P6zb miss the upkeep timing gate. P7m actively restores selected content across three rounds. P7aa learns to distribute recurring earned power among four possible uses in 8/8 under both laws. P7ac acquires deferral to fund a compound repair in 7/8 under both laws while falling short of the continuity margin. | Learn the value of applying a timed repair to the register that needs it, using the carrier's own later data and energy outcomes. |
-| N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P7ah changes acquired purchases and signed repairs through separate calibration inputs at the same primary reading. P7aj improves disagreement prediction in 8/8 under both laws by refitting to aged observations. The separate write confirmation adds little predictive or causal benefit. | Test whether a forecast of the marginal benefit of buying more evidence can drive both reliance and acquisition at paired primary content and power. |
-| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7x and P7y regenerate the route after erasure in 8/8 under both laws. P7aa learns a probe-to-rebuild path within a single budget. P7ad traces five changes in earned banks and misses the feedback gate. P7ai isolates 26 acquired changes in whether the calibration receives its own next paid refresh. Its acquired retention gate passes in 0/8 matched and 1/8 shifted substrates. | Test whether the self-renewal path reliably preserves usable evidence and first-order data through multiple further earned opportunities. |
+| N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P7ah changes acquired purchases and signed repairs through separate calibration inputs at the same primary reading. P7aj improves disagreement prediction in 8/8 under both laws by refitting to aged observations. In P7ak, exchanging the predicted benefit of a paid refresh changes 308 acquired purchases and six final error patterns. | Test a calibration that measures the same disturbance as the primary read and can support a directed correction. |
+| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7x and P7y regenerate the route after erasure in 8/8 under both laws. P7aa learns a probe-to-rebuild path within a single budget. P7ad traces five changes in earned banks and misses the feedback gate. P7ai isolates 26 acquired changes in whether the calibration receives its own next paid refresh. In P7al, a second calibration diversion changes a third refresh in 11 acquired cases. Resupplying only the original purchase rescues final error in two. | Increase the amount of correctable information in the retained calibration and test dependable reuse through multiple paid rounds. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -554,9 +554,40 @@ across both laws. Replacing just the confirmation changes some
 actual repair commands at the same purchases. It rarely adds
 predictive value beyond the otherwise matched history model.
 Neither form yields a reliable gain in access to the continued data.
-The next discriminator is whether the system can learn which
-uncertainty signals predict the actual benefit of future refreshes
-and reuse that prediction across repeated opportunities.
+
+[P7ak](P7AK_REFRESH_ACTION_VALUE_RESULTS.md) fits the effect of spending
+on a calibration against a paired save action. Exchanging the learned
+value changes purchases at fixed primary content and resources. In 861
+acquired cases, physically forcing refresh versus save changes 36
+commands under inherited reliance and 72 under fixed weighted reliance.
+Under inherited reliance, 24 have a verification loss difference above
+the numerical tolerance. Buying fresh evidence and improving the quality
+of the data therefore come apart in this architecture.
+
+[P7al](P7AL_REPEATED_PAID_CALIBRATION_FEEDBACK_RESULTS.md) adds two paid
+rounds to the same life. Diverting the first paid calibration switches
+the second refresh decision in 35 of 337 acquired cases. Diverting the
+second where it was actually bought switches the third refresh in 11 of
+the 35. Reapplying the original third purchase rescues two final error
+patterns under the matched law. In both cases the first diversion induced
+the second purchase, and preserving the second write sent the third
+expenditure toward protecting the data. The matched and shifted acquired
+repeat gates and sustained performance both miss.
+
+A direct next discriminator is whether the paid pilot samples a read
+fault that the controller can correct. The existing pilot stores the
+magnitude of deviations from one reference level. Equal positive and
+negative offsets yield identical magnitudes, although they require
+opposite corrections. In a noiseless numerical check, offsets of −.08
+and +.08 produce the same primary reading of zero and the same residual
+magnitude of .08. Using two readings each at −.25 and +.25 recovers
+the true inputs of +.08 and −.08 from the same pulse count. The next
+carrier test would route both known levels through the circuit that
+reads the primary data and retain the signed response. Compare the
+original magnitude statistic, the signed response and an affine
+calibrator at equal price, with both signed approaches seeing the same
+measurements. A paid write diversion and rescue can then test whether
+the response changes the repair at matched readings, contact and funds.
 
 ## Relation to subjective self-awareness
 

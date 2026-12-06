@@ -428,6 +428,16 @@ the project's five necessary functional properties have bounded support.
   separate confirmation of the aged calibration. Retraining with aged
   examples improves forecast accuracy. The particular confirmation
   does little to improve later decisions over a history-only model.
+  [P7ak](docs/P7AK_REFRESH_ACTION_VALUE_RESULTS.md) measures the physical
+  effect of buying a late refresh from the same funded state. Exchanging
+  the learned benefit changes 308 acquired refresh decisions and six
+  final error patterns. Most late refreshes leave the repair unchanged,
+  even when the policy always uses weighted reliance.
+  [P7al](docs/P7AL_REPEATED_PAID_CALIBRATION_FEEDBACK_RESULTS.md) extends
+  this carrier through four paid decisions. In two naturally acquired
+  lives, applying only the original third purchase restored the final
+  data after a second calibration diversion. The recurrence fell short
+  of the replication criterion.
 
 ## History
 
