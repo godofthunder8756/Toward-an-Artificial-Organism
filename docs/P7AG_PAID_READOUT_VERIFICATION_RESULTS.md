@@ -29,5 +29,18 @@ derived disagreement score, so a distinct uncertainty signal needs
 a separate causal test. The sensor and its priced alternative were
 supplied, and the effect of the read is bounded to this simulator.
 
+An exploratory comparison of the two forced purchases grouped the same
+bookings by actual disagreement. On acquired bookings above the .30
+disagreement threshold, verification reduced mean verification loss by
+.00928 matched and .01067 shifted at paired medians. Below the threshold
+the gains were .00230 and .00150. Shifted learned purchases occurred in
+47.37% of the higher-disagreement group and 56.69% of the lower group.
+In paired replay, giving the same number of reads to the highest-risk
+shifted bookings improved verification loss by .00300 at the median
+and left median terminal error unchanged. The replay can rank the
+whole held batch. A threshold learned on development pairs offers an
+individual decision rule and gives a smaller verification gain.
+
 [Frozen protocol](P7AG_PAID_READOUT_VERIFICATION_PROTOCOL.md) ·
-[Full report](../lab/p7ag_paid_readout_verification/discovery/REPORT.md)
+[Full report](../lab/p7ag_paid_readout_verification/discovery/REPORT.md) ·
+[Exploratory acquisition value comparison](../lab/p7ag_paid_readout_verification/discovery/ACQUISITION_VALUE.md)
