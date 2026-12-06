@@ -458,6 +458,17 @@ the project's five necessary functional properties have bounded support.
   allocator over a second routing cycle. The record from the first probe
   changes the next paid probe in eight acquired lives. The repeated
   reconfiguration and joint specialist-use criteria remain below threshold.
+  [P7aq](docs/P7AQ_SHARED_WORLD_CALIBRATION_RESULTS.md) traces a renewed
+  calibration into a separately intervened world policy. World-only record
+  exchange changes the next earned bank at the registered rates after
+  scheduled bookings. In 18 scheduled lives and two acquired lives,
+  the original balance alone restores the next work recommendation.
+  [P7ar](docs/P7AR_JOINT_PROBE_POLICY_RESULTS.md) lets the same learned
+  allocator buy a probe or switch its lane at every later opportunity.
+  The timing-and-routing criterion clears under both laws in acquired
+  bookings. A complete individual return path through earnings appears
+  after a scheduled booking. The replication and continuing benefit
+  criteria miss.
 
 ## History
 

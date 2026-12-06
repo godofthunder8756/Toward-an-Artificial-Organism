@@ -13,11 +13,11 @@ the evidence scopes and decision rules of the original studies.
 
 | ACO property | Current result and limitation | Next discriminator |
 | --- | --- | --- |
-| N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. P7b removes physical support from the same analog forecast at matched contact work and impairs later estimation in all eight substrates under both laws. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
-| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7ah separates the effects of calibration on acquired observations and signed repair. P7ap finds six acquired lives where the same changed measurement independently influences the next route purchase and the motor. The two-use gate misses. | Change the same physical record while independently examining its use for a world decision and for its own upkeep in the same life. |
-| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P7aa learns to distribute recurring earned power among four possible uses in 8/8 under both laws. P7ac acquires deferral to fund a compound repair in 7/8 under both laws. In P7ao an exchange of the calibrated estimate changes the destination of 102 paid probes after acquired bookings. The fitted rule misses comparative prediction and continuing value. | Let the same earned-budget controller choose both probe timing and whether to change the current route. |
+| N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. P7b removes physical support from the analog forecast at matched contact work and impairs later estimation in all eight substrates under both laws. A paired development check on the P7ar carrier shows the signed record decaying further when purchased writes are suppressed, with six final repair changes. | Test loss and selective restoration of the complete signed record in longer fully continuing paired lives. |
+| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7ap finds six acquired lives with independent allocation and motor use. P7aq finds independently changed allocation and world actions in 14 scheduled and two acquired lives. The joint criterion misses. | Test whether joint use transfers across new world demand functions with unchanged maintenance and measurement interfaces. |
+| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P7aa learns to distribute recurring earned power among four possible uses in 8/8 under both laws. P7ac acquires deferral to fund a compound repair in 7/8 under both laws. P7ao changes the destination of 102 paid probes after acquired bookings. P7ar clears the acquired joint timing-and-routing criterion in 8/8 and 7/8 under matched and shifted laws. Comparative prediction and continuing value miss. | Measure whether the controller can adapt both probe timing and routing to changes in latent sensor reliability and price. |
 | N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P7ah changes acquired purchases and signed repairs through separate calibration inputs at the same primary reading. P7aj improves disagreement prediction in 8/8 under both laws. P7am holds signed gain and offset measured through the primary reading circuit. The calibration alters later commands at paired primary content and pay, with a supplied affine correction strongest on continuing verification. | Test an estimate of the reliability of that corrected read under separate faults to data and calibration. Include direct estimation of the same circuit as a rival. |
-| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7x and P7y regenerate the route after erasure in 8/8 under both laws. P7aa learns a probe-to-rebuild path within a single budget. P7an passes the feedback criterion under both laws after scheduled initial bookings. P7ao's paid choice alters which address its later probe can reach. P7ap follows eight naturally acquired second-probe redirections with a renewed measurement, below the required replication margin. | Test repeated jointly learned probe timing and routing at a matched power price, with loss and selective rescue of the circuit's maintained port. |
+| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7x and P7y regenerate the route after erasure in 8/8 under both laws. P7ao's paid choice alters the next probe lane and P7ap follows eight acquired second-probe redirections. P7aq traces world earnings into the next maintenance choice. P7ar finds one scheduled case of the return from acquired routing and measurement through earnings to an acquired probe purchase. The closed-path gate misses throughout. | Find a learned route through independently varied fault and upkeep conditions, then selectively break the circuit's paid renewal and reconstruction. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -618,8 +618,38 @@ In development, exchanging the record changed two world actions and one
 earned payment in 74 matched paired probes. In 53 shifted paired probes,
 the read changed in 38 cases and no world action changed. The alternate
 measurement came from a paid port diversion. The preflight supplied the
-port choice, and the prototype's world use has yet to be tested together
-with an acquired allocation and motor in a registered comparison.
+port choice. Its world input became the implementation used in the
+registered comparison with the acquired allocator and motor.
+
+[P7aq](P7AQ_SHARED_WORLD_CALIBRATION_RESULTS.md) runs that comparison
+using the renewed record from an acquired reconfiguration. Changing just
+the world consumer's record changes actual earnings and the next bank at
+the registered rate in 6/8 matched and 7/8 shifted scheduled substrates.
+Changing just the balance offered to the next selector restores the
+original work recommendation in 18 scheduled cases and two acquired
+cases. Nine of those cases also show independent upkeep and world-action
+use of the same record. The joint-use gate misses across both laws. The
+probe schedule is still supplied.
+
+[P7ar](P7AR_JOINT_PROBE_POLICY_RESULTS.md) replaces prescribed probe
+timing with a single learned choice among saving, protection, renewal
+and switching on every continued round. The matched value exchange
+clears the joint timing-and-routing criterion in 8/8 and 7/8 acquired
+substrates. A paid switch then a later acquired renewal yields one
+matched scheduled case in which the alternate signed record changes
+allocation and separately changes world earnings. At the next decision
+the earned unit purchases a probe. Supplying just the original zero
+balance recovers the intact recommendation to save. The registered
+closure threshold and comparative verification criteria remain unmet.
+
+In a [paired development check of the same fitted carrier](../lab/live_calibration_persistence.py),
+suppressing renewal writes while pairing the original paid work and
+primary state reduces the final mean retained calibration norm from
+.10484 to .02714 in 70 matched cases and from .13234 to .01622 in 68
+shifted cases. The cut changes six final repairs and one world action.
+Replacing only the measured record recovers the intact consumers. The
+check holds the underlying factual trajectory fixed and leaves the
+decay of influence across a freely diverging life open.
 
 ## Relation to subjective self-awareness
 

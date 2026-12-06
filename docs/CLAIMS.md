@@ -803,6 +803,21 @@ The credited historical learned results in section 2 use one family of systems:
      destinations. Six acquired lives show separate allocator and motor
      use of the same changed record. The acquired recurrence and two-use
      gates pass in 0/8 under both laws.
+   - [P7aq](P7AQ_SHARED_WORLD_CALIBRATION_RESULTS.md) gives the renewed
+     measurement to the allocator, motor and world policy in isolated
+     replays. The world-only exchange changes its actual earned payment
+     and later bank in 6/8 matched and 7/8 shifted scheduled substrates
+     at the registered rates. Restoring just the original offered balance
+     recovers the subsequent work recommendation in 18 scheduled lives
+     and two acquired lives. The acquired gates and sustained value miss.
+   - [P7ar](P7AR_JOINT_PROBE_POLICY_RESULTS.md) jointly learns when to
+     renew and when to reconfigure the probe instead of prescribing their
+     order. The shared value exchange clears the timing-and-routing gate
+     in 8/8 and 7/8 acquired substrates across the matched and shifted
+     laws. In one matched scheduled life the alternate record changes
+     later allocation and independently affects the world earnings that
+     determine the next maintenance selection. The joint closure and
+     comparative continuation gates pass in 0/8 in all contexts.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
