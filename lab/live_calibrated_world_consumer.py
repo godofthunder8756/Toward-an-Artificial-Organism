@@ -10,27 +10,35 @@ import run_p7ao_acquired_probe_routing as acquired
 signed = acquired.signed
 
 
-def world_step(life, funded, phase, purchase, repair, motor, *, world_record=None):
+def world_step(life, funded, phase, purchase, repair, motor, *, world_record=None, motor_record=None,
+               calibrated=True, separate=False):
     """Keep the repair input intact and give the separate world policy a calibrated read."""
     observation, reference = life.sense(funded, phase)
-    motor_reading = signed.affine(observation['content'], observation['condition'])
     own_record = observation['condition']
     calibration = own_record if world_record is None else np.asarray(world_record)
-    if calibration.shape != own_record.shape:
-        raise ValueError('The world estimate needs the same signed calibration shape as the carrier')
+    motor_input = own_record if motor_record is None else np.asarray(motor_record)
+    if calibration.shape != own_record.shape or motor_input.shape != own_record.shape:
+        raise ValueError('Each consumer needs the same signed calibration shape as the carrier')
+    motor_reading = signed.affine(observation['content'], motor_input)
     mapping = signed.world.base.evidence.mapping
-    original = mapping.offer
+    original_offer, original_execute = mapping.offer, mapping.execute
     captured = {}
 
     def world_offer(trial, state, gap, risk):
-        previous = original(trial, state, gap, risk)
+        previous = original_offer(trial, state, gap, risk)
         index = phase - signed.PHASES[0]
-        physical_read = life.transfer(previous['content'].clip(-signed.READ_LIMIT, signed.READ_LIMIT), index)
-        decoded = signed.affine(physical_read, calibration)
+        primary = previous['content']
+        physical_read = primary if separate else life.transfer(primary.clip(-signed.READ_LIMIT, signed.READ_LIMIT), index)
+        decoded = signed.affine(physical_read, calibration) if calibrated and not separate else physical_read
         captured.update(world_raw=physical_read, world_read=decoded, world_risk=risk, world_options=previous['feasible'])
         return previous | {'content': decoded}
 
-    with patch.object(mapping, 'offer', world_offer):
+    def world_execute(trial, state, data, risk, fitted):
+        result = original_execute(trial, state, data, risk, fitted)
+        captured['world_choice'] = result['choice']
+        return result
+
+    with patch.object(mapping, 'offer', world_offer), patch.object(mapping, 'execute', world_execute):
         state, trace = signed.motor_step(life, funded, phase, purchase, observation, motor_reading, reference, repair, motor)
     if not captured:
         raise ValueError('The separate world action did not receive the physical sensor reading')
