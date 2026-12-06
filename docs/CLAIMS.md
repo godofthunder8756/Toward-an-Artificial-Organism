@@ -728,6 +728,12 @@ The credited historical learned results in section 2 use one family of systems:
      The receipt intervention changes 48 acquired repairs and 14 final
      error patterns. Final continuity remains below the margin in all
      substrates under both laws.
+   - [P7ag](P7AG_PAID_READOUT_VERIFICATION_RESULTS.md) learns when the
+     primary reading of a current register is likely to disagree with an
+     available secondary sensor. The acquired forecast passes in 8/8
+     matched and 6/8 shifted substrates. At matched cost, diversion
+     of purchased reads changes 125 repairs and 24 final error patterns.
+     Sustained access clears in 0/8 in each context and law.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

@@ -411,6 +411,11 @@ the project's five necessary functional properties have bounded support.
   movement from each candidate signed repair. Receipt history improves
   forecasts across matched substrates. Changing the history alters 48
   acquired repairs, with weaker forecast benefit and causal use under shift.
+  [P7ag](docs/P7AG_PAID_READOUT_VERIFICATION_RESULTS.md) gives the carrier
+  a choice of two equal-price diagnostics. It can buy an independent
+  reading of its own damaged register or probe the actuator. Diverting
+  the bought reading changes 125 repairs after naturally acquired
+  bookings. Sustained access remains below the registered margin.
 
 ## History
 

@@ -517,6 +517,15 @@ before acting, pay for a separate observation when it is useful, and
 improve later access at paired initial content and energy. Local
 restoration provides a separate early measure.
 
+[P7ag](P7AG_PAID_READOUT_VERIFICATION_RESULTS.md) detects doubtful
+first-order readings before buying a diagnostic in 8/8 matched and
+6/8 shifted substrates on naturally acquired repairs. Physically
+diverting the alternate reading changes 125 repairs and 24 later
+error patterns with the earlier observation and price fixed. The
+comparative improvement in continuing access remains below its margin.
+The current-derived disagreement estimate and the later separately
+sensed input can be examined as different mechanisms.
+
 ## Relation to subjective self-awareness
 
 An ACO conjunction would give a single causal architecture to
