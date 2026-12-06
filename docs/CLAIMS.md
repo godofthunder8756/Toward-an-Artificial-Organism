@@ -786,6 +786,23 @@ The credited historical learned results in section 2 use one family of systems:
      in 401 paid cases. Applying just the original next purchase rescues
      six final error patterns. The acquired gates and continuing value
      do not replicate across the required substrates.
+   - [P7ao](P7AO_ACQUIRED_PROBE_ROUTING_RESULTS.md) lets retained
+     calibration guide the purchase of a persistent sensing location.
+     The acquired evidence-use gate clears in 8/8 and 7/8 under matched
+     and shifted laws. Exchanging the record redirects 102 acquired paid
+     probes, with 35 actual redirects after equal-priced port choices.
+     At a fixed paid choice, diverting only the switch write redirects
+     138 acquired probes. The complete reconfiguration gate clears in
+     8/8 and 7/8 scheduled and 2/8 and 2/8 acquired. The comparative
+     prediction and continuing value criteria miss.
+   - [P7ap](P7AP_RECURSIVE_PROBE_ROUTING_RESULTS.md) uses the same fitted
+     allocator in rounds six and eight. Changing only which record the
+     first routed probe supplies changes 26 following allocations and
+     eight later bought probe destinations in acquired cases. Four of
+     those eight pay equally for different
+     destinations. Six acquired lives show separate allocator and motor
+     use of the same changed record. The acquired recurrence and two-use
+     gates pass in 0/8 under both laws.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

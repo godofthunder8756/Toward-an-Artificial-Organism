@@ -14,10 +14,10 @@ the evidence scopes and decision rules of the original studies.
 | ACO property | Current result and limitation | Next discriminator |
 | --- | --- | --- |
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. P7b removes physical support from the same analog forecast at matched contact work and impairs later estimation in all eight substrates under both laws. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
-| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7ah separates the effects of calibration on acquired observations and signed repair. P7am and P7an test correction and learned spending in two assays on the signed carrier. | Change the same physical record while independently examining its use for a world decision and for its own upkeep in the same life. |
-| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P7aa learns to distribute recurring earned power among four possible uses in 8/8 under both laws. P7ac acquires deferral to fund a compound repair in 7/8 under both laws. P7an's learned refresh value changes real spending and errors after scheduled initial bookings, with weaker evidence following acquired bookings. It fails to outperform the fixed and simpler controls on continuing verification and final error. | Use the signed read to choose between renewing the current probe path and paying to reconfigure it for a different address, with the two choices sharing the same earned bank. |
+| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7ah separates the effects of calibration on acquired observations and signed repair. P7ap finds six acquired lives where the same changed measurement independently influences the next route purchase and the motor. The two-use gate misses. | Change the same physical record while independently examining its use for a world decision and for its own upkeep in the same life. |
+| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P7aa learns to distribute recurring earned power among four possible uses in 8/8 under both laws. P7ac acquires deferral to fund a compound repair in 7/8 under both laws. In P7ao an exchange of the calibrated estimate changes the destination of 102 paid probes after acquired bookings. The fitted rule misses comparative prediction and continuing value. | Let the same earned-budget controller choose both probe timing and whether to change the current route. |
 | N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P7ah changes acquired purchases and signed repairs through separate calibration inputs at the same primary reading. P7aj improves disagreement prediction in 8/8 under both laws. P7am holds signed gain and offset measured through the primary reading circuit. The calibration alters later commands at paired primary content and pay, with a supplied affine correction strongest on continuing verification. | Test an estimate of the reliability of that corrected read under separate faults to data and calibration. Include direct estimation of the same circuit as a rival. |
-| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7x and P7y regenerate the route after erasure in 8/8 under both laws. P7aa learns a probe-to-rebuild path within a single budget. P7al finds two acquired final error rescues via a third maintenance purchase. P7an passes the registered feedback criterion under both laws after scheduled initial bookings. Six naturally acquired final error patterns are rescued by restoring just the next purchase, below the acquired replication margin. | Test whether maintained evidence can choose and pay to change which address the probe circuit can reach on its next use. |
+| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7x and P7y regenerate the route after erasure in 8/8 under both laws. P7aa learns a probe-to-rebuild path within a single budget. P7an passes the feedback criterion under both laws after scheduled initial bookings. P7ao's paid choice alters which address its later probe can reach. P7ap follows eight naturally acquired second-probe redirections with a renewed measurement, below the required replication margin. | Test repeated jointly learned probe timing and routing at a matched power price, with loss and selective rescue of the circuit's maintained port. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -590,16 +590,36 @@ acquired bookings. Six acquired final error patterns recover when only
 the original following purchase is restored after a diverted write.
 The learned allocation misses the continuing performance margin.
 
-The [routed pilot prototype](../lab/live_routed_signed_calibration.py)
-uses part of the existing pilot register to record which address receives
-the next paid reference. In a development preflight on seeds 6300 and
-6307, 43 paired paid probes reached only the selected lane. The present
-repair and payment stayed paired across port changes. The later port
-choice changed 18 commands and three recorded error patterns. The
-experimenter supplied both alternative port settings. The route from
-retained evaluation to acquired reconfiguration and renewed evidence is
-still open. That route tests whether maintained content can change the
-organization of its own maintainer, beyond changing a purchase.
+[P7ao](P7AO_ACQUIRED_PROBE_ROUTING_RESULTS.md) fits a controller over the
+[routed pilot prototype](../lab/live_routed_signed_calibration.py). The
+paid write now sets the location that the next probe can physically
+measure. In acquired bookings, exchanging only the retained calibration
+redirects 102 subsequent paid probes. In 35 of those both policies paid
+equally for different destinations. The physical switch diversion, with
+the choice and initial motor behavior fixed, redirects 138 acquired
+probes and changes 45 later commands and nine final error patterns. The
+full physical criterion passes under both laws after scheduled bookings.
+The acquired cases pass the evidence-use criterion and miss the full
+physical criterion. The rich learned allocator fails the comparative
+prediction and continuing benefit tests in both laws.
+
+[P7ap](P7AP_RECURSIVE_PROBE_ROUTING_RESULTS.md) carries the learned port
+allocator into two consecutive configuration and measurement cycles.
+With first-order content, prior repair and bank held fixed, the alternate
+measured record changes 26 later acquired allocations and redirects eight
+later funded probes. A motor-only replay of the same record changes the
+repair independently in six of those 26 lives. The joint and recurrence
+criteria miss after acquired bookings. Probe timing is still prescribed.
+
+The [calibrated world-consumer prototype](../lab/live_calibrated_world_consumer.py)
+gives the separate inherited world policy a read through the same signed
+record, with the router, motor command and available actions paired.
+In development, exchanging the record changed two world actions and one
+earned payment in 74 matched paired probes. In 53 shifted paired probes,
+the read changed in 38 cases and no world action changed. The alternate
+measurement came from a paid port diversion. The preflight supplied the
+port choice, and the prototype's world use has yet to be tested together
+with an acquired allocation and motor in a registered comparison.
 
 ## Relation to subjective self-awareness
 

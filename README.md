@@ -448,6 +448,16 @@ the project's five necessary functional properties have bounded support.
   6/8 shifted substrates after scheduled bookings. Six individual final
   error patterns are recovered by purchase-only rescue after acquired
   bookings. The acquired replication and continuing value gates miss.
+  [P7ao](docs/P7AO_ACQUIRED_PROBE_ROUTING_RESULTS.md) learns a paid port
+  choice that changes where the next probe can measure. Exchanging only
+  the retained calibration redirects 102 funded probes after acquired
+  bookings. Diverting just the physical port write changes later commands
+  and data, with the complete causal criterion clearing after scheduled
+  bookings.
+  [P7ap](docs/P7AP_RECURSIVE_PROBE_ROUTING_RESULTS.md) reuses the learned
+  allocator over a second routing cycle. The record from the first probe
+  changes the next paid probe in eight acquired lives. The repeated
+  reconfiguration and joint specialist-use criteria remain below threshold.
 
 ## History
 
