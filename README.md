@@ -395,6 +395,14 @@ the project's five necessary functional properties have bounded support.
   buys from how it sets a purchased route. The isolated input changes
   578 allocations, with physical effects at the margin in 7/8 under
   both laws. Consistent adaptive benefit remains open.
+  [P7ac](docs/P7AC_PROMPT_REPAIR_REBUILD_RESULTS.md) holds two earned
+  units so the same probe can guide immediate or delayed reconstruction.
+  The timing criterion passes in 8/8 matched and 7/8 shifted substrates.
+  Learned banked use changes actual routes, and continuity remains open.
+  [P7ad](docs/P7AD_REBUILD_TO_EARNED_MAINTENANCE_RESULTS.md) traces the
+  rebuilt route through actual world earnings into another repair choice.
+  The acquired receipt intervention changes 280 routes and five later
+  bank balances. Learned organizational feedback falls short of its margin.
 
 ## History
 

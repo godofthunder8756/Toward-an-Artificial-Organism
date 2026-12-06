@@ -702,6 +702,19 @@ The credited historical learned results in section 2 use one family of systems:
      spending decisions and 63 later answers. Allocation and physical
      criteria pass in 8/8 and 7/8 in each law. The comparative benefit
      criterion passes in 1/8 under each law.
+   - [P7ac](P7AC_PROMPT_REPAIR_REBUILD_RESULTS.md) reserves two earned
+     units for a paid pulse and a route write. When gains change
+     between those actions, the immediate writer improves stronger
+     actuator selection by 61.51 and 43.19 points at the paired medians.
+     Timing passes in 8/8 and 7/8, learned deferral in 7/8 under both
+     laws, and acquired physical receipt use in 5/8 and 4/8. Comparative
+     continuity stays below its margin under both laws.
+   - [P7ad](P7AD_REBUILD_TO_EARNED_MAINTENANCE_RESULTS.md) traces 280
+     learned receipt-driven route changes into five changed later bank
+     balances. Exchanging only the actual earned balance changes three
+     later purchases and actual maintenance operations in the intact
+     carrier. All acquired feedback gates pass in 0/8 under both laws.
+     The forced controller changes 47 banks after 1,696 route changes.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

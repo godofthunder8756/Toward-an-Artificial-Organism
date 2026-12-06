@@ -32,6 +32,14 @@ patterns, four same-round answers and 48 final error patterns.
 Restoring only the readout recovered the intact trajectory. In the
 forced controls the same test changed 1,120 repair routes.
 
+An exploratory analysis of those route changes found that the intact
+receipt picked the stronger contact in 487 of 520 matched and 479 of
+600 shifted cases. Orienting the paired comparisons toward the stronger
+actuator reduced same-round truth-relative error by 1.61 and .77
+percentage points at the substrate medians. The final differences
+were .33 and .30 points. These comparisons help explain why improved
+actuator identification can produce only a small continuity gain.
+
 Timing solved a specific problem of using an outdated actuator estimate.
 Maintaining first-order content over several rounds remains open. The
 booking window, available plans, probe circuit and readout rule were
@@ -39,4 +47,5 @@ supplied. A test of the next earned payment is needed to determine when
 these rebuilt routes feed resources back into later upkeep.
 
 [Frozen protocol](P7AC_PROMPT_REPAIR_REBUILD_PROTOCOL.md) ·
-[Full report](../lab/p7ac_prompt_repair_rebuild/discovery/REPORT.md)
+[Full report](../lab/p7ac_prompt_repair_rebuild/discovery/REPORT.md) ·
+[Exploratory repair-strength comparison](../lab/p7ac_prompt_repair_rebuild/discovery/ROUTE_STRENGTH.md)

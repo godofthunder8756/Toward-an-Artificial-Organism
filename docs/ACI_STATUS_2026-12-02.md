@@ -15,9 +15,9 @@ the evidence scopes and decision rules of the original studies.
 | --- | --- | --- |
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. P7b removes physical support from the same analog forecast at matched contact work and impairs later estimation in all eight substrates under both laws. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
 | N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7l interrupts one reliability channel and changes acquisition plus protection while holding both first-order branches fixed. P7ab selectively restores the same probe observation to two distinct maintenance decisions, with the route decoder supplied. | Test separately acquired consumers of a common representation on new tasks and compare with state-blind and raw-history controllers at matched information. |
-| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6t clears its live calibration margin in both laws in 8/8. P6z–P6zb miss the upkeep timing gate. P7m actively restores selected content across three rounds. P7z trains increased rebuilding in 8/8 under both laws. P7aa learns to distribute recurring earned power among four possible uses in 8/8 under both laws and falls short of its continuity margin. | Test whether retaining enough power for closely timed diagnosis and reconstruction can improve continued access under unannounced changes. |
+| N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6t clears its live calibration margin in both laws in 8/8. P6z–P6zb miss the upkeep timing gate. P7m actively restores selected content across three rounds. P7aa learns to distribute recurring earned power among four possible uses in 8/8 under both laws. P7ac acquires deferral to fund a compound repair in 7/8 under both laws while falling short of the continuity margin. | Learn the value of applying a timed repair to the register that needs it, using the carrier's own later data and energy outcomes. |
 | N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 under both laws. P6zu and P6zw dissociate a written-register estimate from the command. P7y uses a corrective pulse to obtain an observation that changes its future route. P7ab changes earned allocation via that observation with current first-order readings and power fixed, in 8/8 under both laws. | Test how the carrier estimates the continued validity of its own probe evidence and compare against a current-only allocator and a direct history controller. |
-| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7o traces external payment into subsequent allocation. P7x and P7y regenerate the route after erasure using fresh repair evidence in 8/8 under both laws. P7aa learns a probe-to-rebuild path with the same recurring world budget in 3/8 matched and 6/8 shifted. | Test whether an acquired policy can control the time between collecting repair evidence and spending it, and isolate the allocation path from the supplied route decoder. |
+| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7x and P7y regenerate the route after erasure using fresh repair evidence in 8/8 under both laws. P7aa learns a probe-to-rebuild path within a single budget. P7ac improves the timeliness of reconstruction. P7ad traces circuit effects through five changed earned banks in the acquired arm and misses the feedback gate. | Learn and intervene on route outcomes that couple first-order access to later earned maintenance in the same carrier. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -470,10 +470,27 @@ the same observation to the allocator and to the route writer. Changing
 only the allocator's receipt alters 578 decisions, 306 protection choices
 and 63 world answers with the initial data and charge paired. The
 allocation and physical-use gates pass across both laws. Comparative
-benefit passes in 1/8 in each law. The next design should test whether
-banking two earned units lets the system diagnose and rebuild within
-one period of stable actuator gain. Compare this option with spreading
-the same work across two rounds and with two units of direct protection.
+benefit passes in 1/8 in each law.
+
+[P7ac](P7AC_PROMPT_REPAIR_REBUILD_RESULTS.md) banks two earned units and
+reserves them for diagnosis and rebuilding within one gain period or
+with a delay. The immediate option usually picks the stronger actuator
+when the delayed branch would wait through a gain change. Acquired
+deferral clears under both laws. The learned policy buys some immediate
+rebuilds, and diverting their receipts changes 166 real routes. The
+contents are still repaired only marginally better when the stronger
+actuator is selected. A next architectural test should predict which
+actual repair will preserve access to needed data, combining the
+observed actuator response with evidence about the register's needs.
+
+[P7ad](P7AD_REBUILD_TO_EARNED_MAINTENANCE_RESULTS.md) traces that
+repair choice into the next source of energy. Matched receipt diversion
+changes 280 early routes and five later budgets in the acquired policy.
+Moving those actual balances with current evidence fixed changes
+physical maintenance in some continuations. The complete feedback
+gate misses in every substrate under both laws. A useful learned route
+choice must make enough of a difference to the continuing data and
+environmental response to influence future available upkeep.
 
 ## Relation to subjective self-awareness
 
