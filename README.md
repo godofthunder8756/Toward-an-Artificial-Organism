@@ -416,6 +416,10 @@ the project's five necessary functional properties have bounded support.
   reading of its own damaged register or probe the actuator. Diverting
   the bought reading changes 125 repairs after naturally acquired
   bookings. Sustained access remains below the registered margin.
+  [P7ah](docs/P7AH_DISENTANGLED_READOUT_RELIABILITY_RESULTS.md) sends
+  a physical calibration to the acquisition controller and the repair's
+  reliability gate. Separate interventions change 182 acquired purchases
+  and 46 signed repairs. The continuing-access criterion remains open.
 
 ## History
 

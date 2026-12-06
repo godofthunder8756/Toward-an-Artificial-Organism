@@ -14,9 +14,9 @@ the evidence scopes and decision rules of the original studies.
 | ACO property | Current result and limitation | Next discriminator |
 | --- | --- | --- |
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. P7b removes physical support from the same analog forecast at matched contact work and impairs later estimation in all eight substrates under both laws. | Test whether the system acquires and adjusts protection timing under variable wear and replenishment. |
-| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7l interrupts one reliability channel and changes acquisition plus protection while holding both first-order branches fixed. P7ab selectively restores the same probe observation to two distinct maintenance decisions, with the route decoder supplied. | Test separately acquired consumers of a common representation on new tasks and compare with state-blind and raw-history controllers at matched information. |
+| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7ab selectively restores the same probe observation to two distinct maintenance decisions. P7ah separates the effects of calibration on purchased observations and the signed repair at a fixed purchase, with supplied reliance weighting. | Learn both acquisition and reliance, then compare them at fixed primary content, calibration and paid options. |
 | N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P6t clears its live calibration margin in both laws in 8/8. P6z–P6zb miss the upkeep timing gate. P7m actively restores selected content across three rounds. P7aa learns to distribute recurring earned power among four possible uses in 8/8 under both laws. P7ac acquires deferral to fund a compound repair in 7/8 under both laws while falling short of the continuity margin. | Learn the value of applying a timed repair to the register that needs it, using the carrier's own later data and energy outcomes. |
-| N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P6v improves live fault detection in 8/8 under both laws. P7ab changes earned allocation via the observed response at fixed first-order readings and power in 8/8 under both laws. P7af learns to forecast the signed effects of its own correction, with a forecast gain in 8/8 matched and 3/8 shifted on acquired purchases. | Track independently observed agreement across repeats and test whether a retained forecast can guide reliance and upkeep at fixed first-order readings. |
+| N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P7ab changes earned allocation via an observed actuator response at fixed primary readings and power. P7ag predicts whether primary and alternate readings disagree. P7ah changes acquired purchases and signed repairs through separate inputs at the same primary reading, with symmetric readout rescue. The conjunction misses the registered margins. | Learn to retain or refresh the calibration over repeated paid decisions and test its effect on reliance and upkeep when the pilot circuit is unavailable. |
 | N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zp and P6zr feed actual write confirmation into protection and signed correction. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7x and P7y regenerate the route after erasure using fresh repair evidence in 8/8 under both laws. P7aa learns a probe-to-rebuild path within a single budget. P7ac improves the timeliness of reconstruction. P7ad traces circuit effects through five changed earned banks in the acquired arm and misses the feedback gate. | Learn and intervene on route outcomes that couple first-order access to later earned maintenance in the same carrier. |
 
 The current work supports operational self-monitoring: a system evaluates
@@ -525,6 +525,17 @@ error patterns with the earlier observation and price fixed. The
 comparative improvement in continuing access remains below its margin.
 The current-derived disagreement estimate and the later separately
 sensed input can be examined as different mechanisms.
+
+[P7ah](P7AH_DISENTANGLED_READOUT_RELIABILITY_RESULTS.md) observes the
+carrier's primary read circuit through separately encoded pilot
+voltages. Changing just that calibration at the acquisition head
+changes 182 acquired purchases with price and primary readings paired.
+Changing it at the motor's reliance gate changes 46 signed repairs
+with the acquired diagnostic fixed. The conjunction at the registered
+margins is below threshold across the two conditions. The weight for
+using the primary read was supplied. Learning when to rely on the
+reading and whether to retain or refresh the calibration would test
+how this evidence affects repeated use and its own future upkeep.
 
 ## Relation to subjective self-awareness
 

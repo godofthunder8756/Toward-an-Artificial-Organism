@@ -734,6 +734,13 @@ The credited historical learned results in section 2 use one family of systems:
      matched and 6/8 shifted substrates. At matched cost, diversion
      of purchased reads changes 125 repairs and 24 final error patterns.
      Sustained access clears in 0/8 in each context and law.
+   - [P7ah](P7AH_DISENTANGLED_READOUT_RELIABILITY_RESULTS.md) supplies a
+     separate physical calibration at the same primary content and budget.
+     The acquired allocation-only intervention changes 182 purchases.
+     The reliance-only intervention changes 46 signed repairs while the
+     actual diagnostic remains fixed. Acquired allocation passes in 7/8
+     matched and 5/8 shifted substrates, reliance in 0/8 and 4/8, and
+     comparative continuity in 0/8 under both laws.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
