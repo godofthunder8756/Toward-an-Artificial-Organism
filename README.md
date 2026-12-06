@@ -424,6 +424,10 @@ the project's five necessary functional properties have bounded support.
   physical calibration across two later paid decisions. Diverting one
   refresh changes 26 later decisions about whether to buy another
   refresh after acquired bookings. Sustained access remains open.
+  [P7aj](docs/P7AJ_CALIBRATION_INTEGRITY_WITNESS_RESULTS.md) adds a
+  separate confirmation of the aged calibration. Retraining with aged
+  examples improves forecast accuracy. The particular confirmation
+  does little to improve later decisions over a history-only model.
 
 ## History
 

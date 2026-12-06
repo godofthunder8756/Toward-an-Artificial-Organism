@@ -748,6 +748,13 @@ The credited historical learned results in section 2 use one family of systems:
      into or out of renewing the calibration. The acquired retention
      gate passes in 0/8 matched and 1/8 shifted substrates. The acquired
      reliance and comparative continuity gates stay below threshold.
+   - [P7aj](P7AJ_CALIBRATION_INTEGRITY_WITNESS_RESULTS.md) changes a
+     separately retained confirmation while holding the prior
+     calibration value and actual future maintenance purchase fixed.
+     The exchange changes 21 acquired commands and three final error
+     patterns. Refit history helps predict disagreement on aged states.
+     The confirmation's information gate passes in 0/8 matched and 1/8
+     shifted substrates in acquired bookings. Continuing value misses.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

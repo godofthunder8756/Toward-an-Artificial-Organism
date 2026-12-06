@@ -26,6 +26,10 @@ An exploratory directional comparison found that the diversion added
 17 later refreshes and removed nine in the acquired assay. In the
 scheduled assay it added 112 and removed 50. Lost calibration often
 elicited another paid update when the choice changed.
+When neither branch bought another refresh, the retained readouts
+still differed by more than .01 in at least one coordinate in 89.66%
+of matched and 90.14% of shifted acquired cases at the medians.
+The earlier intervention usually remained observable in the record.
 
 In the separate phase-six reliance test, forcing primary reliance at
 matched purchases changed 26 acquired repair commands and four final
