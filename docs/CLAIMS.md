@@ -741,6 +741,13 @@ The credited historical learned results in section 2 use one family of systems:
      actual diagnostic remains fixed. Acquired allocation passes in 7/8
      matched and 5/8 shifted substrates, reliance in 0/8 and 4/8, and
      comparative continuity in 0/8 under both laws.
+   - [P7ai](P7AI_PAID_CALIBRATION_RETENTION_RESULTS.md) holds the same
+     physical calibration across later decisions and lets a learned
+     controller spend earned power renewing it. Diverting a bought
+     refresh changes 41 later acquired purchases, including 26 changes
+     into or out of renewing the calibration. The acquired retention
+     gate passes in 0/8 matched and 1/8 shifted substrates. The acquired
+     reliance and comparative continuity gates stay below threshold.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

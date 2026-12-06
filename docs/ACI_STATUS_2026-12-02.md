@@ -537,6 +537,16 @@ using the primary read was supplied. Learning when to rely on the
 reading and whether to retain or refresh the calibration would test
 how this evidence affects repeated use and its own future upkeep.
 
+[P7ai](P7AI_PAID_CALIBRATION_RETENTION_RESULTS.md) retains a physical
+calibration through two later paid maintenance decisions. Diverting a
+paid write while rescuing the current read changes 41 purchases in the
+next round, including 26 which change whether the calibration itself
+is renewed in acquired lives. Its equal-price reliance intervention
+changes 26 acquired repair commands. The full delayed retention and
+reliance thresholds remain unmet across the two conditions. The
+inherited risk predictor learned on fresh calibrations. Evaluating the
+continued integrity of an aged record remains open.
+
 ## Relation to subjective self-awareness
 
 An ACO conjunction would give a single causal architecture to

@@ -420,6 +420,10 @@ the project's five necessary functional properties have bounded support.
   a physical calibration to the acquisition controller and the repair's
   reliability gate. Separate interventions change 182 acquired purchases
   and 46 signed repairs. The continuing-access criterion remains open.
+  [P7ai](docs/P7AI_PAID_CALIBRATION_RETENTION_RESULTS.md) maintains a
+  physical calibration across two later paid decisions. Diverting one
+  refresh changes 26 later decisions about whether to buy another
+  refresh after acquired bookings. Sustained access remains open.
 
 ## History
 
