@@ -16,4 +16,6 @@ In 2,356 eligible lives, LONG produced 31 world action changes, 18 earnings chan
 
 On shifted scheduled seed 6302 at offset 6715, the round-16 interventions separately changed the world action, paid wiring and the motor command with a pre-world register error change. The two world actions each earned one unit. The earnings link stayed inactive in that life. The three-consumer case and the two earnings-return lives supply separate evidence for their mechanisms. The combined and repeated paths remain open, along with replication across noise laws.
 
+The exact replay reproduced every archived array, score and report across all eight substrates and both noise laws. The source manifest matched the frozen design commit `ec46fb5b`.
+
 [Frozen protocol](P7BG_EARNED_CONSEQUENCES_AND_LINKED_RENEWAL_PROTOCOL.md) · [Full report](../lab/p7bg_earned_consequences_and_linked_renewal/discovery/REPORT.md)

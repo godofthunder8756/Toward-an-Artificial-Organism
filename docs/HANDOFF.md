@@ -25,6 +25,17 @@ report. It accepts a Git line-ending conversion only when the frozen
 commit confirms the source content and the recorded hash. The original
 study runner's `--verify` mode checks the exact working-tree bytes.
 
+For a fresh Windows environment, run these commands from the repository
+root with Python 3.13 and `uv` available. The dependency versions are pinned
+in [requirements-local-cpu.txt](../requirements-local-cpu.txt).
+
+```powershell
+py -3.13 -m venv .venv
+uv pip install --python .venv/Scripts/python.exe -r requirements-local-cpu.txt
+```
+
+Run the tests and replays from the repository root.
+
 ```powershell
 Set-Location lab
 $env:OMP_NUM_THREADS = '1'
@@ -36,6 +47,9 @@ $env:MKL_NUM_THREADS = '1'
 ```
 
 Append `--check-sources` to check a fresh checkout before replaying a study.
+All three replayed exactly against their archived arrays, scores and reports.
+Their source checks also passed in a fresh checkout with Git conversion
+disabled. The full test suite passed 566 tests.
 
 The current system has measured cases of local closure, repeated paid
 renewal and independent world use. The next architectural question is
