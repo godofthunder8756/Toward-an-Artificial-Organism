@@ -22,6 +22,31 @@ under FROZEN. Its purchases in the shifted scheduled cohort increased mean
 Brier loss by .000963 per purchase. POOLED had the largest mean improvement per
 purchase in each of the four law and booking combinations.
 
+## Matched-offer audit
+
+The post hoc audit replayed the inherited policy's trajectories and measured
+the value of buying a probe at each of its 3,094 funded post-switch offers.
+The same one-unit probe was tested with and without its new record at fixed
+next-offer error targets. Each policy chose independently on these same
+offers. The audit reproduced the inherited funded-offer and purchase counts
+for every archived life.
+
+| Arm | Would buy | Mean Brier improvement per selected probe | Value prediction RMSE |
+| --- | ---: | ---: | ---: |
+| ROUTED | 895 | .000982 | .042919 |
+| POOLED | 722 | .004378 | .034045 |
+| MEAN | 562 | .001195 | .032833 |
+| FROZEN | 579 | .001351 | — |
+
+Of the 3,094 available probes, 1,398 improved the next assessment and 1,358
+worsened it by more than .000001. POOLED again selected the most useful set
+on average. Its score predicted the sign of the Brier change on 52.8% of
+offers that crossed that threshold. MEAN had the lowest value prediction
+RMSE. The ranking of purchases and the calibration of the predicted gain
+therefore provide different evidence about the policies.
+
+[Matched-offer data](../lab/p7bk_route_conditioned_renewal/discovery/audits/matched_probe_value.json)
+
 ## Same-life return
 
 All four arms recorded zero second assessment returns through a changed
@@ -47,12 +72,16 @@ path and drive another paid evaluation return during ordinary operation.
 
 The result uses the frozen design `d3dde850`. The source and archive verifier
 checked 474 source files, verified all eight archive hashes, rescored the
-arrays and reproduced the report. The local test suite passed 576 tests.
+arrays and reproduced the report. The same check passed in a fresh LF
+checkout with 21 source files verified against their frozen line-ending
+equivalents. Independent simulation replay reproduced every archived
+array, score and the report. The local test suite passed 576 tests.
 Run these commands from `lab/` with the environment described in the handoff.
 
 ```powershell
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bk --check-archives
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bk
+..\.venv\Scripts\python.exe -m audit_p7bk_matched_probe_value
 ```
 
 [Frozen protocol](P7BK_ROUTE_CONDITIONED_RENEWAL_PROTOCOL.md) · [Full report](../lab/p7bk_route_conditioned_renewal/discovery/REPORT.md)

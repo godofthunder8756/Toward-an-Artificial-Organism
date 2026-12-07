@@ -20,10 +20,10 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7bh](P7BH_RECORD_CONSEQUENCE_CREDIT_RESULTS.md) | The immediate-credit control chooses both probes in one counterfactual timing case. All five policies produce zero fully original timing or paired different-address returns. |
 | [P7bi](P7BI_EARNED_RESERVE_RESULTS.md) | The inherited world reader and immediate allocator realize one earned, different-address return. Cutting the earlier intake record leaves the initiating world decision and earnings unchanged. |
 | [P7bj](P7BJ_PAID_WITNESS_PROTECTION_RESULTS.md) | Two ordinary protection purchases preserve the intake record that drives a later earning action and a paid probe. Its new record changes wiring at the second follow-up offer, with zero further paid returns. |
-| [P7bk](P7BK_ROUTE_CONDITIONED_RENEWAL_RESULTS.md) | Learned route-specific credit raises paid post-switch sensing from 579 to 869 purchases. The matched acquired cohort has protection-dependent first probes. All arms record zero second address or timing returns. |
+| [P7bk](P7BK_ROUTE_CONDITIONED_RENEWAL_RESULTS.md) | Route-specific credit raises paid post-switch sensing from 579 to 869 purchases. Pooled credit selects higher-value probes on common offers. All arms record zero second address or timing returns. |
 
 Each results card links its frozen protocol and archived report. The
-corresponding `lab/p7b*` discovery directory contains the source manifest,
+corresponding `lab/p7b*` run directory contains the source manifest,
 per-substrate scores and physical trace archives. The Windows handoff
 verifier checks the frozen hashes and replays the archived arrays and
 report. It accepts a Git line-ending conversion only when the frozen
@@ -56,10 +56,9 @@ $env:MKL_NUM_THREADS = '1'
 
 Append `--check-sources` to verify the source manifest or `--check-archives`
 to verify the source and archive hashes and regenerate the report from the
-archived traces. P7be through P7bj replayed exactly against their archived
-arrays, scores and reports. The earlier handoff verifier also passed from a
-fresh checkout with Git conversion disabled. The full test suite passed 576
-tests at the P7bk checkpoint.
+archived traces. P7be through P7bk replayed exactly against their archived
+arrays, scores and reports. The P7bk archive check also passed from a fresh
+checkout with Git conversion disabled. The full test suite passed 576 tests.
 
 The current system has measured cases of local closure, repeated paid
 renewal and independent world use. P7bk locates the current gap between
