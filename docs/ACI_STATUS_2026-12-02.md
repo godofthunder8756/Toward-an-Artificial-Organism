@@ -840,6 +840,15 @@ of the indicated source while keeping the first-order answer fixed. This
 extends the matched-discrimination logic of the human experiment to a
 different causal question about attribution. [Lau and Passingham](https://pubmed.ncbi.nlm.nih.gov/17124173/)
 
+Score correct attribution separately for the two sources. In P7f's shifted
+matched-input subset, keeping forecast support turned 83 external errors
+into correct choices and 23 correct external choices into errors. The
+corresponding own-body counts were 29 and 48. The frozen score improved its
+within-pair ranking of internal versus external causes. A test of
+self-specific evaluation needs to demonstrate own-body attribution under
+shift directly at the level of the chosen action.
+[P7f source-specific reanalysis](P7F_POWERED_SOURCE_ATTRIBUTION_RESULTS.md#source-specific-reanalysis)
+
 A separate test of flexible access could select the consuming task after
 the evidence is stored, then evaluate transfer to combinations of task
 demands held out from training. Compare a common representation with
