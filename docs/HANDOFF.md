@@ -21,6 +21,7 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7bi](P7BI_EARNED_RESERVE_RESULTS.md) | The inherited world reader and immediate allocator realize one earned, different-address return. Cutting the earlier intake record leaves the initiating world decision and earnings unchanged. |
 | [P7bj](P7BJ_PAID_WITNESS_PROTECTION_RESULTS.md) | Two ordinary protection purchases preserve the intake record that drives a later earning action and a paid probe. Its new record changes wiring at the second follow-up offer, with zero further paid returns. |
 | [P7bk](P7BK_ROUTE_CONDITIONED_RENEWAL_RESULTS.md) | Route-specific credit raises paid post-switch sensing from 579 to 869 purchases. Pooled credit selects higher-value probes on common offers. All arms record zero second address or timing returns. |
+| [P7bk earned second-probe audit](P7BK_EARNED_SECOND_PROBE_AUDIT.md) | Two scheduled lives have enough earned power for a probe on both branches. The rewired port yields the better measurement in both, and one life chooses that probe ordinarily. The registered choice mediation remains open. |
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` run directory contains the source manifest,

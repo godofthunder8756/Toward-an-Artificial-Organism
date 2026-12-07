@@ -68,6 +68,12 @@ acquired booking under the matched law. The open N5 question is whether the
 same protection-dependent, earned record can change a subsequent sensing
 path and drive another paid evaluation return during ordinary operation.
 
+The [earned second-probe audit](P7BK_EARNED_SECOND_PROBE_AUDIT.md) finds two
+distinct scheduled lives where both branches could afford a second probe
+and a physical port rescue verified a new assessment return. One life
+chose the beneficial probe without intervention. The reciprocal causal
+tests on the choice itself leave the registered timing criterion open.
+
 ## Reproduction
 
 The result uses the frozen design `d3dde850`. The source and archive verifier
