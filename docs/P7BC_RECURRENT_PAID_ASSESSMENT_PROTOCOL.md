@@ -23,6 +23,8 @@ Require at least 35 eligible lives in a passing substrate and at least six of ei
 
 Compare with TASK_ONLY and report discounted verification and registered terminal errors as descriptive engineering measurements. A positive result concerns reuse and renewal of physically paid reliability evidence in this bounded carrier. Independent world use of the assessment and generality across other architectures remain separate.
 
+The initial evaluation stopped on a quote check in a highly worn register at matched scheduled seed 6300, offset 6341. After the isolated physical witness write, the independently generated verification reference differed by 4.69 × 10⁻⁶ on a lane with gain 3.20 × 10⁻¹⁰. The primary decision observations passed their existing tolerance. The rerun projects both quotes onto the observable policy input before the comparison. Ground-truth check labels and the independent verification reference are excluded from that input. The realized verification and errors still come from the unmodified physical trajectories. The action rules, enrollment, and gates are unchanged.
+
 | Admission | Answer |
 | --- | --- |
 | Q1 | Can an acquired, maintained assessment govern its own renewal more than once in a single life? |

@@ -60,6 +60,17 @@ def earlier_record(life, controller, preceding, last, current, eligible):
     return neutral, source
 
 
+def paired_observations():
+    read = learned.plan.sampling.paired_gap_read()
+
+    def inspect(life, state, phase, elapsed):
+        # The independent evaluation labels are not part of the paired policy input.
+        return {key: value for key, value in read(life, state, phase, elapsed).items()
+                if key not in ('errors', 'reference')}
+
+    return inspect
+
+
 def assess_carry(life, loop, preceding, last, current, next_round, booked, eligible):
     phase = current.phase
     affordable = eligible & (current.offer['balance'] > 0)
@@ -75,7 +86,7 @@ def assess_carry(life, loop, preceding, last, current, next_round, booked, eligi
     stored = life.read_witness(current.state)
     varied = life.write_witness(current.state, witness)
     restored = life.write_witness(varied, stored)
-    paired = learned.plan.sampling.paired_gap_read()
+    paired = paired_observations()
     offers = [paired(life, state, phase, current.offer['elapsed']) for state in (current.state, varied, restored)]
     fixed = tuple(k for k in offers[0] if k != 'witness')
     for q in offers[1:]:
@@ -109,7 +120,7 @@ def assess_carry(life, loop, preceding, last, current, next_round, booked, eligi
     actual, other = next_round.payment, alternate.payment
     probes = rewired & actual['bought'] & other['bought'] & (actual['address'] != other['address'])
     with patch.multiple(study, MEASURE=phase + 1, REEVALUATE=phase + 2,
-                        inspect=learned.plan.sampling.paired_gap_read(), compare_risks=lambda q, _: loop.assess(q)):
+                        inspect=paired_observations(), compare_risks=lambda q, _: loop.assess(q)):
         _, diagnostic = study.pair_later_probe(life, loop.controller, current.after, route_only.after, rewired, loop.monitor)
     output.update(distinct_probes=probes, isolated_return=diagnostic, real_return=probes & diagnostic,
                   joint_return=probes & diagnostic & repaired)

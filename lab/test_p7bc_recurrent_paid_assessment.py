@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -27,6 +28,16 @@ class RecurrentPaidAssessmentTests(unittest.TestCase):
         links = study.link_returns(first, second)
         np.testing.assert_array_equal(links['two_cycles'], [True, True, False, False])
         np.testing.assert_array_equal(links['linked_cycles'], [True, False, False, False])
+
+    def test_the_pair_compares_all_policy_observations_and_excludes_verifier_only_fields(self):
+        quote = {'content': np.array([.4]), 'gap': np.array([.1]), 'witness': np.array([-.8]),
+                 'reference': np.array([.31]), 'errors': np.array([True])}
+        with patch.object(study.learned.plan.sampling, 'paired_gap_read', return_value=lambda *_: quote):
+            read = study.paired_observations()
+        paired = read(None, None, 13, None)
+        self.assertEqual(set(paired), {'content', 'gap', 'witness'})
+        for key in paired:
+            np.testing.assert_array_equal(paired[key], quote[key])
 
 
 if __name__ == '__main__':
