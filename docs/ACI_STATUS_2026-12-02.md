@@ -768,9 +768,15 @@ with one return. No life exhibits the strict joint effects at both links.
 [P7bf](P7BF_SHARED_ESTIMATE_WORLD_EARNINGS_RESULTS.md) exposes the same estimate
 to an independent world reader. A targeted intervention changes actual
 earnings and the next paid probe in six paths reaching renewed assessment.
-Three occur on the factual branch. The controls and expected cases test
-the overlap with independent repair and wiring. That full same-life
-intersection remains open.
+Three occur on the factual branch. None overlaps with the independently
+intervened repair and wiring effects at the same offer.
+
+[P7bg](P7BG_EARNED_CONSEQUENCES_AND_LINKED_RENEWAL_RESULTS.md) learns world
+reliance with delayed verification in the raw-cue carrier. One scheduled
+offer independently responds in world action, wiring and pre-world repair
+error, with the same earnings. Two other lives return through earned
+probes in their alternate branches. The required overlap and linked
+renewal remain open.
 
 ## Relation to subjective self-awareness
 

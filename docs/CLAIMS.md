@@ -907,6 +907,12 @@ The credited historical learned results in section 2 use one family of systems:
      The full path never overlaps with independent repair and allocation
      effects in the same offer. Both learned readers preserve the selected
      P7be linked returns in a separate two-case transfer.
+   - [P7bg](P7BG_EARNED_CONSEQUENCES_AND_LINKED_RENEWAL_RESULTS.md) trains
+     the world reader in the raw-cue carrier using immediate or delayed
+     credit. One delayed-credit offer exhibits three independent effects
+     on the world action, wiring and pre-world repair error at equal
+     earnings. Two alternate-branch earnings returns occur in other
+     lives. Neither links to a following routing return.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

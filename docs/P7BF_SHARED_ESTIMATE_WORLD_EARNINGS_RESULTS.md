@@ -19,4 +19,6 @@ An exploratory transfer put the learned world readers on the phase-independent r
 
 The study demonstrates a path from a maintained estimate to a world decision, earned work and new evidence. Independent world use occurred more often than the complete loop. The stronger same-life integration of repair, routing, world choice and repeated feedback remains open.
 
+The exact replay reproduced the archived arrays and report under both laws. The source manifest matched `f93b9cc4`.
+
 [Frozen protocol](P7BF_SHARED_ESTIMATE_WORLD_EARNINGS_PROTOCOL.md) · [Full report](../lab/p7bf_shared_estimate_world_earnings/discovery/REPORT.md)

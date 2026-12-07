@@ -1,7 +1,45 @@
-# Handoff for the next agent (2026-12-01)
+# Research handoff
 
-Read [CLAIMS.md](CLAIMS.md) first: it is the state of the program. This
-file covers the rules, the working practice, and the code.
+## Current checkpoint, 2026-12-07
+
+Start with the [research orientation](RESEARCH_ORIENTATION.md), the
+[ACO readiness audit](ACI_STATUS_2026-12-02.md), and the
+[claims ledger](CLAIMS.md). The orientation records the research purpose
+and the provisional status of Layers 0–6. The readiness audit follows the
+N1–N5 functional target and states where the case evidence falls short of
+the complete conjunction. Phenomenal self-awareness remains unestablished.
+
+| Study | Result to carry forward |
+| --- | --- |
+| [P7bc](P7BC_RECURRENT_PAID_ASSESSMENT_RESULTS.md) | One continuing life links independent repair and wiring effects to a paid sensing return. |
+| [P7bd](P7BD_HORIZON_CREDIT_FOR_MAINTENANCE_RESULTS.md) | Delayed credit increases record-dependent rewiring. The single life with two changed upkeep decisions uses the immediate-credit control. |
+| [P7be](P7BE_STATIONARY_SPENDING_AND_REPAIR_RESULTS.md) | A phase-independent raw-cue allocator closes two linked sensing loops in one life. A different acquired life shows independent repair and wiring effects before one completed return. |
+| [P7bf](P7BF_SHARED_ESTIMATE_WORLD_EARNINGS_RESULTS.md) | Six causal paths run through world action, earned power, a paid probe and reevaluation. Three occur on the original branch. The separate three-consumer and repeated-return criteria remain open. |
+| [P7bg](P7BG_EARNED_CONSEQUENCES_AND_LINKED_RENEWAL_RESULTS.md) | One offer independently responds in world action, wiring and motor error. Its world alternatives earn the same amount. Two delayed-credit returns occur in alternate branches of other lives, with zero links to another renewal. |
+
+Each results card links its frozen protocol and archived report. The
+corresponding `lab/p7b*` discovery directory contains the source manifest,
+per-substrate scores and physical trace archives. The study runner's
+`--verify` mode checks those hashes and replays the archived arrays and
+report. On the Windows workspace, run comparisons from `lab` using the
+workspace virtual environment. The same runners work with Python in a
+configured environment on other platforms.
+
+```powershell
+Set-Location lab
+$env:OMP_NUM_THREADS = '1'
+$env:MKL_NUM_THREADS = '1'
+..\.venv\Scripts\python.exe -m unittest discover -q
+..\.venv\Scripts\python.exe run_p7be_stationary_spending_and_repair.py --verify
+..\.venv\Scripts\python.exe run_p7bf_shared_estimate_world_earnings.py --verify
+..\.venv\Scripts\python.exe run_p7bg_earned_consequences_and_linked_renewal.py --verify
+```
+
+The current system has measured cases of local closure, repeated paid
+renewal and independent world use. The next architectural question is
+whether those effects can be sustained in the same trajectory under fresh
+earned opportunities. The readiness audit also records separate tests for
+self-specific attribution and flexible access across new task demands.
 
 ## 1. Binding rules
 

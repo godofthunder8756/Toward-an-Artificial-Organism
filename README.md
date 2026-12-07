@@ -19,9 +19,9 @@ the project's five necessary functional properties have bounded support.
 | File | What it is |
 | --- | --- |
 | [docs/CLAIMS.md](docs/CLAIMS.md) | **The state of the program:** credited blocks, negatives, open questions, earlier lineage |
-| [docs/HANDOFF.md](docs/HANDOFF.md) | Binding rules (safety, governance), how a study is run, the code, where the PI left it |
+| [docs/HANDOFF.md](docs/HANDOFF.md) | Current checkpoint, reproduction commands, binding rules and research workflow |
 | [docs/ACI_RESEARCH_CONSTITUTION_v3.md](docs/ACI_RESEARCH_CONSTITUTION_v3.md) | Governance: four questions, thirteen admission questions, evidence discipline |
-| [lab/](lab/) | Live code: the `trackc_swap` library and the runners of the P1, P3, P0, S1 and P5 lines. Run from inside `lab/` |
+| [lab/](lab/) | The `trackc_swap` library, live experiment runners and archived results. Run the studies from `lab/` |
 
 **In one paragraph:**
 
@@ -527,6 +527,10 @@ the project's five necessary functional properties have bounded support.
   [P7bf](docs/P7BF_SHARED_ESTIMATE_WORLD_EARNINGS_RESULTS.md) adds independent
   world use and traces six returns through actual earnings to a new paid
   record. The three-consumer and repeated-return criteria remain open.
+  [P7bg](docs/P7BG_EARNED_CONSEQUENCES_AND_LINKED_RENEWAL_RESULTS.md) finds
+  independent world action, wiring and motor error changes in one offer.
+  Its two alternate-branch earnings returns occur in other lives. The
+  [handoff](docs/HANDOFF.md) indexes the protocols, traces and replays.
 
 ## History
 
