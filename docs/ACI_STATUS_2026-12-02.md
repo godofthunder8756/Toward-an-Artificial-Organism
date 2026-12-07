@@ -758,6 +758,13 @@ immediate arm changes its next paid work on both opportunities after
 actual probe renewal. The stronger test that the same life completes both
 sensing returns under independent repair and routing interventions remains open.
 
+[P7be](P7BE_STATIONARY_SPENDING_AND_REPAIR_RESULTS.md) deploys the same
+maintenance and repair policies at each offer. In one scheduled life the
+raw-witness allocator buys a new record that independently changes the
+next cycle's routing and leads to another paid sensing return. A separate
+acquired life pairs the independently intervened motor and routing effects
+with one return. No life exhibits the strict joint effects at both links.
+
 ## Relation to subjective self-awareness
 
 An ACO conjunction would give a single causal architecture to

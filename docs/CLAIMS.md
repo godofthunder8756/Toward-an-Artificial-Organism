@@ -895,6 +895,12 @@ The credited historical learned results in section 2 use one family of systems:
      under record intervention. The immediate-credit control produces
      two rewiring changes and the one life with two altered upkeep
      decisions after separate probe renewals. Cross-law replication misses.
+   - [P7be](P7BE_STATIONARY_SPENDING_AND_REPAIR_RESULTS.md) learns upkeep
+     without assigning different actions to fixed round roles. The direct
+     witness allocator produces two linked paid returns in one scheduled
+     life. It also produces an independent repair and wiring return in
+     another acquired life. The shared forecast allocator does not
+     reproduce those conjunctions and the registered replication gates miss.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

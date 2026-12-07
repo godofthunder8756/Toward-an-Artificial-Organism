@@ -520,6 +520,10 @@ the project's five necessary functional properties have bounded support.
   Longer credit leads to more record-dependent wiring changes in held
   lives. The single case with two altered upkeep decisions uses the
   immediate-credit control.
+  [P7be](docs/P7BE_STATIONARY_SPENDING_AND_REPAIR_RESULTS.md) lets the same
+  allocator and motor act at every offer. One raw-cue allocator completes
+  two linked returns in the same scheduled life. A separate acquired life
+  changes repair and routing independently and completes one return.
 
 ## History
 
