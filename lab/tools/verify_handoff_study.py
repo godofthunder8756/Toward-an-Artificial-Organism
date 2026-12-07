@@ -10,6 +10,8 @@ import subprocess
 import sys
 from unittest.mock import patch
 
+import numpy as np
+
 from tools import engineering_run
 
 
@@ -19,6 +21,7 @@ STUDIES = {
     'p7be': 'run_p7be_stationary_spending_and_repair',
     'p7bf': 'run_p7bf_shared_estimate_world_earnings',
     'p7bg': 'run_p7bg_earned_consequences_and_linked_renewal',
+    'p7bh': 'run_p7bh_record_consequence_credit',
 }
 TEXT = {'.json', '.md', '.py', '.txt'}
 
@@ -43,19 +46,38 @@ def verify_source(path, expected, revision):
     raise ValueError(f'Source differs from its frozen content: {path}')
 
 
+def verify_archives(study, rows):
+    for row in rows:
+        archive = study.study.FILES.read_file(row['archive'])
+        for law, _ in study.study.relay.LAWS:
+            for booking in study.study.signed.parent.MODES:
+                prefix = f'{law}_{booking}_'
+                arrays = {key[len(prefix):]: values for key, values in archive.items() if key.startswith(prefix)}
+                score = study.assess(arrays) | {'offsets': len(np.unique(arrays['offset']))}
+                if score != row['result'][law][booking]:
+                    raise ValueError(f'Archive did not reproduce the score for {row["seed"]} {law} {booking}')
+    if (study.OUT / 'REPORT.md').read_text(encoding='utf-8') != study.report(rows):
+        raise ValueError('Archived scores did not reproduce the report')
+    print(f'Rescored {len(rows)} substrate archives and reproduced the report')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('study', choices=STUDIES)
-    parser.add_argument('--check-sources', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--check-sources', action='store_true', help='Verify the frozen source manifest')
+    mode.add_argument('--check-archives', action='store_true', help='Verify sources and rescore archived arrays')
     args = parser.parse_args()
     os.chdir(LAB)
     study = importlib.import_module(STUDIES[args.study])
     saved = json.loads((study.OUT / 'raw.json').read_text(encoding='utf-8'))
     manifest = saved['sources'] | saved['provenance']['modules_sha256']
     frozen = saved['provenance']['git_head']
-    if args.check_sources:
+    if args.check_sources or args.check_archives:
         converted = sum(verify_source(path, expected, frozen) for path, expected in manifest.items())
         print(f'Checked {len(manifest)} sources, including {converted} Git line-ending equivalents')
+        if args.check_archives:
+            verify_archives(study, saved['runs'])
         return
 
     def verified_digest(path):
