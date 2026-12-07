@@ -740,6 +740,16 @@ lives, followed by unequal consequences through round 18. The candidate
 architecture now supports a prospective test of whether the paid record
 can regulate maintenance across two consecutive cycles.
 
+[P7bc](P7BC_RECURRENT_PAID_ASSESSMENT_RESULTS.md) runs the fitted policies
+through three maintenance cycles. In one scheduled life, a paid record
+changes both the later enacted repair and a separately intervened wiring
+decision. The two routes buy distinct probes and return changed evaluation.
+The case appears in the verification-only control. Three shifted acquired
+returns occur across two lives. One changes the motor command and paid
+routing, with the post-repair register errors unchanged. No tested life
+completes both later returns. The stricter conjunction remains bounded to
+one scheduled case.
+
 ## Relation to subjective self-awareness
 
 An ACO conjunction would give a single causal architecture to

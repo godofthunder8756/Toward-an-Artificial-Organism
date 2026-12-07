@@ -510,6 +510,11 @@ the project's five necessary functional properties have bounded support.
   sensing relative to verification-only training. Three lives return
   changed evidence through learned probes. All three save at the next
   opportunity, and independent motor use remains in different lives.
+  [P7bc](docs/P7BC_RECURRENT_PAID_ASSESSMENT_RESULTS.md) carries the paid
+  record into a later cycle and finds one life with independent motor
+  and routing effects followed by a new learned return. The conjunction
+  occurs in the verification-only control. Repeated closure in the same
+  life remains open.
 
 ## History
 

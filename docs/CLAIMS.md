@@ -884,6 +884,11 @@ The credited historical learned results in section 2 use one family of systems:
      three independent returns in scheduled lives. Independent motor and
      wiring effects remain in different lives. Changing the returned
      witness does not change the next maintenance decision in those cases.
+   - [P7bc](P7BC_RECURRENT_PAID_ASSESSMENT_RESULTS.md) transfers the policies
+     through three cycles. In one scheduled verification-only life a paid
+     record independently changes repair and wiring, and both wiring
+     paths choose and pay for probes that return different evidence. The
+     registered cross-substrate and repeated same-life gates miss.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
