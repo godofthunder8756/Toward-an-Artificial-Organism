@@ -478,6 +478,10 @@ the project's five necessary functional properties have bounded support.
   changes the next purchase decision and final data in 11 booking-context
   traces. Restoring the original decision rescues final data. The acquired
   recurrence and comparative benefit criteria miss.
+  [P7au](docs/P7AU_SUPPORTED_ERROR_FORECAST_RESULTS.md) marks retained
+  measurements on the noise contact and tests which of two readings to
+  rely on. The supported forecast misses the comparative prediction and
+  live repair benefit criteria.
 
 ## History
 

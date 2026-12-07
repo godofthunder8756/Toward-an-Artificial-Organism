@@ -835,6 +835,12 @@ The credited historical learned results in section 2 use one family of systems:
      Restoring only direct witness input recovers nine, including those
      two. Forecast value over the direct-input control and the acquired
      recurrence criterion remain open.
+   - [P7au](P7AU_SUPPORTED_ERROR_FORECAST_RESULTS.md) distinguishes a
+     lost record from a low-noise measurement on the same analog contact.
+     Erasure changes the learned probabilities at paired first-order
+     evidence and cost. Exchanging only measured magnitude changes 109
+     commands and 13 final error patterns. The head with record-support
+     features misses the prediction and useful reliance gates.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
