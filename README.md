@@ -490,6 +490,15 @@ the project's five necessary functional properties have bounded support.
   renewed witness into a later routing decision and another evaluation.
   One scheduled life completes the return with both later probes chosen
   by the carrier. The acquired and independent specialist-use gates miss.
+  [P7ax](docs/P7AX_ACQUIRED_RELIABILITY_REPLICATION_RESULTS.md) raises the
+  acquired cohort to 785 funded opportunities without retraining. The
+  reevaluation criterion passes under both laws. Changed routing rarely
+  reaches a later probe chosen in both branches.
+  [P7ay](docs/P7AY_ADDRESSED_RELIABILITY_RESULTS.md) retains the source
+  lane of the paid reliability measurement on the same contact. Reversing
+  only this source label yields a complete return in one acquired case
+  under the matched law. Replicated return and comparative benefit remain
+  open.
 
 ## History
 

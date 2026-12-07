@@ -855,6 +855,18 @@ The credited historical learned results in section 2 use one family of systems:
      when both later probe purchases are independently selected. The
      return misses the replication requirement. The motor and allocator
      effects occur in different lives.
+   - [P7ax](P7AX_ACQUIRED_RELIABILITY_REPLICATION_RESULTS.md) replicates
+     the renewed forecast in 8/8 acquired substrates under both laws,
+     using frozen models. There are 14 wiring changes and two returns
+     under equal-price diagnostic probes among 785 funded opportunities.
+     Independently chosen later probes and joint use remain open.
+   - [P7ay](P7AY_ADDRESSED_RELIABILITY_RESULTS.md) retains the measured
+     lane on the same contact used for its reliability magnitude. Flipping
+     that source at matched work changes 47 wiring decisions. Two lives
+     return to a changed evaluation through independently bought probes,
+     including one under both acquired and scheduled booking. Both noise
+     laws use independent lane variation in this assay. The replication
+     and comparative forecast gates miss.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
