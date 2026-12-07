@@ -23,6 +23,7 @@ STUDIES = {
     'p7bg': ('run_p7bg_earned_consequences_and_linked_renewal', 'world'),
     'p7bh': ('run_p7bh_record_consequence_credit', None),
     'p7bj': ('run_p7bj_paid_witness_protection', 'reserve'),
+    'p7bk': ('run_p7bk_route_conditioned_renewal', None),
 }
 TEXT = {'.json', '.md', '.py', '.txt'}
 

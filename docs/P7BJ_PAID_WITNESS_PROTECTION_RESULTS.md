@@ -62,6 +62,11 @@ assessment at otherwise matched inputs. This demonstrates capacity for the
 second return in this life. The ordinary allocator's choice to buy that
 probe remains open.
 
+The new record at the rewired port reduced next-offer Brier loss by
+`.00331` when bought at round 17 and increased it by `.00772` when bought
+at round 18. Both trials passed the physical assessment-return criterion.
+Whether a changed record improves accuracy depends on when it is acquired.
+
 ```powershell
 ..\.venv\Scripts\python.exe -m audit_p7bj_protection_probe
 ..\.venv\Scripts\python.exe -m audit_p7bj_protection_probe --delayed

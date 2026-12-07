@@ -126,7 +126,15 @@ def probe_room(life, loop, recorded, rewired, funded, booked, eligible):
 
     with patch.object(trial.upkeep, 'replay_work', same_world):
         returned = trial.upkeep.confirmed_return(life, loop, first, second, distinct, eligible) if distinct.any() else distinct
-    return {'funded': funded, 'balance': bank, 'addresses': np.column_stack(address), 'restorable_assessment': returned}
+    gains, matches = [], []
+    for probe in (first, second):
+        state, quote = next_offer(life, probe)
+        _, suppressed, paired = trial.previous.without_paid_record(life, loop, probe, state, quote, eligible)
+        intact, cut = [np.square(loop.assess(q) - quote['errors']).mean(axis=(1, 2)) for q in (quote, suppressed)]
+        gains.append(np.where(paired, cut - intact, 0.))
+        matches.append(paired)
+    return {'funded': funded, 'balance': bank, 'addresses': np.column_stack(address), 'restorable_assessment': returned,
+            'brier_gain': np.column_stack(gains), 'brier_paired': np.column_stack(matches)}
 
 
 def cases(spec, world_fit, body_fit, archive, delayed):
