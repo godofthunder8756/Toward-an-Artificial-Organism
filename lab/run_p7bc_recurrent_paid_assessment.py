@@ -45,6 +45,7 @@ def no_new_record(life, controller, frame, suppress, state=None):
 def earlier_record(life, controller, preceding, last, current, eligible):
     newest = eligible & last.payment['bought']
     preceding_only = eligible & preceding.payment['bought'] & ~newest
+    source = np.where(newest, last.phase, np.where(preceding_only, preceding.phase, -1)).astype(np.int8)
     neutral = life.read_witness(current.state)
     if preceding_only.any():
         before = no_new_record(life, controller, preceding, preceding_only)
@@ -55,16 +56,17 @@ def earlier_record(life, controller, preceding, last, current, eligible):
     if newest.any() or preceding_only.any():
         counter = no_new_record(life, controller, last, newest, state)
         value = life.read_witness(life.age(counter, current.phase))
-        return np.where(newest | preceding_only, value, neutral), newest | preceding_only
-    return neutral, newest | preceding_only
+        return np.where(source >= 0, value, neutral), source
+    return neutral, source
 
 
 def assess_carry(life, loop, preceding, last, current, next_round, booked, eligible):
     phase = current.phase
     affordable = eligible & (current.offer['balance'] > 0)
-    witness, recorded = earlier_record(life, loop.controller, preceding, last, current, affordable)
+    witness, source = earlier_record(life, loop.controller, preceding, last, current, affordable)
+    recorded = source >= 0
     output = {name: np.zeros(len(eligible), dtype=bool) for name in COUNTS}
-    output.update(affordable=affordable, has_record=recorded, work=current.payment['choice'],
+    output.update(affordable=affordable, has_record=recorded, source=source, work=current.payment['choice'],
                   probe=next_round.payment['choice'], bank=current.offer['balance'],
                   probe_lane=next_round.payment['address'], pulse=current.payment['command'])
     if not recorded.any():
@@ -114,18 +116,25 @@ def assess_carry(life, loop, preceding, last, current, next_round, booked, eligi
     return output
 
 
+def link_returns(first, second):
+    repeated = first['real_return'] & second['real_return']
+    linked = repeated & (second['source'] == FIRST_REPEAT + 1)
+    return {'two_cycles': repeated, 'linked_cycles': linked, 'two_joint': first['joint_return'] & second['joint_return']}
+
+
 def evaluate(life, parts, controller, monitor, models, context):
     state, offer, booked, eligible = learned.intake(life, parts, controller, context)
     record = {'eligible': eligible, 'booked': booked}
     for arm in ARMS:
         loop = AssessmentLoop(controller, monitor, models, arm)
         replay = loop.rollout(life, state, offer, booked, eligible, range(10, 19))
+        stages = []
         for phase in (FIRST_REPEAT, SECOND_REPEAT):
             left = phase - 12
             carry = assess_carry(life, loop, *replay[left:left + 4], booked, eligible)
             record.update({f'{arm}_{phase}_{k}': v for k, v in carry.items()})
-        record[f'{arm}_two_cycles'] = record[f'{arm}_{FIRST_REPEAT}_real_return'] & record[f'{arm}_{SECOND_REPEAT}_real_return']
-        record[f'{arm}_two_joint'] = record[f'{arm}_{FIRST_REPEAT}_joint_return'] & record[f'{arm}_{SECOND_REPEAT}_joint_return']
+            stages.append(carry)
+        record.update({f'{arm}_{k}': v for k, v in link_returns(*stages).items()})
         record[f'{arm}_verification'] = study.acquired.value(tuple(frame.payment for frame in replay))
         record[f'{arm}_terminal'] = replay[-1].payment['registered']
     return record
@@ -140,14 +149,16 @@ def assess(data):
                       for phase in (FIRST_REPEAT, SECOND_REPEAT)}
         repeats = sum(statistics[str(phase)]['real_return'] for phase in (FIRST_REPEAT, SECOND_REPEAT))
         both = int((data[f'{arm}_two_cycles'] & use).sum())
+        linked = int((data[f'{arm}_linked_cycles'] & use).sum())
         shared = sum(statistics[str(phase)]['joint_return'] for phase in (FIRST_REPEAT, SECOND_REPEAT))
         shared_both = int((data[f'{arm}_two_joint'] & use).sum())
-        stats[arm] = statistics | {'return_episodes': repeats, 'same_life_cycles': both, 'joint_episodes': shared,
+        stats[arm] = statistics | {'return_episodes': repeats, 'same_life_cycles': both, 'same_record_link': linked, 'joint_episodes': shared,
                                   'same_life_joint': shared_both,
                                   'verification': float(data[f'{arm}_verification'][use].mean()) if n else 0.,
                                   'terminal': float(data[f'{arm}_terminal'][use].mean()) if n else 0.,
                                   'returns': n >= 35 and repeats >= 2,
                                   'same_life_two_returns': n >= 35 and both >= 1,
+                                  'linked_return': n >= 35 and linked >= 1,
                                   'joint': n >= 35 and shared >= 1,
                                   'same_life_two_joint': n >= 35 and shared_both >= 1}
     return stats
@@ -200,9 +211,9 @@ def report(rows):
             for arm in ARMS:
                 cases = [c[arm] for c in cells]
                 lines += [f'### {arm}', '', *(f'{key} {sum(c[key] for c in cases)}/{len(cases)}.' for key in
-                          ('returns', 'same_life_two_returns', 'joint', 'same_life_two_joint')), '']
+                          ('returns', 'same_life_two_returns', 'linked_return', 'joint', 'same_life_two_joint')), '']
                 lines += [*(f'{key} {sum(c[key] for c in cases)}.' for key in
-                          ('return_episodes', 'same_life_cycles', 'joint_episodes', 'same_life_joint')), '']
+                          ('return_episodes', 'same_life_cycles', 'same_record_link', 'joint_episodes', 'same_life_joint')), '']
                 for phase in (FIRST_REPEAT, SECOND_REPEAT):
                     lines += [f'Round {phase}', '', *(f'{key} {sum(c[str(phase)][key] for c in cases)}.' for key in COUNTS), '']
     return '\n'.join(lines)

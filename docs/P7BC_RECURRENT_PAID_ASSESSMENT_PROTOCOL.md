@@ -17,6 +17,7 @@ Require at least 35 eligible lives in a passing substrate and at least six of ei
 | --- | --- | --- |
 | Cross-cycle return | At least two closed returns over the two later rounds | .35 and .20 |
 | Repeated return in one life | At least one life with closed returns in both later rounds | .12 and .06 |
+| Linked returns across phases | At least one repeated return in which the purchased round-14 witness causally contributes to the second cycle through round 16 | .06 and .03 |
 | Joint return | At least one closed return with independent motor and routing changes | .18 and .10 |
 | Repeated joint return | At least one life with joint returns in both later rounds | .05 and .02 |
 
