@@ -867,6 +867,17 @@ The credited historical learned results in section 2 use one family of systems:
      including one under both acquired and scheduled booking. Both noise
      laws use independent lane variation in this assay. The replication
      and comparative forecast gates miss.
+   - [P7az](P7AZ_COORDINATED_PROBE_LEARNING_RESULTS.md) learns the value
+     of routing under its own trained follow-up. Four lives return through
+     independently purchased probes. One is acquired. The coupled policy
+     misses the across-substrate coordination and verification criteria.
+   - [P7ba](P7BA_SHARED_EVALUATION_SPECIALISTS_RESULTS.md) trains a motor
+     head on actual alternative pulses. One acquired life changes both
+     bought routing and a separately intervened physical pulse. The two
+     routes return distinct evidence under matched paid probes. The
+     switched branch saves under its own later policy. An exploratory
+     replay with the P7az continuation preserves three scheduled returns
+     and the separate acquired specialist effect across different lives.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

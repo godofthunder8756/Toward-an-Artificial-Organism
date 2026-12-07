@@ -499,6 +499,13 @@ the project's five necessary functional properties have bounded support.
   only this source label yields a complete return in one acquired case
   under the matched law. Replicated return and comparative benefit remain
   open.
+  [P7az](docs/P7AZ_COORDINATED_PROBE_LEARNING_RESULTS.md) trains the routing
+  decision with its learned follow-up. Four held lives return through
+  independently bought probes, including one after acquired booking.
+  [P7ba](docs/P7BA_SHARED_EVALUATION_SPECIALISTS_RESULTS.md) traces two
+  distinct learned consumers of the same assessment in one acquired life.
+  That life returns to changed evaluation in the paired probe test. Its
+  switched branch saves when it chooses the next work itself.
 
 ## History
 

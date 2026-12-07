@@ -14,10 +14,10 @@ the evidence scopes and decision rules of the original studies.
 | ACO property | Current result and limitation | Next discriminator |
 | --- | --- | --- |
 | N1, active paid persistence | P0d and P5p use degradation and costly repair of actual base GRU memory. P5zl passes late carrier upkeep dependence in 7/8, and P5zv passes witness upkeep dependence in 8/8. P6e makes the second delayed cue depend on paid directional protection in 8/8 at fixed width and budget. An equally protected direct register matches recall. P7b removes physical support from the analog forecast at matched contact work and impairs later estimation in all eight substrates under both laws. A paired development check on the P7ar carrier shows the signed record decaying further when purchased writes are suppressed, with six final repair changes. | Test loss and selective restoration of the complete signed record in longer fully continuing paired lives. |
-| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7ap finds six acquired lives with independent allocation and motor use. P7aq finds independently changed allocation and world actions in 14 scheduled and two acquired lives. The joint criterion misses. | Test whether joint use transfers across new world demand functions with unchanged maintenance and measurement interfaces. |
+| N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7ap finds six acquired lives with independent allocation and motor use. P7aq finds independently changed allocation and world actions in 14 scheduled and two acquired lives. P7ba changes both a paid switch and a separate learned physical command through one estimate in an acquired life. The registered replication criterion misses. | Test whether the shared estimate can repeatedly support independent routing and repair effects in lives that also complete their own renewal. |
 | N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P7aa learns to distribute recurring earned power among four possible uses in 8/8 under both laws. P7ac acquires deferral to fund a compound repair in 7/8 under both laws. P7ao changes the destination of 102 paid probes after acquired bookings. P7ar clears the acquired joint timing-and-routing criterion in 8/8 and 7/8 under matched and shifted laws. P7at changes acquired probe purchases through a separate error forecast, with replication in 2/8 under both laws. | Improve the estimate of the effect of the available actions. Measure adaptation across new sensor failure rates and prices. |
 | N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P7ah changes acquired purchases and signed repairs through separate calibration inputs at the same primary reading. P7aj improves disagreement prediction in 8/8 under both laws. P7as and P7au separate the error forecast from the signed correction and quiet measurements from record loss. P7ax replicates sensitivity to renewed evidence in 8/8 acquired substrates under both laws. P7ay separately changes evaluation by reversing the source of the recorded evidence at fixed magnitude. The comparative forecast criterion misses. | Test whether separate local predictions of calibration failure improve how the carrier directs its next measurement while preserving the primary reading and verification controls. |
-| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7x and P7y regenerate the route after erasure in 8/8 under both laws. P7ap follows eight acquired second-probe redirections. P7at's paid reliability write reaches final data through a new purchase in 11 booking-context traces. P7av traces reliance through earnings to a renewed witness. P7aw follows one shifted scheduled return. Under independent lane noise, P7ay traces two lives through source-dependent wiring and learned later probes back to evaluation. One life reaches the path under acquired booking. | Replicate the complete return under continuing earned power and measure independent use of the same estimate by the motor and allocator in the same lives. |
+| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7x and P7y regenerate the route after erasure in 8/8 under both laws. P7ap follows eight acquired second-probe redirections. P7at's paid reliability write reaches final data through a new purchase in 11 booking-context traces. P7av traces reliance through earnings to a renewed witness. P7aw follows one shifted scheduled return. Under independent lane noise, P7ay traces two lives through source-dependent wiring and later probes back to evaluation. P7az finds four learned returns, including one under acquired booking. | Replicate the complete return under continuing earned power and measure independent use of the same estimate by the motor and allocator in the same lives. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -712,6 +712,22 @@ two lanes. Reversing the source label changes later estimates and paid
 wiring at matched primary state and budget. Two cases complete the
 return through independently chosen probes, including one after
 acquired booking. The across-substrate return criterion remains open.
+
+[P7az](P7AZ_COORDINATED_PROBE_LEARNING_RESULTS.md) estimates the benefits of routing
+through a learned follow-up. Four held lives return changed evidence from
+independently purchased probes, including one after acquired booking.
+Coordination and integrity miss the registered replication criteria.
+
+[P7ba](P7BA_SHARED_EVALUATION_SPECIALISTS_RESULTS.md) gives the same
+estimate to an allocator and a separately trained physical motor. Both
+change behavior under separate interventions in one acquired life.
+Two later paid matched probes return altered evidence. The actual
+switched branch saves despite having a unit, interrupting the natural
+return. In the earlier P7ay acquired return, the replacement motor
+changes the later renewal to protection in one branch. In the exploratory
+five-case combination with the P7az continuation, both acquired branches
+choose protection. Three scheduled returns survive with the new motor.
+The conjunction of independent use and completed return remains open.
 
 ## Relation to subjective self-awareness
 
