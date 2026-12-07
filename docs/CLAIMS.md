@@ -941,6 +941,16 @@ The credited historical learned results in section 2 use one family of systems:
      probes. In separate lives, the paid first record causally changes
      wiring. All arms have zero second address or timing returns, so the
      complete protection-to-renewal path remains open.
+   - The [P7bk earned-bank audit](P7BK_EARNED_SECOND_PROBE_AUDIT.md) confirms
+     two scheduled lives with a valuable second measurement at a changed
+     port and real balances on both continuations. One life buys that
+     measurement through ordinary control. The reciprocal port-choice
+     criterion remains open.
+   - [P7bl](P7BL_PROBE_PROTECTION_PREFLIGHT_RESULTS.md) and
+     [P7bm](P7BM_SELF_EVALUATION_PREFLIGHT_RESULTS.md) compare the effect on
+     assessment of protecting or renewing the record at the same one-unit
+     price. The raw predictors and the internal zero-witness contrast miss
+     their comparative development gates.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

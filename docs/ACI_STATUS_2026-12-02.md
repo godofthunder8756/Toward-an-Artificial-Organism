@@ -75,6 +75,13 @@ the raw-cue predictor under both laws. The next discriminator is whether
 the assessor's own estimate of how much it relies on the existing record
 can guide this allocation.
 
+[P7bm](P7BM_SELF_EVALUATION_PREFLIGHT_RESULTS.md) tests that estimate
+using the same assessor with its current witness input zeroed. It meets
+the comparison margin in one shifted substrate and zero matched
+substrates. The isolated effect of the physical record can be large in
+specific cases, while the next-offer value of preserving or renewing it
+is still difficult to predict from local cues.
+
 P5v compares whole batch policies in a simulator with cross-life donor
 and environment dependence. P5w and P5x isolate these mechanisms. P5x
 validates exact individual outcome replay in its modified environment,
