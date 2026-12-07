@@ -4,7 +4,7 @@ from unittest.mock import patch
 import numpy as np
 
 from live_shared_world_reliance import study, world_read
-from run_p7bf_shared_estimate_world_earnings import bank_mediates
+from run_p7bf_shared_estimate_world_earnings import ARMS, COUNTS, DECISIONS, assess, bank_mediates
 
 
 class SharedWorldRelianceTests(unittest.TestCase):
@@ -36,6 +36,17 @@ class SharedWorldRelianceTests(unittest.TestCase):
         rescue, exchange = np.array([2, 1, 2, 2]), np.zeros(4)
         np.testing.assert_array_equal(bank_mediates(earned, bank, alternate_bank, a, b, rescue, exchange),
                                       [True, False, False, False])
+
+    def test_total_income_is_distinct_from_an_earnings_change_under_intervention(self):
+        rows = {'eligible': np.ones(2, dtype=bool), 'booked': np.ones(2, dtype=bool)}
+        for arm in ARMS:
+            rows.update({f'{arm}_{phase}_{key}': np.zeros(2, dtype=bool) for phase in DECISIONS for key in COUNTS})
+            rows.update({f'{arm}_{key}': np.zeros(2, dtype=bool) for key in ('linked', 'payoff', 'cost', 'error')})
+            rows[f'{arm}_income'] = np.array([5., 6.])
+        rows['ASSESS_11_earned'][0] = True
+        result = assess(rows)['ASSESS']
+        self.assertEqual(result['earned'], 1)
+        self.assertEqual(result['income'], 5.5)
 
 
 if __name__ == '__main__':

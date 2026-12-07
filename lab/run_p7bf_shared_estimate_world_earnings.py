@@ -190,7 +190,7 @@ def evaluate(life, parts, foundation, fits, context):
             output.update({f'{arm}_{phase}_{k}': v for k, v in row.items()})
         chains = [a['factual_probe'] & b['feedback'] for a, b in zip(events, events[2:])]
         output[f'{arm}_linked'] = np.logical_or.reduce(chains)
-        for key, target in (('payoff', 'utility'), ('earned', 'earned_token'), ('cost', 'spent')):
+        for key, target in (('payoff', 'utility'), ('income', 'earned_token'), ('cost', 'spent')):
             output[f'{arm}_{key}'] = sum(r.payment[target].astype(float) for r in history)
         output[f'{arm}_error'] = history[-1].payment['registered']
     return output
@@ -203,7 +203,7 @@ def assess(data):
     for arm in ARMS:
         cells = {key: sum(int((eligible & data[f'{arm}_{phase}_{key}']).sum()) for phase in DECISIONS) for key in COUNTS}
         linked = int((eligible & data[f'{arm}_linked']).sum())
-        metrics = {k: float(data[f'{arm}_{k}'][eligible].mean()) if n else 0. for k in ('payoff', 'earned', 'cost', 'error')}
+        metrics = {k: float(data[f'{arm}_{k}'][eligible].mean()) if n else 0. for k in ('payoff', 'income', 'cost', 'error')}
         rows[arm] = cells | metrics | {'linked': linked, 'separate': n >= 35 and cells['action'] >= 3,
                                        'live_ledger': n >= 35 and cells['mediated'] >= 2, 'closes': n >= 35 and cells['feedback'] >= 1,
                                        'same_life': n >= 35 and cells['joint_feedback'] >= 1, 'repeats': n >= 35 and linked >= 1}
@@ -263,7 +263,7 @@ def report(rows):
                 lines += [f'### {arm}', '', *(f'{k} {sum(c[k] for c in values)}/{len(values)}.' for k in
                           ('separate', 'live_ledger', 'closes', 'same_life', 'repeats')), '',
                           *(f'{k} {sum(c[k] for c in values)}.' for k in (*COUNTS, 'linked')), '',
-                          *(f'{k} {median(c[k] for c in values):.6f}.' for k in ('payoff', 'earned', 'cost', 'error')), '']
+                          *(f'{k} {median(c[k] for c in values):.6f}.' for k in ('payoff', 'income', 'cost', 'error')), '']
     return '\n'.join(lines)
 
 
