@@ -19,7 +19,7 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7bg trace audit](P7BG_EARNED_TRACE_AUDIT.md) | Of 22 work changes mediated by earned power, 19 fund protection or rewiring. Supplying an affordable probe yields one wiring response that advances another probe by one round through its physical port. The registered address criterion remains open. |
 | [P7bh](P7BH_RECORD_CONSEQUENCE_CREDIT_RESULTS.md) | The immediate-credit control chooses both probes in one counterfactual timing case. All five policies produce zero fully original timing or paired different-address returns. |
 | [P7bi](P7BI_EARNED_RESERVE_RESULTS.md) | The inherited world reader and immediate allocator realize one earned, different-address return. Cutting the earlier intake record leaves the initiating world decision and earnings unchanged. |
-| [P7bj](P7BJ_PAID_WITNESS_PROTECTION_RESULTS.md) | Two ordinary protection purchases preserve the intake record that drives a later earning action and a paid probe. This protection-dependent first return stops before the renewed record changes the next wiring decision. |
+| [P7bj](P7BJ_PAID_WITNESS_PROTECTION_RESULTS.md) | Two ordinary protection purchases preserve the intake record that drives a later earning action and a paid probe. Its new record changes wiring at the second follow-up offer, with zero further paid returns. |
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` discovery directory contains the source manifest,
@@ -54,10 +54,10 @@ $env:MKL_NUM_THREADS = '1'
 
 Append `--check-sources` to verify the source manifest or `--check-archives`
 to verify the source and archive hashes and regenerate the report from the
-archived traces. P7be through P7bh replayed exactly against their archived
-arrays, scores and reports. Their source checks also passed in a fresh
-checkout with Git conversion disabled. The full test suite passed 569
-tests at the P7bh checkpoint.
+archived traces. P7be through P7bj replayed exactly against their archived
+arrays, scores and reports. The handoff verifier also passed from a fresh
+checkout with Git conversion disabled. The full test suite passed 573
+tests at the P7bj checkpoint.
 
 The current system has measured cases of local closure, repeated paid
 renewal and independent world use. The next architectural question is
