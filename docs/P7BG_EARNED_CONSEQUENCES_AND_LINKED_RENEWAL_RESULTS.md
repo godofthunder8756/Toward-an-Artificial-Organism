@@ -18,4 +18,4 @@ On shifted scheduled seed 6302 at offset 6715, the round-16 interventions separa
 
 The exact replay reproduced every archived array, score and report across all eight substrates and both noise laws. The source manifest matched the frozen design commit `ec46fb5b`.
 
-[Frozen protocol](P7BG_EARNED_CONSEQUENCES_AND_LINKED_RENEWAL_PROTOCOL.md) · [Full report](../lab/p7bg_earned_consequences_and_linked_renewal/discovery/REPORT.md)
+[Frozen protocol](P7BG_EARNED_CONSEQUENCES_AND_LINKED_RENEWAL_PROTOCOL.md) · [Full report](../lab/p7bg_earned_consequences_and_linked_renewal/discovery/REPORT.md) · [Earnings and renewal trace audit](P7BG_EARNED_TRACE_AUDIT.md)

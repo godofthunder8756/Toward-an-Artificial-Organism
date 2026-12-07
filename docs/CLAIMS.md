@@ -913,6 +913,12 @@ The credited historical learned results in section 2 use one family of systems:
      on the world action, wiring and pre-world repair error at equal
      earnings. Two alternate-branch earnings returns occur in other
      lives. Neither links to a following routing return.
+     The [trace audit](P7BG_EARNED_TRACE_AUDIT.md) replays the existing probe
+     at all 22 balance-mediated offers. Nine probes change the assessment,
+     and one changes a later wiring decision. A reciprocal port exchange
+     verifies that the rewiring advances a second paid evidence return by
+     one round. The first probe was supplied and the registered address
+     criterion remains open.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

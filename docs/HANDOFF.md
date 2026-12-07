@@ -16,6 +16,7 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7be](P7BE_STATIONARY_SPENDING_AND_REPAIR_RESULTS.md) | A phase-independent raw-cue allocator closes two linked sensing loops in one life. A different acquired life shows independent repair and wiring effects before one completed return. |
 | [P7bf](P7BF_SHARED_ESTIMATE_WORLD_EARNINGS_RESULTS.md) | Six causal paths run through world action, earned power, a paid probe and reevaluation. Three occur on the original branch. The separate three-consumer and repeated-return criteria remain open. |
 | [P7bg](P7BG_EARNED_CONSEQUENCES_AND_LINKED_RENEWAL_RESULTS.md) | One offer independently responds in world action, wiring and motor error. Its world alternatives earn the same amount. Two delayed-credit returns occur in alternate branches of other lives, with zero links to another renewal. |
+| [P7bg trace audit](P7BG_EARNED_TRACE_AUDIT.md) | Of 22 work changes mediated by earned power, 19 fund protection or rewiring. Supplying an affordable probe yields one wiring response that advances another probe by one round through its physical port. The registered address criterion remains open. |
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` discovery directory contains the source manifest,

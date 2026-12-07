@@ -26,6 +26,13 @@ separate hypotheses. The recent experiments do not settle them. One can
 test the functional gaps without assuming the order of the provisional
 layers or requiring the system to outperform every ordinary learner.
 
+A [P7bg trace audit](P7BG_EARNED_TRACE_AUDIT.md) finds a single post hoc
+case where an affordable supplied probe changes a later wiring decision.
+A reciprocal physical port exchange shows that the wiring advances a
+second probe by one round and the earlier record changes the assessment.
+This identifies a timing-dependent route for N5 to test under ordinary
+allocation on fresh lives. The registered address-based criterion remains open.
+
 P5v compares whole batch policies in a simulator with cross-life donor
 and environment dependence. P5w and P5x isolate these mechanisms. P5x
 validates exact individual outcome replay in its modified environment,
