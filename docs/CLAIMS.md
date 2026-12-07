@@ -889,6 +889,12 @@ The credited historical learned results in section 2 use one family of systems:
      record independently changes repair and wiring, and both wiring
      paths choose and pay for probes that return different evidence. The
      registered cross-substrate and repeated same-life gates miss.
+   - [P7bd](P7BD_HORIZON_CREDIT_FOR_MAINTENANCE_RESULTS.md) learns terminal
+     upkeep from immediate or delayed verification on the same physical
+     alternatives. Delayed credit produces 21 changes in paid rewiring
+     under record intervention. The immediate-credit control produces
+     two rewiring changes and the one life with two altered upkeep
+     decisions after separate probe renewals. Cross-law replication misses.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

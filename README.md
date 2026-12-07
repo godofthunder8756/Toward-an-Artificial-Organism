@@ -515,6 +515,11 @@ the project's five necessary functional properties have bounded support.
   and routing effects followed by a new learned return. The conjunction
   occurs in the verification-only control. Repeated closure in the same
   life remains open.
+  [P7bd](docs/P7BD_HORIZON_CREDIT_FOR_MAINTENANCE_RESULTS.md) trains the
+  same decision from the immediate action or its six-round continuation.
+  Longer credit leads to more record-dependent wiring changes in held
+  lives. The single case with two altered upkeep decisions uses the
+  immediate-credit control.
 
 ## History
 
