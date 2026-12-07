@@ -17,6 +17,7 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7bf](P7BF_SHARED_ESTIMATE_WORLD_EARNINGS_RESULTS.md) | Six causal paths run through world action, earned power, a paid probe and reevaluation. Three occur on the original branch. The separate three-consumer and repeated-return criteria remain open. |
 | [P7bg](P7BG_EARNED_CONSEQUENCES_AND_LINKED_RENEWAL_RESULTS.md) | One offer independently responds in world action, wiring and motor error. Its world alternatives earn the same amount. Two delayed-credit returns occur in alternate branches of other lives, with zero links to another renewal. |
 | [P7bg trace audit](P7BG_EARNED_TRACE_AUDIT.md) | Of 22 work changes mediated by earned power, 19 fund protection or rewiring. Supplying an affordable probe yields one wiring response that advances another probe by one round through its physical port. The registered address criterion remains open. |
+| [P7bh](P7BH_RECORD_CONSEQUENCE_CREDIT_RESULTS.md) | The immediate-credit control chooses both probes in one counterfactual timing case. All five policies produce zero fully original timing or paired different-address returns. |
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` discovery directory contains the source manifest,
@@ -45,12 +46,15 @@ $env:MKL_NUM_THREADS = '1'
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7be
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bf
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bg
+..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bh
 ```
 
-Append `--check-sources` to check a fresh checkout before replaying a study.
-All three replayed exactly against their archived arrays, scores and reports.
-Their source checks also passed in a fresh checkout with Git conversion
-disabled. The full test suite passed 566 tests.
+Append `--check-sources` to verify the source manifest or `--check-archives`
+to verify the source and archive hashes and regenerate the report from the
+archived traces. P7be through P7bg replayed exactly against their archived
+arrays, scores and reports. Their source checks also passed in a fresh
+checkout with Git conversion disabled. P7bh passed the archive check and
+the full test suite passed 569 tests.
 
 The current system has measured cases of local closure, repeated paid
 renewal and independent world use. The next architectural question is

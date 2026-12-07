@@ -33,6 +33,12 @@ second probe by one round and the earlier record changes the assessment.
 This identifies a timing-dependent route for N5 to test under ordinary
 allocation on fresh lives. The registered address-based criterion remains open.
 
+[P7bh](P7BH_RECORD_CONSEQUENCE_CREDIT_RESULTS.md) finds a new timing case
+with two policy-chosen purchases in a counterfactual world branch. The
+world action with the record intact earns zero in that life. The next
+barrier for a fully original N5 path is getting the world reader and
+allocator to favor the same sequence of earned work and sensing outcomes.
+
 P5v compares whole batch policies in a simulator with cross-life donor
 and environment dependence. P5w and P5x isolate these mechanisms. P5x
 validates exact individual outcome replay in its modified environment,

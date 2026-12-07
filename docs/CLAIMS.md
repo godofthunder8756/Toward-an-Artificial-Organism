@@ -919,6 +919,11 @@ The credited historical learned results in section 2 use one family of systems:
      verifies that the rewiring advances a second paid evidence return by
      one round. The first probe was supplied and the registered address
      criterion remains open.
+   - [P7bh](P7BH_RECORD_CONSEQUENCE_CREDIT_RESULTS.md) compares learned
+     credit for paid records with matched controls. Immediate credit yields
+     one timing case with two policy-chosen probes, after suppressing the
+     first world record and changing the later routing input. All arms
+     record zero fully original timing and paired different-address returns.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
