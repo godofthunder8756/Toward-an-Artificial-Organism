@@ -15,4 +15,6 @@ SHORT produced one life with two separately verified changes to paid decisions f
 
 Delayed verification credit raised the frequency of a specific response, rewiring, and supported comparative verification in several acquired substrates. The delayed arm recorded zero same-life repeated decisions from the renewed estimate under the registered test.
 
+The exact replay regenerated all archived arrays and the report under both laws. The source manifest matched `cfec1f74`.
+
 [Frozen protocol](P7BD_HORIZON_CREDIT_FOR_MAINTENANCE_PROTOCOL.md) · [Full report](../lab/p7bd_horizon_credit_for_maintenance/discovery/REPORT.md) · [Recurrent sensing results](P7BC_RECURRENT_PAID_ASSESSMENT_RESULTS.md)

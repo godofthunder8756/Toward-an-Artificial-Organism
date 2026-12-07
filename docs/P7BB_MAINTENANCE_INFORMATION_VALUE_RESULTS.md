@@ -18,4 +18,6 @@ In a separate exploratory replay, all three returns reached round 12 with one un
 
 The comparison separates improvement in a proper prediction score from the value of evidence for a particular choice under a resource constraint. Blackwell formalized informativeness by comparing attainable decision losses across experiments. Here the distinct empirical questions are whether a renewed record improves error estimates, whether the estimate changes an affordable action and whether that change matters to the later plant. [Blackwell, Comparison of Experiments](https://digicoll.lib.berkeley.edu/record/112749/files/math_s2_article-08.pdf#page=1)
 
+The replay regenerated the archived arrays and report exactly under both laws. The source manifest matched the frozen design at `b7f18cbc`.
+
 [Frozen protocol](P7BB_MAINTENANCE_INFORMATION_VALUE_PROTOCOL.md) · [Full report](../lab/p7bb_maintenance_information_value/discovery/REPORT.md) · [Consecutive-cycle protocol](P7BC_RECURRENT_PAID_ASSESSMENT_PROTOCOL.md)
