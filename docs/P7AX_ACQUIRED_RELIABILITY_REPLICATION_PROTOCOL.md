@@ -14,6 +14,10 @@ Use the exact P7aw per-substrate thresholds and require six of eight substrates 
 
 Expect reevaluation to replicate (.95). Expect low probabilities for switching (.20), return (.15), separate motor and allocator use (.10), and verification benefit (.10). The replication holds the architecture fixed and raises the number of natural opportunities. Report opportunities before causal response, then routing, available paired work, chosen later probes and the returned evaluation. Counts across laws and substrates are descriptive. Aggregation leaves the original per-substrate criteria intact.
 
+## Replay correction
+
+The first run stopped on substrate 6302 under the shifted law at offset 5994. Two physical states differing only in the witness had a checksum-gap discrepancy of .00000538 at a primary signal scale near .0000000001. The calculation divides by that scale before applying the periodic checksum. Last-bit projection roundoff can then exceed the otherwise fixed offer-comparison tolerance. For witness-only poses in this replication, check that the state change outside the witness axis is at double-precision roundoff, confirm that the scale is unchanged, and bound propagation through the checksum. Only then reuse the factual gap at the affected addresses. The original tolerance remains in all other fields. Sampling, frozen models, actions and criteria are identical. The seven completed archives from the first attempt are kept and the whole study is replayed against the corrected source.
+
 | Admission | Answer |
 | --- | --- |
 | Q1 | Does the identified reliability-to-measurement return recur after naturally acquired bookings when enough paid offers are observed? |

@@ -20,6 +20,7 @@ HELD = range(5980, 6036)
 TARGET = 48
 CONTEXT = 'ACQUIRED'
 PRINCIPAL = ('funded', 'risk', 'switch', 'probe', 'endogenous_probe', 'return', 'endogenous_return', 'motor', 'joint', 'error')
+inspect = study.inspect
 
 
 def inputs():
@@ -60,11 +61,40 @@ def sample_until(lives, stage, target=TARGET):
             break
 
 
+def paired_gap_read():
+    """Pair the derived checksum gap in mathematically identical witness-only states."""
+    controls = {}
+
+    def read(life, state, phase, elapsed):
+        offer = inspect(life, state, phase, elapsed)
+        if phase not in controls:
+            controls[phase] = state, offer['gap']
+            return offer
+        original, gap = controls[phase]
+        amplified = np.abs(offer['gap'] - gap) > study.signed.PAIR_TOLERANCE
+        if not amplified.any():
+            return offer
+        delta = (state['state'] - original['state']).numpy()
+        witness = life.witness[:, 0].numpy()
+        outside = delta - (delta * witness).sum(1, keepdims=True) * witness
+        physical = np.abs(original['state'].numpy()).max(1, keepdims=True)
+        atol = 64 * np.finfo(delta.dtype).eps * np.maximum(1., physical)
+        if np.any(np.abs(outside) > atol) or not np.array_equal(state['scale'], original['scale']):
+            raise ValueError('A changed checksum gap came from a substantive non-witness state change')
+        bound = (2 * np.pi / .91) * atol / np.abs(state['scale'])
+        if np.any(np.abs(offer['gap'] - gap) > bound + study.signed.PAIR_TOLERANCE):
+            raise ValueError('A changed checksum gap exceeded the roundoff bound of the worn register')
+        return offer | {'gap': np.where(amplified, gap, offer['gap'])}
+
+    return read
+
+
 def evaluate(life, original, booking, ordinary, controller, monitor, fits, levels):
     prepared = controller.before_decision(life, original, booking, ordinary, CONTEXT)
     quote, funded = intake_data(life, prepared)
     # The same prepared state supplied both to the stopping count and to the inherited assessor.
-    with patch.object(controller, 'before_decision', return_value=prepared):
+    with (patch.object(controller, 'before_decision', return_value=prepared),
+          patch.object(study, 'inspect', paired_gap_read())):
         trace = study.execute(life, original, booking, ordinary, controller, monitor, fits, CONTEXT)
     np.testing.assert_array_equal(trace['funded'], funded)
     changed = sensitivity(quote, prepared[2], funded, monitor, fits, levels)
