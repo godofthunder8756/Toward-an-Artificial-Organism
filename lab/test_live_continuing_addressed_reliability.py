@@ -1,9 +1,11 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 from audit_p7aw_earnings_continuation import coefficients
 from live_continuing_addressed_reliability import samples
+from live_paid_assessment_loop import AssessmentLoop, learned as policy
 import run_p7az_coordinated_probe_learning as plan
 
 
@@ -47,6 +49,24 @@ class ContinuingAddressedWitnessTests(unittest.TestCase):
                     for key in expected:
                         np.testing.assert_array_equal(actual[key], expected[key], err_msg=key)
                 self.assertTrue(any(step['bought'].any() for step in continued[3:]))
+
+                state, quote, booked, eligible = addressed.intake(extended, original, booking, ordinary, controller, 'SCHEDULED')
+                self.assertTrue(eligible.any())
+                heads = ({'TAGGED': None},) * 4
+                loop = AssessmentLoop(controller, None, heads, 'TAGGED')
+
+                def renew(_role, offer, active, *args, **kwargs):
+                    return study.joint.absolute(study.joint.RENEW, offer, active)
+
+                with (patch.object(loop, 'assess', return_value=None), patch.object(policy, 'decide', renew),
+                      patch.object(policy, 'command', return_value=np.full(len(booked), .09))):
+                    life = loop.rollout(extended, state, quote, booked, eligible, range(10, 19))
+                    with self.assertRaisesRegex(ValueError, 'intervening round'):
+                        loop.rollout(extended, state, quote, booked, eligible, (10, 12))
+                self.assertEqual([r.phase for r in life], list(range(10, 19)))
+                for phase in (10, 13, 16):
+                    np.testing.assert_array_equal(life[phase - 10].payment['command'][eligible], .09)
+                self.assertTrue(any(r.payment['bought'].any() for r in life[3:]))
 
 
 if __name__ == '__main__':
