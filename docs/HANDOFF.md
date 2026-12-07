@@ -19,6 +19,7 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7bg trace audit](P7BG_EARNED_TRACE_AUDIT.md) | Of 22 work changes mediated by earned power, 19 fund protection or rewiring. Supplying an affordable probe yields one wiring response that advances another probe by one round through its physical port. The registered address criterion remains open. |
 | [P7bh](P7BH_RECORD_CONSEQUENCE_CREDIT_RESULTS.md) | The immediate-credit control chooses both probes in one counterfactual timing case. All five policies produce zero fully original timing or paired different-address returns. |
 | [P7bi](P7BI_EARNED_RESERVE_RESULTS.md) | The inherited world reader and immediate allocator realize one earned, different-address return. Cutting the earlier intake record leaves the initiating world decision and earnings unchanged. |
+| [P7bj](P7BJ_PAID_WITNESS_PROTECTION_RESULTS.md) | Two ordinary protection purchases preserve the intake record that drives a later earning action and a paid probe. This protection-dependent first return stops before the renewed record changes the next wiring decision. |
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` discovery directory contains the source manifest,
@@ -48,6 +49,7 @@ $env:MKL_NUM_THREADS = '1'
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bf
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bg
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bh
+..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bj
 ```
 
 Append `--check-sources` to verify the source manifest or `--check-archives`

@@ -49,6 +49,13 @@ record changed the estimate slightly while preserving the world action
 and earnings. The first edge from maintained evidence to earned resources
 remains open in that life.
 
+[P7bj](P7BJ_PAID_WITNESS_PROTECTION_RESULTS.md) closes this upstream path
+in a different held life. Two ordinarily purchased protection pulses
+maintain the intake record. Both cutting the record and diverting its
+protection change the later world action and prevent the earned sensing
+return. The renewed record has no later wiring effect in that life.
+Joining this path to the P7bi address return remains an N5 target.
+
 P5v compares whole batch policies in a simulator with cross-life donor
 and environment dependence. P5w and P5x isolate these mechanisms. P5x
 validates exact individual outcome replay in its modified environment,

@@ -929,6 +929,11 @@ The credited historical learned results in section 2 use one family of systems:
      a second probe address. The inherited world reader already chose the
      earning action. Cutting the earlier intake record leaves that action
      and its earnings unchanged.
+   - [P7bj](P7BJ_PAID_WITNESS_PROTECTION_RESULTS.md) redirects actual paid
+     protection to an existing physical record. One held life needed that
+     protection for a world action to earn the next probe. Cutting the
+     record or diverting the protection canceled the same paid return.
+     All arms produced zero original second address or timing returns.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
