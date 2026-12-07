@@ -19,21 +19,23 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` discovery directory contains the source manifest,
-per-substrate scores and physical trace archives. The study runner's
-`--verify` mode checks those hashes and replays the archived arrays and
-report. On the Windows workspace, run comparisons from `lab` using the
-workspace virtual environment. The same runners work with Python in a
-configured environment on other platforms.
+per-substrate scores and physical trace archives. The Windows handoff
+verifier checks the frozen hashes and replays the archived arrays and
+report. It accepts a Git line-ending conversion only when the frozen
+commit confirms the source content and the recorded hash. The original
+study runner's `--verify` mode checks the exact working-tree bytes.
 
 ```powershell
 Set-Location lab
 $env:OMP_NUM_THREADS = '1'
 $env:MKL_NUM_THREADS = '1'
 ..\.venv\Scripts\python.exe -m unittest discover -q
-..\.venv\Scripts\python.exe run_p7be_stationary_spending_and_repair.py --verify
-..\.venv\Scripts\python.exe run_p7bf_shared_estimate_world_earnings.py --verify
-..\.venv\Scripts\python.exe run_p7bg_earned_consequences_and_linked_renewal.py --verify
+..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7be
+..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bf
+..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bg
 ```
+
+Append `--check-sources` to check a fresh checkout before replaying a study.
 
 The current system has measured cases of local closure, repeated paid
 renewal and independent world use. The next architectural question is
