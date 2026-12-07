@@ -848,6 +848,13 @@ The credited historical learned results in section 2 use one family of systems:
      four matched booking-context traces, with the original balance
      restoring the recommendation. The feedback replication and sustained
      benefit criteria miss.
+   - [P7aw](P7AW_RECURSIVE_RELIABILITY_ROUTING_RESULTS.md) makes the paid
+     witness available to a later learned routing controller. Eight
+     scheduled cases return changed evidence to the next forecast in
+     the paired probe comparison. One shifted scheduled life does so
+     when both later probe purchases are independently selected. The
+     return misses the replication requirement. The motor and allocator
+     effects occur in different lives.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

@@ -486,6 +486,10 @@ the project's five necessary functional properties have bounded support.
   choice from actual paired repair outcomes. Estimated error changes
   live behavior under both scheduled laws. Four matched traces recover
   the original later upkeep recommendation through the earned balance.
+  [P7aw](docs/P7AW_RECURSIVE_RELIABILITY_ROUTING_RESULTS.md) follows the
+  renewed witness into a later routing decision and another evaluation.
+  One scheduled life completes the return with both later probes chosen
+  by the carrier. The acquired and independent specialist-use gates miss.
 
 ## History
 
