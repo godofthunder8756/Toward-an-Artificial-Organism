@@ -17,7 +17,7 @@ the evidence scopes and decision rules of the original studies.
 | N2, distinct specialist consumers | P5r shows useful access by two live decisions in 7/8. P6g transfers distinct world and integrity outputs to one episode in 6/8. P7h's world relay uses the updated coordinate in 8/8 under both laws. P7ap finds six acquired lives with independent allocation and motor use. P7aq finds independently changed allocation and world actions in 14 scheduled and two acquired lives. The joint criterion misses. | Test whether joint use transfers across new world demand functions with unchanged maintenance and measurement interfaces. |
 | N3, endogenous regulation | P0d, P5p and P6g support bounded upkeep control. P7aa learns to distribute recurring earned power among four possible uses in 8/8 under both laws. P7ac acquires deferral to fund a compound repair in 7/8 under both laws. P7ao changes the destination of 102 paid probes after acquired bookings. P7ar clears the acquired joint timing-and-routing criterion in 8/8 and 7/8 under matched and shifted laws. P7at changes acquired probe purchases through a separate error forecast, with replication in 2/8 under both laws. | Improve the estimate of the effect of the available actions. Measure adaptation across new sensor failure rates and prices. |
 | N4, dissociable internal evaluation | P1g–P1p support own-memory reliability assessment. P5zs changes its alarm at fixed carrier and logits in 8/8. P7ah changes acquired purchases and signed repairs through separate calibration inputs at the same primary reading. P7aj improves disagreement prediction in 8/8 under both laws. P7as independently changes the learned alarm about the signed-corrected reading in 8/8 scheduled substrates under both laws. P7au tracks loss of the witness separately from quiet measurement. Its supported representation misses both forecast and repair benefit. | Determine which part of the independent verification error the witness predicts beyond current data, and test separate confidence inputs for the current and earlier reading. |
-| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7x and P7y regenerate the route after erasure in 8/8 under both laws. P7ao's paid choice alters the next probe lane and P7ap follows eight acquired second-probe redirections. P7aq traces world earnings into upkeep. P7ar finds one scheduled case closing that return through the next purchase. P7at's paid reliability write reaches final data through a new purchase in 11 booking-context traces. The acquired recurrence gate misses. | Replicate the renewal path after acquired bookings and connect it to independently tested motor and world use in the same continuing system. |
+| N5, closure onto the maintaining organization | P5zr and P6o show live paths through prior upkeep. P6zx verifies a second estimate-to-write-to-estimate recurrence. P7x and P7y regenerate the route after erasure in 8/8 under both laws. P7ao's paid choice alters the next probe lane and P7ap follows eight acquired second-probe redirections. P7aq traces world earnings into upkeep. P7at's paid reliability write reaches final data through a new purchase in 11 booking-context traces. P7av traces learned reliance through earnings to four matched purchase decisions, one after an acquired booking. The feedback replication gate misses. | Test whether evaluated reliability materially changes the paid routing state that governs the next measurement, and whether the loop persists after acquired bookings under both laws. |
 
 The current work supports operational self-monitoring: a system evaluates
 something about the reliability of its own computation. A general self-model,
@@ -679,6 +679,17 @@ Swapping the measured magnitude at fixed support changes repair in
 109 cases. The supported representation predicts signed-read error less
 accurately than direct witness access and misses the repair benefit gate
 with a supplied blend of the correction and the earlier read.
+
+[P7av](P7AV_LEARNED_READ_RELIANCE_RESULTS.md) fits the reliance choice
+to the physical outcomes of alternative inputs. Exchanging only the
+learned error probabilities changes enacted inputs and final data at the
+registered rates under both scheduled laws. Offering just the original
+bank recovers the original next maintenance recommendation in four
+matched booking-context traces. Enacting the altered purchase changes
+both the signed calibration and the reliability measurement stored for
+later use. The individual return path coexists with misses on replication,
+comparative benefit prediction and sustained verification. The next
+evaluation and paid wiring transition remain open.
 
 ## Relation to subjective self-awareness
 

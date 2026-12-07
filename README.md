@@ -482,6 +482,10 @@ the project's five necessary functional properties have bounded support.
   measurements on the noise contact and tests which of two readings to
   rely on. The supported forecast misses the comparative prediction and
   live repair benefit criteria.
+  [P7av](docs/P7AV_LEARNED_READ_RELIANCE_RESULTS.md) learns the reliance
+  choice from actual paired repair outcomes. Estimated error changes
+  live behavior under both scheduled laws. Four matched traces recover
+  the original later upkeep recommendation through the earned balance.
 
 ## History
 

@@ -841,6 +841,13 @@ The credited historical learned results in section 2 use one family of systems:
      evidence and cost. Exchanging only measured magnitude changes 109
      commands and 13 final error patterns. The head with record-support
      features misses the prediction and useful reliance gates.
+   - [P7av](P7AV_LEARNED_READ_RELIANCE_RESULTS.md) learns reliance using
+     measured returns of alternative sensor inputs. The causal criterion
+     clears in 8/8 and 6/8 scheduled substrates and in 2/8 and 1/8 acquired
+     substrates. A change in earned funds reaches the next purchase in
+     four matched booking-context traces, with the original balance
+     restoring the recommendation. The feedback replication and sustained
+     benefit criteria miss.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
