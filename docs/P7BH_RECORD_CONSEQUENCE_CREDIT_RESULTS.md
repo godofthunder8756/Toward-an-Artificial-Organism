@@ -51,7 +51,9 @@ and different-address criteria remain open.
 
 The source manifest points to frozen commit `7252ea05`. All 460 source
 hashes and eight trace archives passed verification, and re-scoring
-reproduced the saved report. The eight-substrate run used the standard
-engineering runner with eight workers.
+reproduced the saved report in the original worktree and a fresh LF
+checkout. An independent full run reproduced every archived array and the
+report. The run and replay used the standard engineering runner with eight
+workers.
 
 [Frozen protocol](P7BH_RECORD_CONSEQUENCE_CREDIT_PROTOCOL.md) · [Full report](../lab/p7bh_record_consequence_credit/discovery/REPORT.md)

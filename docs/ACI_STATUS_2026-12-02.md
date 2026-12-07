@@ -39,6 +39,16 @@ world action with the record intact earns zero in that life. The next
 barrier for a fully original N5 path is getting the world reader and
 allocator to favor the same sequence of earned work and sensing outcomes.
 
+[P7bi](P7BI_EARNED_RESERVE_RESULTS.md) enumerates available world actions on
+development offers. Both laws allow earnings to unlock paid probes. The
+factored earnings-and-reserve predictor selects fewer useful probes than
+the inherited world reader. The inherited policies realize a paid
+different-address return in one development life. The initial world
+choice had no immediately preceding paid probe. Cutting the older intake
+record changed the estimate slightly while preserving the world action
+and earnings. The first edge from maintained evidence to earned resources
+remains open in that life.
+
 P5v compares whole batch policies in a simulator with cross-life donor
 and environment dependence. P5w and P5x isolate these mechanisms. P5x
 validates exact individual outcome replay in its modified environment,

@@ -924,6 +924,11 @@ The credited historical learned results in section 2 use one family of systems:
      one timing case with two policy-chosen probes, after suppressing the
      first world record and changing the later routing input. All arms
      record zero fully original timing and paired different-address returns.
+   - [P7bi](P7BI_EARNED_RESERVE_RESULTS.md) finds a development life where
+     earned power enables sensing whose record changes later wiring and
+     a second probe address. The inherited world reader already chose the
+     earning action. Cutting the earlier intake record leaves that action
+     and its earnings unchanged.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
