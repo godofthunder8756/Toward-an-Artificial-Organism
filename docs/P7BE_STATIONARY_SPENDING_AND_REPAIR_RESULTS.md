@@ -1,6 +1,6 @@
 # P7be traces two linked paid sensing returns without a schedule of roles
 
-Each controller could protect, renew, rewire or save at every offer. The motor could enact any of its five pulses at those same offers and used the shared error assessment in every arm. ASSESS used the same estimate to allocate upkeep, CLOCK added a phase input to that allocation rule, and DIRECT used the observed witness cues at the allocator. All three trained on the same physical alternatives and verified losses. The same motor fit and earning rules applied to every arm.
+Each controller could protect, renew, rewire or save at every offer. The motor could enact any of its five pulses at those same offers and used the shared error assessment in every arm. ASSESS used the same estimate to allocate upkeep, CLOCK added a phase input to that allocation rule, and DIRECT used the observed witness cues at the allocator. The corresponding allocator input widths were 45, 138 and 47. All three trained on the same physical alternatives and verified losses. The same motor fit and earning rules applied to every arm.
 
 | Observed mechanism | Matched scheduled | Matched acquired | Shifted scheduled | Shifted acquired |
 | --- | ---: | ---: | ---: | ---: |
@@ -17,5 +17,7 @@ On matched scheduled seed 6306 at offset 6544, the round-11 witness changed the 
 In a different acquired life on the same substrate, at offset 6555, the round-14 record independently changed paid wiring and changed the motor pulse from .09 to .18 with a registered error change in round 15. Both branches chose and bought probes at different lanes in round 16. The probes changed the next estimate. That life completed one joint cycle. [Joint case replay](../lab/audit_p7be_linked_maintenance_cases.py)
 
 The two confirmed paths used a phase-independent allocator given the raw measurement cue. The evaluator still used the physically renewed record, and the independent motor used its estimated error. The explicit forecast input to the allocator did not recover the same returns under the matched training. The study supports a bounded phase-independent renewal mechanism and leaves repeated conjunction and generality open.
+
+The exact replay regenerated every archived array and the report under both laws. The source manifest matched `c1344577`.
 
 [Frozen protocol](P7BE_STATIONARY_SPENDING_AND_REPAIR_PROTOCOL.md) · [Full report](../lab/p7be_stationary_spending_and_repair/discovery/REPORT.md)

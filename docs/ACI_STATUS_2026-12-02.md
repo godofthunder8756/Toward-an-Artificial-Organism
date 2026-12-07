@@ -765,6 +765,13 @@ next cycle's routing and leads to another paid sensing return. A separate
 acquired life pairs the independently intervened motor and routing effects
 with one return. No life exhibits the strict joint effects at both links.
 
+[P7bf](P7BF_SHARED_ESTIMATE_WORLD_EARNINGS_RESULTS.md) exposes the same estimate
+to an independent world reader. A targeted intervention changes actual
+earnings and the next paid probe in six paths reaching renewed assessment.
+Three occur on the factual branch. The controls and expected cases test
+the overlap with independent repair and wiring. That full same-life
+intersection remains open.
+
 ## Relation to subjective self-awareness
 
 An ACO conjunction would give a single causal architecture to
@@ -809,6 +816,27 @@ preregistered collaboration and found results that challenged
 predictions of both. A positive test of one proposed indicator
 should therefore be reported together with the theory and
 specific alternatives it addresses. [Cogitate Consortium, Nature](https://pubmed.ncbi.nlm.nih.gov/40307561/)
+
+P7be's raw-cue control supplies a concrete rival for interpreting
+recurrence. A source-addressed record can drive two linked sensing
+loops through an allocator reading the local cue. A test of self-specific
+evaluation could pair an internal and external source with equal observed
+error, confidence and price, then switch which source's reliability the
+system represents. The predicted selective effect is to change maintenance
+of the indicated source while keeping the first-order answer fixed. This
+extends the matched-discrimination logic of the human experiment to a
+different causal question about attribution. [Lau and Passingham](https://pubmed.ncbi.nlm.nih.gov/17124173/)
+
+A separate test of flexible access could select the consuming task after
+the evidence is stored, then evaluate transfer to combinations of task
+demands held out from training. Compare a common representation with
+matched local readouts at the same memory and action budgets. The relevant
+prediction concerns whether evidence reaches a newly selected downstream
+use when the usual route is perturbed. The human workspace literature
+motivates that prediction through tests of the timing and distribution of
+access. The simulation would assess causal availability and attribution.
+[Sergent, Baillet and Dehaene](https://www.unicog.org/publications/SergentBailletDehaene_AttentionalBlinkConsciousness_NatNeurosci2005.pdf#page=1) ·
+[Cogitate Consortium, Nature](https://pmc.ncbi.nlm.nih.gov/articles/PMC12137136/)
 
 For the current ledger and study-specific controls, see [CLAIMS](CLAIMS.md).
 For the PI's research orientation, see [RESEARCH_ORIENTATION](RESEARCH_ORIENTATION.md).

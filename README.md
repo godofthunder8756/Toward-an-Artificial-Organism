@@ -524,6 +524,9 @@ the project's five necessary functional properties have bounded support.
   allocator and motor act at every offer. One raw-cue allocator completes
   two linked returns in the same scheduled life. A separate acquired life
   changes repair and routing independently and completes one return.
+  [P7bf](docs/P7BF_SHARED_ESTIMATE_WORLD_EARNINGS_RESULTS.md) adds independent
+  world use and traces six returns through actual earnings to a new paid
+  record. The three-consumer and repeated-return criteria remain open.
 
 ## History
 
