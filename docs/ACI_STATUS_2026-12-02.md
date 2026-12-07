@@ -57,6 +57,15 @@ return. The renewed record changes wiring at the second follow-up offer.
 The branches buy no subsequent probes within that assay window. Joining
 this path to a second paid return remains an N5 target.
 
+[P7bk](P7BK_ROUTE_CONDITIONED_RENEWAL_RESULTS.md) learns a sensing value
+used after a paid switch. Route-specific credit increases purchases, and
+the inherited allocator also shows two protection-dependent first probes
+under matched acquired booking. The measured wiring responses after first
+probes occur in separate lives. Every arm yields zero second assessment
+returns through an earlier or different-address probe. The next
+discriminator is the availability and value of a second probe specifically
+after wiring changed because of the earnings-funded record.
+
 P5v compares whole batch policies in a simulator with cross-life donor
 and environment dependence. P5w and P5x isolate these mechanisms. P5x
 validates exact individual outcome replay in its modified environment,

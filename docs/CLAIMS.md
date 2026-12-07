@@ -934,6 +934,13 @@ The credited historical learned results in section 2 use one family of systems:
      protection for a world action to earn the next probe. Cutting the
      record or diverting the protection canceled the same paid return.
      All arms produced zero original second address or timing returns.
+   - [P7bk](P7BK_ROUTE_CONDITIONED_RENEWAL_RESULTS.md) learns a proper-score
+     contribution for sensing after a paid switch. ROUTED bought 869
+     post-switch probes and FROZEN bought 579 across 1,839 eligible held
+     lives. Two matched acquired lives show protection-dependent first
+     probes. In separate lives, the paid first record causally changes
+     wiring. All arms have zero second address or timing returns, so the
+     complete protection-to-renewal path remains open.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

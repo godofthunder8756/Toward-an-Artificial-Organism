@@ -529,7 +529,12 @@ the project's five necessary functional properties have bounded support.
   record. The three-consumer and repeated-return criteria remain open.
   [P7bg](docs/P7BG_EARNED_CONSEQUENCES_AND_LINKED_RENEWAL_RESULTS.md) finds
   independent world action, wiring and motor error changes in one offer.
-  Its two alternate-branch earnings returns occur in other lives. The
+  Its two alternate-branch earnings returns occur in other lives.
+  [P7bj](docs/P7BJ_PAID_WITNESS_PROTECTION_RESULTS.md) traces protection of an
+  existing record into an earnings-funded probe whose new record changes
+  later wiring. [P7bk](docs/P7BK_ROUTE_CONDITIONED_RENEWAL_RESULTS.md) learns
+  sensing credit after rewiring and increases post-switch purchases. The
+  comparison yields zero second address or timing returns. The
   [handoff](docs/HANDOFF.md) indexes the protocols, traces and replays.
 
 ## History

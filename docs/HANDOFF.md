@@ -20,6 +20,7 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7bh](P7BH_RECORD_CONSEQUENCE_CREDIT_RESULTS.md) | The immediate-credit control chooses both probes in one counterfactual timing case. All five policies produce zero fully original timing or paired different-address returns. |
 | [P7bi](P7BI_EARNED_RESERVE_RESULTS.md) | The inherited world reader and immediate allocator realize one earned, different-address return. Cutting the earlier intake record leaves the initiating world decision and earnings unchanged. |
 | [P7bj](P7BJ_PAID_WITNESS_PROTECTION_RESULTS.md) | Two ordinary protection purchases preserve the intake record that drives a later earning action and a paid probe. Its new record changes wiring at the second follow-up offer, with zero further paid returns. |
+| [P7bk](P7BK_ROUTE_CONDITIONED_RENEWAL_RESULTS.md) | Learned route-specific credit raises paid post-switch sensing from 579 to 869 purchases. The matched acquired cohort has protection-dependent first probes. All arms record zero second address or timing returns. |
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` discovery directory contains the source manifest,
@@ -50,20 +51,23 @@ $env:MKL_NUM_THREADS = '1'
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bg
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bh
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bj
+..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bk --check-archives
 ```
 
 Append `--check-sources` to verify the source manifest or `--check-archives`
 to verify the source and archive hashes and regenerate the report from the
 archived traces. P7be through P7bj replayed exactly against their archived
-arrays, scores and reports. The handoff verifier also passed from a fresh
-checkout with Git conversion disabled. The full test suite passed 573
-tests at the P7bj checkpoint.
+arrays, scores and reports. The earlier handoff verifier also passed from a
+fresh checkout with Git conversion disabled. The full test suite passed 576
+tests at the P7bk checkpoint.
 
 The current system has measured cases of local closure, repeated paid
-renewal and independent world use. The next architectural question is
-whether those effects can be sustained in the same trajectory under fresh
-earned opportunities. The readiness audit also records separate tests for
-self-specific attribution and flexible access across new task demands.
+renewal and independent world use. P7bk locates the current gap between
+protection-dependent first probes and a second paid return in the same
+trajectory. The next architectural question is how often the actual
+record-induced switch produces a funded, useful second sensing offer.
+The readiness audit also records separate tests for self-specific
+attribution and flexible access across new task demands.
 
 ## 1. Binding rules
 
