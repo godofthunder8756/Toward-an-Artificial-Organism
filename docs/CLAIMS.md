@@ -878,6 +878,12 @@ The credited historical learned results in section 2 use one family of systems:
      switched branch saves under its own later policy. An exploratory
      replay with the P7az continuation preserves three scheduled returns
      and the separate acquired specialist effect across different lives.
+   - [P7bb](P7BB_MAINTENANCE_INFORMATION_VALUE_RESULTS.md) rewards improvements
+     in error forecasts at matched primary evidence. The policy buys
+     probes more often than verification-only training. It completes
+     three independent returns in scheduled lives. Independent motor and
+     wiring effects remain in different lives. Changing the returned
+     witness does not change the next maintenance decision in those cases.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

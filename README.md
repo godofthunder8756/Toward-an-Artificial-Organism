@@ -1,10 +1,10 @@
 # Toward an Artificial Organism
 
 A research program reverse-engineering the building blocks from which
-something like conscious intelligence could emerge. It uses a seven-layer
-dependency map, from a precarious substrate (Layer 0) to a lifetime agent
-(Layer 5). Proposed building blocks are tested against matched simpler
-accounts, separating causal role, distinctive organization and engineering
+something like conscious intelligence could emerge. It uses a provisional
+dependency map spanning Layers 0–6, with a precarious substrate at Layer 0
+and a lifetime agent at Layer 5. Proposed building blocks are tested against
+matched simpler accounts, separating causal role, distinctive organization and engineering
 advantage. **No result here is a consciousness claim.**
 
 ## Start here
@@ -506,6 +506,10 @@ the project's five necessary functional properties have bounded support.
   distinct learned consumers of the same assessment in one acquired life.
   That life returns to changed evaluation in the paired probe test. Its
   switched branch saves when it chooses the next work itself.
+  [P7bb](docs/P7BB_MAINTENANCE_INFORMATION_VALUE_RESULTS.md) increases paid
+  sensing relative to verification-only training. Three lives return
+  changed evidence through learned probes. All three save at the next
+  opportunity, and independent motor use remains in different lives.
 
 ## History
 

@@ -729,6 +729,17 @@ five-case combination with the P7az continuation, both acquired branches
 choose protection. Three scheduled returns survive with the new motor.
 The conjunction of independent use and completed return remains open.
 
+[P7bb](P7BB_MAINTENANCE_INFORMATION_VALUE_RESULTS.md) rewards the physically
+purchased witness for improving a frozen reliability forecast at matched
+primary evidence. It increases probe purchases over verification-only
+training and produces three independently chosen returns. Lives with a
+post-repair error change have no independent paid wiring change. In all three returned
+cases the next allocation is unchanged at a positive bank. An exploratory
+longer replay finds an immediate tie between work options in one of these
+lives, followed by unequal consequences through round 18. The candidate
+architecture now supports a prospective test of whether the paid record
+can regulate maintenance across two consecutive cycles.
+
 ## Relation to subjective self-awareness
 
 An ACO conjunction would give a single causal architecture to
