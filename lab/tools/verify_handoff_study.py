@@ -18,10 +18,11 @@ from tools import engineering_run
 LAB = Path(__file__).resolve().parents[1]
 ROOT = LAB.parent
 STUDIES = {
-    'p7be': 'run_p7be_stationary_spending_and_repair',
-    'p7bf': 'run_p7bf_shared_estimate_world_earnings',
-    'p7bg': 'run_p7bg_earned_consequences_and_linked_renewal',
-    'p7bh': 'run_p7bh_record_consequence_credit',
+    'p7be': ('run_p7be_stationary_spending_and_repair', None),
+    'p7bf': ('run_p7bf_shared_estimate_world_earnings', None),
+    'p7bg': ('run_p7bg_earned_consequences_and_linked_renewal', 'world'),
+    'p7bh': ('run_p7bh_record_consequence_credit', None),
+    'p7bj': ('run_p7bj_paid_witness_protection', 'reserve'),
 }
 TEXT = {'.json', '.md', '.py', '.txt'}
 
@@ -69,7 +70,8 @@ def main():
     mode.add_argument('--check-archives', action='store_true', help='Verify sources and rescore archived arrays')
     args = parser.parse_args()
     os.chdir(LAB)
-    study = importlib.import_module(STUDIES[args.study])
+    module, parent = STUDIES[args.study]
+    study = importlib.import_module(module)
     saved = json.loads((study.OUT / 'raw.json').read_text(encoding='utf-8'))
     manifest = saved['sources'] | saved['provenance']['modules_sha256']
     frozen = saved['provenance']['git_head']
@@ -84,7 +86,7 @@ def main():
         verify_source(path, manifest[path], frozen)
         return manifest[path]
 
-    inputs = study.world.inputs if args.study == 'p7bg' else study.inputs
+    inputs = getattr(study, parent).inputs if parent else study.inputs
     with (patch.object(engineering_run, 'sha', verified_digest),
           patch.object(sys, 'argv', [sys.argv[0], '--verify'])):
         engineering_run.run(study.__name__, study.OUT, study.SOURCES, inputs, study.job, study.report,

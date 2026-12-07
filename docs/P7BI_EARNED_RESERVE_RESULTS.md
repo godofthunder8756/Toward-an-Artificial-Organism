@@ -53,6 +53,13 @@ isolating it at the round-14 world reader moved the assessment by at most
 the same unit after the intervention. This locates the open edge before
 the world action in this life.
 
+Two additional development interventions separate record strength from
+the reader's use of it. Restoring the round-10 amplitude at round 14
+changed the assessment by `.01325`. Reversing the lane tag at that amplitude
+changed it by `.03068`. Both left the mixture weights at zero, world action
+at 2 and earnings at one unit. The existing reader stays on the same choice
+even when handed a stronger difference in this life.
+
 Run the trace audit from `lab` in the [handoff environment](HANDOFF.md).
 
 ```powershell

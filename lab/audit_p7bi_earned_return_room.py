@@ -116,9 +116,21 @@ def intake_world_effect(life, loop, parts, context, history, phase, use, booked,
                             'Restoring the intake witness did not recover the world decision')
     study.signed.check_same(current.payment, changed, ('choice', 'command', 'world_options', 'world_raw'),
                             'The world-only intervention changed maintenance')
-    return {'source': np.full(len(use), 9), 'witness_without_record': alternate['witness'],
-            'assessment_delta': np.abs(estimate - current.assessment).max(axis=(1, 2)),
-            'world_choice_without_record': changed['world_choice'], 'earned_without_record': changed['earned_token']}
+    detail = {'source': np.full(len(use), 9), 'witness_without_record': alternate['witness'],
+              'assessment_delta': np.abs(estimate - current.assessment).max(axis=(1, 2)),
+              'world_choice_without_record': changed['world_choice'], 'earned_without_record': changed['earned_token']}
+    charge = life.read_witness(history[0].state)
+    for label, value in (('initial_amplitude', charge), ('opposite_tag', -charge)):
+        substitute = life.write_witness(current.state, np.where(use, value, stored))
+        (_, view), paired = upkeep.paired_read(life, (current.state, substitute), phase, current.offer['elapsed'])
+        np.testing.assert_array_equal(paired[use], True)
+        risk, outcome = response(view)
+        fields = ('choice', 'command', 'world_options', 'world_raw', 'actual')
+        study.signed.check_same(current.payment, outcome, fields, 'The amplitude contrast changed another consumer')
+        detail.update({f'{label}_assessment_delta': np.abs(risk - current.assessment).max(axis=(1, 2)),
+                       f'{label}_world_choice': outcome['world_choice'], f'{label}_earnings': outcome['earned_token'],
+                       f'{label}_weights': outcome['world_weight']})
+    return detail
 
 
 def replay(spec, source, allocator, summary):
