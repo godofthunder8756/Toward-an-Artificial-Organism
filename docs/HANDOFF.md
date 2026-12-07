@@ -22,6 +22,7 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7bj](P7BJ_PAID_WITNESS_PROTECTION_RESULTS.md) | Two ordinary protection purchases preserve the intake record that drives a later earning action and a paid probe. Its new record changes wiring at the second follow-up offer, with zero further paid returns. |
 | [P7bk](P7BK_ROUTE_CONDITIONED_RENEWAL_RESULTS.md) | Route-specific credit raises paid post-switch sensing from 579 to 869 purchases. Pooled credit selects higher-value probes on common offers. All arms record zero second address or timing returns. |
 | [P7bk earned second-probe audit](P7BK_EARNED_SECOND_PROBE_AUDIT.md) | Two scheduled lives have enough earned power for a probe on both branches. The rewired port yields the better measurement in both, and one life chooses that probe ordinarily. The registered choice mediation remains open. |
+| [P7bl](P7BL_PROBE_PROTECTION_PREFLIGHT_RESULTS.md) | Under a separate paired development screen, raw cues fail to predict which use of one unit yields the better assessment gain. Mean credit wins overall under both laws. |
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` run directory contains the source manifest,
@@ -62,11 +63,10 @@ arrays, scores and reports. The P7bk archive check also passed from a fresh
 checkout with Git conversion disabled. The full test suite passed 576 tests.
 
 The current system has measured cases of local closure, repeated paid
-renewal and independent world use. P7bk locates the current gap between
-protection-dependent first probes and a second paid return in the same
-trajectory. The next architectural question is how often the actual
-record-induced switch produces a funded, useful second sensing offer.
-The readiness audit also records separate tests for self-specific
+renewal and independent world use. P7bk identifies two useful funded
+follow-ups in separate lives from the protection-dependent first probes.
+P7bl localizes a remaining allocation challenge to comparing the benefit
+of renewing and preserving the current record. The readiness audit also records separate tests for self-specific
 attribution and flexible access across new task demands.
 
 ## 1. Binding rules

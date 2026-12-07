@@ -66,6 +66,15 @@ returns through an earlier or different-address probe. The next
 discriminator is the availability and value of a second probe specifically
 after wiring changed because of the earnings-funded record.
 
+The [earned second-probe audit](P7BK_EARNED_SECOND_PROBE_AUDIT.md) verifies
+this capacity in two scheduled lives, with one ordinary purchase at the
+beneficial port and zero registered second returns. The
+[P7bl screen](P7BL_PROBE_PROTECTION_PREFLIGHT_RESULTS.md) compares paid
+protection and renewal on the same offers. An action-specific average beats
+the raw-cue predictor under both laws. The next discriminator is whether
+the assessor's own estimate of how much it relies on the existing record
+can guide this allocation.
+
 P5v compares whole batch policies in a simulator with cross-life donor
 and environment dependence. P5w and P5x isolate these mechanisms. P5x
 validates exact individual outcome replay in its modified environment,
