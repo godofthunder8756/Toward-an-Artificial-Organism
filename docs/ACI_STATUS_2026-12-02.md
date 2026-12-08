@@ -91,6 +91,14 @@ fixed renewal on offers from held substrates.
 current calibration and realized record charges in a diagnostic.
 Neither fitted comparison improves the choice over fixed renewal.
 
+[P7bq](P7BQ_FACTORED_ASSESSMENT_VALUE_RESULTS.md) decomposes assessment
+gain into forecast movement, residual and covariance. Replacing all
+the fitted quantities from independent future draws gives higher value
+on the same held offers. [P7br](P7BR_ERROR_FREQUENCY_RESULTS.md) reduces
+residual prediction error using separate outcome frequency and baseline
+predictions. Its choices still trail fixed renewal. The use of local
+evaluation to allocate work on this route remains an open N3 to N5 link.
+
 P5v compares whole batch policies in a simulator with cross-life donor
 and environment dependence. P5w and P5x isolate these mechanisms. P5x
 validates exact individual outcome replay in its modified environment,

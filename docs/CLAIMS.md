@@ -962,6 +962,12 @@ The credited historical learned results in section 2 use one family of systems:
      [P7bp](P7BP_STATE_OBSERVABILITY_RESULTS.md) repeats the failed comparison
      with true calibration parameters and realized witness charges supplied
      as diagnostic inputs.
+   - [P7bq](P7BQ_FACTORED_ASSESSMENT_VALUE_RESULTS.md) finds that supplying
+     the expected error residual yields greater improvement than supplying
+     the other individual components of its assessment-value estimate.
+     [P7br](P7BR_ERROR_FREQUENCY_RESULTS.md) improves residual accuracy
+     through separate predictions. Fixed renewal still selects the
+     highest-value work on the held offers.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

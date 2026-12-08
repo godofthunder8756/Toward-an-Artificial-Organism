@@ -28,6 +28,7 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7bo](P7BO_EXPECTED_RECORD_VALUE_RESULTS.md) | Training on averaged gains improves the raw-cue model, but fixed renewal remains best on fresh offers from held substrates. A repeated split-draw test still finds room for a better choice. |
 | [P7bp](P7BP_STATE_OBSERVABILITY_RESULTS.md) | True calibration state and actual paid record charges leave fitted action scores behind fixed renewal. The audit reproduces the earlier scores on the same offers. |
 | [P7bq](P7BQ_FACTORED_ASSESSMENT_VALUE_RESULTS.md) | Factored gain trails fixed renewal. Replacing learned residual moments from independent future draws gives the largest improvement of the individual interventions. |
+| [P7br](P7BR_ERROR_FREQUENCY_RESULTS.md) | Separate heads reduce mean residual error under both laws. The action comparison still loses to fixed renewal. |
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` run directory contains the source manifest,
@@ -72,8 +73,9 @@ renewal and independent world use. P7bk identifies two useful funded
 follow-ups in separate lives from the protection-dependent first probes.
 P7bn and P7bo find repeatable action value across future observations.
 P7bp finds that the tested predictors also fail with privileged inputs.
-The next discriminator separates a record's effect on the assessment
-from its agreement with independently measured outcomes.
+P7bq and P7br decompose a record's effect on assessment and improve
+the residual prediction. The next discriminator tests training that
+weights prediction errors by their effect on the actual work choice.
 The readiness audit also
 records separate tests for self-specific
 attribution and flexible access across new task demands.
