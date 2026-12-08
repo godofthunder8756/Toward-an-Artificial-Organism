@@ -5,6 +5,7 @@ from hashlib import sha256
 import importlib
 import json
 import os
+from operator import attrgetter
 from pathlib import Path
 import subprocess
 import sys
@@ -25,6 +26,7 @@ STUDIES = {
     'p7bj': ('run_p7bj_paid_witness_protection', 'reserve'),
     'p7bk': ('run_p7bk_route_conditioned_renewal', None),
     'p7bt': ('run_p7bt_record_port_maintenance', 'trained'),
+    'p7bu': ('run_p7bu_dual_record_readers', 'previous.trained'),
 }
 TEXT = {'.json', '.md', '.py', '.txt'}
 
@@ -90,7 +92,7 @@ def main():
         verify_source(path, manifest[path], frozen)
         return manifest[path]
 
-    inputs = getattr(study, parent).inputs if parent else study.inputs
+    inputs = attrgetter(f'{parent}.inputs')(study) if parent else study.inputs
     with (patch.object(engineering_run, 'sha', verified_digest),
           patch.object(sys, 'argv', [sys.argv[0], '--verify'])):
         engineering_run.run(study.__name__, study.OUT, study.SOURCES, inputs, study.job, study.report,
