@@ -25,6 +25,7 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7bl](P7BL_PROBE_PROTECTION_PREFLIGHT_RESULTS.md) | Under a separate paired development screen, raw cues fail to predict which use of one unit yields the better assessment gain. Mean credit wins overall under both laws. |
 | [P7bm](P7BM_SELF_EVALUATION_PREFLIGHT_RESULTS.md) | The assessor's counterfactual zero-witness contrast beats all peers by the required margin on one shifted substrate and zero matched substrates. The live-trial gate remains unmet. |
 | [P7bn](P7BN_FUTURE_NOISE_FORKS_RESULTS.md) | Expected action value over resampled futures exceeds fixed spending at the required margin on six matched and one shifted substrate. The diagnostic conditions on realized current work and hidden state. |
+| [P7bo](P7BO_EXPECTED_RECORD_VALUE_RESULTS.md) | Training on averaged gains improves the raw-cue model, but fixed renewal remains best on fresh offers from held substrates. A repeated split-draw test still finds room for a better choice. |
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` run directory contains the source manifest,
@@ -67,9 +68,10 @@ checkout with Git conversion disabled. The full test suite passed 576 tests.
 The current system has measured cases of local closure, repeated paid
 renewal and independent world use. P7bk identifies two useful funded
 follow-ups in separate lives from the protection-dependent first probes.
-P7bl and P7bm identify an allocation challenge in comparing renewal and
-protection. Whether an action's advantage remains stable across independent
-future observations is the next discriminator. The readiness audit also
+P7bn and P7bo find repeatable action value across future observations
+that current local models fail to use. The next discriminator is which
+current or newly sampled physical variables make the advantage predictable.
+The readiness audit also
 records separate tests for self-specific
 attribution and flexible access across new task demands.
 
