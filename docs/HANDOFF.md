@@ -24,6 +24,7 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7bk earned second-probe audit](P7BK_EARNED_SECOND_PROBE_AUDIT.md) | Two scheduled lives have enough earned power for a probe on both branches. The rewired port yields the better measurement in both, and one life chooses that probe ordinarily. The registered choice mediation remains open. |
 | [P7bl](P7BL_PROBE_PROTECTION_PREFLIGHT_RESULTS.md) | Under a separate paired development screen, raw cues fail to predict which use of one unit yields the better assessment gain. Mean credit wins overall under both laws. |
 | [P7bm](P7BM_SELF_EVALUATION_PREFLIGHT_RESULTS.md) | The assessor's counterfactual zero-witness contrast beats all peers by the required margin on one shifted substrate and zero matched substrates. The live-trial gate remains unmet. |
+| [P7bn](P7BN_FUTURE_NOISE_FORKS_RESULTS.md) | Expected action value over resampled futures exceeds fixed spending at the required margin on six matched and one shifted substrate. The diagnostic conditions on realized current work and hidden state. |
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` run directory contains the source manifest,

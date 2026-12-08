@@ -951,6 +951,11 @@ The credited historical learned results in section 2 use one family of systems:
      assessment of protecting or renewing the record at the same one-unit
      price. The raw predictors and the internal zero-witness contrast miss
      their comparative development gates.
+   - [P7bn](P7BN_FUTURE_NOISE_FORKS_RESULTS.md) finds repeatable action
+     differences at fixed current state and earned balance. Selection
+     from averaged future draws beats the fixed action by the registered
+     margin in six matched and one shifted substrate. The draws are
+     supplied for diagnosis.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
