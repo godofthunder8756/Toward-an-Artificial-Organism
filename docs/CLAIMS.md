@@ -956,6 +956,12 @@ The credited historical learned results in section 2 use one family of systems:
      from averaged future draws beats the fixed action by the registered
      margin in six matched and one shifted substrate. The draws are
      supplied for diagnosis.
+   - [P7bo](P7BO_EXPECTED_RECORD_VALUE_RESULTS.md) finds further
+     action differences after resampling, while learning from the average
+     gains fails against fixed renewal on fresh held substrates.
+     [P7bp](P7BP_STATE_OBSERVABILITY_RESULTS.md) repeats the failed comparison
+     with true calibration parameters and realized witness charges supplied
+     as diagnostic inputs.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

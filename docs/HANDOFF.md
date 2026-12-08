@@ -26,6 +26,7 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7bm](P7BM_SELF_EVALUATION_PREFLIGHT_RESULTS.md) | The assessor's counterfactual zero-witness contrast beats all peers by the required margin on one shifted substrate and zero matched substrates. The live-trial gate remains unmet. |
 | [P7bn](P7BN_FUTURE_NOISE_FORKS_RESULTS.md) | Expected action value over resampled futures exceeds fixed spending at the required margin on six matched and one shifted substrate. The diagnostic conditions on realized current work and hidden state. |
 | [P7bo](P7BO_EXPECTED_RECORD_VALUE_RESULTS.md) | Training on averaged gains improves the raw-cue model, but fixed renewal remains best on fresh offers from held substrates. A repeated split-draw test still finds room for a better choice. |
+| [P7bp](P7BP_STATE_OBSERVABILITY_RESULTS.md) | True calibration state and actual paid record charges leave fitted action scores behind fixed renewal. The audit reproduces the earlier scores on the same offers. |
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` run directory contains the source manifest,
@@ -68,9 +69,10 @@ checkout with Git conversion disabled. The full test suite passed 576 tests.
 The current system has measured cases of local closure, repeated paid
 renewal and independent world use. P7bk identifies two useful funded
 follow-ups in separate lives from the protection-dependent first probes.
-P7bn and P7bo find repeatable action value across future observations
-that current local models fail to use. The next discriminator is which
-current or newly sampled physical variables make the advantage predictable.
+P7bn and P7bo find repeatable action value across future observations.
+P7bp finds that the tested predictors also fail with privileged inputs.
+The next discriminator separates a record's effect on the assessment
+from its agreement with independently measured outcomes.
 The readiness audit also
 records separate tests for self-specific
 attribution and flexible access across new task demands.

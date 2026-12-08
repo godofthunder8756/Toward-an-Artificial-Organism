@@ -82,6 +82,15 @@ substrates. The isolated effect of the physical record can be large in
 specific cases, while the next-offer value of preserving or renewing it
 is still difficult to predict from local cues.
 
+[P7bn](P7BN_FUTURE_NOISE_FORKS_RESULTS.md) and
+[P7bo](P7BO_EXPECTED_RECORD_VALUE_RESULTS.md) find that some of the
+advantage survives independent future draws on the same paid branch.
+Training on more stable targets still yields less mean gain than
+fixed renewal on offers from held substrates.
+[P7bp](P7BP_STATE_OBSERVABILITY_RESULTS.md) also supplies hidden
+current calibration and realized record charges in a diagnostic.
+Neither fitted comparison improves the choice over fixed renewal.
+
 P5v compares whole batch policies in a simulator with cross-life donor
 and environment dependence. P5w and P5x isolate these mechanisms. P5x
 validates exact individual outcome replay in its modified environment,
