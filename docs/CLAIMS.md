@@ -968,6 +968,10 @@ The credited historical learned results in section 2 use one family of systems:
      [P7br](P7BR_ERROR_FREQUENCY_RESULTS.md) improves residual accuracy
      through separate predictions. Fixed renewal still selects the
      highest-value work on the held offers.
+   - [P7bs](P7BS_DECISION_WEIGHTED_RESIDUAL_RESULTS.md) trains a correction
+     through its contribution to the work margin. It lowers shifted-law
+     margin error relative to the incumbent and still trails fixed
+     renewal in held selected gain.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the
