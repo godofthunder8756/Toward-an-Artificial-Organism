@@ -58,6 +58,23 @@ mechanism supplied to an already learned allocator and reader. It
 leaves the acquisition of record selection and displaced protection
 to separate trials.
 
+### Pairing correction
+
+The first execution stopped before saving substrate results. An
+uncapped raw read treated a roundoff-amplified checksum gap and its
+independent label as paired policy inputs. The corrected comparison
+uses the existing P7bc paired read, which checks the numerical bound
+for witness-only changes and excludes evaluation labels. The original
+policy input is still verified and the held offsets and scoring gates
+are unchanged.
+
+The correction also leaves unaddressed physical rows untouched.
+A destroyed charge has no surviving record to remove, so the causal
+assay requires a charge above the existing numerical pairing tolerance.
+This avoids treating the sign of read noise around zero charge as
+restored record content.
+The corrected execution uses a separate archive directory.
+
 | Admission | Answer |
 | --- | --- |
 | Q1 | Can displaced evidence drive earnings while current evidence guides upkeep in the same life? |

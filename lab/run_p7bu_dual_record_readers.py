@@ -4,6 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
+import torch
 
 from audit_p7aw_earnings_continuation import coefficients
 from audit_p7bg_earned_trace import foundation_for
@@ -16,7 +17,7 @@ from tools.engineering_run import run
 
 
 reference, study = previous.reference, previous.study
-OUT = Path('p7bu_dual_record_readers/discovery')
+OUT = Path('p7bu_dual_record_readers/discovery_paired')
 SOURCES = ('../docs/P7BU_DUAL_RECORD_READERS_PROTOCOL.md', 'run_p7bu_dual_record_readers.py', 'live_dual_record_readers.py',
            'live_dual_record_witness.py', 'test_p7bu_dual_record_readers.py', str(previous.OUT / 'raw.json'), *previous.SOURCES)
 ARMS = ('SPLIT', 'LATEST', 'DISCARD', 'MIRROR')
@@ -35,25 +36,27 @@ def samples(args, shifted, offsets, variance, threshold, prior, monitor, behavio
         yield AgedDualRecordWitness(initial, axes, args[0], offset, shifted, monitor, behavior, last_phase=22)
 
 
-def read_at(life, frame, state):
-    observed = study.inspect(life, state, frame.phase, frame.offer['elapsed'])
-    return frame.offer | observed
-
-
 def erased_views(life, current, donor, keep, older):
     charge = life.read_displaced(current.state)
     latest = life.read_witness(current.state)
+    addressed = torch.from_numpy(keep & ~older)[:, None]
     cut = life.write_displaced(current.state, np.where(keep & older, 0., charge))
-    cut = life.write_witness(cut, np.where(keep & ~older, donor, latest))
+    updated = life.write_witness(cut, np.where(keep & ~older, donor, latest))
+    cut = updated | {'state': torch.where(addressed, updated['state'], current.state['state'])}
     restored = life.write_witness(life.write_displaced(cut, charge), latest)
-    removed, rescue = [read_at(life, current, state) for state in (cut, restored)]
-    fixed = tuple(k for k in current.offer if k not in ('witness', OLDER_WITNESS))
-    study.signed.check_same(removed, current.offer, fixed, 'Cutting a witness changed the receiving offer')
-    study.signed.check_same(rescue, current.offer, tuple(current.offer), 'Witness restoration did not recover the original offer')
-    return removed, rescue
+    restored = restored | {'state': torch.where(addressed, restored['state'], current.state['state'])}
+    read = reference.upkeep.recurrent.paired_observations()
+    actual, removed, rescue = [read(life, state, current.phase, current.offer['elapsed'])
+                               for state in (current.state, cut, restored)]
+    fixed = tuple(k for k in actual if k not in ('witness', OLDER_WITNESS))
+    study.signed.check_same(actual, current.offer, tuple(actual), 'The paired read changed the original offer')
+    study.signed.check_same(removed, actual, fixed, 'Cutting a witness changed the receiving offer')
+    study.signed.check_same(rescue, actual, tuple(actual), 'Witness restoration did not recover the original offer')
+    return current.offer | removed, current.offer | rescue
 
 
 def primary_consumers(life, loop, current, donor, booked, eligible, use):
+    use = use & (np.abs(life.read_witness(current.state)) > 4e-6)
     older = np.zeros_like(use)
     removed, restored = erased_views(life, current, donor, use, older)
     assessment = loop.assess(removed)
@@ -83,6 +86,8 @@ def event(life, loop, history, index, booked, eligible, donor, source):
     old_source = current.phase - current.offer[OLDER_AGE]
     origin = np.where(older, old_source, source)
     valid = eligible & (origin >= 9) & (origin < current.phase)
+    charge = np.where(older, life.read_displaced(current.state), life.read_witness(current.state))
+    valid &= np.abs(charge) > 4e-6
     result = dict.fromkeys(COUNTS, np.zeros_like(eligible))
     result.update(older_read=older, source=origin, current_age=current.state[CURRENT_AGE], displaced_age=current.offer[OLDER_AGE])
     if not valid.any():
