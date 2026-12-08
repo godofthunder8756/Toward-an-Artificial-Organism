@@ -27,6 +27,7 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7bn](P7BN_FUTURE_NOISE_FORKS_RESULTS.md) | Expected action value over resampled futures exceeds fixed spending at the required margin on six matched and one shifted substrate. The diagnostic conditions on realized current work and hidden state. |
 | [P7bo](P7BO_EXPECTED_RECORD_VALUE_RESULTS.md) | Training on averaged gains improves the raw-cue model, but fixed renewal remains best on fresh offers from held substrates. A repeated split-draw test still finds room for a better choice. |
 | [P7bp](P7BP_STATE_OBSERVABILITY_RESULTS.md) | True calibration state and actual paid record charges leave fitted action scores behind fixed renewal. The audit reproduces the earlier scores on the same offers. |
+| [P7bq](P7BQ_FACTORED_ASSESSMENT_VALUE_RESULTS.md) | Factored gain trails fixed renewal. Replacing learned residual moments from independent future draws gives the largest improvement of the individual interventions. |
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` run directory contains the source manifest,
