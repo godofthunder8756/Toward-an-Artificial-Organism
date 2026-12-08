@@ -972,6 +972,11 @@ The credited historical learned results in section 2 use one family of systems:
      through its contribution to the work margin. It lowers shifted-law
      margin error relative to the incumbent and still trails fixed
      renewal in held selected gain.
+   - [P7bt](P7BT_RECORD_PORT_MAINTENANCE_RESULTS.md) tests port-sensitive
+     maintenance in continuing lives. The address and history rules
+     verify one shared protection-dependent first return. HISTORY
+     verifies changed wiring after another first return. The two
+     effects occur in separate lives and no arm clears a second-return gate.
 3. Why d is needed but not sufficient for repair (P0f): what else in the
    conflict's state change the repair policy reads.
 4. Generality of the Layer 4 block beyond the donor-damage family in the

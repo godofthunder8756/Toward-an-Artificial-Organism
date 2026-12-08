@@ -30,6 +30,8 @@ the complete conjunction. Phenomenal self-awareness remains unestablished.
 | [P7bq](P7BQ_FACTORED_ASSESSMENT_VALUE_RESULTS.md) | Factored gain trails fixed renewal. Replacing learned residual moments from independent future draws gives the largest improvement of the individual interventions. |
 | [P7br](P7BR_ERROR_FREQUENCY_RESULTS.md) | Separate heads reduce mean residual error under both laws. The action comparison still loses to fixed renewal. |
 | [P7bs](P7BS_DECISION_WEIGHTED_RESIDUAL_RESULTS.md) | Training through the action margin improves shifted-law prediction relative to the incumbent. Its choices still trail fixed renewal under both laws. |
+| [P7bt](P7BT_RECORD_PORT_MAINTENANCE_RESULTS.md) | Physical-source and switch-history rules share one protection-dependent first return. A separate acquired life has a first record that changes wiring. The second-return gates remain open. |
+| [Dual record prototype](DUAL_RECORD_WITNESS_PROTOTYPE.md) | An extra decaying register retains the displaced record at an existing paid probe, and the same one-unit protection can guard either record. |
 
 Each results card links its frozen protocol and archived report. The
 corresponding `lab/p7b*` run directory contains the source manifest,
@@ -61,6 +63,7 @@ $env:MKL_NUM_THREADS = '1'
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bh
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bj
 ..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bk --check-archives
+..\.venv\Scripts\python.exe -m tools.verify_handoff_study p7bt --check-archives
 ```
 
 Append `--check-sources` to verify the source manifest or `--check-archives`
@@ -75,9 +78,10 @@ follow-ups in separate lives from the protection-dependent first probes.
 P7bn and P7bo find repeatable action value across future observations.
 P7bp finds that the tested predictors also fail with privileged inputs.
 P7bq through P7bs improve several forecast metrics and leave the
-allocation gap open. The next live discriminator compares the
-stored origin of the current record with the physical port when
-deciding whether to protect or renew that record.
+allocation gap open. P7bt's live decisions show that a fresh paid
+probe can displace evidence needed for a later resource opportunity.
+The next discriminator tests simultaneous access to displaced and
+current evidence, followed by selective cuts at matched work.
 The readiness audit also
 records separate tests for self-specific
 attribution and flexible access across new task demands.

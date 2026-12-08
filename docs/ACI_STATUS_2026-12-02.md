@@ -99,6 +99,15 @@ residual prediction error using separate outcome frequency and baseline
 predictions. Its choices still trail fixed renewal. The use of local
 evaluation to allocate work on this route remains an open N3 to N5 link.
 
+[P7bt](P7BT_RECORD_PORT_MAINTENANCE_RESULTS.md) shows why the age and
+source of a record matter across a continuing life. Its live
+address and history rules share one protection-dependent first
+return. The history control shows a wiring response in another
+life. The [dual record prototype](DUAL_RECORD_WITNESS_PROTOTYPE.md)
+verifies a separate decaying coordinate that can carry evidence
+displaced by a paid probe. Its integration into the world and
+maintenance readers remains open.
+
 P5v compares whole batch policies in a simulator with cross-life donor
 and environment dependence. P5w and P5x isolate these mechanisms. P5x
 validates exact individual outcome replay in its modified environment,

@@ -24,6 +24,7 @@ STUDIES = {
     'p7bh': ('run_p7bh_record_consequence_credit', None),
     'p7bj': ('run_p7bj_paid_witness_protection', 'reserve'),
     'p7bk': ('run_p7bk_route_conditioned_renewal', None),
+    'p7bt': ('run_p7bt_record_port_maintenance', 'trained'),
 }
 TEXT = {'.json', '.md', '.py', '.txt'}
 
@@ -49,13 +50,15 @@ def verify_source(path, expected, revision):
 
 
 def verify_archives(study, rows):
+    scorer = study if hasattr(study, 'assess') else study.reference
     for row in rows:
         archive = study.study.FILES.read_file(row['archive'])
         for law, _ in study.study.relay.LAWS:
             for booking in study.study.signed.parent.MODES:
                 prefix = f'{law}_{booking}_'
                 arrays = {key[len(prefix):]: values for key, values in archive.items() if key.startswith(prefix)}
-                score = study.assess(arrays) | {'offsets': len(np.unique(arrays['offset']))}
+                with patch.object(scorer, 'ARMS', study.ARMS):
+                    score = scorer.assess(arrays) | {'offsets': len(np.unique(arrays['offset']))}
                 if score != row['result'][law][booking]:
                     raise ValueError(f'Archive did not reproduce the score for {row["seed"]} {law} {booking}')
     if (study.OUT / 'REPORT.md').read_text(encoding='utf-8') != study.report(rows):
