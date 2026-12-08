@@ -48,7 +48,8 @@ rescoring every law and booking cell and reproducing the report.
 The source snapshot is `cc960f1b`.
 The case audit repeated the first-return interventions on both
 underlying fresh lives and followed their earned funds through
-the two later offers. Run it with
+the two later offers. Independent replay reproduced both case records.
+Run it with
 `..\.venv\Scripts\python.exe -m audit_p7bt_upstream_choices --world-swap --causal`.
 
 [Frozen protocol](P7BT_RECORD_PORT_MAINTENANCE_PROTOCOL.md) · [Full report](../lab/p7bt_record_port_maintenance/discovery/REPORT.md) · [Case audit](../lab/p7bt_record_port_maintenance/discovery/audits/upstream_choices.json)

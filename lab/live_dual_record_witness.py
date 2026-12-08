@@ -40,8 +40,7 @@ class DualRecordWitness(PaidWitnessProtection):
 
     def update_witness(self, carrier, payment, path):
         current = self.read_witness(carrier)
-        incoming_lane = path[:, 1]
-        replaced = payment['bought'] & (path.sum(1) == 1) & ((current > 0.) != incoming_lane) & (np.abs(current) > 1e-6)
+        replaced = payment['bought'] & (path.sum(1) == 1) & (np.abs(current) > 1e-6)
         normal = super().update_witness(carrier, payment, path)
         if not replaced.any():
             return normal

@@ -9,9 +9,10 @@ vector and observation path are kept intact. The occupied basis for
 seeds 6300 and 6306 has full rank, so the prototype uses an explicit
 additional coordinate rather than reusing a contact.
 
-On a paid one-lane probe, the carrier copies the outgoing signed
-record to the new register only when the probe writes a different
-source. A no-spend step preserves the immediate register contents.
+On a paid one-lane probe, the carrier copies an outgoing signed
+record to the new register before replacing it. The test covers
+renewal at the original port and at a different port. A no-spend
+step preserves the immediate register contents.
 Across rounds the displaced charge decays and can be lost under the
 noise law. An existing paid protection pulse can guard the displaced
 charge for one interval instead of guarding the current record. The

@@ -51,6 +51,14 @@ class DualRecordWitnessTests(unittest.TestCase):
         keys = ('in_bank', 'spent', 'command', 'world_choice', 'earned_token', 'next_balance')
         trial.study.signed.check_same(renewal.payment, control.payment, keys, 'The extra contact changed paid work')
 
+        aligned = -opposite
+        aligned_state = life.write_witness(state, np.where(eligible, aligned, ordinary))
+        aligned_offer = quote | trial.study.inspect(life, aligned_state, phase, quote['elapsed'])
+        aligned_frame = loop.step(life, aligned_state, aligned_offer, phase, booked, eligible)
+        same_port = trial.previous.work_branch(life, loop, aligned_frame, trial.study.joint.RENEW, booked, eligible)
+        np.testing.assert_array_equal(same_port.payment['spent'][eligible], 1)
+        np.testing.assert_allclose(life.read_displaced(same_port.after)[eligible], aligned[eligible], rtol=0., atol=4e-6)
+
         continuing = life.write_displaced(inserted, life.read_displaced(renewal.after))
         after_probe = life.read_displaced(continuing)
         idle = trial.previous.work_branch(life, loop, frame, trial.study.joint.KEEP, booked, eligible)
