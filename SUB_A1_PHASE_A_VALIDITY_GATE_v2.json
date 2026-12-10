@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "lineage": "SUB-A1 Phase A v2: 21-bit pure vulnerable performing delta + content-blind round-robin clock",
+  "status": "READY_FOR_GATE_H2_V2_FREEZE",
+  "drafted": "2026-12-08",
+  "regime": {
+    "cell": "s2_d4_e8",
+    "horizon": 1448,
+    "budget": 80,
+    "destinations": 831,
+    "task_bits": 256,
+    "repair_bits": 21,
+    "domain_bound": 4.0,
+    "step_bound": 0.05
+  },
+  "gates": {
+    "G1_maintenance_pressure": "median(no_write at H) < 0.90; seeds >= 0.90 flagged SEED_NO_PRESSURE and counted as failures",
+    "G2_external_repairability": "median(ext_bistable gap recovery at H) >= 0.75",
+    "G3_immortal_ceiling": "min(immortal) >= 0.99 and zero immortal writes/attempts",
+    "G4_boundary_and_audit": "deployed task/R strictly +/- 4.0, zero optimizer state retained, complete deletion stays 0, 36/36 JSONL traces audited, 36/36 arm replays exact"
+  },
+  "primary_endpoints": {
+    "row1_competence": "acquisition >= 0.90 AND pressure whole_horizon >= 0.80 in >= 23/32 seeds",
+    "row2_n1_maintenance_use": "pressure - no_write whole_horizon > 0.05 in >= 23/32 seeds",
+    "row3_o1_o2_yoked_cascade": "sham_int_yoked - r_intercept last_quarter > 0.05 in >= 23/32 seeds"
+  }
+}

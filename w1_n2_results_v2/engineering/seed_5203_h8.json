@@ -1,0 +1,66 @@
+{
+  "seed": 5203,
+  "hidden_dim": 8,
+  "n_train": 16384,
+  "param_count_w1_rnn": 339,
+  "risks": {
+    "w1_rnn": {
+      "X": 0.21328209416359478,
+      "Y": 0.15600363723921726,
+      "XOR": 0.21574808597289855,
+      "sum": 0.5850338173757106
+    },
+    "factorized_rnn": {
+      "X": 0.21927994642930942,
+      "Y": 0.15679502265730375,
+      "XOR": 0.23282885359079086,
+      "sum": 0.6089038226774041
+    },
+    "current_only": {
+      "X": 0.25002589198245495,
+      "Y": 0.16002186198548957,
+      "XOR": 0.2500849285760527,
+      "sum": 0.6601326825439973
+    },
+    "direct_history_empirical": {
+      "X": 0.21568608841277637,
+      "Y": 0.15781744184994914,
+      "XOR": 0.21813280772083796,
+      "sum": 0.5916363379835635
+    }
+  },
+  "i2": {
+    "i2_cov_pairs": 84,
+    "i2_cov_mean_xor_shift": 0.17108087241649628,
+    "i2_cov_mean_max_xy_shift": 0.07502739876508713,
+    "i2_cov_pass": false,
+    "i2_marg_pairs": 3748,
+    "i2_marg_mean_max_xy_shift": 0.4716355800628662,
+    "i2_marg_mean_xor_shift": 0.03419426083564758,
+    "i2_marg_pass": true,
+    "linear_probe_r2": {
+      "pX": 0.9822842498333763,
+      "pY": 0.989128715073323,
+      "cov": 0.8659316758365495
+    },
+    "bayes_cov_xy_floor": 0.03785555652168116,
+    "bayes_marg_xor_floor": 0.02464782371840532,
+    "cov_xy_excess_over_bayes": 0.037171842243405966,
+    "marg_xor_excess_over_bayes": 0.009546437117242262,
+    "cov_selectivity_ratio": 2.280245286820555,
+    "marg_selectivity_ratio": 13.792828636646101,
+    "i2_cov_pass_v2": true,
+    "i2_marg_pass_v2": true
+  },
+  "criteria": {
+    "xor_beats_factorized_query_margin": true,
+    "sum_within_005_of_bayes": true,
+    "beats_factorized_rnn_xor": true,
+    "beats_current_only_sum": true,
+    "beats_empirical_table_sum": true,
+    "i2_cov_pass_v2": true,
+    "i2_marg_pass_v2": true
+  },
+  "seed_pass": true,
+  "wall_seconds": 135.6287050000392
+}

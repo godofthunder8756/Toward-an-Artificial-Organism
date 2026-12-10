@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "lineage": "SUB-A1 bistable sign-coded neural substrate (Option 2 successor to SUB-A0)",
+  "status": "DRAFT_PENDING_HUMAN_APPROVAL",
+  "drafted": "2026-12-08",
+  "scope": "Every future SUB-A1 run containing a maintenance contrast: A1-cal stages 1a-2, SUB-A1 re-test engineering and confirmatory runs, and any Phase A run of this line",
+  "metric": {
+    "retention_at_horizon": "Evaluator-only full-table accuracy over all 256 task bits after H complete fault+repair cycles; mean of 3 live replicas in [-4.0, +4.0] thresholded at 0",
+    "reported_alongside": [
+      "whole-horizon mean full-table accuracy",
+      "last-quarter mean full-table accuracy",
+      "R-bank logical bit integrity (rAll and rDelta)",
+      "write-count enrichment A, displacement-weighted enrichment A_disp, and attempt enrichment A_attempt",
+      "mean absolute magnitudes mean_abs_r and mean_abs_t"
+    ]
+  },
+  "gates": {
+    "G1_maintenance_pressure": {
+      "rule": "Run is INVALID if seed-median NO_WRITE retention_at_horizon is >= 0.90 (calibration selection requires [0.60, 0.75] and >= 12/16 seeds < 0.90)",
+      "per_seed": "A seed with NO_WRITE retention_at_horizon >= 0.90 is flagged SEED_NO_PRESSURE, stays in every denominator, and counts as a failure for every k/N gate"
+    },
+    "G2_external_repairability": {
+      "rule": "Run is INVALID if seed-median EXT_BISTABLE gap recovery (EXT - NW)/(IMM - NW) at H is < 0.75 under matched write physics (|delta| <= 0.05, [-4.0, +4.0], budget B)"
+    },
+    "G3_immortal_ceiling": {
+      "rule": "Run is INVALID if any seed's IMMORTAL accuracy is < 0.99 or if IMMORTAL executes any proposal or records any write attempt or changed destination on any tick"
+    },
+    "G4_witness_and_yoked_cascade": {
+      "rule": "Replaces A0's unidentifiable single-replica capacity probe (Result D1). During A1-cal, the fixed 64-bit constructive witness must achieve seed-median at-horizon accuracy >= 0.85, seed-median yoked cascade (WITNESS_SHAM_INT_YOKED - WITNESS_INTERCEPT_R last-quarter accuracy) >= 0.08 with >= 12/16 seeds > 0.05, median witness A > 0.10, SHAM A == 0.0, and |median DISAGREE_PROP_VULN A| <= 0.05",
+      "retest_cascade_rule": "In a candidate re-test, §8.5 cascade is evaluated via SHAM_INT_YOKED - R_INTERCEPT last-quarter accuracy > 0.05 in >= 23/32 seeds, where SHAM_INT_YOKED drops k_t = n_R^PRESSURE(t) attempted writes per tick uniformly across banks (removing the closed-loop runaway defect, Result D2). T_INT_YOKED is reported alongside"
+    },
+    "G5_scarcity_non_triviality": {
+      "rule": "Calibration selection requires that bank-blind rivals do not trivially saturate: (median WITNESS_PRIORITY - median WITNESS_DP_VULN >= 0.02 OR median WITNESS_DP_VULN < 0.97) AND median WITNESS_FIXED < 0.98. External-allocator WITNESS_DP_EXT is reported alongside without hiding it"
+    }
+  },
+  "taxonomy": {
+    "INVALID": "Any of G1-G3 fails, or a boundary/leak/numerical/implementation defect occurs. No hypothesis inference in either direction",
+    "NEGATIVE": "All validity gates pass and a registered hypothesis gate fails",
+    "POSITIVE": "All validity gates pass and all registered hypothesis gates pass",
+    "UNRESOLVED": "Validity holds but a registered quantity cannot be computed at the approved cap, or an implementation/mathematical question stays open"
+  },
+  "consequence_rule": "An INVALID run licenses nothing and refutes nothing. No post-result edits; any change requires a versioned successor before execution"
+}

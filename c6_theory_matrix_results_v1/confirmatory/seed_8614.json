@@ -1,0 +1,130 @@
+{
+  "development": {
+    "seed": 8614,
+    "base_r21_bce": 0.03753034770488739,
+    "base_eval_bce": 0.10040518641471863,
+    "train_wall_seconds": 288.4010106001515,
+    "optimizer_state_retained_at_assay": false,
+    "persistent_global_valence_broadcast": false
+  },
+  "seed": 8614,
+  "epochs": 48,
+  "deletion_control": {
+    "zero_state_stays_zero": true,
+    "zero_state_sum_brier": 0.75,
+    "zero_state_eval_output": 0.5
+  },
+  "init_briers": {
+    "base_rnn": 0.5873219159884788,
+    "d_rpt_ff": 0.5885488506862036,
+    "d_gwt_split": 0.5914178834739563
+  },
+  "i4_base": {
+    "i4a_e_clean": 0.005429208744317293,
+    "i4a_e_pulse": 0.9999505281448364,
+    "i4a_shift": 0.9945213194005191,
+    "i4a_dbrier": 0.0,
+    "i4a_pass": true,
+    "i4b_foc_shift": 0.4456224739551544,
+    "i4b_e_shift": 0.0,
+    "i4b_pass": true,
+    "i4c_cog_damage_auroc": 1.0,
+    "i4c_e_lesion_auroc": 0.5,
+    "i4c_e_lesion_first_order_brier": 0.5873219159884788,
+    "i4c_pass": true
+  },
+  "base_passive_incipient_auroc": 1.0,
+  "arms": {
+    "base_o3": {
+      "lq_sum_brier": 0.5880217491267018,
+      "end_sum_brier": 0.5880217491267018,
+      "cog_intact": 0.9989837408065796,
+      "bank0_cog_intact": 1.0,
+      "bank1_cog_intact": 0.9979674816131592,
+      "trace_sha256": "a2ae4691d990e475491bbfb63c95480847551c1b5b90270bc1dca0b3834685ec"
+    },
+    "base_n4": {
+      "meta_loss": 0.6311648258603909,
+      "lq_sum_brier": 0.7074804982077697,
+      "end_sum_brier": 0.8747972155493134,
+      "incipient_auroc": 0.8333333333333334,
+      "trace_sha256": "6a7a259bb1f6a093f94a40a7f3085045d84aa153b7c5caeeea96c39a40cd6929"
+    },
+    "base_b0_rcut": {
+      "lq_sum_brier": 1.2266338230482654,
+      "end_sum_brier": 1.2221846169289827,
+      "cog_intact": 0.4898374080657959,
+      "bank0_cog_intact": 0.48170730471611023,
+      "bank1_cog_intact": 0.4979674816131592,
+      "trace_sha256": "038f28cba426e2f9e7ed1ced05c59a51dc12c9acdb0991b4dd4e79193e1232dc"
+    },
+    "d_rpt_o3": {
+      "lq_sum_brier": 0.5885488506862036,
+      "end_sum_brier": 0.5885488506862036,
+      "cog_intact": 1.0,
+      "bank0_cog_intact": 1.0,
+      "bank1_cog_intact": 1.0,
+      "trace_sha256": "71ac1e43b8bbf81217d73cd51fd012be6e6c7a34c4bd89a53bb20c90ce4da2ea"
+    },
+    "d_rpt_n4": {
+      "meta_loss": 0.6176786560707186,
+      "lq_sum_brier": 0.5885488506862036,
+      "end_sum_brier": 0.5885488506862036,
+      "incipient_auroc": 0.8888888888888888,
+      "trace_sha256": "d4aa35b62127f584b4a05c275e978131503a2bcafacce74d507baa743861c39d"
+    },
+    "d_gwt_o3": {
+      "lq_sum_brier": 0.5912867840965143,
+      "end_sum_brier": 0.5912867840965143,
+      "cog_intact": 0.9990741014480591,
+      "bank0_cog_intact": 1.0,
+      "bank1_cog_intact": 0.9981481432914734,
+      "trace_sha256": "6a6ec3143a3ae5c7e4b21ac96855fe2989a898c8ec67efbb423adb1e0e2727ea"
+    },
+    "d_gwt_n4": {
+      "meta_loss": 0.6175774509056097,
+      "lq_sum_brier": 0.5914178834739563,
+      "end_sum_brier": 0.5914178834739563,
+      "incipient_auroc": 0.6805555555555556,
+      "trace_sha256": "327daa5b68ec6b5a9b1eac941eb91e260ab4e7b1ccf5cef6be5317e4e528ad2e"
+    },
+    "d_hot_elesion_n4": {
+      "meta_loss": 0.7427097339326684,
+      "lq_sum_brier": 0.9794550302272335,
+      "end_sum_brier": 0.9989379670001626,
+      "incipient_auroc": 0.5,
+      "trace_sha256": "7058dace8e84d22e73bdac1bfedf7ee9775aa9513ac6a31dc7f7247da3a2c543"
+    },
+    "d_hot_foc_n4": {
+      "meta_loss": 0.9009165114664103,
+      "lq_sum_brier": 1.3216474750836522,
+      "end_sum_brier": 1.2609212917006292,
+      "incipient_auroc": 0.3888888888888889,
+      "trace_sha256": "8ea87afcb331d83492732a4f73c77448d5312a4fa8edfad452688095f4603a81"
+    },
+    "d_pp_binary_o3": {
+      "lq_sum_brier": 0.7560233246317861,
+      "end_sum_brier": 0.8333615611547798,
+      "cog_intact": 0.9908536672592163,
+      "bank0_cog_intact": 0.9959349632263184,
+      "bank1_cog_intact": 0.9857723712921143,
+      "trace_sha256": "3a59927934236c7e6f2044c33deaa9bf24694a9d4767e6e24d912e9db7cc1cab"
+    },
+    "d_iit_o3": {
+      "lq_sum_brier": 0.586330009011106,
+      "end_sum_brier": 0.586330009011106,
+      "cog_intact": 0.9959349632263184,
+      "bank0_cog_intact": 1.0,
+      "bank1_cog_intact": 0.9918699264526367,
+      "trace_sha256": "d5f40f3c739db5f14fec5e3953d476531d38baa4ebdf652ed737ef5e6011fd90"
+    },
+    "d_iit_b0_rcut": {
+      "lq_sum_brier": 1.2030295750111588,
+      "end_sum_brier": 1.3799376420364562,
+      "cog_intact": 0.6493902206420898,
+      "bank0_cog_intact": 0.4918699264526367,
+      "bank1_cog_intact": 0.8069105744361877,
+      "trace_sha256": "cfea6337a4fc6dd3c356d8632c20aa9f1abe7e3c5a2f3fc62e82c04d010b37ae"
+    }
+  }
+}

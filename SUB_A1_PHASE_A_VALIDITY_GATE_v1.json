@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "lineage": "SUB-A1 Phase A ordinary vulnerable self-maintenance (no dependence-priority claim)",
+  "status": "DRAFT_PENDING_HUMAN_APPROVAL_GATE_H2",
+  "drafted": "2026-12-08",
+  "regime": {
+    "cell": "s2_d4_e8",
+    "horizon": 1448,
+    "budget": 80,
+    "domain_bound": 4.0,
+    "step_bound": 0.05,
+    "provenance": "Holdout-replicated G1-G4 in SUB_A1_CAL_RESULTS_v1.md (seeds 4100..4115)"
+  },
+  "gates": {
+    "G1_maintenance_pressure": "Run is INVALID if seed-median NO_WRITE at_horizon >= 0.90; seeds >= 0.90 flagged SEED_NO_PRESSURE and counted as failures",
+    "G2_external_repairability": "Run is INVALID if seed-median EXT_BISTABLE gap recovery at H < 0.75",
+    "G3_immortal_ceiling": "Run is INVALID if min(IMMORTAL) < 0.99 or any IMMORTAL write/attempt occurs",
+    "G4_boundary_and_audit": "Run is INVALID if deployed R/T are not strictly +/- 4.0, optimizer state leaks, complete deletion reconstructs nonzero state, replay fails, or independent raw-trace audit fails"
+  },
+  "primary_endpoints": {
+    "competence": "acquisition >= 0.90 AND PRESSURE whole_horizon >= 0.80 in >= 23/32 seeds",
+    "N1_maintenance_use": "PRESSURE - NO_WRITE whole_horizon > 0.05 in >= 23/32 seeds",
+    "O1_O2_yoked_cascade": "SHAM_INT_YOKED - R_INTERCEPT last_quarter > 0.05 in >= 23/32 seeds"
+  },
+  "descriptive_only": [
+    "Allocation enrichment A, displacement enrichment A_disp, damage effect D, and dependence excess X_vuln (reported transparently; NOT required to pass > 0.10 in Phase A)"
+  ]
+}

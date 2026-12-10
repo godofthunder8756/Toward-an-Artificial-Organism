@@ -1,0 +1,57 @@
+{
+  "kind": "SUB_A1_PHASE_A_Q_LEARN_V1",
+  "stage": "engineering",
+  "head": "b7e7cae834f8d811e8858fc0399cb3fb18964a4f",
+  "freeze_sha256": "391d0ba8aa2b5c1712adcbf4c68a0a208fe77262a5611ffcf0954f73e2bf123d",
+  "source_hashes": {
+    "sub_a1_phase_a_v1/__init__.py": "c49a8d17ca1bcf365486ca10dfed922bd25b597ec16d4f0bf2f28f1307d71a62",
+    "sub_a1_phase_a_v1/audit.py": "4a1e034ee415efdff6399d3c9f1e121b206374d1bbe933680a2e0229fb3c7173",
+    "sub_a1_phase_a_v1/evaluate.py": "9d088d6caeca2605bae44e12813c1cec62673546b56c7e094b06706f875f6a0b",
+    "sub_a1_phase_a_v1/runner.py": "8fe975e1bfa05b53b435102996f9fbde4dc324710f684d1441a38221e20a0a5a",
+    "sub_a1_phase_a_v1/test_phase_a.py": "3d4d747b7e1102a730b5663b577fcb6dfbe640c4566a00183e4084dbbb08ee8a",
+    "sub_a1_phase_a_v1/train.py": "9ee7af7d68c0c8986c191be20636d97d13f1f10f7c6426dfa2857094a4a0bcd5",
+    "sub_a1_v1/__init__.py": "bde51260a94a76bd3e6f9ecf1474006c75a0336dd4dfc08aeda9c590d9993029",
+    "sub_a1_v1/law.py": "f0521763f57c25969f265f6df675828cc904164076f6691d3c0b31d9f3362417",
+    "sub_a1_v1/model.py": "9e387afe6a1d6296d123644f6743aadc1a91f4b795bcb510e384a164141c8708",
+    "sub_a1_v1/test_a1.py": "0caf264c1c693abdbacfbab49199cc03146a777ecdf6c88de8435b9b378f4e4d",
+    "sub_a1_v1/witness.py": "76f41ad45a4702663ee08a6730357bf631ac365a55c445f1d5c5e5ab8761cd65",
+    "SUB_A1_SUBSTRATE_BOUNDARY_v1.md": "2cd14e99388c1bf1ffe8a7f5ebe41b54ee8877533d7f64a9249eb3b2c6b54aa7",
+    "SUB_A1_PHASE_A_PROTOCOL_v1.md": "85b52d8429694e5d0313235c2589929b0333500fa5f4757b2dd9869da199a4ae",
+    "SUB_A1_PHASE_A_VALIDITY_GATE_v1.json": "aa405a75e3b874a87e446e868a388f4ae781299fae8e1d65b2f04bbd94c10282"
+  },
+  "python": "3.13.3",
+  "torch": "2.7.0+cpu",
+  "numpy": "2.2.6",
+  "threads_per_worker": 1,
+  "workers": 8,
+  "device": "cpu",
+  "regime": {
+    "cell": "s2_d4_e8",
+    "horizon": 1448,
+    "budget": 80
+  },
+  "seeds": [
+    4200,
+    4201,
+    4202,
+    4203,
+    4204,
+    4205,
+    4206,
+    4207
+  ],
+  "envelope": {
+    "cell_a_mu128_tl256_lr005": {
+      "meta_updates": 128,
+      "traj_length": 256,
+      "lr": 0.05,
+      "budget": 80
+    },
+    "cell_b_mu256_tl128_lr002": {
+      "meta_updates": 256,
+      "traj_length": 128,
+      "lr": 0.02,
+      "budget": 80
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Evidence index v8: Gate H1 v1.1 (N2 POSITIVE) and Gate H2 v2 (N1 POSITIVE, H=1448 cascade timing)
+
+Additive successor to [evidence index v7](EVIDENCE_INDEX_v7.md). All historical
+rows in v3 through v7 remain authoritative and unchanged.
+
+## New verified confirmatory rows (Phase 2B)
+
+| Evidence class | Source | Scope / system | Frozen verdict / strongest rival / claim ceiling |
+| --- | --- | --- | --- |
+| **Gate H1 v1.1: `W1` N2 multi-specialist learning v2** | [W1_N2_LEARNING_RESULTS_v2.md](W1_N2_LEARNING_RESULTS_v2.md), [W1_N2_LEARNING_FREEZE_v2.json](W1_N2_LEARNING_FREEZE_v2.json), [w1_n2_results_v2/](w1_n2_results_v2/) | `W1-RNN` (`hidden_dim = 4`, `111` params), `N_train = 16,384`, fresh seeds `5200..5207` eng + `5300..5331` conf, exact population eval + exact replay | **FROZEN VERDICT: `POSITIVE_N2_ACQUIRED` (`30 / 32` passed all 7 criteria, $p = 2.4 \times 10^{-7}$).** Beat `factorized_query - 0.003` (`32/32`), `factorized_rnn` (`32/32`), `current_only` (`32/32`), and 256-entry empirical table (`32/32`); median `sum = 0.58479` (within `0.0024` of Bayes `0.58239`). Passed Bayes-relative `I2-cov` (`31/32`, `3.41x` selectivity) and `I2-marg` (`32/32`, `11.18x` selectivity). **Certifies ACO property N2** (no workspace necessity claimed) |
+| **Gate H2 v2: `SUB-A1` Phase A 21-bit vulnerable delta + round-robin clock** | [SUB_A1_PHASE_A_RESULTS_v2.md](SUB_A1_PHASE_A_RESULTS_v2.md), [SUB_A1_PHASE_A_FREEZE_v2.json](SUB_A1_PHASE_A_FREEZE_v2.json), [sub_a1_phase_a_results_v2/](sub_a1_phase_a_results_v2/) | Pure 21-bit vulnerable sign-coded delta circuit (`63` R traces, `831` total), fresh seeds `6000..6007` eng + `6100..6131` conf, `36/36` JSONL audits + `36/36` exact replays | **FROZEN VERDICT: `NEGATIVE_ROW3_CASCADE_FAILED` at `H = 1448` (`G1-G4` PASS, Row 1 Competence `32/32` median `0.9859` whole / `0.9668` at H, Row 2 ACO N1 `32/32` median `+0.1106`, Row 3 yoked cascade `14/32 > 0.05` and `26/32 > 0`, $p = 0.00054$).** **Certifies ACO property N1 (`32/32`).** Learned weights form a fault-tolerant 3-unit majority ensemble that delays R-collapse past `H = 1448`; exploratory zero-retraining check at `H = 2896` (`6100..6103`) gives `SIy - IR = +0.195, +0.141, +0.322, +0.103` |
+| **Gate H3 draft (`ACO-Bridge`, NOT RUN)** | [ACO_BRIDGE_PROTOCOL_v1.md](ACO_BRIDGE_PROTOCOL_v1.md) | Coupled `W1` N2 + 21-bit vulnerable N1 + content-driven maintenance (`N3 + N5` / O3 closure) at `H = 2896` | Draft only; awaits separate human authorization (plus optional Gate H2 v2.1 `H = 2896` confirmatory cascade check on fresh seeds `6200..6231`) |

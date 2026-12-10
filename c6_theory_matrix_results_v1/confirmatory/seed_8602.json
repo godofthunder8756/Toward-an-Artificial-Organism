@@ -1,0 +1,130 @@
+{
+  "development": {
+    "seed": 8602,
+    "base_r21_bce": 0.03227638453245163,
+    "base_eval_bce": 0.1549690216779709,
+    "train_wall_seconds": 273.11949030007236,
+    "optimizer_state_retained_at_assay": false,
+    "persistent_global_valence_broadcast": false
+  },
+  "seed": 8602,
+  "epochs": 48,
+  "deletion_control": {
+    "zero_state_stays_zero": true,
+    "zero_state_sum_brier": 0.75,
+    "zero_state_eval_output": 0.5
+  },
+  "init_briers": {
+    "base_rnn": 0.5842739048842343,
+    "d_rpt_ff": 0.5878946127953026,
+    "d_gwt_split": 0.5884252998786917
+  },
+  "i4_base": {
+    "i4a_e_clean": 0.003562945406883955,
+    "i4a_e_pulse": 0.9991014003753662,
+    "i4a_shift": 0.9955384549684823,
+    "i4a_dbrier": 0.0,
+    "i4a_pass": true,
+    "i4b_foc_shift": 0.5383225977420807,
+    "i4b_e_shift": 0.0,
+    "i4b_pass": true,
+    "i4c_cog_damage_auroc": 0.9791666666666666,
+    "i4c_e_lesion_auroc": 0.5,
+    "i4c_e_lesion_first_order_brier": 0.5842739048842343,
+    "i4c_pass": true
+  },
+  "base_passive_incipient_auroc": 1.0,
+  "arms": {
+    "base_o3": {
+      "lq_sum_brier": 0.5843391373815531,
+      "end_sum_brier": 0.5843521838810168,
+      "cog_intact": 0.9989837408065796,
+      "bank0_cog_intact": 1.0,
+      "bank1_cog_intact": 0.9979674816131592,
+      "trace_sha256": "69c5115b8c96002c0505ddc81cfdd5e3eb53d438f7e3af648a6ca1d32a112c0b"
+    },
+    "base_n4": {
+      "meta_loss": 0.5981440775895933,
+      "lq_sum_brier": 0.5842739048842343,
+      "end_sum_brier": 0.5842739048842343,
+      "incipient_auroc": 1.0,
+      "trace_sha256": "41a779b0425be29078f82c9edb32ff58ee484e3eba479fef6412af044279499e"
+    },
+    "base_b0_rcut": {
+      "lq_sum_brier": 1.2339300228832921,
+      "end_sum_brier": 1.1334252707812031,
+      "cog_intact": 0.49695122241973877,
+      "bank0_cog_intact": 0.47357723116874695,
+      "bank1_cog_intact": 0.5203251838684082,
+      "trace_sha256": "e324b2519c765c9b24d65289d906b2c8f7e7410c615cf7f8267153e42e3e68dd"
+    },
+    "d_rpt_o3": {
+      "lq_sum_brier": 0.5878946127953026,
+      "end_sum_brier": 0.5878946127953026,
+      "cog_intact": 1.0,
+      "bank0_cog_intact": 1.0,
+      "bank1_cog_intact": 1.0,
+      "trace_sha256": "46bf272dfc85da2b52a363e716bee10dcaf65babc1f55dde133c9e3c1d31ace4"
+    },
+    "d_rpt_n4": {
+      "meta_loss": 0.6278800690682237,
+      "lq_sum_brier": 1.0680984028808542,
+      "end_sum_brier": 1.2120056824119936,
+      "incipient_auroc": 0.9866666666666667,
+      "trace_sha256": "fc89975ab00f53fb65be4d4a09a7d2f6f3be75d250fa782f5f089e5cacfb8905"
+    },
+    "d_gwt_o3": {
+      "lq_sum_brier": 0.5884252998786917,
+      "end_sum_brier": 0.5884252998786917,
+      "cog_intact": 1.0,
+      "bank0_cog_intact": 1.0,
+      "bank1_cog_intact": 1.0,
+      "trace_sha256": "d1eef1d3d95e0c7ce949b29078f5b201ff5e2ce8c2b76c1f6dc4bd33675cdac7"
+    },
+    "d_gwt_n4": {
+      "meta_loss": 0.6178893212831071,
+      "lq_sum_brier": 0.5884252998786917,
+      "end_sum_brier": 0.5884252998786917,
+      "incipient_auroc": 0.8666666666666667,
+      "trace_sha256": "9a1d959b7fffea5441846386a644964b04d2524e0ddd6ee3da3b997c8a6bd05b"
+    },
+    "d_hot_elesion_n4": {
+      "meta_loss": 0.8841070608281361,
+      "lq_sum_brier": 1.3365005266746879,
+      "end_sum_brier": 1.3093506140412932,
+      "incipient_auroc": 0.5,
+      "trace_sha256": "b095430d6f2960bf770df4bb8e319bb5ab16a1e03705bcdf699f64a5cbcee86b"
+    },
+    "d_hot_foc_n4": {
+      "meta_loss": 0.7806848993564031,
+      "lq_sum_brier": 1.2782113655531064,
+      "end_sum_brier": 1.3796761173841054,
+      "incipient_auroc": 0.4,
+      "trace_sha256": "a2bed8ab6f17f41b71f8d236877ac71100b5919efdb8b953a688024dec3a3ac9"
+    },
+    "d_pp_binary_o3": {
+      "lq_sum_brier": 0.7758759432295664,
+      "end_sum_brier": 0.9494079780331918,
+      "cog_intact": 0.9878048896789551,
+      "bank0_cog_intact": 1.0,
+      "bank1_cog_intact": 0.9756097793579102,
+      "trace_sha256": "2e8fd89a18d3e576f9bca36ce0effdf55f85e8a34fc01b7751fa09da92707df9"
+    },
+    "d_iit_o3": {
+      "lq_sum_brier": 0.5842739048842343,
+      "end_sum_brier": 0.5842739048842343,
+      "cog_intact": 1.0,
+      "bank0_cog_intact": 1.0,
+      "bank1_cog_intact": 1.0,
+      "trace_sha256": "4b5808f1174d8ec0512ff712b06cd4750753622d1614a75c69d07157c76ade0a"
+    },
+    "d_iit_b0_rcut": {
+      "lq_sum_brier": 1.225070889469227,
+      "end_sum_brier": 1.206657810372508,
+      "cog_intact": 0.7164633870124817,
+      "bank0_cog_intact": 0.5101625919342041,
+      "bank1_cog_intact": 0.922764241695404,
+      "trace_sha256": "54660320016ccb4a7eff29ac0c3e463c7793aa069c098a3b070e1ab851e71850"
+    }
+  }
+}
