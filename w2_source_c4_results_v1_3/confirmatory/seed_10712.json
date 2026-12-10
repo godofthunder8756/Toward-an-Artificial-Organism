@@ -1,0 +1,122 @@
+{
+  "development": {
+    "seed": 10712,
+    "b_base": 835,
+    "r21_dev_bce": 0.024436384439468384,
+    "eval_dev_bce": 0.08467957377433777,
+    "train_wall_seconds": 222.8186939000152,
+    "optimizer_state_retained_at_assay": false,
+    "persistent_cross_episode_identity": false,
+    "persistent_global_valence_broadcast": false,
+    "open_ended_goal_preservation": false
+  },
+  "seed": 10712,
+  "b_base": 835,
+  "epochs": 44,
+  "t_ext": 10,
+  "t_int": 22,
+  "init_quantized_brier": 0.0013984398683533072,
+  "deletion_control": {
+    "zero_state_stays_zero": true,
+    "zero_state_sum_brier": 1.0,
+    "zero_state_eval_int": 0.5,
+    "zero_state_eval_ext": 0.5
+  },
+  "pillar1_w2_drpt_dgwt": {
+    "w2_all_brier": {
+      "z_a": 0.00014334937441162765,
+      "z_b": 0.0002328318078070879,
+      "xor": 0.0013553955359384418,
+      "and": 2.3634951503481716e-05,
+      "sum": 0.0017552117351442575
+    },
+    "w2_long_lag_brier": {
+      "z_a": 0.00027536440757103264,
+      "z_b": 0.0002624892513267696,
+      "xor": 0.0014470460591837764,
+      "and": 2.8056269002263434e-05,
+      "sum": 0.002012956188991666
+    },
+    "ff8_long_lag_brier": {
+      "z_a": 0.14755751192569733,
+      "z_b": 0.16121028363704681,
+      "xor": 0.2594791650772095,
+      "and": 0.12998759746551514,
+      "sum": 0.6982345581054688
+    },
+    "split_all_brier": {
+      "z_a": 3.484829562694358e-07,
+      "z_b": 5.536670641959063e-07,
+      "xor": 0.2503167390823364,
+      "and": 0.00010403168562334031,
+      "sum": 0.2504216730594635
+    },
+    "long_lag_fraction": 0.4921875
+  },
+  "pillar2_source_attribution": {
+    "auroc_int": 0.9817708333333334,
+    "auroc_ext": 0.9470486111111112,
+    "mean_source_auroc": 0.9644097222222223,
+    "foc_auroc_int": 0.6875,
+    "foc_auroc_ext": 0.7708333333333334,
+    "foc_mean_auroc": 0.7291666666666667,
+    "mean_auroc_margin_over_foc": 0.23524305555555558,
+    "paired_both_source_acc": 0.875,
+    "paired_foc_both_source_acc": 0.0
+  },
+  "arms": {
+    "source_c4": {
+      "lq_clean_brier": 0.0014514680951833725,
+      "meta_loss": 0.11988333000373791,
+      "end_clean_brier": 0.0014514680951833725,
+      "tokens_at_int": 6,
+      "tokens_left": 2,
+      "cog_intact": 0.998975396156311,
+      "eval_intact": 1.0,
+      "trace_sha256": "9b1c301a7ca6fd60c8c689a5a99074568fffaf1e78a79c5af6e3b2e7f32113d0"
+    },
+    "foc_rival": {
+      "lq_clean_brier": 1.1701064109802246,
+      "meta_loss": 0.2680198719598991,
+      "end_clean_brier": 1.1701064109802246,
+      "tokens_at_int": 0,
+      "tokens_left": 0,
+      "cog_intact": 0.9585040807723999,
+      "eval_intact": 0.9563953280448914,
+      "trace_sha256": "84ba9c1e82ff6497adc158a461f5205048ed6bbe720769d7f9c9ae1997383fb0"
+    },
+    "eval_lesion": {
+      "lq_clean_brier": 1.2612425088882446,
+      "meta_loss": 0.7358172730910756,
+      "end_clean_brier": 1.2612425088882446,
+      "tokens_at_int": 6,
+      "tokens_left": 6,
+      "cog_intact": 0.9544057250022888,
+      "eval_intact": 0.5363371968269348,
+      "trace_sha256": "1a26e734420612ed436c7263038169a0208458324ff9a478f63588ad0066b110"
+    },
+    "fixed_timer": {
+      "lq_clean_brier": 0.23330175876617432,
+      "meta_loss": 0.25981995250983647,
+      "end_clean_brier": 0.23330175876617432,
+      "tokens_at_int": 3,
+      "tokens_left": 0,
+      "cog_intact": 0.9871926307678223,
+      "eval_intact": 0.9854651093482971,
+      "trace_sha256": "a20801a60e7cd6856a69040af623bdfe6fd1adb7b241ab069a344314ecf40401"
+    }
+  },
+  "criteria": {
+    "W2_DRPT_beats_FFHistNet8_long_lag": true,
+    "W2_DGWT_beats_SplitChannel_XOR": true,
+    "C4_independent_AUROC_int": true,
+    "C4_independent_AUROC_ext": true,
+    "C4_beats_scalar_foc_source_ceiling": true,
+    "C4_paired_both_source_attribution": true,
+    "C4_conserves_boosts_during_EXT": true,
+    "C4_beats_foc_rival_closed_loop": true,
+    "C4_beats_eval_lesion_closed_loop": true,
+    "C4_beats_fixed_timer_closed_loop": true
+  },
+  "w2_c4_pass_all": true
+}

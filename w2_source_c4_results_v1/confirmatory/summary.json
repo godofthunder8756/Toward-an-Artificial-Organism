@@ -1,0 +1,71 @@
+{
+  "verdict": "NEGATIVE_W2_SOURCE_C4_FAILED",
+  "b_base": 845,
+  "n_seeds": 32,
+  "required_seeds": 23,
+  "w2_c4_pass_all_count": 18,
+  "criterion_counts": {
+    "W2_DRPT_beats_FFHistNet8_long_lag": 32,
+    "W2_DGWT_beats_SplitChannel_XOR": 30,
+    "C4_independent_AUROC_int": 28,
+    "C4_independent_AUROC_ext": 22,
+    "C4_paired_both_source_attribution": 25,
+    "C4_conserves_boosts_during_EXT": 32,
+    "C4_beats_foc_rival_closed_loop": 32,
+    "C4_beats_eval_lesion_closed_loop": 32,
+    "C4_beats_fixed_timer_closed_loop": 32
+  },
+  "init_quantized_brier_median": 0.02556066121906042,
+  "pillar1_medians": {
+    "w2_long_lag_sum": 0.018401501700282097,
+    "ff8_long_lag_sum": 0.7105576992034912,
+    "w2_xor": 0.01502638403326273,
+    "split_xor": 0.25038641691207886
+  },
+  "pillar2_medians": {
+    "auroc_int": 0.9995659722222222,
+    "auroc_ext": 0.9917534722222222,
+    "foc_auroc_int": 0.65625,
+    "foc_auroc_ext": 0.8333333333333334,
+    "paired_both_source_acc": 0.9583333333333334
+  },
+  "validity_gates": {
+    "G1_int_surge_pressure": true,
+    "G2_init_ceiling": true,
+    "G3_deletion_control": true
+  },
+  "arm_medians": {
+    "source_c4": {
+      "lq_clean_brier": 0.027181150391697884,
+      "meta_loss": 0.14706567137881635,
+      "tokens_at_int": 6.0,
+      "tokens_left": 2.0,
+      "cog_intact": 0.9994876980781555,
+      "eval_intact": 1.0
+    },
+    "foc_rival": {
+      "lq_clean_brier": 1.0038501024246216,
+      "meta_loss": 0.29149201533685215,
+      "tokens_at_int": 0.0,
+      "tokens_left": 0.0,
+      "cog_intact": 0.9572233557701111,
+      "eval_intact": 0.9556685984134674
+    },
+    "eval_lesion": {
+      "lq_clean_brier": 1.0245263576507568,
+      "meta_loss": 0.4073352455350248,
+      "tokens_at_int": 6.0,
+      "tokens_left": 6.0,
+      "cog_intact": 0.9549180269241333,
+      "eval_intact": 0.4934592992067337
+    },
+    "fixed_timer": {
+      "lq_clean_brier": 0.7381279468536377,
+      "meta_loss": 0.27163703370740316,
+      "tokens_at_int": 3.0,
+      "tokens_left": 0.0,
+      "cog_intact": 0.9705430567264557,
+      "eval_intact": 0.9767441749572754
+    }
+  }
+}

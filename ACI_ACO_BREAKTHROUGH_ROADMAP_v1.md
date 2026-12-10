@@ -10,9 +10,9 @@ document.
 Governance: [constitution v3](ACI_RESEARCH_CONSTITUTION_v3.md),
 [target construct ACO v1](ACI_TARGET_CONSTRUCT_v1.md),
 [research tree v5](ACI_MASTER_RESEARCH_TREE_v5.md),
-[evidence index v13](EVIDENCE_INDEX_v13.md).
+[evidence index v14](EVIDENCE_INDEX_v14.md).
 
-## 1. Phase 1 through Phase 5 results achieved
+## 1. Phase 1 through Phase 6 results achieved
 
 | Axis / track | Artifact | Status | What changed in architectural belief |
 | --- | --- | --- | --- |
@@ -26,6 +26,9 @@ Governance: [constitution v3](ACI_RESEARCH_CONSTITUTION_v3.md),
 | Gate H5-A (`C5` temporal self/world, `4,599` traces) | [C5_SELF_WORLD_RESULTS_v1.md](C5_SELF_WORLD_RESULTS_v1.md), [C5_SELF_WORLD_FREEZE_v1.json](C5_SELF_WORLD_FREEZE_v1.json) | **H5-A: `NEGATIVE_C5_FAILED` (`0/32` all-7; `28/32` open-loop `I6 = +0.8003`; `24/24` audit/replay)** | Proved open-loop `I6` self-history swaps (`28/32`) inside a `21`-param vulnerable module while exposing a closed-loop efference-copy obstruction (action-induced telemetry dips cause premature Wave-1 recovery latching) |
 | Gate H5-B (`C6` theory-divergence matrix, `8600..8631`) | [C6_THEORY_MATRIX_RESULTS_v1.md](C6_THEORY_MATRIX_RESULTS_v1.md), [C6_THEORY_MATRIX_FREEZE_v1.json](C6_THEORY_MATRIX_FREEZE_v1.json) | **H5-B: `MATRIX_COMPLETE_VALID_AND_REPLAYED` (`48/48` audit/replay; zero consciousness score)** | Replicated five empirical dissociations across RPT, GWT, HOT/AST, PP, and IIT (`D-HOT/AST` `32/32` double dissociation; `D-IIT` `27/32` Bank-1 cascade split under identical `0.5855` normal O3; `D-GWT` `32/32` efficiency vs modular surge isolation; `D-RPT` `31/32` recurrent edge; `D-PP` `22/32` graded precision edge) |
 | Gate H5-C (`C7` philosophical bridge dossier) | [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v1.md](C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v1.md) | **Completed (non-empirical scholarly synthesis)** | Maps replicated causal facts against 9 theoretical frameworks, strongest non-phenomenal deflationary reading, and precautionary moral-relevance governance record without crossing `C7` |
+| Phase 6 Step 3 (`W2` `D-RPT` & `D-GWT` + source-attributed `C4`, `7,983` traces) | [W2_SOURCE_C4_RESULTS_v1_3.md](W2_SOURCE_C4_RESULTS_v1_3.md), [W2_SOURCE_C4_FREEZE_v1_3.json](W2_SOURCE_C4_FREEZE_v1_3.json) | **CERTIFIED: `POSITIVE_W2_DRPT_DGWT_AND_SOURCE_ATTRIBUTED_C4_ACQUIRED` (`31/32` all-10, $p = 7.68 \times 10^{-9}$, `16/16` exact audit/replay)** (v1/v1.2 negatives preserved) | **Closes six Layer 2-4 gaps (`L2-1, L2-2, L3-1, L3-2, L4-1, L4-2`)** inside one vulnerable substrate: `32/32` `D-RPT` long-lag (`0.0134` vs `FFHistNet8` `0.7097`), `31/32` `D-GWT` (`0.0098` vs `SplitChannel` `0.2507`), `32/32` beats exact `0.7500` scalar-confidence ceiling (`0.9959` vs `0.7161`, `31/32` `100%` vs `0%` paired both-source), `32/32` closed-loop `EXT -> INT` (`0.0161` vs `1.0445`) |
+| Phase 6 Step 2 (Earned-metabolism `N1-N5` + same-life repeated closure, `4,095` traces) | [EARNED_ACO_RESULTS_v1_8.md](EARNED_ACO_RESULTS_v1_8.md), [EARNED_ACO_FREEZE_v1_8.json](EARNED_ACO_FREEZE_v1_8.json) | **CERTIFIED: `POSITIVE_EARNED_SAME_LIFE_REPEATED_CLOSURE_ACQUIRED` (`25/32` all-9, $p = 1.05 \times 10^{-3}$; `27/32` `N3`; `28/28` exact audit/replay)** (v1.1/v1.7 negatives preserved) | **Unifies Lineage A + Lineage B and closes Gaps `L1-1` and `L5-2`**: starting from `E_INIT = 0.0` endowed boost energy, completes 3 consecutive earn -> survive -> re-earn cycles inside one uninterrupted continuing life (`median lq = 0.5876` vs `0.5852`, `cog_intact = 99.93%`, `w1_re_earned = 6.00` vs `0.36` `cycle1_cut`) |
+| Phase 6 Step 1 (`C5` temporal self/world organization, `5,055` traces + `5,895`-trace `EffNet` `I7`) | [C5_SELF_WORLD_RESULTS_v2_7.md](C5_SELF_WORLD_RESULTS_v2_7.md), [C5_SELF_WORLD_FREEZE_v2_7.json](C5_SELF_WORLD_FREEZE_v2_7.json), [C5_SELF_WORLD_RESULTS_v2_4.md](C5_SELF_WORLD_RESULTS_v2_4.md) | **CERTIFIED: `POSITIVE_C5_TEMPORAL_SELF_WORLD_ACQUIRED` (`28/32` all-7, $p = 9.65 \times 10^{-6}$, `24/24` exact audit/replay)** (`v1` negative & `v2.4` `G1` stop with `32/32` `I7` preserved) | **Closes Gap `L5-1` (`C5`, previously `0/32` in H5-A v1)**: pure 2-bit `[1[ev>=0.50], prev_b]` recurrent biography with zero `spent` counter and zero intensity shortcut achieves `32/32` `I6 = +0.9966`, `32/32` reserve conservation (`8.0` vs `2.0`), `29/32` `mn4` (`0.5854` vs `0.9481`), `30/32` `s_lesion`/`s_inverted`/`ft`, `32/32` `world_history`, `cog_intact = 100.00%`, `self_intact = 100.00%` |
 
 ## 2. Dependency path from current frontier to full ACO (`N1-N5`)
 
@@ -66,13 +69,19 @@ Per [ACI_RESEARCH_CONSTITUTION_v3.md](ACI_RESEARCH_CONSTITUTION_v3.md) and
      ethical review rather than treating functional distress-like signals as
      merely routine telemetry.
 
-## 4. Program Completion Status and Optional Future Frontier (`C5 v2` Efference Copy)
+## 4. Program Completion Status Through Phase 6 and Remaining Frontier Before the Layer 6 (`C7`) Boundary
 
-All five roadmap phases (Gates H1 through H5) have now been executed under immutable SHA-256 freezes (`18` manifests total) and exact independent replays:
+All six empirical program phases (Gates H1 through H5 plus Phase 6 Layer 1-5 Gap Closure Steps 1-3) have now been executed under immutable SHA-256 freezes (`35` manifests total) and exact independent replays:
 
 * Certified operational ACO (`N1-N5`): Gates H1 v1.1 (`N2`, `30/32`), H2 v2.1 (`N1` + `O1/O2`, `32/32`), H3 v1.1 (`O3`, `23/32`), and H4 v1.1 (`POSITIVE_FULL_ACO_N1_TO_N5_ACQUIRED`, `23/32` all-9 `N4` and `26/32` all-9 `O3` inside one `4,095`-trace vulnerable substrate, `68/68` audited and replayed).
-* Gate H5-A (`C5`), H5-B (`C6`), and H5-C (`C7`): `C5` recorded `NEGATIVE_C5_FAILED` (`28/32` open-loop `I6 = +0.8003`, `0/32` closed-loop due to action-induced premature recovery latching), `C6` completed `MATRIX_COMPLETE_VALID_AND_REPLAYED` (`48/48` audited and replayed, zero consciousness score), and `C7` compiled [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v1.md](C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v1.md).
-* Concrete next scientific problem (unfrozen, awaiting any future human authorization): `C5 v2` testing whether adding a vulnerable internal **efference-copy forward model** (subtracting expected self-boost relief from `e_t` to separate endogenous relief from exogenous storm termination) overcomes the H5-A premature-latching obstruction while remaining strictly within the Constitution v3 precautionary governance boundaries.
+* Certified Phase 6 Layer 1-5 Gap-Closure Triple Breakthrough (closing **9** Layer 1-5 gaps under strict `X1-X5` compliance):
+  * Step 3 ([W2_SOURCE_C4_RESULTS_v1_3.md](W2_SOURCE_C4_RESULTS_v1_3.md)): **`31 / 32`** (`POSITIVE_W2_DRPT_DGWT_AND_SOURCE_ATTRIBUTED_C4_ACQUIRED`, $p = 7.68 \times 10^{-9}$, `16/16` exact replay) — closes `L2-1, L2-2, L3-1, L3-2, L4-1, L4-2`.
+  * Step 2 ([EARNED_ACO_RESULTS_v1_8.md](EARNED_ACO_RESULTS_v1_8.md)): **`25 / 32`** (`POSITIVE_EARNED_SAME_LIFE_REPEATED_CLOSURE_ACQUIRED`, $p = 1.05 \times 10^{-3}$, `27/32` `N3`, `28/28` exact replay) — unifies Lineage A + B and closes `L1-1, L5-2`.
+  * Step 1 ([C5_SELF_WORLD_RESULTS_v2_7.md](C5_SELF_WORLD_RESULTS_v2_7.md), alongside `32/32` calm-only `EffNet` `I7` in [C5_SELF_WORLD_RESULTS_v2_4.md](C5_SELF_WORLD_RESULTS_v2_4.md)): **`28 / 32`** (`POSITIVE_C5_TEMPORAL_SELF_WORLD_ACQUIRED`, $p = 9.65 \times 10^{-6}$, `32/32` `I6 = +0.9966`, `24/24` exact replay) — closes `L5-1`.
+* Remaining open frontier before any Layer 6 / `C7` boundary consideration (unfrozen, awaiting explicit future human governance):
+  * `L4-3` Cross-architecture replication on an independent non-TMR physical substrate (continuous dynamical / neuromorphic / analog).
+  * `L0-1 / L0-2` Asynchronous self-sustaining dynamics (removing the supplied synchronous clock) and online post-deployment adaptive plasticity.
+  * `L6-1 / L6-2 / L6-3` Mandatory external human precautionary ethics gate before any move toward persistent cross-episode identity or global valence broadcast; Layer 6 (`C7`) phenomenal consciousness remains strictly non-empirical per [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v1.md](C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v1.md).
 
 ## 5. Thirteen admission answers (constitution v3, synthesis card)
 

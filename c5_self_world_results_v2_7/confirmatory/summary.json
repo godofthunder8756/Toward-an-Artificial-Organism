@@ -1,0 +1,88 @@
+{
+  "verdict": "POSITIVE_C5_TEMPORAL_SELF_WORLD_ACQUIRED",
+  "b_base": 580,
+  "n_seeds": 32,
+  "required_seeds": 23,
+  "c5_pass_all_count": 28,
+  "criterion_counts": {
+    "I6_prior_self_state_swap": 32,
+    "C5_conserves_reserve_in_w1": 32,
+    "C5_beats_memoryless_n4": 29,
+    "C5_beats_s_lesion": 30,
+    "C5_beats_s_inverted": 30,
+    "C5_beats_world_history_episodic": 32,
+    "C5_beats_fixed_cooldown_timer": 30
+  },
+  "secondary_counts": {
+    "C5_intact_post_w2": 29
+  },
+  "median_i6_shift": 0.9966394764960569,
+  "init_quantized_brier_median": 0.5850363785860313,
+  "validity_gates": {
+    "G1_wave_pressure_valid": true,
+    "G2_init_ceiling": true,
+    "G3_deletion_control": true
+  },
+  "arm_medians": {
+    "c5_v2_7": {
+      "lq_sum_brier": 0.5854433495954392,
+      "mean_lq_sum_brier": 0.6393542838385715,
+      "meta_loss": 0.619169083909934,
+      "tokens_at_w2": 8.0,
+      "tokens_left": 0.0,
+      "cog_intact": 1.0,
+      "self_intact": 1.0
+    },
+    "memoryless_n4": {
+      "lq_sum_brier": 0.9480546991272573,
+      "mean_lq_sum_brier": 0.934017002622112,
+      "meta_loss": 0.6367109007166305,
+      "tokens_at_w2": 2.0,
+      "tokens_left": 0.0,
+      "cog_intact": 0.9410569071769714,
+      "self_intact": 0.9453125
+    },
+    "s_lesion": {
+      "lq_sum_brier": 1.1174196607709237,
+      "mean_lq_sum_brier": 1.1056418965960877,
+      "meta_loss": 0.6702571091487239,
+      "tokens_at_w2": 0.0,
+      "tokens_left": 0.0,
+      "cog_intact": 0.8770325183868408,
+      "self_intact": 0.0
+    },
+    "s_inverted": {
+      "lq_sum_brier": 1.0284914387474995,
+      "mean_lq_sum_brier": 0.9836038364257071,
+      "meta_loss": 0.649158855979417,
+      "tokens_at_w2": 4.0,
+      "tokens_left": 0.0,
+      "cog_intact": 0.9126016497612,
+      "self_intact": 0.9140625
+    },
+    "world_history_episodic": {
+      "lq_sum_brier": 1.1125844573118409,
+      "mean_lq_sum_brier": 1.0716439183662934,
+      "meta_loss": 0.6572433634304029,
+      "tokens_at_w2": 0.0,
+      "tokens_left": 0.0,
+      "cog_intact": 0.8871951103210449,
+      "self_intact": 0.879687488079071
+    },
+    "fixed_cooldown_timer": {
+      "lq_sum_brier": 1.0726056300952087,
+      "mean_lq_sum_brier": 1.0337399925716715,
+      "meta_loss": 0.649051309046997,
+      "tokens_at_w2": 2.0,
+      "tokens_left": 0.0,
+      "cog_intact": 0.9314024448394775,
+      "self_intact": 0.9312499761581421
+    }
+  },
+  "precautionary_flags": {
+    "persistent_cross_episode_identity": false,
+    "persistent_global_valence_broadcast": false,
+    "open_ended_goal_preservation": false,
+    "c7_phenomenal_claim_made": false
+  }
+}
