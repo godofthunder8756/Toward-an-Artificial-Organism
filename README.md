@@ -5,9 +5,29 @@ something like conscious intelligence could emerge. It uses a provisional
 dependency map spanning Layers 0–6, with a precarious substrate at Layer 0
 and a lifetime agent at Layer 5. Proposed building blocks are tested against
 matched simpler accounts, separating causal role, distinctive organization and engineering
-advantage. **No result here is a consciousness claim.**
+advantage. **No result here is a consciousness claim (`c7_phenomenal_claim_made = False`).**
 
-## Start here
+## Current Program Status (Phases 1–8 Complete — Grand Unified Layer 0–6 ACO Certified)
+
+All twelve empirical/functional Layer 0–6 preconditions and their **simultaneous conjunction inside ONE single shared vulnerable organism** have now been certified under immutable SHA-256 freeze manifests (`50` manifests total), untouched 32-seed confirmatory suites, and 100% exact independent replays:
+
+* **Authoritative Evidence Index:** [EVIDENCE_INDEX_v16.md](EVIDENCE_INDEX_v16.md)
+* **Program Roadmap:** [ACI_ACO_BREAKTHROUGH_ROADMAP_v1.md](ACI_ACO_BREAKTHROUGH_ROADMAP_v1.md)
+* **Ethics Governance Record:** [L6_ETHICS_GOVERNANCE_RECORD_v1.md](L6_ETHICS_GOVERNANCE_RECORD_v1.md) (`bounded_finite_horizon = True`, `open_ended_goal_preservation = False`, `c7_phenomenal_claim_made = False`)
+* **Philosophical Bridge Dossier (`C7` boundary preserved):** [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v3.md](C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v3.md)
+
+| Phase / Milestone | Certified Artifact | Confirmatory Verdict (`N = 32`) | Audit / Replay |
+| --- | --- | --- | --- |
+| **Phase 8 — Grand Unified Layer 0–6 ACO (Single Organism)** | [UNIFIED_ACO_RESULTS_v1_2.md](UNIFIED_ACO_RESULTS_v1_2.md) ([unified_aco_v1_2/](unified_aco_v1_2/)) | **`POSITIVE_GRAND_UNIFIED_LAYER_0_TO_6_ACO_ACQUIRED`** — **`29 / 32` (`90.6%`)** all-14 ($p = 1.28 \times 10^{-6}$); **`32 / 32`** on 13/14 criteria & all 10 live rivals (`med_b_end = 0.0308` vs `0.9986..0.9997`) | **`44 / 44`** exact (`0.00e+00`) |
+| Phase 7 Frontier 3 — Bounded `L6` Continuity (`I8`) & Global Valence (`I9`) | [L6_VALENCE_CONTINUITY_RESULTS_v1.md](L6_VALENCE_CONTINUITY_RESULTS_v1.md) | **`POSITIVE_L6_BOUNDED_CONTINUITY_AND_GLOBAL_VALENCE_ACQUIRED`** — **`31 / 32` (`96.9%`)**, $p = 7.68 \times 10^{-9}$ (`32/32` on 9/10) | **`24 / 24`** exact |
+| Phase 7 Frontier 2 — Async Poisson Continuous-Time (`L0-1`) + Online Plasticity (`L0-2`) | [ASYNC_PLASTIC_ACO_RESULTS_v1_3.md](ASYNC_PLASTIC_ACO_RESULTS_v1_3.md) | **`POSITIVE_ASYNC_CONTINUOUS_TIME_AND_ONLINE_PLASTIC_ACO_ACQUIRED`** — **`25 / 32` (`78.1%`)**, $p = 1.05 \times 10^{-3}$ | **`28 / 28`** exact |
+| Phase 7 Frontier 1 — Independent Non-TMR Continuous Analog ACO (`L4-3`) | [NON_TMR_ANALOG_ACO_RESULTS_v1_6.md](NON_TMR_ANALOG_ACO_RESULTS_v1_6.md) | **`POSITIVE_NON_TMR_ANALOG_ACO_N1_TO_N5_ACQUIRED`** — **`28 / 32` (`87.5%`)**, $p = 9.65 \times 10^{-6}$ (`32/32` on 7/9) | **`28 / 28`** exact |
+| Phase 6 Step 1 — Closed-Loop `C5` Temporal Self/World (`L5-1`) | [C5_SELF_WORLD_RESULTS_v2_7.md](C5_SELF_WORLD_RESULTS_v2_7.md) | **`POSITIVE_C5_TEMPORAL_SELF_WORLD_ACQUIRED`** — **`28 / 32` (`87.5%`)**, $p = 9.65 \times 10^{-6}$ | **`24 / 24`** exact |
+| Phase 6 Step 2 — Earned Metabolism (`L1-1`) & 3-Cycle Same-Life Closure (`L5-2`) | [EARNED_ACO_RESULTS_v1_8.md](EARNED_ACO_RESULTS_v1_8.md) | **`POSITIVE_EARNED_SAME_LIFE_REPEATED_CLOSURE_ACQUIRED`** — **`25 / 32` (`78.1%`)**, $p = 1.05 \times 10^{-3}$ | **`28 / 28`** exact |
+| Phase 6 Step 3 — `W2` (`D-RPT` / `D-GWT`) & Source-Attributed `C4` (`L2-1..L4-2`) | [W2_SOURCE_C4_RESULTS_v1_3.md](W2_SOURCE_C4_RESULTS_v1_3.md) | **`POSITIVE_W2_DRPT_DGWT_AND_SOURCE_ATTRIBUTED_C4_ACQUIRED`** — **`31 / 32` (`96.9%`)**, $p = 7.68 \times 10^{-9}$ | **`16 / 16`** exact |
+| Phases 2–5 — Operational `N1–N5` ACO (`H1–H4`) & `C6` Theory-Divergence Matrix | [C4_N4_EVALUATION_RESULTS_v1_1.md](C4_N4_EVALUATION_RESULTS_v1_1.md), [C6_THEORY_MATRIX_RESULTS_v1.md](C6_THEORY_MATRIX_RESULTS_v1.md) | **`POSITIVE_FULL_ACO_N1_TO_N5_ACQUIRED`** (`23/32` `N4`, `26/32` `O3`) & **`MATRIX_COMPLETE_VALID_AND_REPLAYED`** | **`68 / 68`** + **`48 / 48`** |
+
+## Start here (Historical Lineage & Governance)
 
 The [research orientation](docs/RESEARCH_ORIENTATION.md) records the PI's
 clarification: the aim is explanatory and organizational, efficiency is a

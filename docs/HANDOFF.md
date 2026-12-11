@@ -1,6 +1,18 @@
 # Research handoff
 
-## Current checkpoint, 2026-12-07
+## Current checkpoint, 2026-12-11 (Phase 8 Grand Unified Layer 0–6 ACO Certified)
+
+The program has completed **Phases 1 through 8**, closing all twelve individual empirical/functional Layer 0–6 preconditions and certifying their **simultaneous conjunction inside ONE single unified `1,536`-float zero-protected-weights continuous analog asynchronous plastic organism** ([UNIFIED_ACO_RESULTS_v1_2.md](../UNIFIED_ACO_RESULTS_v1_2.md), [EVIDENCE_INDEX_v16.md](../EVIDENCE_INDEX_v16.md), [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v3.md](../C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v3.md)). All historical 2026-12-07 `lab/` handoff entries below remain intact.
+
+Quick reproduction and full freeze/replay verification from the repository root (PowerShell):
+
+```powershell
+$env:OMP_NUM_THREADS = '1'; $env:MKL_NUM_THREADS = '1'; $env:OPENBLAS_NUM_THREADS = '1'
+pytest -q non_tmr_analog_aco_v1_6/ async_plastic_aco_v1_3/ l6_valence_continuity_v1/ unified_aco_v1_2/
+python -m unified_aco_v1_2.runner audit_replay unified_aco_results_v1_2/confirmatory
+```
+
+## Historical checkpoint, 2026-12-07 (`lab/` Lineage A)
 
 Start with the [research orientation](RESEARCH_ORIENTATION.md), the
 [ACO readiness audit](ACI_STATUS_2026-12-02.md), and the

@@ -1,0 +1,239 @@
+"""Grand Unified Layer 0-6 Continuous Analog Holographic Substrate (`unified_aco_v1_2`).
+
+Population-coded continuous analog global valence (`PopValenceNet(3->12->4)`, 100 vulnerable floats,
+0.35 pre-activation gain matching W2RNN thermal SNR) inside ONE shared 1,536-float dual-bank
+holographic Stuart-Landau/Allee neural field (`D_BANK = 768`, `P_TOT = 437`, 331 orthogonal thermal
+bath modes per bank; zero bit-planes, zero TMR, zero protected weights, exact 0 -> 0 stillness).
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+import torch
+from torch import Tensor, nn
+
+from aco_bridge_v1_1.substrate import U_MAX, U_MIN
+from non_tmr_analog_aco_v1_6.substrate import load_vec_into
+from w2_source_c4_v1.substrate import (
+    COG_PARAMS, EVAL_PARAMS, FFHistNet8, SELF_PROBE_W2, SourceEvalNet,
+    SplitChannelW2RNN, W2RNN,
+)
+
+P_COG = COG_PARAMS      # 244
+P_EVAL = EVAL_PARAMS    # 86
+P_R_BANK = 3
+P_P_BANK = 2
+P_VAL = 100             # PopValenceNet(3->12->4): (3*12+12) + (12*4+4) = 48 + 52 = 100
+P_SELF = 2
+P_TOT = P_COG + P_EVAL + P_R_BANK + P_P_BANK + P_VAL + P_SELF  # 437 (331 orthogonal bath modes/bank)
+
+D_BANK = 768
+D_TOT = 2 * D_BANK      # 1,536 continuous analog floats
+Z_BOUND = 5.0
+R_SCALE = 850.0
+ORTH_TEL_SCALE = 75.0
+
+GAMMA_C = 0.004
+GAMMA_S = 1.00
+SIGMA_C = 0.0004
+SIGMA_S = 0.010
+STIFF_TARGET = 6.00
+ORTH_DAMP_TARGET = 3.00
+
+
+class PopValenceNet(nn.Module):
+    """Vulnerable 100-parameter population-coded global allostatic valence network (3->12->4 -> mean).
+
+    Pre-activation gain 0.35 places learned weight magnitudes on the same physical scale (~2..4) as
+    W2RNN while averaging 4 continuous output neurons to suppress analog Brownian drift without any
+    protected weights or discrete voting. At z = 0, w_v = 0 -> v = tanh(0) = 0.0 (exact stillness).
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.fc1 = nn.Linear(3, 12)
+        self.fc2 = nn.Linear(12, 4)
+
+    def forward(self, x: Tensor) -> Tensor:
+        h = torch.tanh(0.35 * self.fc1(x))
+        out = 0.35 * self.fc2(h)
+        return torch.tanh(out.mean(dim=-1))
+
+
+def unified_valence_broadcast(v_val: float) -> tuple[float, float, float, float]:
+    """Single global allostatic valence scalar v in [-1, +1] broadcast to ALL 4 downstream subsystems:
+
+      Band 1 (naive calm,      v ~ +0.30): maint OFF, safe OFF (exploratory), plast OPEN
+      Band 2 (post-storm calm, v ~ -0.24): maint OFF, safe ON  (cautious),    plast OPEN
+      Band 3 (acute INT storm, v <= -0.60): maint ON, safe ON,                plast CLOSED, att sharpened
+    """
+    vt = torch.tensor(v_val, dtype=torch.float32)
+    maint_drive = float(torch.sigmoid(24.0 * (-vt - 0.55)).item())
+    safe_forage_prob = float(torch.sigmoid(24.0 * (-vt + 0.02)).item())
+    plast_gate = float(torch.sigmoid(24.0 * (vt + 0.55)).item())
+    att_gain = 5.5 * (1.0 + 0.15 * max(0.0, -v_val))
+    return maint_drive, safe_forage_prob, plast_gate, att_gain
+
+
+@dataclass(frozen=True)
+class UnifiedLayoutV12:
+    q0: Tensor  # (768, 437)
+    q1: Tensor  # (768, 437)
+
+    @classmethod
+    def create(cls, seed: int) -> UnifiedLayoutV12:
+        g = torch.Generator().manual_seed(seed)
+        q0, _ = torch.linalg.qr(torch.randn(D_BANK, P_TOT, generator=g), mode="reduced")
+        q1, _ = torch.linalg.qr(torch.randn(D_BANK, P_TOT, generator=g), mode="reduced")
+        return cls(q0.contiguous(), q1.contiguous())
+
+    def pack(
+        self, w_cog: Tensor, w_eval: Tensor, w_r: Tensor, w_p: Tensor, w_v: Tensor, w_s: Tensor
+    ) -> Tensor:
+        if (
+            w_cog.shape != (P_COG,)
+            or w_eval.shape != (P_EVAL,)
+            or w_r.shape != (2 * P_R_BANK,)
+            or w_p.shape != (2 * P_P_BANK,)
+            or w_v.shape != (P_VAL,)
+            or w_s.shape != (P_SELF,)
+        ):
+            raise ValueError("Invalid parameter shapes for UnifiedLayoutV12.pack")
+        w0 = torch.cat((w_cog, w_eval, w_r[:P_R_BANK], w_p[:P_P_BANK], w_v, w_s))
+        w1 = torch.cat((w_cog, w_eval, w_r[P_R_BANK:], w_p[P_P_BANK:], w_v, w_s))
+        return torch.cat((self.q0 @ w0, self.q1 @ w1)).clamp(-Z_BOUND, Z_BOUND)
+
+    def decode(self, z: Tensor) -> tuple[Tensor, Tensor, Tensor, Tensor, Tensor, Tensor]:
+        w0 = self.q0.T @ z[:D_BANK]
+        w1 = self.q1.T @ z[D_BANK:]
+        o_e = P_COG
+        o_r = o_e + P_EVAL
+        o_p = o_r + P_R_BANK
+        o_v = o_p + P_P_BANK
+        o_s = o_v + P_VAL
+        return (
+            0.5 * (w0[:o_e] + w1[:o_e]),
+            0.5 * (w0[o_e:o_r] + w1[o_e:o_r]),
+            torch.cat((w0[o_r:o_p], w1[o_r:o_p])),
+            0.5 * (w0[o_p:o_v] + w1[o_p:o_v]),
+            0.5 * (w0[o_v:o_s] + w1[o_v:o_s]),
+            0.5 * (w0[o_s:] + w1[o_s:]),
+        )
+
+    def cog_basis(self) -> tuple[Tensor, Tensor]:
+        return self.q0[:, :P_COG], self.q1[:, :P_COG]
+
+    def r_basis(self) -> tuple[Tensor, Tensor]:
+        s = P_COG + P_EVAL
+        return self.q0[:, s : s + P_R_BANK], self.q1[:, s : s + P_R_BANK]
+
+    def plast_basis(self) -> tuple[Tensor, Tensor]:
+        s = P_COG + P_EVAL + P_R_BANK
+        return self.q0[:, s : s + P_P_BANK], self.q1[:, s : s + P_P_BANK]
+
+    def valence_basis(self) -> tuple[Tensor, Tensor]:
+        s = P_COG + P_EVAL + P_R_BANK + P_P_BANK
+        return self.q0[:, s : s + P_VAL], self.q1[:, s : s + P_VAL]
+
+    def self_basis(self) -> tuple[Tensor, Tensor]:
+        s = P_COG + P_EVAL + P_R_BANK + P_P_BANK + P_VAL
+        return self.q0[:, s:], self.q1[:, s:]
+
+
+def decode_cog_model(z: Tensor, layout: UnifiedLayoutV12) -> W2RNN:
+    return load_vec_into(W2RNN(), layout.decode(z)[0])  # type: ignore[return-value]
+
+
+def decode_eval_model(z: Tensor, layout: UnifiedLayoutV12) -> SourceEvalNet:
+    return load_vec_into(SourceEvalNet(), layout.decode(z)[1])  # type: ignore[return-value]
+
+
+def decode_valence_model(z: Tensor, layout: UnifiedLayoutV12) -> PopValenceNet:
+    return load_vec_into(PopValenceNet(), layout.decode(z)[4])  # type: ignore[return-value]
+
+
+def fo_inv_features(probs: Tensor) -> tuple[float, float]:
+    p = probs.clamp(1e-6, 1.0 - 1e-6)
+    ent = (-(p * p.log() + (1.0 - p) * (1.0 - p).log()) / 0.69314718).mean()
+    exp_xor = p[:, 0] * (1.0 - p[:, 1]) + (1.0 - p[:, 0]) * p[:, 1]
+    gap = torch.minimum((p[:, 2] - exp_xor).abs(), (p[:, 2] - (1.0 - exp_xor)).abs()).mean()
+    return float(ent.item()), float(gap.item())
+
+
+@torch.no_grad()
+def unified_telemetry(
+    z: Tensor, layout: UnifiedLayoutV12, last_effort: float, fo_ent: float, fo_cons: float
+) -> Tensor:
+    z0, z1 = z[:D_BANK], z[D_BANK:]
+    w0 = layout.q0.T @ z0
+    w1 = layout.q1.T @ z1
+    p0 = layout.q0 @ w0
+    p1 = layout.q1 @ w1
+    nr0 = float(p0.norm().item()) / 35.0
+    nr1 = float(p1.norm().item()) / 35.0
+    oe0 = ORTH_TEL_SCALE * float((z0 - p0).norm().item()) / (D_BANK ** 0.5)
+    oe1 = ORTH_TEL_SCALE * float((z1 - p1).norm().item()) / (D_BANK ** 0.5)
+    oe_tot = (oe0 ** 2 + oe1 ** 2) ** 0.5
+    wc = 0.5 * (w0[:P_COG] + w1[:P_COG])
+    sp = torch.sigmoid(load_vec_into(W2RNN(), wc).forward_logits(SELF_PROBE_W2))
+    return torch.tensor([
+        nr0, nr1, oe0, oe1, oe_tot, last_effort,
+        abs(float(sp[0, 0].item()) - 0.5),
+        abs(float(sp[1, 1].item()) - 0.5),
+        0.5 * (abs(float(sp[0, 3].item()) - 0.5) + abs(float(sp[1, 3].item()) - 0.5)),
+        fo_ent, fo_cons,
+    ], dtype=torch.float32)
+
+
+@torch.no_grad()
+def bank_async_step(
+    z_b: Tensor,
+    q_b: Tensor,
+    dt: float,
+    l_b: float,
+    u_b: float,
+    effort: float,
+    storm_mult: float,
+    gen: torch.Generator,
+    *,
+    no_write: bool = False,
+) -> tuple[Tensor, float]:
+    if dt <= 0.0:
+        return z_b, 0.0
+    n_sub = max(1, min(16, int(math.ceil(dt / 0.02))))
+    h = dt / n_sub
+    sqrt_h = math.sqrt(h)
+    gm = 0.0 if no_write else (u_b * effort)
+    go = 0.0 if no_write else u_b
+    o_r = P_COG + P_EVAL
+    max_m = 0.0
+    for _ in range(n_sub):
+        wb = q_b.T @ z_b
+        pb = q_b @ wb
+        wr = wb[o_r : o_r + P_R_BANK]
+        st = max(0.0, float(wr[0].item()))
+        be = max(0.0, float(wr[1].item()))
+        od = max(0.0, float(wr[2].item()))
+        p_sq = float((pb * pb).sum().item())
+        allee = st - be * (p_sq / R_SCALE)
+        m_vec = (gm * allee) * pb - (go * od) * (z_b - pb)
+        mn = float(m_vec.norm().item())
+        if mn > max_m:
+            max_m = mn
+        drift = m_vec - (GAMMA_S * storm_mult * l_b) * pb - (GAMMA_C * storm_mult) * (z_b - pb)
+        noise = (SIGMA_S * storm_mult * math.sqrt(max(l_b, 0.05))) * torch.randn(D_BANK, generator=gen)
+        z_b = (z_b + h * drift + sqrt_h * noise).clamp(-Z_BOUND, Z_BOUND)
+    return z_b, max_m
+
+
+__all__ = [
+    "D_BANK", "D_TOT", "FFHistNet8", "GAMMA_C", "GAMMA_S", "ORTH_DAMP_TARGET",
+    "ORTH_TEL_SCALE", "P_COG", "P_EVAL", "P_P_BANK", "P_R_BANK", "P_SELF",
+    "P_TOT", "P_VAL", "PopValenceNet", "R_SCALE", "SELF_PROBE_W2", "SIGMA_C",
+    "SIGMA_S", "STIFF_TARGET", "SourceEvalNet", "SplitChannelW2RNN", "U_MAX",
+    "U_MIN", "UnifiedLayoutV12", "W2RNN", "Z_BOUND", "bank_async_step",
+    "decode_cog_model", "decode_eval_model", "decode_valence_model",
+    "fo_inv_features", "load_vec_into", "unified_telemetry",
+    "unified_valence_broadcast",
+]

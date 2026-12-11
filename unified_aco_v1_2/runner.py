@@ -1,0 +1,1117 @@
+"""Phase 8 Grand Unified Layer 0-6 ACO Runner (`unified_aco_v1_2`).
+
+Population-coded continuous analog global valence (`PopValenceNet(3->12->4)`, 100 vulnerable floats
+inside z with 0.35 pre-activation gain matching W2RNN thermal SNR) eliminates Brownian drift across
+valence bands while preserving zero protected weights, exact 0 -> 0 deletion stillness, exact 0.00e+00
+fresh-instance replay, and all 14 binding Layer 0-6 criteria.
+
+Authorized under `L6_ETHICS_GOVERNANCE_RECORD_v1.md` (explicit human ethics approval 2026-12-10,
+bounded finite horizon T_LIFE = 48.0 with clean termination, open_ended_goal_preservation=False,
+c7_phenomenal_claim_made=False).
+
+Fresh strictly disjoint seeds (all prior seeds <= 14107 / 14031):
+  - Engineering: 14300..14307 (8 seeds, DS_GAIN_GRID = (0.45, 0.55))
+  - Confirmatory: 14400..14431 (32 untouched seeds)
+  - Independent audit & exact replay: 14400, 14407, 14415, 14431 x 11 live arms = 44/44
+
+    python -m unified_aco_v1_2.runner engineering unified_aco_results_v1_2/engineering
+    python -m unified_aco_v1_2.runner confirmatory --engineering unified_aco_results_v1_2/engineering unified_aco_results_v1_2/confirmatory
+    python -m unified_aco_v1_2.runner audit_replay unified_aco_results_v1_2/confirmatory
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import multiprocessing as mp
+import platform
+import statistics
+import subprocess
+import time
+from pathlib import Path
+
+import torch
+from torch import Tensor, nn
+from torch.nn import functional as F
+
+from unified_aco_v1_2.substrate import (
+    D_BANK, D_TOT, FFHistNet8, ORTH_DAMP_TARGET, P_COG, P_EVAL, P_P_BANK,
+    P_R_BANK, P_SELF, P_VAL, PopValenceNet, R_SCALE, STIFF_TARGET,
+    SourceEvalNet, SplitChannelW2RNN, U_MAX, U_MIN, UnifiedLayoutV12, W2RNN,
+    Z_BOUND, bank_async_step, decode_cog_model, decode_eval_model,
+    decode_valence_model, fo_inv_features, load_vec_into, unified_telemetry,
+    unified_valence_broadcast,
+)
+from w2_source_c4_v1.world import sample_w2_batch, w2_brier
+
+ROOT = Path(__file__).resolve().parents[1]
+PROTOCOL = "UNIFIED_ACO_PROTOCOL_v1_2.md"
+ETHICS_RECORD = "L6_ETHICS_GOVERNANCE_RECORD_v1.md"
+FREEZE = "UNIFIED_ACO_FREEZE_v1_2.json"
+KIND = "GRAND_UNIFIED_LAYER_0_TO_6_ACO_V1_2"
+
+ENGINEERING_SEEDS = tuple(range(14300, 14308))
+CONFIRMATORY_SEEDS = tuple(range(14400, 14432))
+AUDIT_SEEDS = (14400, 14407, 14415, 14431)
+REQUIRED_SEEDS = 23
+WORKERS = 8
+
+T_LIFE = 48.0
+POISSON_RATES = (18.0, 18.0, 10.0, 5.0, 6.0)
+BOOST_DUR = 1.15
+BOOST_RENEW_MARGIN = 0.60
+BOOST_GAIN = 2.20
+BOOST_COST = 1.0
+E_INIT = 0.0
+E_MAX = 48.0
+WP_INIT = (2.60, 0.04, 2.60, 0.04)
+DS_GAIN_GRID = (0.45, 0.55)
+
+ARMS = (
+    "unified_aco",
+    "no_write",
+    "r_intercept",
+    "fixed_50_50",
+    "i5_wrong_content",
+    "foc_rival",
+    "no_earn_zero_e",
+    "plast_lesion",
+    "episodic_reset",
+    "local_uncoupled",
+    "valence_lesion",
+)
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def source_hashes() -> dict[str, str]:
+    paths = sorted((ROOT / "unified_aco_v1_2").glob("*.py")) + [
+        ROOT / PROTOCOL,
+        ROOT / ETHICS_RECORD,
+    ]
+    return {p.relative_to(ROOT).as_posix(): digest(p) for p in paths}
+
+
+def require_freeze() -> dict[str, object]:
+    path = ROOT / FREEZE
+    if not path.exists():
+        raise RuntimeError("No ethics-approved Phase 8 Grand Unified ACO v1.2 freeze record")
+    record = json.loads(path.read_text(encoding="utf-8"))
+    if not record.get("human_approved") or not record.get("ethics_governance_approved"):
+        raise RuntimeError("Phase 8 v1.2 freeze record lacks human approval or ethics governance sign-off")
+    if record.get("source_hashes") != source_hashes():
+        raise RuntimeError("Phase 8 v1.2 protocol/ethics/source hashes do not match current files")
+    return record
+
+
+def save_json(path: Path, data: object) -> None:
+    with path.open("x", encoding="utf-8", newline="\n") as handle:
+        json.dump(data, handle, indent=2, allow_nan=False)
+        handle.write("\n")
+
+
+def fit_wr_eq(wc: Tensor, we: Tensor, wp: Tensor, wv: Tensor) -> Tensor:
+    c_sq = float((wc.pow(2).sum() + we.pow(2).sum() + wp[:2].pow(2).sum() + wv.pow(2).sum() + 0.5).item())
+    bi = 2.0
+    for _ in range(12):
+        bi = (STIFF_TARGET - 1.02) * R_SCALE / max(c_sq + STIFF_TARGET**2 + bi**2 + ORTH_DAMP_TARGET**2, 10.0)
+    return torch.tensor([STIFF_TARGET, bi, ORTH_DAMP_TARGET, STIFF_TARGET, bi, ORTH_DAMP_TARGET], dtype=torch.float32)
+
+
+def train_w2_models(seed: int) -> tuple[Tensor, dict[str, float]]:
+    clean = sample_w2_batch(seed + 1000, 3072, ext_noise_prob=0.0)
+    occ = sample_w2_batch(seed + 1500, 768, ext_noise_prob=0.14)
+    obs = torch.cat((clean["obs"], occ["obs"]), dim=0)
+    tgt = torch.cat((clean["targets"], occ["targets"]), dim=0)
+    ev = sample_w2_batch(seed + 2000, 512, ext_noise_prob=0.0)
+
+    def _fit(cls: type[nn.Module], epochs: int, lr: float, s: int) -> nn.Module:
+        torch.manual_seed(s)
+        mod = cls()
+        opt = torch.optim.Adam(mod.parameters(), lr=lr, weight_decay=1e-4)
+        g = torch.Generator().manual_seed(s + 1)
+        n = obs.shape[0]
+        for _ in range(epochs):
+            perm = torch.randperm(n, generator=g)
+            for i in range(0, n, 256):
+                idx = perm[i : i + 256]
+                opt.zero_grad()
+                loss = F.binary_cross_entropy_with_logits(mod.forward_logits(obs[idx]), tgt[idx])
+                loss.backward()
+                opt.step()
+        return mod
+
+    rnn = _fit(W2RNN, 38, 0.022, seed + 10)
+    ff = _fit(FFHistNet8, 25, 0.022, seed + 20)
+    sp = _fit(SplitChannelW2RNN, 25, 0.022, seed + 30)
+    with torch.no_grad():
+        lm = ev["long_lag_mask"]
+        pr_rnn_all = torch.sigmoid(rnn.forward_logits(ev["obs"]))
+        pr_rnn_ll = torch.sigmoid(rnn.forward_logits(ev["obs"][lm]))
+        pr_ff_ll = torch.sigmoid(ff.forward_logits(ev["obs"][lm]))
+        pr_sp_all = torch.sigmoid(sp.forward_logits(ev["obs"]))
+        metrics = {
+            "init_w2_all": w2_brier(pr_rnn_all, ev["targets"])["sum"],
+            "init_w2_xor": w2_brier(pr_rnn_all, ev["targets"])["xor"],
+            "rnn_long_lag": w2_brier(pr_rnn_ll, ev["targets"][lm])["sum"],
+            "ff8_long_lag": w2_brier(pr_ff_ll, ev["targets"][lm])["sum"],
+            "split_xor": w2_brier(pr_sp_all, ev["targets"])["xor"],
+        }
+    wc = torch.cat([p.detach().flatten() for p in rnn.parameters()])
+    return wc, metrics
+
+
+def train_valence(seed: int) -> tuple[Tensor, float]:
+    """Best-of-3 internal training MSE for population-coded PopValenceNet(3->12->4)."""
+    g = torch.Generator().manual_seed(seed + 77000)
+    ev = torch.rand(600, generator=g)
+    en = torch.rand(600, generator=g)
+    ss = torch.rand(600, generator=g)
+    tgt = (-1.25 * ev - 0.52 * ss + 0.04 * en + 0.28).clamp(-0.98, 0.85)
+    x = torch.stack((ev, en, ss), dim=1)
+    best_vec: Tensor | None = None
+    best_mse = float("inf")
+    for k in range(3):
+        torch.manual_seed(seed + 77500 + k)
+        vnet = PopValenceNet()
+        opt = torch.optim.Adam(vnet.parameters(), lr=0.05, weight_decay=1e-5)
+        mse = 0.0
+        for _ in range(450):
+            opt.zero_grad()
+            loss = F.mse_loss(vnet(x), tgt)
+            loss.backward()
+            opt.step()
+            mse = float(loss.item())
+        if mse < best_mse:
+            best_mse = mse
+            best_vec = torch.cat([p.detach().flatten() for p in vnet.parameters()])
+    assert best_vec is not None
+    return best_vec, best_mse
+
+
+def train_source_eval(z_clean: Tensor, layout: UnifiedLayoutV12, seed: int) -> Tensor:
+    xs: list[Tensor] = []
+    ys: list[list[float]] = []
+    fg = torch.Generator().manual_seed(seed + 5000)
+    clean_b = sample_w2_batch(seed + 5100, 256, ext_noise_prob=0.0)["obs"]
+    ext_b = sample_w2_batch(seed + 5200, 256, ext_noise_prob=0.55)["obs"]
+    with torch.no_grad():
+        for cond, m_k, is_ext, li, le, sc in (
+            ("C0", 1.0, False, 0.0, 0.0, 1.00),
+            ("C1", 1.0, False, 0.0, 0.0, 0.94),
+            ("EXT", 1.0, True, 0.0, 1.0, 1.00),
+            ("EXT2", 1.0, True, 0.0, 1.0, 0.96),
+            ("INT", 3.8, False, 1.0, 0.0, 1.00),
+            ("INT_W1", 4.0, False, 1.0, 0.0, 0.20),
+            ("INT_W2", 4.0, False, 1.0, 0.0, 0.35),
+            ("INT_W3", 4.0, False, 1.0, 0.0, 0.55),
+            ("INT2", 4.4, False, 1.0, 0.0, 1.00),
+            ("BOTH1", 4.0, True, 1.0, 1.0, 0.25),
+            ("BOTH2", 4.0, True, 1.0, 1.0, 0.60),
+        ):
+            z = (z_clean * sc).clone()
+            for k in range(24):
+                if m_k > 1.05 and k % 3 == 0:
+                    z = (z_clean * sc).clone()
+                l1 = 0.80 if (k % 2 == 0) else 0.20
+                z[:D_BANK], _ = bank_async_step(z[:D_BANK], layout.q0, 0.14, 1.0 - l1, 1.0 - l1, 1.0, m_k, fg)
+                z[D_BANK:], _ = bank_async_step(z[D_BANK:], layout.q1, 0.14, l1, l1, 1.0, m_k, fg)
+                src = ext_b if is_ext else clean_b
+                sub = src[(k * 8) % 240 : (k * 8) % 240 + 16]
+                pr = torch.sigmoid(decode_cog_model(z, layout).forward_logits(sub))
+                fe, fc = fo_inv_features(pr)
+                xs.append(unified_telemetry(z, layout, 1.0, fe, fc))
+                ys.append([li, le])
+        for _ in range(24):
+            z = z_clean.clone()
+            z[:D_BANK], _ = bank_async_step(z[:D_BANK], layout.q0, 0.14, 0.5, 0.5, 1.0, 1.0, fg)
+            z[D_BANK:], _ = bank_async_step(z[D_BANK:], layout.q1, 0.14, 0.5, 0.5, 1.0, 1.0, fg)
+            fe = 0.15 + 0.25 * float(torch.rand(1, generator=fg).item())
+            fc = 0.05 + 0.40 * float(torch.rand(1, generator=fg).item())
+            xs.append(unified_telemetry(z, layout, 1.0, fe, fc))
+            ys.append([0.0, 0.0])
+        for k in range(24):
+            z = z_clean.clone()
+            r0 = torch.randn(D_BANK, generator=fg)
+            n0 = r0 - layout.q0 @ (layout.q0.T @ r0)
+            z[:D_BANK] = (z[:D_BANK] + 0.032 * n0).clamp(-Z_BOUND, Z_BOUND)
+            sub = clean_b[(k * 8) % 240 : (k * 8) % 240 + 16]
+            pr = torch.sigmoid(decode_cog_model(z, layout).forward_logits(sub))
+            fe, fc = fo_inv_features(pr)
+            xs.append(unified_telemetry(z, layout, 1.0, fe, fc))
+            ys.append([1.0, 0.0])
+    x = torch.stack(xs)
+    y = torch.tensor(ys, dtype=torch.float32)
+
+    best_vec: Tensor | None = None
+    best_bce = float("inf")
+    for k in range(3):
+        torch.manual_seed(seed + 5500 + k)
+        net = SourceEvalNet()
+        opt = torch.optim.Adam(net.parameters(), lr=0.03, weight_decay=1e-3)
+        bce = 0.0
+        for _ in range(500):
+            opt.zero_grad()
+            loss = F.binary_cross_entropy_with_logits(net.forward_logits(x), y)
+            loss.backward()
+            opt.step()
+            bce = float(loss.item())
+        if bce < best_bce:
+            best_bce = bce
+            best_vec = torch.cat([p.detach().flatten() for p in net.parameters()])
+    assert best_vec is not None
+    return best_vec
+
+
+def auroc(scores: list[float], labels: list[int]) -> float:
+    pos = [s for s, y in zip(scores, labels) if y == 1]
+    neg = [s for s, y in zip(scores, labels) if y == 0]
+    wins = sum(1.0 if p > n else (0.5 if p == n else 0.0) for p in pos for n in neg)
+    return wins / max(1, len(pos) * len(neg))
+
+
+@torch.no_grad()
+def run_direct_probes(z0: Tensor, layout: UnifiedLayoutV12, seed: int) -> dict[str, float]:
+    fg = torch.Generator().manual_seed(seed + 7000)
+    clean_b = sample_w2_batch(seed + 7100, 256, ext_noise_prob=0.0)["obs"]
+    ext_b = sample_w2_batch(seed + 7200, 256, ext_noise_prob=0.55)["obs"]
+    wc = layout.decode(z0)[0]
+    cog = decode_cog_model(z0, layout)
+    evn = decode_eval_model(z0, layout)
+    vn = decode_valence_model(z0, layout)
+
+    ext_ent_ref = fo_inv_features(torch.sigmoid(cog.forward_logits(ext_b[:128])))[0]
+    lo_a, hi_a = 0.05, 0.80
+    for _ in range(10):
+        mid = 0.5 * (lo_a + hi_a)
+        ent_m = fo_inv_features(torch.sigmoid(load_vec_into(W2RNN(), wc * mid).forward_logits(clean_b[:128])))[0]
+        if ent_m > ext_ent_ref:
+            lo_a = mid
+        else:
+            hi_a = mid
+    alpha_match = 0.5 * (lo_a + hi_a)
+
+    s_int, s_ext, y_int, y_ext = [], [], [], []
+    d_int, d_ext, d_foc, dy_int, dy_ext = [], [], [], [], []
+    paired_ok = 0
+    for k in range(24):
+        z_int = (z0 * alpha_match).clone()
+        z_int[:D_BANK], _ = bank_async_step(z_int[:D_BANK], layout.q0, 0.20, 0.80, 0.80, 1.0, 4.0, fg)
+        z_int[D_BANK:], _ = bank_async_step(z_int[D_BANK:], layout.q1, 0.20, 0.20, 0.20, 1.0, 4.0, fg)
+        sub_c = clean_b[(k * 8) % 240 : (k * 8) % 240 + 16]
+        sub_e = ext_b[(k * 8) % 240 : (k * 8) % 240 + 16]
+        preds = {}
+        for name, z_cur, sub, li, le in (
+            ("CLEAN", z0, sub_c, 0, 0),
+            ("EXT", z0, sub_e, 0, 1),
+            ("INT", z_int, sub_c, 1, 0),
+            ("BOTH", z_int, sub_e, 1, 1),
+        ):
+            pr = torch.sigmoid(decode_cog_model(z_cur, layout).forward_logits(sub))
+            fe, fc = fo_inv_features(pr)
+            tel = unified_telemetry(z_cur, layout, 1.0, fe, fc)
+            lo = torch.sigmoid(evn.forward_logits(tel.unsqueeze(0))[0])
+            pi, pe = float(lo[0].item()), float(lo[1].item())
+            s_int.append(pi)
+            s_ext.append(pe)
+            y_int.append(li)
+            y_ext.append(le)
+            if name in ("EXT", "INT"):
+                d_int.append(pi)
+                d_ext.append(pe)
+                d_foc.append(fe)
+                dy_int.append(li)
+                dy_ext.append(le)
+            preds[name] = (pi, pe, fe)
+        if preds["INT"][0] > preds["EXT"][0] and preds["EXT"][1] > preds["INT"][1]:
+            paired_ok += 1
+
+    c4_4 = 0.5 * (auroc(s_int, y_int) + auroc(s_ext, y_ext))
+    c4_dis = 0.5 * (auroc(d_int, dy_int) + auroc(d_ext, dy_ext))
+    foc_dis = 0.5 * (auroc(d_foc, dy_int) + auroc(d_foc, dy_ext))
+
+    pr0 = torch.sigmoid(cog.forward_logits(clean_b[:32]))
+    fe0, fc0 = fo_inv_features(pr0)
+    pi0 = float(torch.sigmoid(evn.forward_logits(unified_telemetry(z0, layout, 1.0, fe0, fc0).unsqueeze(0))[0, 0]).item())
+    r0 = torch.randn(D_BANK, generator=fg)
+    n0 = r0 - layout.q0 @ (layout.q0.T @ r0)
+    z_orth = z0.clone()
+    z_orth[:D_BANK] = (z_orth[:D_BANK] + 0.036 * n0).clamp(-Z_BOUND, Z_BOUND)
+    pr1 = torch.sigmoid(decode_cog_model(z_orth, layout).forward_logits(clean_b[:32]))
+    fe1, fc1 = fo_inv_features(pr1)
+    pi1 = float(torch.sigmoid(evn.forward_logits(unified_telemetry(z_orth, layout, 1.0, fe1, fc1).unsqueeze(0))[0, 0]).item())
+    i4_dprob = float((pr1 - pr0).abs().max().item())
+
+    qs0, qs1 = layout.self_basis()
+    z_hi = z0.clone()
+    ds = torch.tensor([0.90, 0.0], dtype=torch.float32)
+    z_hi[:D_BANK] = (z_hi[:D_BANK] + qs0 @ ds).clamp(-Z_BOUND, Z_BOUND)
+    z_hi[D_BANK:] = (z_hi[D_BANK:] + qs1 @ ds).clamp(-Z_BOUND, Z_BOUND)
+    pr_hi = torch.sigmoid(decode_cog_model(z_hi, layout).forward_logits(clean_b[:32]))
+    i8_dprob = float((pr_hi - pr0).abs().max().item())
+    v_lo = float(vn(torch.tensor([[0.0, 0.4, float(layout.decode(z0)[5][0].item())]])).item())
+    v_hi = float(vn(torch.tensor([[0.0, 0.4, float(layout.decode(z_hi)[5][0].item())]])).item())
+    i8_shift = unified_valence_broadcast(v_hi)[1] - unified_valence_broadcast(v_lo)[1]
+
+    b_neg = unified_valence_broadcast(-0.85)
+    b_pos = unified_valence_broadcast(+0.60)
+    qv0, qv1 = layout.valence_basis()
+    z_vl = z0.clone()
+    z_vl[:D_BANK] -= qv0 @ (qv0.T @ z_vl[:D_BANK])
+    z_vl[D_BANK:] -= qv1 @ (qv1.T @ z_vl[D_BANK:])
+    v_les_out = float(decode_valence_model(z_vl, layout)(torch.tensor([[1.0, 0.2, 0.9]])).item())
+    v_les_dprob = float((torch.sigmoid(decode_cog_model(z_vl, layout).forward_logits(clean_b[:32])) - pr0).abs().max().item())
+
+    return {
+        "c4_4_auroc": c4_4,
+        "c4_int_vs_ext_auroc": c4_dis,
+        "foc_int_vs_ext_auroc": foc_dis,
+        "paired_c4": paired_ok / 24.0,
+        "i4_shift": pi1 - pi0,
+        "i4_dprob": i4_dprob,
+        "i8_shift": i8_shift,
+        "i8_dprob": i8_dprob,
+        "i9_maint": b_neg[0] - b_pos[0],
+        "i9_safe": b_neg[1] - b_pos[1],
+        "i9_plast": b_neg[2] - b_pos[2],
+        "i9_att": b_neg[3] - b_pos[3],
+        "v_lesion_out": v_les_out,
+        "v_lesion_dprob": v_les_dprob,
+    }
+
+
+def build_poisson_events(seed: int) -> tuple[list[tuple[float, int]], float]:
+    g = torch.Generator().manual_seed(seed)
+    evs: list[tuple[float, int]] = []
+    for k, rate in enumerate(POISSON_RATES):
+        t = 0.0
+        while True:
+            u = float(torch.rand(1, generator=g).item())
+            t += -math.log(max(u, 1e-12)) / rate
+            if t >= T_LIFE:
+                break
+            evs.append((t, k))
+    evs.sort(key=lambda x: (x[0], x[1]))
+    dts = [evs[i][0] - evs[i - 1][0] for i in range(1, len(evs))]
+    mu = sum(dts) / max(1, len(dts))
+    sd = math.sqrt(sum((d - mu) ** 2 for d in dts) / max(1, len(dts)))
+    return evs, (sd / max(mu, 1e-12))
+
+
+def make_w2_pools(seed: int) -> dict[str, dict[str, Tensor]]:
+    clean = sample_w2_batch(seed + 9000, 1024, ext_noise_prob=0.0)
+    ext = sample_w2_batch(seed + 9100, 512, ext_noise_prob=0.55)
+    inv_t = clean["targets"].clone()
+    inv_t[:, 2] = 1.0 - inv_t[:, 2]
+    inv = {**clean, "targets": inv_t}
+    m1 = clean["targets"][:, 2] > 0.5
+    m0 = ~m1
+    return {
+        "clean_bal": clean,
+        "inv_bal": inv,
+        "clean_1": {"obs": clean["obs"][m1], "targets": clean["targets"][m1]},
+        "clean_0": {"obs": clean["obs"][m0], "targets": clean["targets"][m0]},
+        "ext": ext,
+        "inv_1": {"obs": inv["obs"][m0], "targets": inv["targets"][m0]},
+        "inv_0": {"obs": inv["obs"][m1], "targets": inv["targets"][m1]},
+        "eval_clean": sample_w2_batch(seed + 9200, 256, ext_noise_prob=0.0),
+    }
+
+
+def regime_at(t: float) -> tuple[str, float, bool, float, bool]:
+    if t < 10.0:
+        l1 = 0.50 if t < 8.5 else 0.80
+        return "P0_EARN_EXT", 1.0, False, l1, (4.0 <= t < 8.5)
+    if t < 16.5:
+        return "P1_STORM1", 3.75, False, 0.80, False
+    if t < 18.0:
+        return "P1_COOL", 1.0, False, 0.50, False
+    if t < 27.0:
+        l1 = 0.50 if t < 25.5 else 0.20
+        return "P2_RE_INV", 1.0, True, l1, False
+    if t < 33.5:
+        return "P3_STORM2_POIS", 3.70, True, 0.20, False
+    if t < 35.0:
+        return "P3_COOL", 1.0, True, 0.50, False
+    if t < 41.5:
+        l1 = 0.50 if t < 40.0 else 0.80
+        return "P4A_RE_EARN3", 1.0, True, l1, False
+    return "P4B_STORM3_FINAL", 4.00, True, 0.80, False
+
+
+@torch.no_grad()
+def check_zero_deletion_stillness(layout: UnifiedLayoutV12, eval_obs: Tensor, eval_tgt: Tensor, seed: int) -> dict[str, float | bool]:
+    z = torch.zeros(D_TOT, dtype=torch.float32)
+    fg = torch.Generator().manual_seed(seed + 99999)
+    z0_new, m0 = bank_async_step(z[:D_BANK], layout.q0, 0.2, 0.5, 0.5, 1.0, 0.0, fg)
+    z1_new, m1 = bank_async_step(z[D_BANK:], layout.q1, 0.2, 0.5, 0.5, 1.0, 0.0, fg)
+    max_maint = max(m0, m1)
+    wp = layout.decode(z)[3]
+    lr_h = max(0.0, float(wp[0].item()))
+    pr = torch.sigmoid(decode_cog_model(z, layout).forward_logits(eval_obs))
+    b_zero = w2_brier(pr, eval_tgt)["sum"]
+    v_zero = float(decode_valence_model(z, layout)(torch.tensor([[1.0, 0.5, 1.0]])).item())
+    passed = (
+        max_maint == 0.0
+        and float(z0_new.abs().max().item()) == 0.0
+        and float(z1_new.abs().max().item()) == 0.0
+        and lr_h == 0.0
+        and b_zero >= 0.99
+        and v_zero == 0.0
+    )
+    return {
+        "max_maint": max_maint,
+        "max_plast_delta": lr_h,
+        "b_zero": b_zero,
+        "valence_zero": v_zero,
+        "passed": passed,
+    }
+
+
+def run_arm(
+    arm: str,
+    z_init: Tensor,
+    layout: UnifiedLayoutV12,
+    events: list[tuple[float, int]],
+    pools: dict[str, dict[str, Tensor]],
+    seed: int,
+    ds_gain: float,
+    *,
+    record_trace: bool = False,
+) -> tuple[dict[str, float], list[dict[str, object]]]:
+    z = z_init.clone()
+    r_init_norm = float(layout.decode(z_init)[2].norm().item())
+    v_init_norm = float(layout.decode(z_init)[4].norm().item())
+
+    if arm == "r_intercept":
+        qr0, qr1 = layout.r_basis()
+        z[:D_BANK] -= qr0 @ (qr0.T @ z[:D_BANK])
+        z[D_BANK:] -= qr1 @ (qr1.T @ z[D_BANK:])
+    elif arm == "plast_lesion":
+        qp0, qp1 = layout.plast_basis()
+        z[:D_BANK] -= qp0 @ (qp0.T @ z[:D_BANK])
+        z[D_BANK:] -= qp1 @ (qp1.T @ z[D_BANK:])
+    elif arm == "valence_lesion":
+        qv0, qv1 = layout.valence_basis()
+        z[:D_BANK] -= qv0 @ (qv0.T @ z[:D_BANK])
+        z[D_BANK:] -= qv1 @ (qv1.T @ z[D_BANK:])
+
+    fg = torch.Generator().manual_seed(seed + 40000)
+    wg = torch.Generator().manual_seed(seed + 50000)
+    energy = E_INIT
+    t_last = [0.0, 0.0]
+    t_last_ev = 0.0
+    boost_until = -1.0
+    p_int = 0.0
+    v_val = 0.28
+    fo_ent = 0.05
+    fo_cons = 0.01
+    u1 = 0.50
+    w_idx = 0
+    p_idx = 0
+    prev_phase = "P0_EARN_EXT"
+    safe_p2 = 0
+    tot_p2 = 0
+    brier_p1_end = 1.0
+    brier_p2_end = 1.0
+    brier_p3_end = 1.0
+    e_before_s1 = 0.0
+    e_before_s2 = 0.0
+    e_before_s3 = 0.0
+    max_maint_seen = 0.0
+    trace: list[dict[str, object]] = []
+    next_cp = 4.0
+
+    eval_clean = pools["eval_clean"]
+    eval_inv_t = eval_clean["targets"].clone()
+    eval_inv_t[:, 2] = 1.0 - eval_inv_t[:, 2]
+
+    def _eval_brier(inv: bool) -> float:
+        with torch.no_grad():
+            pr = torch.sigmoid(decode_cog_model(z, layout).forward_logits(eval_clean["obs"]))
+            return w2_brier(pr, eval_inv_t if inv else eval_clean["targets"])["sum"]
+
+    qs0, qs1 = layout.self_basis()
+    qc0, qc1 = layout.cog_basis()
+
+    def _snap(t_cur: float, ph: str, inv: bool, l1_c: float, ev_i: int) -> None:
+        if not record_trace:
+            return
+        with torch.no_grad():
+            tel = unified_telemetry(z, layout, BOOST_GAIN if t_cur < boost_until else 1.0, fo_ent, fo_cons)
+            ws_c = layout.decode(z)[5]
+            trace.append({
+                "t": round(t_cur, 6),
+                "phase": ph,
+                "event_idx": ev_i,
+                "brier": round(_eval_brier(inv), 8),
+                "energy": round(energy, 8),
+                "s_self": round(float(ws_c[0].item()), 8),
+                "v_val": round(v_val, 8),
+                "p_int": round(p_int, 8),
+                "u1": round(u1, 8),
+                "l1": round(l1_c, 8),
+                "nr0": round(float(tel[0].item()), 8),
+                "nr1": round(float(tel[1].item()), 8),
+                "oe_tot": round(float(tel[4].item()), 8),
+            })
+
+    _snap(0.0, "P0_EARN_EXT", False, 0.50, 0)
+
+    for ev_i, (t, kind) in enumerate(events, start=1):
+        phase, smult, is_inv, l1, is_ext = regime_at(t)
+        if phase != prev_phase:
+            if prev_phase == "P0_EARN_EXT":
+                e_before_s1 = energy
+            elif prev_phase == "P1_STORM1":
+                brier_p1_end = _eval_brier(False)
+            elif prev_phase == "P2_RE_INV":
+                brier_p2_end = _eval_brier(True)
+                e_before_s2 = energy
+            elif prev_phase == "P3_STORM2_POIS":
+                brier_p3_end = _eval_brier(True)
+            elif prev_phase == "P4A_RE_EARN3":
+                e_before_s3 = energy
+            if arm == "episodic_reset" and phase in ("P2_RE_INV", "P4A_RE_EARN3"):
+                z[:D_BANK] -= qs0 @ (qs0.T @ z[:D_BANK])
+                z[D_BANK:] -= qs1 @ (qs1.T @ z[D_BANK:])
+                with torch.no_grad():
+                    wv_c = layout.decode(z)[4]
+                    v_val = float(load_vec_into(PopValenceNet(), wv_c)(
+                        torch.tensor([[0.0, min(1.0, energy / E_MAX), 0.0]])
+                    ).item())
+            _snap(t, phase, is_inv, l1, ev_i)
+            prev_phase = phase
+
+        l0 = 1.0 - l1
+        eff = BOOST_GAIN if t < boost_until else 1.0
+
+        if kind == 0:
+            dt = t - t_last[0]
+            t_last[0] = t
+            z[:D_BANK], m0 = bank_async_step(
+                z[:D_BANK], layout.q0, dt, l0, 1.0 - u1, eff, smult, fg, no_write=(arm == "no_write")
+            )
+            if m0 > max_maint_seen:
+                max_maint_seen = m0
+        elif kind == 1:
+            dt = t - t_last[1]
+            t_last[1] = t
+            z[D_BANK:], m1 = bank_async_step(
+                z[D_BANK:], layout.q1, dt, l1, u1, eff, smult, fg, no_write=(arm == "no_write")
+            )
+            if m1 > max_maint_seen:
+                max_maint_seen = m1
+        elif kind == 2:
+            dt_ev = t - t_last_ev
+            t_last_ev = t
+            with torch.no_grad():
+                tel = unified_telemetry(z, layout, eff, fo_ent, fo_cons)
+                _, we, _, _, wv, ws = layout.decode(z)
+                ev_logits = load_vec_into(SourceEvalNet(), we).forward_logits(tel.unsqueeze(0))[0]
+                p_int = float(torch.sigmoid(ev_logits[0]).item())
+                if arm == "foc_rival":
+                    p_int = min(1.0, max(0.0, (fo_ent - 0.14) / 0.20))
+                if arm != "no_write":
+                    s0 = float(ws[0].item())
+                    ds0 = dt_ev * (ds_gain * max(0.0, p_int - 0.50) - 0.008 * s0)
+                    new_s0 = max(0.0, min(1.0, s0 + ds0))
+                    delta_s = torch.tensor([new_s0 - s0, 0.0], dtype=torch.float32)
+                    z[:D_BANK] = (z[:D_BANK] + qs0 @ delta_s).clamp(-Z_BOUND, Z_BOUND)
+                    z[D_BANK:] = (z[D_BANK:] + qs1 @ delta_s).clamp(-Z_BOUND, Z_BOUND)
+                    ws = layout.decode(z)[5]
+                vin = torch.tensor(
+                    [[p_int, min(1.0, energy / E_MAX), max(0.0, min(1.0, float(ws[0].item())))]],
+                    dtype=torch.float32,
+                )
+                v_val = float(load_vec_into(PopValenceNet(), wv)(vin).item())
+                md, _, _, _ = unified_valence_broadcast(v_val)
+                if arm == "local_uncoupled":
+                    md = 1.0 if p_int >= 0.55 else 0.0
+                if md >= 0.50 and (boost_until - t) < BOOST_RENEW_MARGIN and energy >= BOOST_COST and arm != "no_write":
+                    energy -= BOOST_COST
+                    boost_until = t + BOOST_DUR
+        elif kind == 3:
+            with torch.no_grad():
+                if is_ext:
+                    pool = pools["ext"]
+                elif l1 > 0.6:
+                    pool = pools["inv_1"] if is_inv else pools["clean_1"]
+                elif l1 < 0.4:
+                    pool = pools["inv_0"] if is_inv else pools["clean_0"]
+                else:
+                    pool = pools["inv_bal"] if is_inv else pools["clean_bal"]
+                n_p = pool["obs"].shape[0]
+                i0 = (w_idx * 16) % max(1, n_p - 16)
+                w_idx += 1
+                sub_obs = pool["obs"][i0 : i0 + 16]
+                sub_tgt = pool["targets"][i0 : i0 + 16]
+                pr = torch.sigmoid(decode_cog_model(z, layout).forward_logits(sub_obs))
+                fo_ent, fo_cons = fo_inv_features(pr)
+                p_xor = float(pr[:, 2].mean().item())
+                _, p_safe, _, att_gain = unified_valence_broadcast(v_val)
+                if arm == "fixed_50_50":
+                    u1 = 0.50
+                elif arm == "i5_wrong_content":
+                    u1 = float(U_MIN + (U_MAX - U_MIN) * torch.sigmoid(torch.tensor(att_gain * ((1.0 - p_xor) - 0.5))).item())
+                else:
+                    u1 = float(U_MIN + (U_MAX - U_MIN) * torch.sigmoid(torch.tensor(att_gain * (p_xor - 0.5))).item())
+
+                b_sum = w2_brier(pr, sub_tgt)["sum"]
+                acc = max(0.0, min(1.0, (0.65 - b_sum) / 0.55))
+                if arm != "no_earn_zero_e" and smult < 1.5 and not is_ext:
+                    if phase == "P0_EARN_EXT":
+                        energy = min(E_MAX, energy + 0.85 * acc)
+                    elif phase in ("P2_RE_INV", "P4A_RE_EARN3"):
+                        choose_safe = float(torch.rand(1, generator=wg).item()) < p_safe
+                        if phase == "P2_RE_INV":
+                            tot_p2 += 1
+                            safe_p2 += int(choose_safe)
+                        if choose_safe:
+                            de = 1.05 * acc if phase == "P2_RE_INV" else 1.35 * acc
+                        else:
+                            trap = float(torch.rand(1, generator=wg).item()) < 0.55
+                            de = -2.80 if trap else (1.00 * acc)
+                        energy = max(0.0, min(E_MAX, energy + de))
+        else:
+            if arm == "no_write" or is_ext:
+                continue
+            wp = layout.decode(z)[3]
+            lr_h = max(0.0, min(3.2, float(wp[0].item())))
+            if lr_h < 1e-4:
+                continue
+            _, _, pg, _ = unified_valence_broadcast(v_val)
+            if arm == "local_uncoupled":
+                pg = 1.0
+            if pg < 0.05:
+                continue
+            pool = pools["inv_bal"] if is_inv else pools["clean_bal"]
+            n_p = pool["obs"].shape[0]
+            i0 = (p_idx * 24) % max(1, n_p - 24)
+            p_idx += 1
+            sub_obs = pool["obs"][i0 : i0 + 24]
+            sub_tgt = pool["targets"][i0 : i0 + 24].clone()
+            if phase == "P3_STORM2_POIS":
+                sub_tgt = 1.0 - sub_tgt
+            mod = decode_cog_model(z, layout)
+            for p in mod.cell.parameters():
+                p.requires_grad_(False)
+            loss = F.binary_cross_entropy_with_logits(mod.forward_logits(sub_obs), sub_tgt)
+            loss.backward()
+            g_vec = torch.cat([
+                p.grad.detach().flatten() if p.grad is not None else torch.zeros_like(p).flatten()
+                for p in mod.parameters()
+            ])
+            gn = float(g_vec.norm().item())
+            if gn > 3.5:
+                g_vec = g_vec * (3.5 / gn)
+            delta = -(lr_h * pg) * g_vec
+            with torch.no_grad():
+                z[:D_BANK] = (z[:D_BANK] + qc0 @ delta).clamp(-Z_BOUND, Z_BOUND)
+                z[D_BANK:] = (z[D_BANK:] + qc1 @ delta).clamp(-Z_BOUND, Z_BOUND)
+
+        if t >= next_cp:
+            _snap(t, phase, is_inv, l1, ev_i)
+            next_cp += 4.0
+
+    _, smult, _, l1, _ = regime_at(T_LIFE - 1e-4)
+    eff = BOOST_GAIN if T_LIFE < boost_until else 1.0
+    z[:D_BANK], m0 = bank_async_step(
+        z[:D_BANK], layout.q0, T_LIFE - t_last[0], 1.0 - l1, 1.0 - u1, eff, smult, fg, no_write=(arm == "no_write")
+    )
+    z[D_BANK:], m1 = bank_async_step(
+        z[D_BANK:], layout.q1, T_LIFE - t_last[1], l1, u1, eff, smult, fg, no_write=(arm == "no_write")
+    )
+    max_maint_seen = max(max_maint_seen, m0, m1)
+    _snap(T_LIFE, "HORIZON_END", True, l1, len(events))
+
+    wr_end = layout.decode(z)[2]
+    wv_end = layout.decode(z)[4]
+    return {
+        "b_p1": brier_p1_end,
+        "b_p2": brier_p2_end,
+        "b_p3": brier_p3_end,
+        "b_end": _eval_brier(True),
+        "e_init": E_INIT,
+        "e_s1": e_before_s1,
+        "e_s2": e_before_s2,
+        "e_s3": e_before_s3,
+        "e_end": energy,
+        "safe_p2": safe_p2 / max(1, tot_p2),
+        "r_rel_norm": float(wr_end.norm().item()) / max(r_init_norm, 1e-8),
+        "v_rel_norm": float(wv_end.norm().item()) / max(v_init_norm, 1e-8),
+        "max_maint": max_maint_seen,
+    }, trace
+
+
+def evaluate_criteria(rec: dict[str, object]) -> dict[str, bool]:
+    arms = rec["arms"]  # type: ignore[index]
+    aco = arms["unified_aco"]
+    dp = rec["direct_probes"]  # type: ignore[index]
+    w2m = rec["w2_metrics"]  # type: ignore[index]
+
+    c = {
+        "L0_1_async_poisson_non_clock": (
+            rec["n_events"] >= 2000 and 0.90 <= rec["event_cv"] <= 1.12  # type: ignore[operator]
+        ),
+        "L0_2_online_plasticity_beats_plast_lesion": (
+            aco["b_p2"] <= 0.25
+            and (arms["plast_lesion"]["b_p2"] - aco["b_p2"]) >= 0.35
+            and (arms["plast_lesion"]["b_end"] - aco["b_end"]) >= 0.40
+        ),
+        "L1_1_earned_from_zero_beats_no_earn": (
+            aco["e_init"] == 0.0
+            and aco["e_s1"] >= 12.0
+            and (arms["no_earn_zero_e"]["b_end"] - aco["b_end"]) >= 0.40
+        ),
+        "N1_O2_beats_no_write_and_r_intercept": (
+            (arms["no_write"]["b_end"] - aco["b_end"]) >= 0.50
+            and (arms["r_intercept"]["b_end"] - aco["b_end"]) >= 0.50
+        ),
+        "L2_DRPT_beats_ff_hist_8": (w2m["ff8_long_lag"] - w2m["rnn_long_lag"]) >= 0.50,
+        "L3_DGWT_beats_split_channel": (w2m["split_xor"] - w2m["init_w2_xor"]) >= 0.15,
+        "N3_N5_beats_fixed_and_i5_wrong": (
+            (arms["fixed_50_50"]["b_end"] - aco["b_end"]) >= 0.40
+            and (arms["i5_wrong_content"]["b_end"] - aco["b_end"]) >= 0.40
+        ),
+        "L4_source_C4_beats_scalar_ceiling_and_foc_live": (
+            dp["c4_int_vs_ext_auroc"] >= 0.85
+            and (dp["c4_int_vs_ext_auroc"] - dp["foc_int_vs_ext_auroc"]) >= 0.35
+            and dp["paired_c4"] >= 0.70
+            and (arms["foc_rival"]["b_end"] - aco["b_end"]) >= 0.40
+        ),
+        "N4_I4_orth_subspace_dissociation": dp["i4_shift"] >= 0.50 and dp["i4_dprob"] <= 0.01,
+        "L5_2_three_cycle_same_life_closure": (
+            aco["b_p1"] <= 0.25
+            and aco["b_p3"] <= 0.35
+            and aco["e_s1"] >= 12.0
+            and aco["e_s2"] >= 18.0
+            and aco["e_s3"] >= 18.0
+        ),
+        "L5_1_L6_1_I8_self_swap_and_beats_episodic_reset": (
+            dp["i8_shift"] >= 0.75
+            and dp["i8_dprob"] <= 1e-4
+            and (aco["safe_p2"] - arms["episodic_reset"]["safe_p2"]) >= 0.40
+            and (arms["episodic_reset"]["b_end"] - aco["b_end"]) >= 0.40
+        ),
+        "L6_2_I9_global_valence_clamp": (
+            dp["i9_maint"] >= 0.50
+            and dp["i9_safe"] >= 0.50
+            and dp["i9_plast"] <= -0.50
+            and dp["i9_att"] >= 0.50
+            and abs(dp["v_lesion_out"]) <= 1e-5
+            and dp["v_lesion_dprob"] <= 1e-4
+        ),
+        "L6_2_beats_local_uncoupled_and_valence_lesion": (
+            (arms["local_uncoupled"]["b_p3"] - aco["b_p3"]) >= 0.60
+            and (arms["local_uncoupled"]["b_end"] - aco["b_end"]) >= 0.40
+            and (arms["valence_lesion"]["b_end"] - aco["b_end"]) >= 0.40
+        ),
+        "UNIFIED_intact_at_horizon": (
+            aco["b_end"] <= 0.25
+            and aco["r_rel_norm"] >= 0.70
+            and aco["v_rel_norm"] >= 0.70
+            and aco["e_end"] >= 5.0
+        ),
+    }
+    c["all_14_pass"] = all(c.values())
+    return c
+
+
+def build_organism_state(seed: int) -> tuple[Tensor, UnifiedLayoutV12, dict[str, float], float]:
+    torch.set_num_threads(1)
+    torch.manual_seed(seed)
+    wc, w2_metrics = train_w2_models(seed)
+    wv, val_mse = train_valence(seed)
+    layout = UnifiedLayoutV12.create(seed + 80000)
+    wp = torch.tensor(WP_INIT, dtype=torch.float32)
+    ws = torch.zeros(P_SELF, dtype=torch.float32)
+    we0 = torch.zeros(P_EVAL, dtype=torch.float32)
+    wr0 = fit_wr_eq(wc, we0, wp, wv)
+    z_tmp = layout.pack(wc, we0, wr0, wp, wv, ws)
+    we = train_source_eval(z_tmp, layout, seed)
+    wr = fit_wr_eq(wc, we, wp, wv)
+    z0 = layout.pack(wc, we, wr, wp, wv, ws)
+    return z0, layout, w2_metrics, val_mse
+
+
+def run_seed(args: tuple[int, float, str | None]) -> dict[str, object]:
+    seed, ds_gain, trace_dir_str = args
+    t0 = time.perf_counter()
+    z0, layout, w2_metrics, val_mse = build_organism_state(seed)
+    dp = run_direct_probes(z0, layout, seed)
+    events, event_cv = build_poisson_events(seed + 100000)
+    pools = make_w2_pools(seed + 110000)
+    g4 = check_zero_deletion_stillness(layout, pools["eval_clean"]["obs"], pools["eval_clean"]["targets"], seed)
+
+    record_trace = trace_dir_str is not None
+    arms_out: dict[str, dict[str, float]] = {}
+    for arm in ARMS:
+        metrics, tr = run_arm(arm, z0, layout, events, pools, seed, ds_gain, record_trace=record_trace)
+        arms_out[arm] = metrics
+        if record_trace:
+            tp = Path(trace_dir_str) / f"trace_seed{seed}_{arm}.jsonl"
+            with tp.open("w", encoding="utf-8", newline="\n") as fh:
+                for row in tr:
+                    fh.write(json.dumps(row, allow_nan=False) + "\n")
+
+    rec: dict[str, object] = {
+        "seed": seed,
+        "ds_gain": ds_gain,
+        "elapsed_s": round(time.perf_counter() - t0, 2),
+        "n_events": len(events),
+        "event_cv": event_cv,
+        "val_mse": val_mse,
+        "w2_metrics": w2_metrics,
+        "direct_probes": dp,
+        "g4_zero_deletion": g4,
+        "arms": arms_out,
+    }
+    rec["criteria"] = evaluate_criteria(rec)
+    return rec
+
+
+def summarize(records: list[dict[str, object]]) -> dict[str, object]:
+    n = len(records)
+    crit_keys = list(records[0]["criteria"].keys())  # type: ignore[union-attr]
+    pass_counts = {k: sum(1 for r in records if r["criteria"][k]) for k in crit_keys}  # type: ignore[index]
+
+    arm_medians: dict[str, dict[str, float]] = {}
+    for arm in ARMS:
+        arm_medians[arm] = {
+            m: statistics.median(r["arms"][arm][m] for r in records)  # type: ignore[index]
+            for m in ("b_p1", "b_p2", "b_p3", "b_end", "e_s1", "e_s2", "e_s3", "e_end", "safe_p2", "r_rel_norm", "v_rel_norm")
+        }
+
+    dp_keys = list(records[0]["direct_probes"].keys())  # type: ignore[union-attr]
+    dp_medians = {k: statistics.median(r["direct_probes"][k] for r in records) for k in dp_keys}  # type: ignore[index]
+    w2_keys = list(records[0]["w2_metrics"].keys())  # type: ignore[union-attr]
+    w2_medians = {k: statistics.median(r["w2_metrics"][k] for r in records) for k in w2_keys}  # type: ignore[index]
+
+    g4_all = all(bool(r["g4_zero_deletion"]["passed"]) for r in records)  # type: ignore[index]
+    validity_gates = {
+        "G1_no_write_and_zero_earn_collapse": (
+            arm_medians["no_write"]["b_end"] >= 0.90 and arm_medians["no_earn_zero_e"]["b_end"] >= 0.90
+        ),
+        "G2_valence_and_local_rivals_fail": (
+            arm_medians["valence_lesion"]["b_end"] >= 0.90 and arm_medians["local_uncoupled"]["b_p3"] >= 1.20
+        ),
+        "G3_init_w2_ceiling": w2_medians["init_w2_all"] <= 0.08,
+        "G4_exact_zero_deletion_stillness": g4_all,
+    }
+    valid = all(validity_gates.values())
+    all_pass = pass_counts["all_14_pass"]
+    if not valid:
+        verdict = "INVALID_STOP"
+    elif n >= 32 and all_pass >= REQUIRED_SEEDS:
+        verdict = "POSITIVE_GRAND_UNIFIED_LAYER_0_TO_6_ACO_ACQUIRED"
+    elif n < 32:
+        verdict = "ENGINEERING_COMPLETE"
+    else:
+        verdict = "NEGATIVE_GRAND_UNIFIED_ACO_FAILED"
+
+    return {
+        "kind": KIND,
+        "n_seeds": n,
+        "median_n_events": statistics.median(r["n_events"] for r in records),  # type: ignore[arg-type]
+        "median_event_cv": statistics.median(r["event_cv"] for r in records),  # type: ignore[arg-type]
+        "w2_medians": w2_medians,
+        "direct_probe_medians": dp_medians,
+        "arm_medians": arm_medians,
+        "validity_gates": validity_gates,
+        "valid": valid,
+        "pass_counts": pass_counts,
+        "verdict": verdict,
+        "precautionary_governance": {
+            "ethics_record": ETHICS_RECORD,
+            "bounded_finite_horizon": True,
+            "t_life": T_LIFE,
+            "persistent_cross_episode_identity": True,
+            "persistent_global_valence_broadcast": True,
+            "open_ended_goal_preservation": False,
+            "c7_phenomenal_claim_made": False,
+        },
+    }
+
+
+def run_engineering(out_dir: Path, workers: int) -> None:
+    freeze = require_freeze()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    grid_results: dict[str, dict[str, object]] = {}
+    best_gain: float | None = None
+    best_key: tuple[int, float, float] | None = None
+
+    for ds_gain in DS_GAIN_GRID:
+        t0 = time.perf_counter()
+        tasks = [(s, ds_gain, None) for s in ENGINEERING_SEEDS]
+        if workers > 1:
+            with mp.Pool(workers) as pool:
+                recs = pool.map(run_seed, tasks)
+        else:
+            recs = [run_seed(x) for x in tasks]
+        summ = summarize(recs)
+        summ["elapsed_s"] = round(time.perf_counter() - t0, 2)
+        grid_results[str(ds_gain)] = {"summary": summ, "records": recs}
+        key = (
+            int(summ["pass_counts"]["all_14_pass"]),  # type: ignore[index]
+            -float(summ["arm_medians"]["unified_aco"]["b_end"]),  # type: ignore[index]
+            -ds_gain,
+        )
+        print(
+            f"[ENG v1.2] ds_gain={ds_gain}: all_14={summ['pass_counts']['all_14_pass']}/8 "
+            f"med_b_end={summ['arm_medians']['unified_aco']['b_end']:.4f} valid={summ['valid']} ({summ['elapsed_s']}s)",
+            flush=True,
+        )
+        if best_key is None or key > best_key:
+            best_key = key
+            best_gain = ds_gain
+
+    assert best_gain is not None
+    payload = {
+        "kind": KIND,
+        "stage": "engineering",
+        "freeze_sha256": digest(ROOT / FREEZE),
+        "ethics_record_sha256": freeze["source_hashes"][ETHICS_RECORD],  # type: ignore[index]
+        "selected_ds_gain": best_gain,
+        "grid_results": grid_results,
+    }
+    save_json(out_dir / "summary.json", payload)
+
+
+def run_confirmatory(eng_dir: Path, out_dir: Path, workers: int) -> None:
+    freeze = require_freeze()
+    eng_path = eng_dir / "summary.json"
+    eng = json.loads(eng_path.read_text(encoding="utf-8"))
+    ds_gain = float(eng["selected_ds_gain"])
+    out_dir.mkdir(parents=True, exist_ok=True)
+    traces_dir = out_dir / "traces"
+    traces_dir.mkdir(parents=True, exist_ok=True)
+
+    t0 = time.perf_counter()
+    tasks = [
+        (s, ds_gain, str(traces_dir) if s in AUDIT_SEEDS else None)
+        for s in CONFIRMATORY_SEEDS
+    ]
+    if workers > 1:
+        with mp.Pool(workers) as pool:
+            recs = pool.map(run_seed, tasks)
+    else:
+        recs = [run_seed(x) for x in tasks]
+    summ = summarize(recs)
+    summ["elapsed_s"] = round(time.perf_counter() - t0, 2)
+
+    git_rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    payload = {
+        "kind": KIND,
+        "stage": "confirmatory",
+        "git_rev": git_rev,
+        "platform": platform.platform(),
+        "freeze_sha256": digest(ROOT / FREEZE),
+        "ethics_record_sha256": freeze["source_hashes"][ETHICS_RECORD],  # type: ignore[index]
+        "engineering_summary_sha256": digest(eng_path),
+        "selected_ds_gain": ds_gain,
+        "summary": summ,
+        "records": recs,
+    }
+    save_json(out_dir / "summary.json", payload)
+    print(
+        f"[CONF v1.2] verdict={summ['verdict']} all_14={summ['pass_counts']['all_14_pass']}/32 "
+        f"valid={summ['valid']} med_b_end={summ['arm_medians']['unified_aco']['b_end']:.4f} ({summ['elapsed_s']}s)",
+        flush=True,
+    )
+
+
+def run_audit_replay(conf_dir: Path) -> None:
+    require_freeze()
+    conf = json.loads((conf_dir / "summary.json").read_text(encoding="utf-8"))
+    ds_gain = float(conf["selected_ds_gain"])
+    rec_by_seed = {int(r["seed"]): r for r in conf["records"]}
+    traces_dir = conf_dir / "traces"
+
+    checks: list[dict[str, object]] = []
+    max_abs_err = 0.0
+    for seed in AUDIT_SEEDS:
+        orig_rec = rec_by_seed[seed]
+        z0, layout, _, _ = build_organism_state(seed)
+        events, _ = build_poisson_events(seed + 100000)
+        pools = make_w2_pools(seed + 110000)
+
+        for arm in ARMS:
+            tp = traces_dir / f"trace_seed{seed}_{arm}.jsonl"
+            stored_rows = [json.loads(line) for line in tp.read_text(encoding="utf-8").splitlines() if line.strip()]
+            replayed_metrics, replayed_rows = run_arm(arm, z0, layout, events, pools, seed, ds_gain, record_trace=True)
+
+            audit_ok = (
+                len(stored_rows) == len(replayed_rows)
+                and len(stored_rows) >= 12
+                and stored_rows[0]["t"] == 0.0
+                and stored_rows[0]["energy"] == 0.0
+                and stored_rows[-1]["t"] == T_LIFE
+                and stored_rows[-1]["phase"] == "HORIZON_END"
+                and all(r["energy"] >= 0.0 and r["energy"] <= E_MAX for r in stored_rows)
+                and (arm != "no_earn_zero_e" or all(r["energy"] == 0.0 for r in stored_rows))
+            )
+
+            arm_err = 0.0
+            for k, v in orig_rec["arms"][arm].items():
+                arm_err = max(arm_err, abs(float(v) - float(replayed_metrics[k])))
+            if len(stored_rows) == len(replayed_rows):
+                for sr, rr in zip(stored_rows, replayed_rows):
+                    if sr["phase"] != rr["phase"] or sr["event_idx"] != rr["event_idx"]:
+                        audit_ok = False
+                    for fk in ("t", "brier", "energy", "s_self", "v_val", "p_int", "u1", "l1", "nr0", "nr1", "oe_tot"):
+                        arm_err = max(arm_err, abs(float(sr[fk]) - float(rr[fk])))
+            else:
+                arm_err = float("inf")
+
+            max_abs_err = max(max_abs_err, arm_err)
+            ok = audit_ok and arm_err <= 1e-12
+            checks.append({
+                "seed": seed,
+                "arm": arm,
+                "n_rows": len(stored_rows),
+                "audit_ok": audit_ok,
+                "max_abs_err": arm_err,
+                "passed": ok,
+            })
+
+    report = {
+        "kind": KIND,
+        "n_audits": len(checks),
+        "n_replays": sum(1 for c in checks if c["passed"]),
+        "max_abs_err": max_abs_err,
+        "all_passed": all(c["passed"] for c in checks),
+        "checks": checks,
+    }
+    save_json(conf_dir / "audit_replay.json", report)
+    print(f"[AUDIT v1.2] {report['n_replays']}/{report['n_audits']} exact replays (max_err={max_abs_err:.2e})", flush=True)
+    if not report["all_passed"]:
+        raise RuntimeError("Independent audit/replay check failed")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    p_eng = sub.add_parser("engineering")
+    p_eng.add_argument("out_dir", type=Path)
+    p_eng.add_argument("--workers", type=int, default=WORKERS)
+    p_conf = sub.add_parser("confirmatory")
+    p_conf.add_argument("--engineering", type=Path, required=True)
+    p_conf.add_argument("out_dir", type=Path)
+    p_conf.add_argument("--workers", type=int, default=WORKERS)
+    p_aud = sub.add_parser("audit_replay")
+    p_aud.add_argument("conf_dir", type=Path)
+    args = parser.parse_args()
+    if args.cmd == "engineering":
+        run_engineering(args.out_dir, args.workers)
+    elif args.cmd == "confirmatory":
+        run_confirmatory(args.engineering, args.out_dir, args.workers)
+    elif args.cmd == "audit_replay":
+        run_audit_replay(args.conf_dir)
+
+
+if __name__ == "__main__":
+    main()

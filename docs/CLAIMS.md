@@ -1,4 +1,6 @@
-# Claim ledger (updated 2026-12-02)
+# Claim ledger (updated 2026-12-11 — Phase 8 Addendum; Historical 2026-12-02 Sections Preserved Verbatim)
+
+> **Phase 2–8 Certified Addendum (2026-12-11):** All twelve empirical/functional Layer 0–6 preconditions and their **simultaneous conjunction inside ONE single shared zero-protected-weights continuous analog asynchronous plastic organism** are now certified in [EVIDENCE_INDEX_v16.md](../EVIDENCE_INDEX_v16.md) and [UNIFIED_ACO_RESULTS_v1_2.md](../UNIFIED_ACO_RESULTS_v1_2.md) (**`29 / 32` all-14**, $p = 1.28 \times 10^{-6}$, **`32 / 32` across all 10 live rivals**, **`44 / 44` `0.00e+00` exact replays**), executed under [L6_ETHICS_GOVERNANCE_RECORD_v1.md](../L6_ETHICS_GOVERNANCE_RECORD_v1.md). All historical 2026-12-02 sections below remain preserved verbatim. **Zero phenomenal consciousness (`C7`) claim is made** ([C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v3.md](../C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v3.md)).
 
 This is the single summary of what the program has established, what it has
 ruled out, and what is open. It replaces about 590 protocol and results
