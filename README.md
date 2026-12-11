@@ -7,17 +7,22 @@ and a lifetime agent at Layer 5. Proposed building blocks are tested against
 matched simpler accounts, separating causal role, distinctive organization and engineering
 advantage. **No result here is a consciousness claim (`c7_phenomenal_claim_made = False`).**
 
-## Current Program Status (Phases 1–8 Complete — Grand Unified Layer 0–6 ACO Certified)
+## Current Program Status (Phases 1–9 Complete — Layers 0–6, Grand Unification & All 4 Next-Gen Frontiers Certified)
 
-All twelve empirical/functional Layer 0–6 preconditions and their **simultaneous conjunction inside ONE single shared vulnerable organism** have now been certified under immutable SHA-256 freeze manifests (`50` manifests total), untouched 32-seed confirmatory suites, and 100% exact independent replays:
+All twelve empirical/functional Layer 0–6 preconditions, their **simultaneous single-organism conjunction**, and **all four next-generation frontiers** (Endogenous Genesis, Content-Rich `GWT` + Explicit `AST`, Physical KCL Circuit + Interventional `Phi_MIP^do` + SPICE Blueprint, and Synthesis Monograph + One-Command Verifier) have now been certified under immutable SHA-256 freeze manifests, untouched 32-seed confirmatory suites, and `0.00e+00` exact independent replays:
 
-* **Authoritative Evidence Index:** [EVIDENCE_INDEX_v16.md](EVIDENCE_INDEX_v16.md)
+* **Full Monograph:** [MANUSCRIPT_TOWARD_AN_ARTIFICIAL_COGNITIVE_ORGANISM_v1.md](MANUSCRIPT_TOWARD_AN_ARTIFICIAL_COGNITIVE_ORGANISM_v1.md)
+* **One-Command Verifier:** `python verify_all.py` ([verify_all.py](verify_all.py))
+* **Authoritative Evidence Index:** [EVIDENCE_INDEX_v17.md](EVIDENCE_INDEX_v17.md)
 * **Program Roadmap:** [ACI_ACO_BREAKTHROUGH_ROADMAP_v1.md](ACI_ACO_BREAKTHROUGH_ROADMAP_v1.md)
-* **Ethics Governance Record:** [L6_ETHICS_GOVERNANCE_RECORD_v1.md](L6_ETHICS_GOVERNANCE_RECORD_v1.md) (`bounded_finite_horizon = True`, `open_ended_goal_preservation = False`, `c7_phenomenal_claim_made = False`)
-* **Philosophical Bridge Dossier (`C7` boundary preserved):** [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v3.md](C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v3.md)
+* **Precautionary Ethics Charter:** [PRECAUTIONARY_ETHICS_CHARTER_v2.md](PRECAUTIONARY_ETHICS_CHARTER_v2.md) (`bounded_finite_horizon = True`, `physical_hardware_fabricated = False`, `open_ended_goal_preservation = False`, `c7_phenomenal_claim_made = False`)
+* **Philosophical Bridge Dossier (`C7` boundary preserved):** [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v4.md](C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v4.md)
 
 | Phase / Milestone | Certified Artifact | Confirmatory Verdict (`N = 32`) | Audit / Replay |
 | --- | --- | --- | --- |
+| **Phase 9 NG-3 — Physical KCL Circuit, `Phi_MIP^do` & SPICE Blueprint** | [NEUROMORPHIC_ACO_RESULTS_v1_5.md](NEUROMORPHIC_ACO_RESULTS_v1_5.md), [neuromorphic_aco_circuit_v1.cir](neuromorphic_aco_circuit_v1.cir) | **`POSITIVE_NG3_PHYSICAL_KCL_CIRCUIT_AND_PHI_MIP_ACQUIRED`** — **`29 / 32` (`90.6%`)** all-10 ($p = 1.28 \times 10^{-6}$); `Phi_MIP^do = 1.5747 nats` (`2.27 bits`) vs `0.0000` on all 4 ablations (`b_end = 0.0358`, `±0.5%` mismatch) | **`32 / 32`** exact (`0.00e+00`) |
+| **Phase 9 NG-2 — 12D Content-Rich `GWT` (`I10`) & Explicit `AST` (`I11`)** | [GWT_AST_ACO_RESULTS_v1_2.md](GWT_AST_ACO_RESULTS_v1_2.md) ([gwt_ast_aco_v1_2/](gwt_ast_aco_v1_2/)) | **`POSITIVE_NG2_CONTENT_RICH_GWT_AND_AST_ACO_ACQUIRED`** — **`30 / 32` (`93.8%`)** all-12 ($p = 1.23 \times 10^{-7}$); `32/32` on `I10` & `I11` illusion (`+0.883 / +0.462`), `b_end = 0.0085` vs `1.0001` (`ast_lesion`, `world_only_ctrl`) | **`40 / 40`** exact (`0.00e+00`) |
+| **Phase 9 NG-1 — Endogenous Genesis (Zero Offline Pretraining)** | [GENESIS_ACO_RESULTS_v1_1.md](GENESIS_ACO_RESULTS_v1_1.md) ([genesis_aco_v1_1/](genesis_aco_v1_1/)) | **`POSITIVE_NG1_ENDOGENOUS_GENESIS_LAYER_0_TO_6_ACO_ACQUIRED`** — **`30 / 32` (`93.8%`)** all-15 ($p = 1.23 \times 10^{-7}$); `b_birth = 1.018 -> b_adult = 0.0165 -> b_end = 0.0517` vs `0.9996..1.0001` across all 11 rivals | **`48 / 48`** exact (`0.00e+00`) |
 | **Phase 8 — Grand Unified Layer 0–6 ACO (Single Organism)** | [UNIFIED_ACO_RESULTS_v1_2.md](UNIFIED_ACO_RESULTS_v1_2.md) ([unified_aco_v1_2/](unified_aco_v1_2/)) | **`POSITIVE_GRAND_UNIFIED_LAYER_0_TO_6_ACO_ACQUIRED`** — **`29 / 32` (`90.6%`)** all-14 ($p = 1.28 \times 10^{-6}$); **`32 / 32`** on 13/14 criteria & all 10 live rivals (`med_b_end = 0.0308` vs `0.9986..0.9997`) | **`44 / 44`** exact (`0.00e+00`) |
 | Phase 7 Frontier 3 — Bounded `L6` Continuity (`I8`) & Global Valence (`I9`) | [L6_VALENCE_CONTINUITY_RESULTS_v1.md](L6_VALENCE_CONTINUITY_RESULTS_v1.md) | **`POSITIVE_L6_BOUNDED_CONTINUITY_AND_GLOBAL_VALENCE_ACQUIRED`** — **`31 / 32` (`96.9%`)**, $p = 7.68 \times 10^{-9}$ (`32/32` on 9/10) | **`24 / 24`** exact |
 | Phase 7 Frontier 2 — Async Poisson Continuous-Time (`L0-1`) + Online Plasticity (`L0-2`) | [ASYNC_PLASTIC_ACO_RESULTS_v1_3.md](ASYNC_PLASTIC_ACO_RESULTS_v1_3.md) | **`POSITIVE_ASYNC_CONTINUOUS_TIME_AND_ONLINE_PLASTIC_ACO_ACQUIRED`** — **`25 / 32` (`78.1%`)**, $p = 1.05 \times 10^{-3}$ | **`28 / 28`** exact |

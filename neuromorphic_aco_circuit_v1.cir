@@ -1,0 +1,78 @@
+* ============================================================================
+* Phase 9 NG-3 Synthesizable Analog SPICE Macro-Netlist
+* Dual-Bank Continuous Analog Holographic Stuart-Landau/Allee ACO Circuit
+* Architecture: neuromorphic_aco_v1 (physical_hardware_fabricated = False)
+* Supply Rails: +/-1.0 V | Nominal RC: C0 = 1.0 nF, G0 = 1.0 mS (tau0 = 1 us)
+* Energy Reservoir: C_store = 100 uF (V_cap(0) = 0.0 V, E_cap = 0.5*C*V^2)
+* Precautionary Governance: L6_ETHICS_GOVERNANCE_RECORD_v1.md
+* ============================================================================
+
+.title Neuromorphic Dual-Bank Holographic Allee ACO Macro-Circuit v1
+
+* Global supply rails and control references
+VDD vdd 0 DC 1.0
+VSS vss 0 DC -1.0
+
+* --- Physical Storage Capacitor Energy Reservoir (starts uncharged 0.0 V) ---
+C_STORE v_cap 0 100u IC=0.0
+R_CAP_LEAK v_cap 0 10MEG
+* Accuracy-contingent energy harvester current source (active during calm earning)
+B_HARVEST 0 v_cap I = V(earn_en) * 8.5m * (1.0 - V(v_cap)/0.98)
+
+* --- Subcircuit: Single Physical RC Analog Node with +/-5% Mismatch & Allee OTA ---
+.subckt ANALOG_NODE v_node v_proj v_gm v_go v_allee v_storm v_load v_jn
++ params: c_val=1.0n g_val=1.0m
+C_MEM v_node 0 {c_val}
+* Active Stuart-Landau/Allee OTA maintenance current (0 V -> 0 A exact quiescence)
+B_OTA 0 v_node I = V(v_gm) * V(v_allee) * V(v_proj) - V(v_go) * 3.0m * (V(v_node) - V(v_proj))
+* Passive storm-modulated resistor leak current
+B_LEAK v_node 0 I = {g_val} * (V(v_storm) * V(v_load) * V(v_proj) + 0.004 * V(v_storm) * (V(v_node) - V(v_proj)))
+* Johnson-Nyquist thermal noise current injection (~sqrt(4 k_B T_eff G_i))
+B_JN 0 v_node I = sqrt({g_val}/1.0m) * V(v_jn)
+* Soft CMOS rail clamp at +/-1.0 V
+D_HI v_node vdd DCLAMP
+D_LO vss v_node DCLAMP
+.ends ANALOG_NODE
+
+.model DCLAMP D(IS=1e-14 N=1.0 RS=1.0)
+
+* --- Subcircuit: Population-Coded Global Allostatic Valence Bus (4-Neuron Analog Mean) ---
+.subckt POP_VALENCE_BUS v_pint v_enorm v_sself v_val_out
+B_VAL 0 v_val_out V = tanh(-1.25*V(v_pint) - 0.52*V(v_sself) + 0.04*V(v_enorm) + 0.28)
+R_VAL v_val_out 0 10k
+.ends POP_VALENCE_BUS
+
+* --- Macro-Tile Instantiation (Representative Tile-0 & Tile-1 Coupled Loop) ---
+X_TILE0 v_b0 v_p0 v_gm0 v_go0 v_allee0 v_storm v_l0 v_jn0 ANALOG_NODE c_val=1.03n g_val=0.97m
+X_TILE1 v_b1 v_p1 v_gm1 v_go1 v_allee1 v_storm v_l1 v_jn1 ANALOG_NODE c_val=0.96n g_val=1.04m
+
+* Allee potential monitors (stiff - beta * ||p||^2 / R_scale)
+B_AL0 v_allee0 0 V = max(0.0, 6.0 - 5.0 * (V(v_p0)*V(v_p0)))
+B_AL1 v_allee1 0 V = max(0.0, 6.0 - 5.0 * (V(v_p1)*V(v_p1)))
+
+* Global valence broadcast & boost mobilization gate
+X_VAL v_pint v_cap v_sself v_val POP_VALENCE_BUS
+B_BOOST v_boost 0 V = 1.0 + 1.20 / (1.0 + exp(-24.0 * (-V(v_val) - 0.55))) * (V(v_cap) > 0.14 ? 1.0 : 0.0)
+B_GM0 v_gm0 0 V = (1.0 - V(v_u1)) * V(v_boost)
+B_GM1 v_gm1 0 V = V(v_u1) * V(v_boost)
+B_GO0 v_go0 0 V = 1.0 - V(v_u1)
+B_GO1 v_go1 0 V = V(v_u1)
+
+* Capacitor boost drain (real Joule dissipation during active boost)
+B_DRAIN v_cap 0 I = (V(v_boost) > 1.5 ? 12.0m : 0.0)
+
+* Default test stimulus (bounded 36 us transient analysis)
+V_STORM v_storm 0 PULSE(1.0 3.75 10u 0.1u 0.1u 6.5u 100u)
+V_L0 v_l0 0 DC 0.20
+V_L1 v_l1 0 DC 0.80
+V_U1 v_u1 0 DC 0.80
+V_EARN earn_en 0 PULSE(1.0 0.0 10u 0.1u 0.1u 26u 100u)
+V_JN0 v_jn0 0 DC 0.0
+V_JN1 v_jn1 0 DC 0.0
+V_P0 v_p0 0 DC 0.65
+V_P1 v_p1 0 DC 0.65
+V_PINT v_pint 0 PULSE(0.0 0.98 10.1u 0.1u 0.1u 6.5u 100u)
+V_SSELF v_sself 0 DC 0.0
+
+.tran 0.05u 36u UIC
+.end

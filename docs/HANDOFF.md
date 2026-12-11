@@ -1,15 +1,13 @@
 # Research handoff
 
-## Current checkpoint, 2026-12-11 (Phase 8 Grand Unified Layer 0–6 ACO Certified)
+## Current checkpoint, 2026-12-11 (Phases 1–9 Complete — All 4 Next-Generation Frontiers Certified)
 
-The program has completed **Phases 1 through 8**, closing all twelve individual empirical/functional Layer 0–6 preconditions and certifying their **simultaneous conjunction inside ONE single unified `1,536`-float zero-protected-weights continuous analog asynchronous plastic organism** ([UNIFIED_ACO_RESULTS_v1_2.md](../UNIFIED_ACO_RESULTS_v1_2.md), [EVIDENCE_INDEX_v16.md](../EVIDENCE_INDEX_v16.md), [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v3.md](../C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v3.md)). All historical 2026-12-07 `lab/` handoff entries below remain intact.
+The program has completed **Phases 1 through 9**, closing all twelve individual empirical/functional Layer 0–6 preconditions, certifying their simultaneous single-organism conjunction ([UNIFIED_ACO_RESULTS_v1_2.md](../UNIFIED_ACO_RESULTS_v1_2.md)), and certifying all four Next-Generation Frontiers ([GENESIS_ACO_RESULTS_v1_1.md](../GENESIS_ACO_RESULTS_v1_1.md), [GWT_AST_ACO_RESULTS_v1_2.md](../GWT_AST_ACO_RESULTS_v1_2.md), [NEUROMORPHIC_ACO_RESULTS_v1_5.md](../NEUROMORPHIC_ACO_RESULTS_v1_5.md), [MANUSCRIPT_TOWARD_AN_ARTIFICIAL_COGNITIVE_ORGANISM_v1.md](../MANUSCRIPT_TOWARD_AN_ARTIFICIAL_COGNITIVE_ORGANISM_v1.md), [EVIDENCE_INDEX_v17.md](../EVIDENCE_INDEX_v17.md), [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v4.md](../C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v4.md)). All historical 2026-12-07 `lab/` handoff entries below remain intact.
 
-Quick reproduction and full freeze/replay verification from the repository root (PowerShell):
+One-command full repository verification from the repository root (PowerShell):
 
 ```powershell
-$env:OMP_NUM_THREADS = '1'; $env:MKL_NUM_THREADS = '1'; $env:OPENBLAS_NUM_THREADS = '1'
-pytest -q non_tmr_analog_aco_v1_6/ async_plastic_aco_v1_3/ l6_valence_continuity_v1/ unified_aco_v1_2/
-python -m unified_aco_v1_2.runner audit_replay unified_aco_results_v1_2/confirmatory
+python verify_all.py
 ```
 
 ## Historical checkpoint, 2026-12-07 (`lab/` Lineage A)
