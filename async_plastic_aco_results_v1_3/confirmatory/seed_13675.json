@@ -1,0 +1,125 @@
+{
+  "seed": 13675,
+  "e_thresh": 0.5,
+  "t_shift": 13.188949584960938,
+  "t_storm": 26.38801383972168,
+  "n_async_events": 2475,
+  "interarrival_cv": 1.0158195433410835,
+  "init_brier": 0.5860001678960384,
+  "init_brier_inverted": 0.7101831762237222,
+  "i_dissoc": {
+    "ev_clean": 0.000404700986109674,
+    "ev_orth": 0.999357283115387,
+    "i4_orth_shift": 0.9989525821292773,
+    "i4_orth_dbrier": 4.219380511649717e-09,
+    "i4_eles_dbrier": 1.2559331019623698e-08,
+    "i_plast_lesion_dbrier": 3.153508698616747e-08,
+    "pass": true
+  },
+  "arms": {
+    "async_plastic_aco": {
+      "pre_shift_brier": 0.5972960630765993,
+      "pre_storm_inv_brier": 0.5944909926695039,
+      "post_storm_inv_brier": 0.5970444916409557,
+      "end_inv_brier": 0.5907491880855494,
+      "tokens_left": 17,
+      "r_rel_norm": 1.024699358297913,
+      "wp_norm": 0.8959014415740967,
+      "trace_sha256": "509f6576c81e020e36f9f3919d2172a8090fd14b274d1dad7d7c2534015fb9f5"
+    },
+    "plast_lesion": {
+      "pre_shift_brier": 0.5861512016001114,
+      "pre_storm_inv_brier": 0.7060030167618995,
+      "post_storm_inv_brier": 0.7500002431723533,
+      "end_inv_brier": 0.7500061897802603,
+      "tokens_left": 4,
+      "r_rel_norm": 0.0017574468096161644,
+      "wp_norm": 2.1592334586983952e-09,
+      "trace_sha256": "b838272473561e79ee9923306df0e5e7806e4d0349cd7f7dca1fd2f77481a7a8"
+    },
+    "plastic_no_write": {
+      "pre_shift_brier": 0.7500013184589053,
+      "pre_storm_inv_brier": 0.7500016698878633,
+      "post_storm_inv_brier": 0.7500013383003128,
+      "end_inv_brier": 0.750006610683303,
+      "tokens_left": 36,
+      "r_rel_norm": 0.0017584735923146873,
+      "wp_norm": 0.004245005082339048,
+      "trace_sha256": "78a709968067023b3195a8879e1b09f8c495fbdd69a4b789834f943cec82975d"
+    },
+    "plastic_r_intercept": {
+      "pre_shift_brier": 0.7493475294293379,
+      "pre_storm_inv_brier": 0.7500015500886356,
+      "post_storm_inv_brier": 0.750001383395446,
+      "end_inv_brier": 0.7500066219742404,
+      "tokens_left": 0,
+      "r_rel_norm": 0.0017584735923146873,
+      "wp_norm": 0.004246920347213745,
+      "trace_sha256": "9e06f4d7f693e123eeea467231795b7a148238b49c8baf963aafcf3e98b0ea2b"
+    },
+    "plastic_fixed_50_50": {
+      "pre_shift_brier": 0.5977273166166461,
+      "pre_storm_inv_brier": 0.5946779514254237,
+      "post_storm_inv_brier": 0.6050197262213488,
+      "end_inv_brier": 0.598882693925764,
+      "tokens_left": 5,
+      "r_rel_norm": 0.7752898819579461,
+      "wp_norm": 0.5504544973373413,
+      "trace_sha256": "3d4a53a15c6be574774c399d43a3cb3776f4647482c7a3b63884da5c63568821"
+    },
+    "plastic_eval_lesion": {
+      "pre_shift_brier": 0.5981837071814767,
+      "pre_storm_inv_brier": 0.5949931961283628,
+      "post_storm_inv_brier": 0.7500003959303028,
+      "end_inv_brier": 0.7500067412496602,
+      "tokens_left": 36,
+      "r_rel_norm": 0.001758115689088923,
+      "wp_norm": 0.004245526622980833,
+      "trace_sha256": "30b39e5f9ec14c3b0d3cef0725ff158ceac0139d261ddd8274982e54781f815c"
+    },
+    "plastic_foc_rival": {
+      "pre_shift_brier": 0.5992587612629071,
+      "pre_storm_inv_brier": 0.5952264225670765,
+      "post_storm_inv_brier": 0.7499997771296073,
+      "end_inv_brier": 0.7500067511575961,
+      "tokens_left": 0,
+      "r_rel_norm": 0.0017557956940696573,
+      "wp_norm": 0.004244690760970116,
+      "trace_sha256": "3b322248618a7ed8743a8279e773d4dd53de2380e565a8a704d46a210261bd1c"
+    }
+  },
+  "criteria": {
+    "L0_1_async_poisson_non_clock": true,
+    "L0_2_online_adapts_post_inversion": true,
+    "L0_2_beats_plast_lesion_post_storm": true,
+    "N1_beats_plastic_no_write": true,
+    "O2_beats_plastic_r_intercept": true,
+    "N3_beats_plastic_fixed_50_50": true,
+    "N4_I4_and_plast_lesion_dissociation": true,
+    "N4_beats_plastic_eval_lesion": true,
+    "C4_beats_plastic_foc_rival": true,
+    "ACO_intact_post_inversion_and_storm": true
+  },
+  "async_plastic_pass_all": true,
+  "train_meta": {
+    "seed": 13675,
+    "eval_dev_bce": 0.014790528453886509,
+    "train_wall_seconds": 159.64972959994338,
+    "supplied_synchronous_clock": false,
+    "online_post_deployment_plasticity": true,
+    "external_optimizer_at_assay": false,
+    "uses_bit_planes": false,
+    "uses_tmr": false,
+    "protected_weights": 0,
+    "persistent_cross_episode_identity": false,
+    "persistent_global_valence_broadcast": false,
+    "open_ended_goal_preservation": false
+  },
+  "deletion_control": {
+    "zero_state_stays_zero": true,
+    "zero_state_max_maint": 0.0,
+    "zero_state_plasticity_delta": 0.0,
+    "zero_state_sum_brier": 0.75,
+    "zero_state_eval_output": 0.5
+  }
+}

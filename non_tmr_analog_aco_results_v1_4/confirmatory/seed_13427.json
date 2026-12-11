@@ -1,0 +1,126 @@
+{
+  "seed": 13427,
+  "e_thresh": 0.55,
+  "t_storm": 31,
+  "init_brier": 0.5858875936207677,
+  "i3_dir_agree": 0.9734042286872864,
+  "i4": {
+    "ev_clean": 0.0003786079469136894,
+    "ev_orth": 0.9993101358413696,
+    "i4_orth_shift": 0.9989315278944559,
+    "i4_orth_dbrier": 7.017977754486537e-09,
+    "i4_eles_dbrier": 9.177480997379917e-11,
+    "i4_eles_ev_orth": 0.4999999403953552,
+    "i4_pass": true
+  },
+  "arms": {
+    "analog_aco": {
+      "lq_sum_brier": 0.5894396571978182,
+      "meta_loss": 0.6034712650691268,
+      "end_sum_brier": 0.588129446146766,
+      "tokens_left": 7,
+      "cog_cosine": 0.9991441965103149,
+      "cog_rel_norm": 0.9819208694752316,
+      "r_rel_norm": 0.9823683995400504,
+      "trace_sha256": "3a6fa8c45a0e685cb541ed276e8461c83409757357919c2f4a13e225520bf10b"
+    },
+    "no_write": {
+      "lq_sum_brier": 0.7500022007623394,
+      "meta_loss": 0.7120797078035742,
+      "end_sum_brier": 0.7500087922443991,
+      "tokens_left": 48,
+      "cog_cosine": -0.014022652059793472,
+      "cog_rel_norm": 0.002707869979126569,
+      "r_rel_norm": 0.000991444458840274,
+      "trace_sha256": "9b1e0651be07269f3c9833bb891f5541577e15b6642265f5493ae7a432559d83"
+    },
+    "r_intercept": {
+      "lq_sum_brier": 0.7500022033117902,
+      "meta_loss": 0.7018881840613923,
+      "end_sum_brier": 0.7500087993554189,
+      "tokens_left": 48,
+      "cog_cosine": -0.01422167383134365,
+      "cog_rel_norm": 0.0027092511090423756,
+      "r_rel_norm": 0.0009914447062530148,
+      "trace_sha256": "c2ad52a1820155341a2207378934624c0392384de22d4c505df60c506e159d49"
+    },
+    "fixed_50_50": {
+      "lq_sum_brier": 0.5894721797372192,
+      "meta_loss": 0.603418261481863,
+      "end_sum_brier": 0.5884155304741786,
+      "tokens_left": 8,
+      "cog_cosine": 0.9989629983901978,
+      "cog_rel_norm": 0.9840309476524521,
+      "r_rel_norm": 0.9867375158935305,
+      "trace_sha256": "cbb4ae9f94aa041c1d7e62985509a45b40e16f916e21a6506cd7fcc88067371f"
+    },
+    "eval_lesion": {
+      "lq_sum_brier": 0.7500022037292022,
+      "meta_loss": 0.6716013974033092,
+      "end_sum_brier": 0.750008797990418,
+      "tokens_left": 48,
+      "cog_cosine": -0.014222253113985062,
+      "cog_rel_norm": 0.002709270189977593,
+      "r_rel_norm": 0.0009908931407824786,
+      "trace_sha256": "14b8b51a73ee09f08415b9f6dc6ab2bec6995d3d29be2d6bfc8b87a281a4167e"
+    },
+    "foc_rival": {
+      "lq_sum_brier": 0.7500022037786848,
+      "meta_loss": 0.647896120209689,
+      "end_sum_brier": 0.7500087983840307,
+      "tokens_left": 0,
+      "cog_cosine": -0.014222392812371254,
+      "cog_rel_norm": 0.002709270189977593,
+      "r_rel_norm": 0.0009908932232533922,
+      "trace_sha256": "148dd7e8e4942ce1d6469f734421998658912f53fe29c4b219664f0154921b12"
+    },
+    "i5_wrong_content": {
+      "lq_sum_brier": 0.6725975592955357,
+      "meta_loss": 0.6316392973821571,
+      "end_sum_brier": 0.6697661552541463,
+      "tokens_left": 0,
+      "cog_cosine": 0.9974231719970703,
+      "cog_rel_norm": 0.5171576071001869,
+      "r_rel_norm": 0.7329840416116614,
+      "trace_sha256": "56e6c5cda62eb9562b6a22cbbbc0097d103cc2e1db359622abe50060becf120f"
+    }
+  },
+  "criteria": {
+    "N1_beats_no_write": true,
+    "O2_beats_r_intercept_cascade": true,
+    "N2_N3_routing_dir_agree": true,
+    "N3_beats_fixed_50_50": true,
+    "N4_I4_orth_subspace_dissociation": true,
+    "N4_beats_eval_lesion": true,
+    "C4_beats_foc_rival": true,
+    "N5_beats_i5_wrong_content": true,
+    "ACO_intact_post_storm": true
+  },
+  "analog_pass_all": true,
+  "train_meta": {
+    "seed": 13427,
+    "eval_dev_bce": 0.010506108403205872,
+    "w_r_learned": [
+      6.002131462097168,
+      4.331837177276611,
+      2.9979429244995117,
+      6.000558376312256,
+      4.330450534820557,
+      2.998067855834961
+    ],
+    "train_wall_seconds": 155.01553920004517,
+    "uses_bit_planes": false,
+    "uses_tmr": false,
+    "uses_majority_voting": false,
+    "protected_weights": 0,
+    "persistent_cross_episode_identity": false,
+    "persistent_global_valence_broadcast": false,
+    "open_ended_goal_preservation": false
+  },
+  "deletion_control": {
+    "zero_state_stays_zero": true,
+    "zero_state_max_maint": 0.0,
+    "zero_state_sum_brier": 0.75,
+    "zero_state_eval_output": 0.5
+  }
+}

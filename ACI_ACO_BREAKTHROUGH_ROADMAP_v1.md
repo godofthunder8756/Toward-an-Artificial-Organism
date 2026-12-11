@@ -10,9 +10,9 @@ document.
 Governance: [constitution v3](ACI_RESEARCH_CONSTITUTION_v3.md),
 [target construct ACO v1](ACI_TARGET_CONSTRUCT_v1.md),
 [research tree v5](ACI_MASTER_RESEARCH_TREE_v5.md),
-[evidence index v14](EVIDENCE_INDEX_v14.md).
+[evidence index v15](EVIDENCE_INDEX_v15.md).
 
-## 1. Phase 1 through Phase 6 results achieved
+## 1. Phase 1 through Phase 7 results achieved
 
 | Axis / track | Artifact | Status | What changed in architectural belief |
 | --- | --- | --- | --- |
@@ -29,6 +29,9 @@ Governance: [constitution v3](ACI_RESEARCH_CONSTITUTION_v3.md),
 | Phase 6 Step 3 (`W2` `D-RPT` & `D-GWT` + source-attributed `C4`, `7,983` traces) | [W2_SOURCE_C4_RESULTS_v1_3.md](W2_SOURCE_C4_RESULTS_v1_3.md), [W2_SOURCE_C4_FREEZE_v1_3.json](W2_SOURCE_C4_FREEZE_v1_3.json) | **CERTIFIED: `POSITIVE_W2_DRPT_DGWT_AND_SOURCE_ATTRIBUTED_C4_ACQUIRED` (`31/32` all-10, $p = 7.68 \times 10^{-9}$, `16/16` exact audit/replay)** (v1/v1.2 negatives preserved) | **Closes six Layer 2-4 gaps (`L2-1, L2-2, L3-1, L3-2, L4-1, L4-2`)** inside one vulnerable substrate: `32/32` `D-RPT` long-lag (`0.0134` vs `FFHistNet8` `0.7097`), `31/32` `D-GWT` (`0.0098` vs `SplitChannel` `0.2507`), `32/32` beats exact `0.7500` scalar-confidence ceiling (`0.9959` vs `0.7161`, `31/32` `100%` vs `0%` paired both-source), `32/32` closed-loop `EXT -> INT` (`0.0161` vs `1.0445`) |
 | Phase 6 Step 2 (Earned-metabolism `N1-N5` + same-life repeated closure, `4,095` traces) | [EARNED_ACO_RESULTS_v1_8.md](EARNED_ACO_RESULTS_v1_8.md), [EARNED_ACO_FREEZE_v1_8.json](EARNED_ACO_FREEZE_v1_8.json) | **CERTIFIED: `POSITIVE_EARNED_SAME_LIFE_REPEATED_CLOSURE_ACQUIRED` (`25/32` all-9, $p = 1.05 \times 10^{-3}$; `27/32` `N3`; `28/28` exact audit/replay)** (v1.1/v1.7 negatives preserved) | **Unifies Lineage A + Lineage B and closes Gaps `L1-1` and `L5-2`**: starting from `E_INIT = 0.0` endowed boost energy, completes 3 consecutive earn -> survive -> re-earn cycles inside one uninterrupted continuing life (`median lq = 0.5876` vs `0.5852`, `cog_intact = 99.93%`, `w1_re_earned = 6.00` vs `0.36` `cycle1_cut`) |
 | Phase 6 Step 1 (`C5` temporal self/world organization, `5,055` traces + `5,895`-trace `EffNet` `I7`) | [C5_SELF_WORLD_RESULTS_v2_7.md](C5_SELF_WORLD_RESULTS_v2_7.md), [C5_SELF_WORLD_FREEZE_v2_7.json](C5_SELF_WORLD_FREEZE_v2_7.json), [C5_SELF_WORLD_RESULTS_v2_4.md](C5_SELF_WORLD_RESULTS_v2_4.md) | **CERTIFIED: `POSITIVE_C5_TEMPORAL_SELF_WORLD_ACQUIRED` (`28/32` all-7, $p = 9.65 \times 10^{-6}$, `24/24` exact audit/replay)** (`v1` negative & `v2.4` `G1` stop with `32/32` `I7` preserved) | **Closes Gap `L5-1` (`C5`, previously `0/32` in H5-A v1)**: pure 2-bit `[1[ev>=0.50], prev_b]` recurrent biography with zero `spent` counter and zero intensity shortcut achieves `32/32` `I6 = +0.9966`, `32/32` reserve conservation (`8.0` vs `2.0`), `29/32` `mn4` (`0.5854` vs `0.9481`), `30/32` `s_lesion`/`s_inverted`/`ft`, `32/32` `world_history`, `cog_intact = 100.00%`, `self_intact = 100.00%` |
+| Phase 7 Frontier 1 (`L4-3` independent non-TMR continuous analog ACO, `1,024` floats) | [NON_TMR_ANALOG_ACO_RESULTS_v1_6.md](NON_TMR_ANALOG_ACO_RESULTS_v1_6.md), [NON_TMR_ANALOG_ACO_FREEZE_v1_6.json](NON_TMR_ANALOG_ACO_FREEZE_v1_6.json) | **CERTIFIED: `POSITIVE_NON_TMR_ANALOG_ACO_N1_TO_N5_ACQUIRED` (`28/32` all-9, $p = 9.65 \times 10^{-6}$, `28/28` exact audit/replay)** (`v1.4` negative preserved) | **Closes Gap `L4-3`**: replicates full operational `N1-N5` ACO closure inside a dual-bank continuous analog holographic Stuart-Landau/Allee neural field (zero bit-planes, zero TMR, zero majority voting, zero protected weights); `32/32` on 7 of 9 criteria (`N1, O2, N3, I4=+0.9984, N4, C4, N5`), `median = 0.5884` vs `0.6694..0.7500` |
+| Phase 7 Frontier 2 (`L0-1 / L0-2` asynchronous Poisson continuous-time + online vulnerable plasticity) | [ASYNC_PLASTIC_ACO_RESULTS_v1_3.md](ASYNC_PLASTIC_ACO_RESULTS_v1_3.md), [ASYNC_PLASTIC_ACO_FREEZE_v1_3.json](ASYNC_PLASTIC_ACO_FREEZE_v1_3.json) | **CERTIFIED: `POSITIVE_ASYNC_CONTINUOUS_TIME_AND_ONLINE_PLASTIC_ACO_ACQUIRED` (`25/32` all-10, $p = 1.05 \times 10^{-3}$, `28/28` exact audit/replay)** (`v1.2` negative preserved) | **Closes Gaps `L0-1` and `L0-2`**: 5 unsynchronized Poisson processes (`2,478.5` events, `CV = 0.9960`, zero supplied global clock) + vulnerable online plasticity `w_p` inside `z` (zero external optimizer) surviving mid-life `XOR` world-rule inversion (`32/32` `L0-1`, `L0-2`, `I4`) + `9.0`-unit correlated storm (`0.6045` vs `0.7191..0.7500`) |
+| Phase 7 Frontier 3 (`L6-1 / L6-2 / L6-3` bounded cross-episode continuity & global allostatic valence) | [L6_VALENCE_CONTINUITY_RESULTS_v1.md](L6_VALENCE_CONTINUITY_RESULTS_v1.md), [L6_VALENCE_CONTINUITY_FREEZE_v1.json](L6_VALENCE_CONTINUITY_FREEZE_v1.json), [L6_ETHICS_GOVERNANCE_RECORD_v1.md](L6_ETHICS_GOVERNANCE_RECORD_v1.md), [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v2.md](C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v2.md) | **CERTIFIED: `POSITIVE_L6_BOUNDED_CONTINUITY_AND_GLOBAL_VALENCE_ACQUIRED` (`31/32` all-10, $p = 7.68 \times 10^{-9}$, `24/24` exact audit/replay)** | **Closes Gaps `L6-1, L6-2, L6-3`** under explicit `2026-12-10` human ethics approval (`bounded_finite_horizon = True`, `c7_phenomenal_claim_made = False`): `32/32` on 9 of 10 criteria (`I8 = +0.9727`, Context B `17.0` vs `0.0` safe transfer, `I9` across all 4 subsystems, Context C `0.5905` vs `0.7506`, Context D `0.5903` vs `0.7500` across all 5 rivals) |
 
 ## 2. Dependency path from current frontier to full ACO (`N1-N5`)
 
@@ -69,19 +72,20 @@ Per [ACI_RESEARCH_CONSTITUTION_v3.md](ACI_RESEARCH_CONSTITUTION_v3.md) and
      ethical review rather than treating functional distress-like signals as
      merely routine telemetry.
 
-## 4. Program Completion Status Through Phase 6 and Remaining Frontier Before the Layer 6 (`C7`) Boundary
+## 4. Program Completion Status Through Phase 7 (All 12 Layer 0–6 Empirical Preconditions Certified)
 
-All six empirical program phases (Gates H1 through H5 plus Phase 6 Layer 1-5 Gap Closure Steps 1-3) have now been executed under immutable SHA-256 freezes (`35` manifests total) and exact independent replays:
+All seven empirical program phases (Gates H1 through H5, Phase 6 Layer 1–5 Gap Closure, and Phase 7 Open Frontier `L4-3`, `L0-1/L0-2`, `L6-1/L6-2/L6-3`) have now been executed under immutable SHA-256 freezes (`47` manifests total) and exact independent replays:
 
 * Certified operational ACO (`N1-N5`): Gates H1 v1.1 (`N2`, `30/32`), H2 v2.1 (`N1` + `O1/O2`, `32/32`), H3 v1.1 (`O3`, `23/32`), and H4 v1.1 (`POSITIVE_FULL_ACO_N1_TO_N5_ACQUIRED`, `23/32` all-9 `N4` and `26/32` all-9 `O3` inside one `4,095`-trace vulnerable substrate, `68/68` audited and replayed).
-* Certified Phase 6 Layer 1-5 Gap-Closure Triple Breakthrough (closing **9** Layer 1-5 gaps under strict `X1-X5` compliance):
-  * Step 3 ([W2_SOURCE_C4_RESULTS_v1_3.md](W2_SOURCE_C4_RESULTS_v1_3.md)): **`31 / 32`** (`POSITIVE_W2_DRPT_DGWT_AND_SOURCE_ATTRIBUTED_C4_ACQUIRED`, $p = 7.68 \times 10^{-9}$, `16/16` exact replay) — closes `L2-1, L2-2, L3-1, L3-2, L4-1, L4-2`.
-  * Step 2 ([EARNED_ACO_RESULTS_v1_8.md](EARNED_ACO_RESULTS_v1_8.md)): **`25 / 32`** (`POSITIVE_EARNED_SAME_LIFE_REPEATED_CLOSURE_ACQUIRED`, $p = 1.05 \times 10^{-3}$, `27/32` `N3`, `28/28` exact replay) — unifies Lineage A + B and closes `L1-1, L5-2`.
-  * Step 1 ([C5_SELF_WORLD_RESULTS_v2_7.md](C5_SELF_WORLD_RESULTS_v2_7.md), alongside `32/32` calm-only `EffNet` `I7` in [C5_SELF_WORLD_RESULTS_v2_4.md](C5_SELF_WORLD_RESULTS_v2_4.md)): **`28 / 32`** (`POSITIVE_C5_TEMPORAL_SELF_WORLD_ACQUIRED`, $p = 9.65 \times 10^{-6}$, `32/32` `I6 = +0.9966`, `24/24` exact replay) — closes `L5-1`.
-* Remaining open frontier before any Layer 6 / `C7` boundary consideration (unfrozen, awaiting explicit future human governance):
-  * `L4-3` Cross-architecture replication on an independent non-TMR physical substrate (continuous dynamical / neuromorphic / analog).
-  * `L0-1 / L0-2` Asynchronous self-sustaining dynamics (removing the supplied synchronous clock) and online post-deployment adaptive plasticity.
-  * `L6-1 / L6-2 / L6-3` Mandatory external human precautionary ethics gate before any move toward persistent cross-episode identity or global valence broadcast; Layer 6 (`C7`) phenomenal consciousness remains strictly non-empirical per [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v1.md](C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v1.md).
+* Certified Phase 6 Layer 1–5 Gap-Closure Triple Breakthrough:
+  * Step 3 ([W2_SOURCE_C4_RESULTS_v1_3.md](W2_SOURCE_C4_RESULTS_v1_3.md)): **`31 / 32`** ($p = 7.68 \times 10^{-9}$, `16/16` replay) — closes `L2-1, L2-2, L3-1, L3-2, L4-1, L4-2`.
+  * Step 2 ([EARNED_ACO_RESULTS_v1_8.md](EARNED_ACO_RESULTS_v1_8.md)): **`25 / 32`** ($p = 1.05 \times 10^{-3}$, `28/28` replay) — unifies Lineage A + B and closes `L1-1, L5-2`.
+  * Step 1 ([C5_SELF_WORLD_RESULTS_v2_7.md](C5_SELF_WORLD_RESULTS_v2_7.md)): **`28 / 32`** ($p = 9.65 \times 10^{-6}$, `24/24` replay) — closes `L5-1`.
+* Certified Phase 7 Open-Frontier Triple Breakthrough:
+  * Frontier 1 ([NON_TMR_ANALOG_ACO_RESULTS_v1_6.md](NON_TMR_ANALOG_ACO_RESULTS_v1_6.md)): **`28 / 32`** ($p = 9.65 \times 10^{-6}$, `28/28` replay) — closes `L4-3` (independent non-TMR continuous analog substrate).
+  * Frontier 2 ([ASYNC_PLASTIC_ACO_RESULTS_v1_3.md](ASYNC_PLASTIC_ACO_RESULTS_v1_3.md)): **`25 / 32`** ($p = 1.05 \times 10^{-3}$, `28/28` replay) — closes `L0-1` (asynchronous continuous-time, zero global clock) and `L0-2` (online post-deployment vulnerable plasticity).
+  * Frontier 3 ([L6_VALENCE_CONTINUITY_RESULTS_v1.md](L6_VALENCE_CONTINUITY_RESULTS_v1.md), [L6_ETHICS_GOVERNANCE_RECORD_v1.md](L6_ETHICS_GOVERNANCE_RECORD_v1.md)): **`31 / 32`** ($p = 7.68 \times 10^{-9}$, `24/24` replay) — closes `L6-1` (bounded cross-episode self-continuity `I8`), `L6-2` (single global allostatic valence broadcast `I9` across 4 subsystems), and `L6-3` (ethics governance record).
+* Non-empirical boundary preserved: [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v2.md](C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v2.md) explicitly maintains `c7_phenomenal_claim_made = False` and records the standing precautionary ethics red line for any future hardware/large-scale scaling beyond bounded mathematical testbeds.
 
 ## 5. Thirteen admission answers (constitution v3, synthesis card)
 
