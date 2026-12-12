@@ -28,6 +28,7 @@ CERTIFIED_REPLAYS = (
     "autopoietic_aco_results_v1_1/confirmatory/audit_replay.json",
     "autopoietic_aco_results_v2/confirmatory/audit_replay.json",
     "autopoietic_aco_results_v3/confirmatory/audit_replay.json",
+    "autopoietic_aco_results_v3_1/confirmatory/audit_replay.json",
 )
 
 CERTIFIED_TEST_PKGS = (
@@ -41,6 +42,7 @@ CERTIFIED_TEST_PKGS = (
     "autopoietic_aco_v1_1/",
     "autopoietic_aco_v2/",
     "autopoietic_aco_v3/",
+    "autopoietic_aco_v3_1/",
     "phase8_9_audit_remediation_v1/",
 )
 
@@ -178,6 +180,17 @@ def execute_live_replays() -> bool:
     print(f"  [{'OK' if match_v3 else 'FAIL'}] LIVE Phase10-v3 (autopoietic_aco_v3) seed={orig_v3['seed']}: max_arm_err={err_v3:.2e}, checks_match={fresh_v3['checks'] == orig_v3['checks']}")
     if not match_v3:
         ok = False
+    # Phase 10 v3.1 live deterministic reproduction on first confirmatory audit seed (22100)
+    from autopoietic_aco_v3_1.runner import run_single_seed as run_v31_seed
+
+    jsonl_v31 = (ROOT / "autopoietic_aco_results_v3_1/confirmatory/results.jsonl").read_text(encoding="utf-8").splitlines()
+    orig_v31 = json.loads(jsonl_v31[0])
+    fresh_v31 = run_v31_seed(int(orig_v31["seed"]))
+    err_v31 = _max_nested_diff(fresh_v31["arms"], orig_v31["arms"])
+    match_v31 = (fresh_v31["checks"] == orig_v31["checks"]) and (err_v31 == 0.0)
+    print(f"  [{'OK' if match_v31 else 'FAIL'}] LIVE Phase10-v3.1 (autopoietic_aco_v3_1) seed={orig_v31['seed']}: max_arm_err={err_v31:.2e}, checks_match={fresh_v31['checks'] == orig_v31['checks']}")
+    if not match_v31:
+        ok = False
     return ok
 
 
@@ -192,6 +205,7 @@ def verify_governance_flags() -> bool:
         "autopoietic_aco_results_v1_1/confirmatory/summary.json",
         "autopoietic_aco_results_v2/confirmatory/summary.json",
         "autopoietic_aco_results_v3/confirmatory/summary.json",
+        "autopoietic_aco_results_v3_1/confirmatory/summary.json",
     ):
         p = ROOT / rel
         if not p.exists():
@@ -212,6 +226,7 @@ def verify_governance_flags() -> bool:
         if rel in (
             "autopoietic_aco_results_v2/confirmatory/summary.json",
             "autopoietic_aco_results_v3/confirmatory/summary.json",
+            "autopoietic_aco_results_v3_1/confirmatory/summary.json",
         ):
             if (
                 gov.get("physical_biochemistry_synthesized") is not False
@@ -228,6 +243,7 @@ def verify_raw_evals_and_audits() -> bool:
     for rel in (
         "autopoietic_aco_results_v2/confirmatory/independent_raw_eval.json",
         "autopoietic_aco_results_v3/confirmatory/independent_raw_eval.json",
+        "autopoietic_aco_results_v3_1/confirmatory/independent_raw_eval.json",
     ):
         p = ROOT / rel
         if not p.exists():
@@ -252,6 +268,7 @@ def verify_raw_evals_and_audits() -> bool:
     for rel in (
         "autopoietic_aco_results_v2/confirmatory/audit_battery.json",
         "autopoietic_aco_results_v3/confirmatory/audit_battery.json",
+        "autopoietic_aco_results_v3_1/confirmatory/audit_battery.json",
     ):
         p = ROOT / rel
         if not p.exists():
@@ -267,16 +284,22 @@ def verify_raw_evals_and_audits() -> bool:
             and gov.get("thermodynamic_closure_claimed") is False
             and gov.get("c7_phenomenal_claim_made") is False
         )
-        if rel == "autopoietic_aco_results_v3/confirmatory/audit_battery.json":
+        if rel in (
+            "autopoietic_aco_results_v3/confirmatory/audit_battery.json",
+            "autopoietic_aco_results_v3_1/confirmatory/audit_battery.json",
+        ):
             ref = d.get("p10_10_reference_solver")
-            if not isinstance(ref, dict) or not isinstance(ref.get("agrees_within_1e_5"), bool) or not isinstance(ref.get("max_abs_diff"), (int, float)):
+            key = "agrees_within_1e_10" if "v3_1" in rel else "agrees_within_1e_5"
+            if not isinstance(ref, dict) or not isinstance(ref.get(key), bool) or not isinstance(ref.get("max_abs_diff"), (int, float)):
                 print(f"  [FAIL] Missing or malformed p10_10_reference_solver in {rel}")
                 ok = False
                 continue
-            agrees = ref["agrees_within_1e_5"]
+            agrees = ref[key]
             max_d = float(ref["max_abs_diff"])
-            note = " (4-gate protocol verdict: NEGATIVE_OR_INCOMPLETE)" if not agrees else ""
+            note = " (4-gate protocol verdict: NEGATIVE_OR_INCOMPLETE)" if not agrees else " (4/4 GATES CERTIFIED)"
             print(f"  [{'OK' if gov_ok else 'FAIL'}] {rel}: gov_ok={gov_ok}, p10_10_ref_agrees={agrees} (max_diff={max_d:.2e}){note}")
+            if "v3_1" in rel and not agrees:
+                ok = False
         else:
             ref_v2 = d.get("p10_10_numpy_reference_solver")
             fac_v2 = (d.get("p10_02_factorial") or {}).get("v2_pure_lateral_bath_factorial") or {}
