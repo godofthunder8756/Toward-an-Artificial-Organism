@@ -27,6 +27,7 @@ CERTIFIED_REPLAYS = (
     "neuromorphic_aco_results_v1_5/confirmatory/audit_replay.json",
     "autopoietic_aco_results_v1_1/confirmatory/audit_replay.json",
     "autopoietic_aco_results_v2/confirmatory/audit_replay.json",
+    "autopoietic_aco_results_v3/confirmatory/audit_replay.json",
 )
 
 CERTIFIED_TEST_PKGS = (
@@ -39,21 +40,25 @@ CERTIFIED_TEST_PKGS = (
     "neuromorphic_aco_v1_5/",
     "autopoietic_aco_v1_1/",
     "autopoietic_aco_v2/",
+    "autopoietic_aco_v3/",
     "phase8_9_audit_remediation_v1/",
 )
 
 
-def verify_all_freezes() -> tuple[int, int]:
+def verify_all_freezes() -> tuple[int, int, int]:
     freezes = sorted(ROOT.glob("*FREEZE*.json"))
+    checked_files = 0
     mismatches = 0
     for f in freezes:
         rec = json.loads(f.read_text(encoding="utf-8"))
-        for rel, expected in rec.get("source_hashes", {}).items():
+        hash_map = rec.get("source_hashes") or rec.get("files") or {}
+        for rel, expected in hash_map.items():
+            checked_files += 1
             p = ROOT / rel
             if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest() != expected:
                 print(f"  [FAIL] Hash mismatch in {f.name}: {rel}")
                 mismatches += 1
-    return len(freezes), mismatches
+    return len(freezes), checked_files, mismatches
 
 
 def verify_transitive_closure_manifest() -> tuple[int, int]:
@@ -162,6 +167,17 @@ def execute_live_replays() -> bool:
     print(f"  [{'OK' if match_v2 else 'FAIL'}] LIVE Phase10-v2 (autopoietic_aco_v2) seed={orig_v2['seed']}: max_arm_err={err_v2:.2e}, checks_match={fresh_v2['checks'] == orig_v2['checks']}")
     if not match_v2:
         ok = False
+    # Phase 10 v3 live deterministic reproduction on first confirmatory audit seed (21100)
+    from autopoietic_aco_v3.runner import run_single_seed as run_v3_seed
+
+    jsonl_v3 = (ROOT / "autopoietic_aco_results_v3/confirmatory/results.jsonl").read_text(encoding="utf-8").splitlines()
+    orig_v3 = json.loads(jsonl_v3[0])
+    fresh_v3 = run_v3_seed(int(orig_v3["seed"]))
+    err_v3 = _max_nested_diff(fresh_v3["arms"], orig_v3["arms"])
+    match_v3 = (fresh_v3["checks"] == orig_v3["checks"]) and (err_v3 == 0.0)
+    print(f"  [{'OK' if match_v3 else 'FAIL'}] LIVE Phase10-v3 (autopoietic_aco_v3) seed={orig_v3['seed']}: max_arm_err={err_v3:.2e}, checks_match={fresh_v3['checks'] == orig_v3['checks']}")
+    if not match_v3:
+        ok = False
     return ok
 
 
@@ -175,6 +191,7 @@ def verify_governance_flags() -> bool:
         "neuromorphic_aco_results_v1_5/confirmatory/summary.json",
         "autopoietic_aco_results_v1_1/confirmatory/summary.json",
         "autopoietic_aco_results_v2/confirmatory/summary.json",
+        "autopoietic_aco_results_v3/confirmatory/summary.json",
     ):
         p = ROOT / rel
         if not p.exists():
@@ -192,13 +209,108 @@ def verify_governance_flags() -> bool:
         ):
             print(f"  [FAIL] Governance flag violation in {rel}: {gov}")
             ok = False
-        if rel == "autopoietic_aco_results_v2/confirmatory/summary.json":
+        if rel in (
+            "autopoietic_aco_results_v2/confirmatory/summary.json",
+            "autopoietic_aco_results_v3/confirmatory/summary.json",
+        ):
             if (
                 gov.get("physical_biochemistry_synthesized") is not False
                 or gov.get("thermodynamic_closure_claimed") is not False
             ):
-                print(f"  [FAIL] Missing v2 standing honesty flags in {rel}: {gov}")
+                print(f"  [FAIL] Missing standing honesty flags in {rel}: {gov}")
                 ok = False
+    return ok
+
+
+def verify_raw_evals_and_audits() -> bool:
+    """Verify archived zero-import independent raw evaluators and audit-battery governance flags."""
+    ok = True
+    for rel in (
+        "autopoietic_aco_results_v2/confirmatory/independent_raw_eval.json",
+        "autopoietic_aco_results_v3/confirmatory/independent_raw_eval.json",
+    ):
+        p = ROOT / rel
+        if not p.exists():
+            print(f"  [MISSING] {rel}")
+            ok = False
+            continue
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if "exact_match_with_summary" in d:
+            matched = (d.get("exact_match_with_summary") is True) and (d.get("mismatches") == [])
+            n_pass = d.get("recomputed_n_pass_all")
+        else:
+            matched = (
+                (d.get("exact_match") is True)
+                and (d.get("count_mismatches") == {})
+                and (d.get("arm_median_mismatches") == {})
+            )
+            n_pass = d.get("recomputed_pass_all")
+        print(f"  [{'OK' if matched else 'FAIL'}] {rel}: exact_match={matched}, n_pass={n_pass}/{d.get('n_seeds')}")
+        if not matched:
+            ok = False
+
+    for rel in (
+        "autopoietic_aco_results_v2/confirmatory/audit_battery.json",
+        "autopoietic_aco_results_v3/confirmatory/audit_battery.json",
+    ):
+        p = ROOT / rel
+        if not p.exists():
+            print(f"  [MISSING] {rel}")
+            ok = False
+            continue
+        d = json.loads(p.read_text(encoding="utf-8"))
+        gov = d.get("governance_flags") or d
+        gov_ok = (
+            gov.get("bounded_finite_horizon") is True
+            and gov.get("open_ended_goal_preservation") is False
+            and gov.get("physical_biochemistry_synthesized") is False
+            and gov.get("thermodynamic_closure_claimed") is False
+            and gov.get("c7_phenomenal_claim_made") is False
+        )
+        if rel == "autopoietic_aco_results_v3/confirmatory/audit_battery.json":
+            ref = d.get("p10_10_reference_solver")
+            if not isinstance(ref, dict) or not isinstance(ref.get("agrees_within_1e_5"), bool) or not isinstance(ref.get("max_abs_diff"), (int, float)):
+                print(f"  [FAIL] Missing or malformed p10_10_reference_solver in {rel}")
+                ok = False
+                continue
+            agrees = ref["agrees_within_1e_5"]
+            max_d = float(ref["max_abs_diff"])
+            note = " (4-gate protocol verdict: NEGATIVE_OR_INCOMPLETE)" if not agrees else ""
+            print(f"  [{'OK' if gov_ok else 'FAIL'}] {rel}: gov_ok={gov_ok}, p10_10_ref_agrees={agrees} (max_diff={max_d:.2e}){note}")
+        else:
+            ref_v2 = d.get("p10_10_numpy_reference_solver")
+            fac_v2 = (d.get("p10_02_factorial") or {}).get("v2_pure_lateral_bath_factorial") or {}
+            req_arms = ("intact", "no_membrane_synth", "permeable_membrane", "no_catalyst_regen", "starvation_control")
+            if not isinstance(ref_v2, dict) or any(a not in ref_v2 for a in req_arms):
+                print(f"  [FAIL] Missing p10_10_numpy_reference_solver arms in {rel}")
+                ok = False
+                continue
+            arm_pairs = (
+                ("intact", "v2_intact_pure_lateral_bath"),
+                ("no_membrane_synth", "v2_no_membrane_synth"),
+                ("permeable_membrane", "v2_permeable_membrane_D_T_open"),
+                ("no_catalyst_regen", "v2_no_catalyst_regen"),
+            )
+            diffs = [
+                abs(float(ref_v2[a]["C_tot"]) - float(fac_v2[b]["C_tot"]))
+                for a, b in arm_pairs
+                if b in fac_v2
+            ]
+            max_d = max(diffs) if diffs else float("inf")
+            closure_ok = (
+                float(ref_v2["intact"]["C_tot"]) > 15.0
+                and float(ref_v2["intact"]["enclosed_C_frac"]) > 0.99
+                and all(float(ref_v2[a]["C_tot"]) < 1e-10 for a in req_arms[1:])
+                and max_d <= 1e-4
+            )
+            if not closure_ok:
+                ok = False
+            print(
+                f"  [{'OK' if (gov_ok and closure_ok) else 'FAIL'}] {rel}: "
+                f"gov_ok={gov_ok}, p10_10_v2_ref_ok={closure_ok} (4dp_vs_p10_02_max_diff={max_d:.2e})"
+            )
+        if not gov_ok:
+            ok = False
     return ok
 
 
@@ -209,8 +321,8 @@ def main() -> None:
     args = parser.parse_args()
 
     print("=== 1. Verifying all repository SHA-256 freeze manifests ===")
-    n_freezes, bad = verify_all_freezes()
-    print(f"  Verified {n_freezes} freeze manifests: {bad} mismatches.")
+    n_freezes, n_files, bad = verify_all_freezes()
+    print(f"  Verified {n_freezes} freeze manifests ({n_files} hashed entries): {bad} mismatches.")
     if bad > 0:
         sys.exit(1)
 
@@ -230,10 +342,11 @@ def main() -> None:
         if not execute_live_replays():
             sys.exit(1)
 
-    print("\n=== 3. Verifying precautionary ethics & C7 boundary governance flags ===")
+    print("\n=== 3. Verifying precautionary ethics, raw evaluators, & C7 boundary governance flags ===")
     gov_ok = verify_governance_flags()
-    print(f"  Governance & C7 boundary flags: {'PASS' if gov_ok else 'FAIL'}")
-    if not gov_ok:
+    raw_ok = verify_raw_evals_and_audits()
+    print(f"  Governance, raw-eval, & C7 boundary flags: {'PASS' if (gov_ok and raw_ok) else 'FAIL'}")
+    if not (gov_ok and raw_ok):
         sys.exit(1)
 
     if not args.skip_pytest:
