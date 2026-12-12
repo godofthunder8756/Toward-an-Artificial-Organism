@@ -1,0 +1,468 @@
+{
+  "workstream": "WS4_NEUROMORPHIC_VALIDITY_V2_REVIEW_HARDENED",
+  "seeds": [
+    19600,
+    19601,
+    19602,
+    19603,
+    19604,
+    19605,
+    19606,
+    19607
+  ],
+  "elapsed_s": 167.31,
+  "a03_linear_noncognitive_counterexample": {
+    "ng3_reported_bits": 2.2718,
+    "ng3_sigma_n_used": 0.015,
+    "counterexample_sweep": [
+      {
+        "coupling_c": 0.02,
+        "phi_bits_at_ng3_sigma_0_015": 1.3315,
+        "phi_nats_at_ng3_sigma_0_015": 0.9229,
+        "exceeds_ng3_2_2718_bits": false,
+        "phi_bits_at_sigma_0_05": 0.2828
+      },
+      {
+        "coupling_c": 0.05,
+        "phi_bits_at_ng3_sigma_0_015": 2.5508,
+        "phi_nats_at_ng3_sigma_0_015": 1.7681,
+        "exceeds_ng3_2_2718_bits": true,
+        "phi_bits_at_sigma_0_05": 1.0
+      },
+      {
+        "coupling_c": 0.1,
+        "phi_bits_at_ng3_sigma_0_015": 3.5348,
+        "phi_nats_at_ng3_sigma_0_015": 2.4502,
+        "exceeds_ng3_2_2718_bits": true,
+        "phi_bits_at_sigma_0_05": 1.8502
+      },
+      {
+        "coupling_c": 0.15,
+        "phi_bits_at_ng3_sigma_0_015": 4.1168,
+        "phi_nats_at_ng3_sigma_0_015": 2.8536,
+        "exceeds_ng3_2_2718_bits": true,
+        "phi_bits_at_sigma_0_05": 2.4037
+      },
+      {
+        "coupling_c": 0.2,
+        "phi_bits_at_ng3_sigma_0_015": 4.5308,
+        "phi_nats_at_ng3_sigma_0_015": 3.1405,
+        "exceeds_ng3_2_2718_bits": true,
+        "phi_bits_at_sigma_0_05": 2.8074
+      },
+      {
+        "coupling_c": 0.25,
+        "phi_bits_at_ng3_sigma_0_015": 4.8522,
+        "phi_nats_at_ng3_sigma_0_015": 3.3633,
+        "exceeds_ng3_2_2718_bits": true,
+        "phi_bits_at_sigma_0_05": 3.124
+      }
+    ],
+    "ruling": "CONFIRMED A03: Even trivial c=0.05 passive linear coupling at NG-3's sigma_n=0.015 yields 2.5508 bits (> 2.2718) with ZERO memory, attention, self-model, or cognition."
+  },
+  "a02_a13_spice_capacitor_reconciliation": {
+    "c_store_uF": 100.0,
+    "python_reported_v_cap_V": 0.82,
+    "python_stored_energy_uJ": 33.62,
+    "spice_b_harvest_max_mA": 8.5,
+    "spice_charge_pulse_us": 10.0,
+    "spice_v_cap_upper_bound_V": 0.00085,
+    "spice_energy_upper_bound_uJ": 3.613e-05,
+    "voltage_ratio_python_to_spice": 964.7,
+    "required_current_A_for_0_82V_in_10us": 8.2,
+    "consistent_capacitor_for_8_5mA_10us_0_82V_nF": 103.66,
+    "ruling": "CONFIRMED A02/A13: ~964.7x voltage discrepancy between Python simulation (0.82 V) and SPICE macro-netlist (<= 0.00085 V)."
+  },
+  "a12_boundary_aware_centered_medians": {
+    "original_surrogate_v0_bits": 2.395,
+    "centered_unclipped_by_operating_time_bits": {
+      "t_8us_P0_CHARGE_EXT": {
+        "eps_0.05": 0.0,
+        "eps_0.01": 0.0
+      },
+      "t_14us_P1_STORM1": {
+        "eps_0.05": 0.0007,
+        "eps_0.01": 0.0007
+      },
+      "t_22us_P2_RECHARGE": {
+        "eps_0.05": 0.0213,
+        "eps_0.01": 0.0232
+      },
+      "t_30us_P3_STORM2_FINAL": {
+        "eps_0.05": 0.0008,
+        "eps_0.01": 0.0008
+      }
+    }
+  },
+  "a13_energy_ledger_medians": {
+    "existing_python_unaccounted_circuit_dissipation_uJ": 3.416,
+    "existing_python_nonconservation_residual_uJ": 3.416,
+    "coupled_kcl_arm_median_b_end": 0.0202,
+    "coupled_kcl_arm_survived_count": 7,
+    "coupled_kcl_arm_final_e_uJ": 32.8757,
+    "coupled_kcl_arm_max_unclipped_residual_uJ": 0.0,
+    "coupled_kcl_arm_median_startup_unpowered_leak_uJ": 0.006752
+  },
+  "per_seed": [
+    {
+      "seed": 19600,
+      "original_surrogate_v0_bits": 2.2967,
+      "centered_unclipped_op_bits": {
+        "t_8us_P0_CHARGE_EXT": {
+          "eps_0.05": 0.0,
+          "eps_0.01": 0.0
+        },
+        "t_14us_P1_STORM1": {
+          "eps_0.05": 0.00041,
+          "eps_0.01": 0.000363
+        },
+        "t_22us_P2_RECHARGE": {
+          "eps_0.05": 0.001035,
+          "eps_0.01": 0.000901
+        },
+        "t_30us_P3_STORM2_FINAL": {
+          "eps_0.05": 0.000113,
+          "eps_0.01": 0.000145
+        }
+      },
+      "existing_python_energy_audit_uJ": {
+        "e_harvested": 78.05,
+        "e_boost_debited": 26.0,
+        "e_circuit_dissipated_unaccounted": 3.6171,
+        "e_clip_lost": 18.05,
+        "dE_stored_recorded": 34.0,
+        "nonconservation_residual_uJ": 3.6171
+      },
+      "coupled_kcl_physical_ledger_uJ": {
+        "coupled_b_end": 0.020909,
+        "coupled_survived_le_025": true,
+        "n_unpowered_startup_kcl_events": 15,
+        "e_harvested": 78.05,
+        "e_ota_dissipated_required": 3.5832,
+        "e_ota_dissipated_paid": 3.5832,
+        "e_ota_step_underflow_deficit": 0.0,
+        "e_passive_node_leak_while_unpowered": 0.018904,
+        "e_boost_paid": 26.0,
+        "e_trap_paid": 0.0,
+        "e_clip_overflow": 15.6254,
+        "final_e_phys": 32.8414,
+        "unclipped_balance_residual_uJ": 0.0
+      }
+    },
+    {
+      "seed": 19601,
+      "original_surrogate_v0_bits": 2.5788,
+      "centered_unclipped_op_bits": {
+        "t_8us_P0_CHARGE_EXT": {
+          "eps_0.05": 0.0,
+          "eps_0.01": 0.0
+        },
+        "t_14us_P1_STORM1": {
+          "eps_0.05": 0.000578,
+          "eps_0.01": 0.000595
+        },
+        "t_22us_P2_RECHARGE": {
+          "eps_0.05": 0.023552,
+          "eps_0.01": 0.027682
+        },
+        "t_30us_P3_STORM2_FINAL": {
+          "eps_0.05": 0.0014,
+          "eps_0.01": 0.001406
+        }
+      },
+      "existing_python_energy_audit_uJ": {
+        "e_harvested": 72.6991,
+        "e_boost_debited": 26.0,
+        "e_circuit_dissipated_unaccounted": 3.4203,
+        "e_clip_lost": 12.6991,
+        "dE_stored_recorded": 34.0,
+        "nonconservation_residual_uJ": 3.4203
+      },
+      "coupled_kcl_physical_ledger_uJ": {
+        "coupled_b_end": 0.017526,
+        "coupled_survived_le_025": true,
+        "n_unpowered_startup_kcl_events": 6,
+        "e_harvested": 72.6989,
+        "e_ota_dissipated_required": 3.4093,
+        "e_ota_dissipated_paid": 3.4093,
+        "e_ota_step_underflow_deficit": 0.0,
+        "e_passive_node_leak_while_unpowered": 0.007195,
+        "e_boost_paid": 26.0,
+        "e_trap_paid": 0.0,
+        "e_clip_overflow": 10.3643,
+        "final_e_phys": 32.9253,
+        "unclipped_balance_residual_uJ": 0.0
+      }
+    },
+    {
+      "seed": 19602,
+      "original_surrogate_v0_bits": 2.4003,
+      "centered_unclipped_op_bits": {
+        "t_8us_P0_CHARGE_EXT": {
+          "eps_0.05": 0.0,
+          "eps_0.01": 0.0
+        },
+        "t_14us_P1_STORM1": {
+          "eps_0.05": 0.001003,
+          "eps_0.01": 0.001031
+        },
+        "t_22us_P2_RECHARGE": {
+          "eps_0.05": 0.067876,
+          "eps_0.01": 0.034279
+        },
+        "t_30us_P3_STORM2_FINAL": {
+          "eps_0.05": 0.000699,
+          "eps_0.01": 0.000744
+        }
+      },
+      "existing_python_energy_audit_uJ": {
+        "e_harvested": 74.0,
+        "e_boost_debited": 27.0,
+        "e_circuit_dissipated_unaccounted": 3.3136,
+        "e_clip_lost": 13.0,
+        "dE_stored_recorded": 34.0,
+        "nonconservation_residual_uJ": 3.3136
+      },
+      "coupled_kcl_physical_ledger_uJ": {
+        "coupled_b_end": 0.081604,
+        "coupled_survived_le_025": true,
+        "n_unpowered_startup_kcl_events": 20,
+        "e_harvested": 74.0,
+        "e_ota_dissipated_required": 3.2793,
+        "e_ota_dissipated_paid": 3.2793,
+        "e_ota_step_underflow_deficit": 0.0,
+        "e_passive_node_leak_while_unpowered": 0.017885,
+        "e_boost_paid": 27.0,
+        "e_trap_paid": 0.0,
+        "e_clip_overflow": 10.7079,
+        "final_e_phys": 33.0128,
+        "unclipped_balance_residual_uJ": 0.0
+      }
+    },
+    {
+      "seed": 19603,
+      "original_surrogate_v0_bits": 2.3897,
+      "centered_unclipped_op_bits": {
+        "t_8us_P0_CHARGE_EXT": {
+          "eps_0.05": 0.0,
+          "eps_0.01": 0.0
+        },
+        "t_14us_P1_STORM1": {
+          "eps_0.05": 0.000625,
+          "eps_0.01": 0.000648
+        },
+        "t_22us_P2_RECHARGE": {
+          "eps_0.05": 0.018956,
+          "eps_0.01": 0.018059
+        },
+        "t_30us_P3_STORM2_FINAL": {
+          "eps_0.05": 0.000909,
+          "eps_0.01": 0.000915
+        }
+      },
+      "existing_python_energy_audit_uJ": {
+        "e_harvested": 51.65,
+        "e_boost_debited": 26.0,
+        "e_circuit_dissipated_unaccounted": 4.0368,
+        "e_clip_lost": 0.0,
+        "dE_stored_recorded": 25.65,
+        "nonconservation_residual_uJ": 4.0368
+      },
+      "coupled_kcl_physical_ledger_uJ": {
+        "coupled_b_end": 0.030764,
+        "coupled_survived_le_025": true,
+        "n_unpowered_startup_kcl_events": 1,
+        "e_harvested": 54.85,
+        "e_ota_dissipated_required": 4.0355,
+        "e_ota_dissipated_paid": 4.0355,
+        "e_ota_step_underflow_deficit": 0.0,
+        "e_passive_node_leak_while_unpowered": 0.000834,
+        "e_boost_paid": 26.0,
+        "e_trap_paid": 3.2,
+        "e_clip_overflow": 0.0,
+        "final_e_phys": 21.6145,
+        "unclipped_balance_residual_uJ": 0.0
+      }
+    },
+    {
+      "seed": 19604,
+      "original_surrogate_v0_bits": 2.5866,
+      "centered_unclipped_op_bits": {
+        "t_8us_P0_CHARGE_EXT": {
+          "eps_0.05": 0.0,
+          "eps_0.01": 0.0
+        },
+        "t_14us_P1_STORM1": {
+          "eps_0.05": 0.012065,
+          "eps_0.01": 0.009378
+        },
+        "t_22us_P2_RECHARGE": {
+          "eps_0.05": 0.017955,
+          "eps_0.01": 0.018707
+        },
+        "t_30us_P3_STORM2_FINAL": {
+          "eps_0.05": 0.002851,
+          "eps_0.01": 0.00286
+        }
+      },
+      "existing_python_energy_audit_uJ": {
+        "e_harvested": 64.7,
+        "e_boost_debited": 25.0,
+        "e_circuit_dissipated_unaccounted": 3.4058,
+        "e_clip_lost": 5.7,
+        "dE_stored_recorded": 34.0,
+        "nonconservation_residual_uJ": 3.4058
+      },
+      "coupled_kcl_physical_ledger_uJ": {
+        "coupled_b_end": 0.019505,
+        "coupled_survived_le_025": true,
+        "n_unpowered_startup_kcl_events": 4,
+        "e_harvested": 67.9,
+        "e_ota_dissipated_required": 3.4022,
+        "e_ota_dissipated_paid": 3.4022,
+        "e_ota_step_underflow_deficit": 0.0,
+        "e_passive_node_leak_while_unpowered": 0.002626,
+        "e_boost_paid": 25.0,
+        "e_trap_paid": 3.2,
+        "e_clip_overflow": 3.3878,
+        "final_e_phys": 32.9101,
+        "unclipped_balance_residual_uJ": 0.0
+      }
+    },
+    {
+      "seed": 19605,
+      "original_surrogate_v0_bits": 2.512,
+      "centered_unclipped_op_bits": {
+        "t_8us_P0_CHARGE_EXT": {
+          "eps_0.05": 0.0,
+          "eps_0.01": 0.0
+        },
+        "t_14us_P1_STORM1": {
+          "eps_0.05": 5.3e-05,
+          "eps_0.01": 3.2e-05
+        },
+        "t_22us_P2_RECHARGE": {
+          "eps_0.05": 0.0,
+          "eps_0.01": 0.0
+        },
+        "t_30us_P3_STORM2_FINAL": {
+          "eps_0.05": 0.0,
+          "eps_0.01": 0.0
+        }
+      },
+      "existing_python_energy_audit_uJ": {
+        "e_harvested": 31.3984,
+        "e_boost_debited": 7.0,
+        "e_circuit_dissipated_unaccounted": 1.9546,
+        "e_clip_lost": 0.0,
+        "dE_stored_recorded": 24.3984,
+        "nonconservation_residual_uJ": 1.9546
+      },
+      "coupled_kcl_physical_ledger_uJ": {
+        "coupled_b_end": 1.000899,
+        "coupled_survived_le_025": false,
+        "n_unpowered_startup_kcl_events": 27,
+        "e_harvested": 31.16,
+        "e_ota_dissipated_required": 1.8438,
+        "e_ota_dissipated_paid": 1.8438,
+        "e_ota_step_underflow_deficit": 0.0,
+        "e_passive_node_leak_while_unpowered": 0.027425,
+        "e_boost_paid": 6.0,
+        "e_trap_paid": 0.0,
+        "e_clip_overflow": 0.0,
+        "final_e_phys": 23.3162,
+        "unclipped_balance_residual_uJ": 0.0
+      }
+    },
+    {
+      "seed": 19606,
+      "original_surrogate_v0_bits": 1.7716,
+      "centered_unclipped_op_bits": {
+        "t_8us_P0_CHARGE_EXT": {
+          "eps_0.05": 0.0,
+          "eps_0.01": 0.0
+        },
+        "t_14us_P1_STORM1": {
+          "eps_0.05": 0.001487,
+          "eps_0.01": 0.001526
+        },
+        "t_22us_P2_RECHARGE": {
+          "eps_0.05": 0.049485,
+          "eps_0.01": 0.046466
+        },
+        "t_30us_P3_STORM2_FINAL": {
+          "eps_0.05": 0.001606,
+          "eps_0.01": 0.001629
+        }
+      },
+      "existing_python_energy_audit_uJ": {
+        "e_harvested": 77.6,
+        "e_boost_debited": 26.0,
+        "e_circuit_dissipated_unaccounted": 3.6956,
+        "e_clip_lost": 17.6,
+        "dE_stored_recorded": 34.0,
+        "nonconservation_residual_uJ": 3.6956
+      },
+      "coupled_kcl_physical_ledger_uJ": {
+        "coupled_b_end": 0.006883,
+        "coupled_survived_le_025": true,
+        "n_unpowered_startup_kcl_events": 7,
+        "e_harvested": 77.6,
+        "e_ota_dissipated_required": 3.6848,
+        "e_ota_dissipated_paid": 3.6848,
+        "e_ota_step_underflow_deficit": 0.0,
+        "e_passive_node_leak_while_unpowered": 0.006309,
+        "e_boost_paid": 26.0,
+        "e_trap_paid": 0.0,
+        "e_clip_overflow": 15.1069,
+        "final_e_phys": 32.8083,
+        "unclipped_balance_residual_uJ": 0.0
+      }
+    },
+    {
+      "seed": 19607,
+      "original_surrogate_v0_bits": 2.1537,
+      "centered_unclipped_op_bits": {
+        "t_8us_P0_CHARGE_EXT": {
+          "eps_0.05": 0.0,
+          "eps_0.01": 0.0
+        },
+        "t_14us_P1_STORM1": {
+          "eps_0.05": 0.000689,
+          "eps_0.01": 0.000703
+        },
+        "t_22us_P2_RECHARGE": {
+          "eps_0.05": 0.042962,
+          "eps_0.01": 0.039493
+        },
+        "t_30us_P3_STORM2_FINAL": {
+          "eps_0.05": 0.000197,
+          "eps_0.01": 0.000202
+        }
+      },
+      "existing_python_energy_audit_uJ": {
+        "e_harvested": 77.1,
+        "e_boost_debited": 26.0,
+        "e_circuit_dissipated_unaccounted": 3.4117,
+        "e_clip_lost": 16.1,
+        "dE_stored_recorded": 35.0,
+        "nonconservation_residual_uJ": 3.4117
+      },
+      "coupled_kcl_physical_ledger_uJ": {
+        "coupled_b_end": 0.013501,
+        "coupled_survived_le_025": true,
+        "n_unpowered_startup_kcl_events": 4,
+        "e_harvested": 80.3,
+        "e_ota_dissipated_required": 3.4033,
+        "e_ota_dissipated_paid": 3.4033,
+        "e_ota_step_underflow_deficit": 0.0,
+        "e_passive_node_leak_while_unpowered": 0.005576,
+        "e_boost_paid": 26.0,
+        "e_trap_paid": 3.2,
+        "e_clip_overflow": 13.7906,
+        "final_e_phys": 33.9061,
+        "unclipped_balance_residual_uJ": 0.0
+      }
+    }
+  ]
+}

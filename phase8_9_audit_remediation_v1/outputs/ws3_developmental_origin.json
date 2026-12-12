@@ -1,0 +1,385 @@
+{
+  "workstream": "WS3_DEVELOPMENTAL_ORIGIN_AUDIT_AND_ABLATIONS",
+  "seeds": [
+    19500,
+    19501,
+    19502,
+    19503,
+    19504,
+    19505,
+    19506,
+    19507
+  ],
+  "elapsed_s": 595.17,
+  "scaffold_inventory": [
+    {
+      "component": "Predefined neural module topologies (W2RNN, SourceEvalNet, PopValenceNet) and fixed orthonormal subspaces (Q0, Q1)",
+      "location": "genesis_aco_v1_1/runner.py:181-194, genesis_aco_v1/substrate.py",
+      "status": "EXTERNALLY SUPPLIED (not spontaneously differentiated from an undifferentiated medium)"
+    },
+    {
+      "component": "Supplied initial regulatory & plasticity parameters (STIFF_TARGET, ORTH_DAMP_TARGET, WP_BIRTH)",
+      "location": "genesis_aco_v1_1/runner.py:189-192",
+      "status": "EXTERNALLY SUPPLIED (refutes claim that entire initial state is random noise)"
+    },
+    {
+      "component": "PyTorch reverse-mode autodiff (loss.backward()) projected into analog subspaces",
+      "location": "genesis_aco_v1_1/runner.py:235, 304, 320",
+      "status": "NON-LOCAL GLOBAL BACKPROPAGATION (not biologically/physically local synaptic plasticity)"
+    },
+    {
+      "component": "Supervised cognitive target labels (pool['targets'])",
+      "location": "genesis_aco_v1_1/runner.py:234",
+      "status": "EXTERNALLY SUPPLIED SUPERVISED LOSS"
+    },
+    {
+      "component": "Predetermined developmental stage clock (if t < 18.0: continue)",
+      "location": "genesis_aco_v1_1/runner.py:243-244",
+      "status": "EXTERNALLY ORCHESTRATED CURRICULUM STAGE"
+    },
+    {
+      "component": "Explicit causal source-attribution labels (li, le in {0, 1}) from engineered damage harness",
+      "location": "genesis_aco_v1_1/runner.py:255-303",
+      "status": "EXTERNALLY SUPPLIED CAUSAL LABELS (not autonomous discovery of internal vs external source)"
+    },
+    {
+      "component": "Supplied analytical valence target formula (-1.25*ev - 0.52*ss + 0.04*en + 0.28)",
+      "location": "genesis_aco_v1_1/runner.py:317",
+      "status": "EXTERNALLY SUPPLIED REGULATORY POLICY (not emergent valence)"
+    },
+    {
+      "component": "Direct homeostatic updates toward STIFF_TARGET, ORTH_DAMP_TARGET, and analytical be_tgt",
+      "location": "genesis_aco_v1_1/runner.py:331-340",
+      "status": "EXTERNALLY SUPPLIED EQUILIBRIUM TARGETS"
+    }
+  ],
+  "summary_by_mode": {
+    "baseline_genesis": {
+      "median_b_adult": 0.0117,
+      "median_c4_int_vs_ext_auroc": 1.0,
+      "median_b_end": 0.0417,
+      "adult_survival_count": 7,
+      "n_seeds": 8
+    },
+    "no_stage_curriculum": {
+      "median_b_adult": 0.0137,
+      "median_c4_int_vs_ext_auroc": 1.0,
+      "median_b_end": 0.05,
+      "adult_survival_count": 7,
+      "n_seeds": 8
+    },
+    "no_causal_labels_eval": {
+      "median_b_adult": 0.0112,
+      "median_c4_int_vs_ext_auroc": 0.2793,
+      "median_b_end": 0.7415,
+      "adult_survival_count": 3,
+      "n_seeds": 8
+    },
+    "no_valence_target": {
+      "median_b_adult": 0.0111,
+      "median_c4_int_vs_ext_auroc": 1.0,
+      "median_b_end": 0.9992,
+      "adult_survival_count": 0,
+      "n_seeds": 8
+    },
+    "local_no_backprop": {
+      "median_b_adult": 0.6621,
+      "median_c4_int_vs_ext_auroc": 1.0,
+      "median_b_end": 0.9992,
+      "adult_survival_count": 0,
+      "n_seeds": 8
+    }
+  },
+  "per_seed": {
+    "baseline_genesis": [
+      {
+        "seed": 19500,
+        "b_adult": 0.020158,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.070006,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19501,
+        "b_adult": 0.010006,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.046705,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19502,
+        "b_adult": 0.006808,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.03468,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19503,
+        "b_adult": 0.014559,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.032982,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19504,
+        "b_adult": 0.012623,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.038372,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19505,
+        "b_adult": 0.01068,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.04503,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19506,
+        "b_adult": 0.009447,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.031869,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19507,
+        "b_adult": 0.024747,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.466199,
+        "survived_le_025": false
+      }
+    ],
+    "no_stage_curriculum": [
+      {
+        "seed": 19500,
+        "b_adult": 0.020508,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.074979,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19501,
+        "b_adult": 0.009516,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.059782,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19502,
+        "b_adult": 0.008238,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.035231,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19503,
+        "b_adult": 0.016079,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.037282,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19504,
+        "b_adult": 0.019833,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.048749,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19505,
+        "b_adult": 0.011386,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.051163,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19506,
+        "b_adult": 0.010862,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.037765,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19507,
+        "b_adult": 0.030265,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.491354,
+        "survived_le_025": false
+      }
+    ],
+    "no_causal_labels_eval": [
+      {
+        "seed": 19500,
+        "b_adult": 0.020879,
+        "c4_int_vs_ext_auroc": 0.832031,
+        "b_end": 1.001143,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19501,
+        "b_adult": 0.0097,
+        "c4_int_vs_ext_auroc": 0.007812,
+        "b_end": 1.000369,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19502,
+        "b_adult": 0.006562,
+        "c4_int_vs_ext_auroc": 0.007812,
+        "b_end": 0.997718,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19503,
+        "b_adult": 0.014449,
+        "c4_int_vs_ext_auroc": 0.234375,
+        "b_end": 0.999034,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19504,
+        "b_adult": 0.012665,
+        "c4_int_vs_ext_auroc": 0.324219,
+        "b_end": 0.118552,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19505,
+        "b_adult": 0.009056,
+        "c4_int_vs_ext_auroc": 0.410156,
+        "b_end": 0.485276,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19506,
+        "b_adult": 0.009293,
+        "c4_int_vs_ext_auroc": 0.0,
+        "b_end": 0.078482,
+        "survived_le_025": true
+      },
+      {
+        "seed": 19507,
+        "b_adult": 0.024975,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.102812,
+        "survived_le_025": true
+      }
+    ],
+    "no_valence_target": [
+      {
+        "seed": 19500,
+        "b_adult": 0.017245,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 1.001143,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19501,
+        "b_adult": 0.010029,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 1.000369,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19502,
+        "b_adult": 0.006676,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.997824,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19503,
+        "b_adult": 0.014004,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.999034,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19504,
+        "b_adult": 0.012091,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.998196,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19505,
+        "b_adult": 0.00953,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.999532,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19506,
+        "b_adult": 0.009591,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.99888,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19507,
+        "b_adult": 0.016592,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.999392,
+        "survived_le_025": false
+      }
+    ],
+    "local_no_backprop": [
+      {
+        "seed": 19500,
+        "b_adult": 0.621462,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 1.001143,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19501,
+        "b_adult": 0.672267,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 1.000369,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19502,
+        "b_adult": 0.684351,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.997824,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19503,
+        "b_adult": 0.737969,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.999034,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19504,
+        "b_adult": 0.635708,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.998196,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19505,
+        "b_adult": 0.630591,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.999532,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19506,
+        "b_adult": 0.70672,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.99888,
+        "survived_le_025": false
+      },
+      {
+        "seed": 19507,
+        "b_adult": 0.651913,
+        "c4_int_vs_ext_auroc": 1.0,
+        "b_end": 0.999392,
+        "survived_le_025": false
+      }
+    ]
+  }
+}

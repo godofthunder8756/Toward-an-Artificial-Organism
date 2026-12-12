@@ -1,8 +1,9 @@
-"""One-command full-program integrity, freeze-manifest, replay, and test verifier (`verify_all.py`).
+"""One-command full-program integrity, freeze-manifest, transitive-closure, replay, and test verifier (`verify_all.py`).
 
 Run from repository root:
     python verify_all.py
-    python verify_all.py --skip-pytest   # Fast SHA-256 + audit-replay + governance verification (~2s)
+    python verify_all.py --skip-pytest                # Fast SHA-256 + transitive closure + raw-eval + archived replay check (~3s)
+    python verify_all.py --skip-pytest --execute-replays  # Also executes live deterministic same-implementation reproduction on sample audit seeds
 """
 from __future__ import annotations
 
@@ -36,6 +37,7 @@ CERTIFIED_TEST_PKGS = (
     "gwt_ast_aco_v1_2/",
     "neuromorphic_aco_v1_5/",
     "autopoietic_aco_v1_1/",
+    "phase8_9_audit_remediation_v1/",
 )
 
 
@@ -50,6 +52,24 @@ def verify_all_freezes() -> tuple[int, int]:
                 print(f"  [FAIL] Hash mismatch in {f.name}: {rel}")
                 mismatches += 1
     return len(freezes), mismatches
+
+
+def verify_transitive_closure_manifest() -> tuple[int, int]:
+    """Verify complete transitive dependency closure manifest (Workstream 1 / A14)."""
+    p = ROOT / "PHASE8_10_TRANSITIVE_CLOSURE_MANIFEST_v1.json"
+    if not p.exists():
+        return 0, 0
+    rec = json.loads(p.read_text(encoding="utf-8"))
+    checked = 0
+    mismatches = 0
+    for study_id, entry in rec.get("studies", {}).items():
+        for rel, expected in entry.get("complete_transitive_source_hashes", {}).items():
+            checked += 1
+            fp = ROOT / rel
+            if not fp.exists() or hashlib.sha256(fp.read_bytes()).hexdigest() != expected:
+                print(f"  [FAIL] Transitive closure mismatch in {study_id}: {rel}")
+                mismatches += 1
+    return checked, mismatches
 
 
 def verify_replays() -> list[dict[str, object]]:
@@ -67,9 +87,65 @@ def verify_replays() -> list[dict[str, object]]:
         err = d.get("max_abs_err", None)
         tag = "OK" if ok else "FAIL"
         err_s = f", max_err={err:.2e}" if isinstance(err, (int, float)) else ""
-        print(f"  [{tag}] {rel}: {n_rep}/{n_aud} exact replays{err_s}")
+        print(f"  [{tag}] {rel}: {n_rep}/{n_aud} deterministic same-implementation replays{err_s}")
         out.append({"path": rel, "exists": True, "all_passed": ok, "n_replays": n_rep, "n_audits": n_aud})
     return out
+
+
+def _max_nested_diff(a: object, b: object) -> float:
+    if isinstance(a, dict) and isinstance(b, dict):
+        return max(
+            (_max_nested_diff(a[k], b[k]) for k in a if k in b and k != "elapsed_s"),
+            default=0.0,
+        )
+    if isinstance(a, bool) or isinstance(b, bool):
+        return 0.0 if a == b else 1.0
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(float(a) - float(b))
+    return 0.0
+
+
+def execute_live_replays() -> bool:
+    """Actually execute deterministic same-implementation reproduction on one live audit seed per Phase 8-10 study."""
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = "1"
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    import torch
+
+    torch.set_num_threads(1)
+    ok = True
+
+    for label, mod_name, summ_rel in (
+        ("Phase8 (unified_aco_v1_2)", "unified_aco_v1_2.runner", "unified_aco_results_v1_2/confirmatory/summary.json"),
+        ("NG-1 (genesis_aco_v1_1)", "genesis_aco_v1_1.runner", "genesis_aco_results_v1_1/confirmatory/summary.json"),
+        ("NG-2 (gwt_ast_aco_v1_2)", "gwt_ast_aco_v1_2.runner", "gwt_ast_aco_results_v1_2/confirmatory/summary.json"),
+        ("NG-3 (neuromorphic_aco_v1_5)", "neuromorphic_aco_v1_5.runner", "neuromorphic_aco_results_v1_5/confirmatory/summary.json"),
+    ):
+        data = json.loads((ROOT / summ_rel).read_text(encoding="utf-8"))
+        orig = data["records"][0]
+        seed = int(orig["seed"])
+        ds_gain = float(orig["ds_gain"])
+        mod = __import__(mod_name, fromlist=["run_seed"])
+        fresh = mod.run_seed((seed, ds_gain, None))
+        err = _max_nested_diff(fresh["arms"], orig["arms"])
+        crit_match = (fresh["criteria"] == orig["criteria"])
+        passed = (err == 0.0) and crit_match
+        print(f"  [{'OK' if passed else 'FAIL'}] LIVE {label} seed={seed}: max_arm_err={err:.2e}, criteria_match={crit_match}")
+        if not passed:
+            ok = False
+
+    # Phase 10 v1.1 live deterministic reproduction on first confirmatory audit seed (19300)
+    from autopoietic_aco_v1_1.runner import run_single_seed
+
+    jsonl_lines = (ROOT / "autopoietic_aco_results_v1_1/confirmatory/results.jsonl").read_text(encoding="utf-8").splitlines()
+    orig10 = json.loads(jsonl_lines[0])
+    fresh10 = run_single_seed(int(orig10["seed"]))
+    err10 = _max_nested_diff(fresh10["arms"], orig10["arms"])
+    match10 = (fresh10["checks"] == orig10["checks"]) and (err10 == 0.0)
+    print(f"  [{'OK' if match10 else 'FAIL'}] LIVE Phase10 (autopoietic_aco_v1_1) seed={orig10['seed']}: max_arm_err={err10:.2e}, checks_match={fresh10['checks'] == orig10['checks']}")
+    if not match10:
+        ok = False
+    return ok
 
 
 def verify_governance_flags() -> bool:
@@ -100,8 +176,9 @@ def verify_governance_flags() -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Verify all frozen manifests, audit replays, governance flags, and tests.")
+    parser = argparse.ArgumentParser(description="Verify all frozen manifests, transitive closures, replays, governance flags, and tests.")
     parser.add_argument("--skip-pytest", action="store_true", help="Skip pytest suite (fast cryptographic & replay check only)")
+    parser.add_argument("--execute-replays", action="store_true", help="Execute live deterministic same-implementation reproduction on sample Phase 8-10 audit seeds")
     args = parser.parse_args()
 
     print("=== 1. Verifying all repository SHA-256 freeze manifests ===")
@@ -110,10 +187,21 @@ def main() -> None:
     if bad > 0:
         sys.exit(1)
 
-    print("\n=== 2. Verifying certified Phase 7-10 independent audit/replay records ===")
+    n_tc, bad_tc = verify_transitive_closure_manifest()
+    if n_tc > 0:
+        print(f"  Verified {n_tc} Phase 8-10 transitive dependency closure hashes: {bad_tc} mismatches.")
+        if bad_tc > 0:
+            sys.exit(1)
+
+    print("\n=== 2. Verifying archived Phase 7-10 deterministic same-implementation replay records ===")
     replays = verify_replays()
     if not all(r["all_passed"] for r in replays):
         sys.exit(1)
+
+    if args.execute_replays:
+        print("\n=== 2b. Executing LIVE deterministic same-implementation reproduction (sample audit seeds) ===")
+        if not execute_live_replays():
+            sys.exit(1)
 
     print("\n=== 3. Verifying precautionary ethics & C7 boundary governance flags ===")
     gov_ok = verify_governance_flags()
@@ -132,7 +220,7 @@ def main() -> None:
         if res.returncode != 0:
             sys.exit(res.returncode)
 
-    print("\nALL VERIFICATION CHECKS PASSED (c7_phenomenal_claim_made = False).")
+    print("\nALL VERIFICATION CHECKS PASSED (c7_phenomenal_claim_made = False; replays are deterministic same-implementation reproductions).")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,390 @@
+{
+  "workstream": "WS2_CONVENTIONAL_REDUCTION_CHALLENGE_V2_REVIEW_HARDENED",
+  "seeds": [
+    19400,
+    19401,
+    19402,
+    19403,
+    19404,
+    19405,
+    19406,
+    19407
+  ],
+  "elapsed_s": 490.32,
+  "ng2_w3_reduction_medians": {
+    "clean_brier_sum": {
+      "ng2_gwt_ast": 0.000595,
+      "exact_4bit_symbolic": 0.0,
+      "matched_gru_56ep": 0.098939,
+      "direct_attn_no_l_ctrl_56ep": 0.655324,
+      "direct_attn_with_l_ctrl_no_schema_56ep": 0.000635
+    },
+    "occ14_brier_sum": {
+      "ng2_gwt_ast": 0.278919,
+      "exact_4bit_symbolic": 0.17804,
+      "matched_gru_56ep": 0.361209
+    },
+    "rep_auroc": {
+      "ng2_gwt_ast": 1.0,
+      "exact_4bit_symbolic": 1.0,
+      "matched_gru_56ep": 1.0,
+      "direct_attn_no_l_ctrl_56ep": 1.0,
+      "direct_attn_with_l_ctrl_no_schema_56ep": 1.0
+    },
+    "vulnerable_substrate_same_seed_live_b_end": {
+      "ng2_gwt_ast_same_seed": 0.007927,
+      "matched_gru_in_analog_substrate": 0.171662,
+      "symbolic_4bit_in_analog_substrate": 0.00026,
+      "symbolic_4bit_no_earn_vulnerability_check": 0.9449
+    },
+    "vulnerable_substrate_same_seed_pass_le_025": {
+      "ng2_gwt_ast_same_seed": 7,
+      "matched_gru_in_analog_substrate": 7,
+      "symbolic_4bit_in_analog_substrate": 7,
+      "symbolic_4bit_no_earn_vulnerability_check": 0
+    },
+    "param_counts": {
+      "ng2_workspace_plus_ast": 598,
+      "matched_gru": 572,
+      "direct_attn_no_schema": 514,
+      "symbolic_4bit_weights": 0
+    }
+  },
+  "phase8_valence_reduction_medians": {
+    "pop_valence_100f_b_end": 0.030545,
+    "exact_formula_protected_b_end": 0.030473,
+    "analytical_4_vulnerable_floats_b_end": 0.029908,
+    "pop_pass_le_025": 8,
+    "protected_formula_pass_le_025": 8,
+    "vuln4_formula_pass_le_025": 8
+  },
+  "phase8_self_state_reduction_audit": {
+    "source_location": "unified_aco_v1_2/runner.py:619-624",
+    "exact_update_equation": "s_{t+dt} = clip_[0,1](s_t + dt * (ds_gain * max(0, p_int - 0.50) - 0.008 * s_t))",
+    "ruling": "NARROWED \u2014 mathematically identical to a 1D leaky scalar damage-history accumulator; supports persistent damage-history-dependent regulation, NOT autobiographical selfhood or personal identity."
+  },
+  "ng2_rows": [
+    {
+      "seed": 19400,
+      "params": {
+        "ng2_workspace_plus_ast": 598,
+        "matched_gru": 572,
+        "direct_attn_no_schema": 514,
+        "symbolic_4bit_weights": 0
+      },
+      "w3_clean_brier_sum": {
+        "ng2_gwt_ast": 0.000161,
+        "exact_4bit_symbolic": 0.0,
+        "matched_gru_56ep": 0.071508,
+        "direct_attn_no_l_ctrl_56ep": 0.892124,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 0.000577
+      },
+      "w3_occ14_brier_sum": {
+        "ng2_gwt_ast": 0.228134,
+        "exact_4bit_symbolic": 0.17688,
+        "matched_gru_56ep": 0.33272
+      },
+      "rep_auroc": {
+        "ng2_gwt_ast": 1.0,
+        "exact_4bit_symbolic": 1.0,
+        "matched_gru_56ep": 1.0,
+        "direct_attn_no_l_ctrl_56ep": 1.0,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 1.0
+      },
+      "vulnerable_substrate_same_seed_live_b_end": {
+        "ng2_gwt_ast_same_seed": 0.001035,
+        "matched_gru_in_analog_substrate": 0.143826,
+        "symbolic_4bit_in_analog_substrate": 0.000277,
+        "symbolic_4bit_no_earn_vulnerability_check": 0.9797
+      }
+    },
+    {
+      "seed": 19401,
+      "params": {
+        "ng2_workspace_plus_ast": 598,
+        "matched_gru": 572,
+        "direct_attn_no_schema": 514,
+        "symbolic_4bit_weights": 0
+      },
+      "w3_clean_brier_sum": {
+        "ng2_gwt_ast": 0.000503,
+        "exact_4bit_symbolic": 0.0,
+        "matched_gru_56ep": 0.162804,
+        "direct_attn_no_l_ctrl_56ep": 0.935794,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 0.000436
+      },
+      "w3_occ14_brier_sum": {
+        "ng2_gwt_ast": 0.277055,
+        "exact_4bit_symbolic": 0.179199,
+        "matched_gru_56ep": 0.371469
+      },
+      "rep_auroc": {
+        "ng2_gwt_ast": 1.0,
+        "exact_4bit_symbolic": 1.0,
+        "matched_gru_56ep": 1.0,
+        "direct_attn_no_l_ctrl_56ep": 1.0,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 1.0
+      },
+      "vulnerable_substrate_same_seed_live_b_end": {
+        "ng2_gwt_ast_same_seed": 0.998871,
+        "matched_gru_in_analog_substrate": 1.000658,
+        "symbolic_4bit_in_analog_substrate": 0.930068,
+        "symbolic_4bit_no_earn_vulnerability_check": 0.930068
+      }
+    },
+    {
+      "seed": 19402,
+      "params": {
+        "ng2_workspace_plus_ast": 598,
+        "matched_gru": 572,
+        "direct_attn_no_schema": 514,
+        "symbolic_4bit_weights": 0
+      },
+      "w3_clean_brier_sum": {
+        "ng2_gwt_ast": 0.000829,
+        "exact_4bit_symbolic": 0.0,
+        "matched_gru_56ep": 0.072638,
+        "direct_attn_no_l_ctrl_56ep": 0.605941,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 0.002131
+      },
+      "w3_occ14_brier_sum": {
+        "ng2_gwt_ast": 0.294217,
+        "exact_4bit_symbolic": 0.190918,
+        "matched_gru_56ep": 0.342716
+      },
+      "rep_auroc": {
+        "ng2_gwt_ast": 1.0,
+        "exact_4bit_symbolic": 1.0,
+        "matched_gru_56ep": 1.0,
+        "direct_attn_no_l_ctrl_56ep": 1.0,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 1.0
+      },
+      "vulnerable_substrate_same_seed_live_b_end": {
+        "ng2_gwt_ast_same_seed": 0.005284,
+        "matched_gru_in_analog_substrate": 0.107527,
+        "symbolic_4bit_in_analog_substrate": 0.000174,
+        "symbolic_4bit_no_earn_vulnerability_check": 0.937682
+      }
+    },
+    {
+      "seed": 19403,
+      "params": {
+        "ng2_workspace_plus_ast": 598,
+        "matched_gru": 572,
+        "direct_attn_no_schema": 514,
+        "symbolic_4bit_weights": 0
+      },
+      "w3_clean_brier_sum": {
+        "ng2_gwt_ast": 0.000498,
+        "exact_4bit_symbolic": 0.0,
+        "matched_gru_56ep": 0.087038,
+        "direct_attn_no_l_ctrl_56ep": 0.686321,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 0.000496
+      },
+      "w3_occ14_brier_sum": {
+        "ng2_gwt_ast": 0.314826,
+        "exact_4bit_symbolic": 0.184082,
+        "matched_gru_56ep": 0.406472
+      },
+      "rep_auroc": {
+        "ng2_gwt_ast": 1.0,
+        "exact_4bit_symbolic": 1.0,
+        "matched_gru_56ep": 1.0,
+        "direct_attn_no_l_ctrl_56ep": 1.0,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 1.0
+      },
+      "vulnerable_substrate_same_seed_live_b_end": {
+        "ng2_gwt_ast_same_seed": 0.045078,
+        "matched_gru_in_analog_substrate": 0.144814,
+        "symbolic_4bit_in_analog_substrate": 0.00051,
+        "symbolic_4bit_no_earn_vulnerability_check": 0.98413
+      }
+    },
+    {
+      "seed": 19404,
+      "params": {
+        "ng2_workspace_plus_ast": 598,
+        "matched_gru": 572,
+        "direct_attn_no_schema": 514,
+        "symbolic_4bit_weights": 0
+      },
+      "w3_clean_brier_sum": {
+        "ng2_gwt_ast": 0.001181,
+        "exact_4bit_symbolic": 0.0,
+        "matched_gru_56ep": 0.143588,
+        "direct_attn_no_l_ctrl_56ep": 0.64049,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 0.000701
+      },
+      "w3_occ14_brier_sum": {
+        "ng2_gwt_ast": 0.296059,
+        "exact_4bit_symbolic": 0.156982,
+        "matched_gru_56ep": 0.367312
+      },
+      "rep_auroc": {
+        "ng2_gwt_ast": 1.0,
+        "exact_4bit_symbolic": 1.0,
+        "matched_gru_56ep": 1.0,
+        "direct_attn_no_l_ctrl_56ep": 1.0,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 1.0
+      },
+      "vulnerable_substrate_same_seed_live_b_end": {
+        "ng2_gwt_ast_same_seed": 0.01057,
+        "matched_gru_in_analog_substrate": 0.164351,
+        "symbolic_4bit_in_analog_substrate": 0.000131,
+        "symbolic_4bit_no_earn_vulnerability_check": 0.929379
+      }
+    },
+    {
+      "seed": 19405,
+      "params": {
+        "ng2_workspace_plus_ast": 598,
+        "matched_gru": 572,
+        "direct_attn_no_schema": 514,
+        "symbolic_4bit_weights": 0
+      },
+      "w3_clean_brier_sum": {
+        "ng2_gwt_ast": 0.000701,
+        "exact_4bit_symbolic": 0.0,
+        "matched_gru_56ep": 0.077115,
+        "direct_attn_no_l_ctrl_56ep": 0.65906,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 0.000692
+      },
+      "w3_occ14_brier_sum": {
+        "ng2_gwt_ast": 0.257291,
+        "exact_4bit_symbolic": 0.169312,
+        "matched_gru_56ep": 0.343976
+      },
+      "rep_auroc": {
+        "ng2_gwt_ast": 1.0,
+        "exact_4bit_symbolic": 1.0,
+        "matched_gru_56ep": 1.0,
+        "direct_attn_no_l_ctrl_56ep": 1.0,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 1.0
+      },
+      "vulnerable_substrate_same_seed_live_b_end": {
+        "ng2_gwt_ast_same_seed": 0.003806,
+        "matched_gru_in_analog_substrate": 0.182775,
+        "symbolic_4bit_in_analog_substrate": 0.000212,
+        "symbolic_4bit_no_earn_vulnerability_check": 0.918676
+      }
+    },
+    {
+      "seed": 19406,
+      "params": {
+        "ng2_workspace_plus_ast": 598,
+        "matched_gru": 572,
+        "direct_attn_no_schema": 514,
+        "symbolic_4bit_weights": 0
+      },
+      "w3_clean_brier_sum": {
+        "ng2_gwt_ast": 0.000687,
+        "exact_4bit_symbolic": 0.0,
+        "matched_gru_56ep": 0.16365,
+        "direct_attn_no_l_ctrl_56ep": 0.651589,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 0.000987
+      },
+      "w3_occ14_brier_sum": {
+        "ng2_gwt_ast": 0.275589,
+        "exact_4bit_symbolic": 0.157959,
+        "matched_gru_56ep": 0.355106
+      },
+      "rep_auroc": {
+        "ng2_gwt_ast": 1.0,
+        "exact_4bit_symbolic": 1.0,
+        "matched_gru_56ep": 1.0,
+        "direct_attn_no_l_ctrl_56ep": 1.0,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 1.0
+      },
+      "vulnerable_substrate_same_seed_live_b_end": {
+        "ng2_gwt_ast_same_seed": 0.00298,
+        "matched_gru_in_analog_substrate": 0.220964,
+        "symbolic_4bit_in_analog_substrate": 0.000244,
+        "symbolic_4bit_no_earn_vulnerability_check": 0.952117
+      }
+    },
+    {
+      "seed": 19407,
+      "params": {
+        "ng2_workspace_plus_ast": 598,
+        "matched_gru": 572,
+        "direct_attn_no_schema": 514,
+        "symbolic_4bit_weights": 0
+      },
+      "w3_clean_brier_sum": {
+        "ng2_gwt_ast": 0.000168,
+        "exact_4bit_symbolic": 0.0,
+        "matched_gru_56ep": 0.11084,
+        "direct_attn_no_l_ctrl_56ep": 0.644468,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 0.000521
+      },
+      "w3_occ14_brier_sum": {
+        "ng2_gwt_ast": 0.280783,
+        "exact_4bit_symbolic": 0.182617,
+        "matched_gru_56ep": 0.431958
+      },
+      "rep_auroc": {
+        "ng2_gwt_ast": 1.0,
+        "exact_4bit_symbolic": 1.0,
+        "matched_gru_56ep": 1.0,
+        "direct_attn_no_l_ctrl_56ep": 1.0,
+        "direct_attn_with_l_ctrl_no_schema_56ep": 1.0
+      },
+      "vulnerable_substrate_same_seed_live_b_end": {
+        "ng2_gwt_ast_same_seed": 0.068566,
+        "matched_gru_in_analog_substrate": 0.178973,
+        "symbolic_4bit_in_analog_substrate": 0.000461,
+        "symbolic_4bit_no_earn_vulnerability_check": 0.974961
+      }
+    }
+  ],
+  "phase8_rows": [
+    {
+      "seed": 19400,
+      "pop_valence_100f_b_end": 0.03024,
+      "exact_formula_protected_b_end": 0.03034,
+      "analytical_4_vulnerable_floats_b_end": 0.030101
+    },
+    {
+      "seed": 19401,
+      "pop_valence_100f_b_end": 0.050085,
+      "exact_formula_protected_b_end": 0.052456,
+      "analytical_4_vulnerable_floats_b_end": 0.048554
+    },
+    {
+      "seed": 19402,
+      "pop_valence_100f_b_end": 0.029765,
+      "exact_formula_protected_b_end": 0.029274,
+      "analytical_4_vulnerable_floats_b_end": 0.029141
+    },
+    {
+      "seed": 19403,
+      "pop_valence_100f_b_end": 0.065102,
+      "exact_formula_protected_b_end": 0.071667,
+      "analytical_4_vulnerable_floats_b_end": 0.068083
+    },
+    {
+      "seed": 19404,
+      "pop_valence_100f_b_end": 0.065006,
+      "exact_formula_protected_b_end": 0.060055,
+      "analytical_4_vulnerable_floats_b_end": 0.055689
+    },
+    {
+      "seed": 19405,
+      "pop_valence_100f_b_end": 0.023102,
+      "exact_formula_protected_b_end": 0.023133,
+      "analytical_4_vulnerable_floats_b_end": 0.022158
+    },
+    {
+      "seed": 19406,
+      "pop_valence_100f_b_end": 0.015592,
+      "exact_formula_protected_b_end": 0.015832,
+      "analytical_4_vulnerable_floats_b_end": 0.017454
+    },
+    {
+      "seed": 19407,
+      "pop_valence_100f_b_end": 0.03085,
+      "exact_formula_protected_b_end": 0.030606,
+      "analytical_4_vulnerable_floats_b_end": 0.029715
+    }
+  ]
+}

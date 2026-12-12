@@ -1,13 +1,14 @@
 # Research handoff
 
-## Current checkpoint, 2026-12-11 (Phases 1–10 Complete — Next-Gen Frontiers + Constitutive Spatial Adaptive Autopoiesis Certified)
+## Current checkpoint, 2026-12-11 (Post-Audit Reconciled State — Independent Validity Audit `A01`–`A16` Completed; Expansion Moratorium Active)
 
-The program has completed **Phases 1 through 10**, closing all twelve individual empirical/functional Layer 0–6 preconditions, certifying their simultaneous single-organism conjunction ([UNIFIED_ACO_RESULTS_v1_2.md](../UNIFIED_ACO_RESULTS_v1_2.md)), certifying all four Phase 9 Next-Generation Frontiers ([GENESIS_ACO_RESULTS_v1_1.md](../GENESIS_ACO_RESULTS_v1_1.md), [GWT_AST_ACO_RESULTS_v1_2.md](../GWT_AST_ACO_RESULTS_v1_2.md), [NEUROMORPHIC_ACO_RESULTS_v1_5.md](../NEUROMORPHIC_ACO_RESULTS_v1_5.md), [MANUSCRIPT_TOWARD_AN_ARTIFICIAL_COGNITIVE_ORGANISM_v1.md](../MANUSCRIPT_TOWARD_AN_ARTIFICIAL_COGNITIVE_ORGANISM_v1.md)), and certifying **Phase 10 Constitutive Spatial Adaptive Autopoiesis** ([AUTOPOIESIS_GAP_ANALYSIS_v1.md](../AUTOPOIESIS_GAP_ANALYSIS_v1.md), [AUTOPOIETIC_ACO_RESULTS_v1_1.md](../AUTOPOIETIC_ACO_RESULTS_v1_1.md), [EVIDENCE_INDEX_v18.md](../EVIDENCE_INDEX_v18.md), [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v5.md](../C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v5.md)). All historical 2026-12-07 `lab/` handoff entries below remain intact.
+The program has completed **Phases 1–10** and executed the complete **5-Workstream Independent Validity Audit Remediation** ([PHASE8_9_INDEPENDENT_AUDIT_RECONCILIATION_v1.md](../PHASE8_9_INDEPENDENT_AUDIT_RECONCILIATION_v1.md), [EVIDENCE_INDEX_v19.md](../EVIDENCE_INDEX_v19.md), [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v6.md](../C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v6.md), [PHASE8_10_TRANSITIVE_CLOSURE_MANIFEST_v1.json](../PHASE8_10_TRANSITIVE_CLOSURE_MANIFEST_v1.json)). Further architectural expansion (`NG-5` / `Phase 11`) is paused pending independent external replication, prospective pre-execution timestamped freezes, and manuscript revision. All historical 2026-12-07 `lab/` handoff entries below remain intact.
 
-One-command full repository verification from the repository root (PowerShell):
+One-command full repository verification from the repository root (PowerShell — add `--execute-replays` to execute live deterministic same-implementation reproduction across sample Phase 8–10 audit seeds):
 
 ```powershell
 python verify_all.py
+python verify_all.py --skip-pytest --execute-replays
 ```
 
 ## Historical checkpoint, 2026-12-07 (`lab/` Lineage A)
