@@ -26,6 +26,7 @@ CERTIFIED_REPLAYS = (
     "gwt_ast_aco_results_v1_2/confirmatory/audit_replay.json",
     "neuromorphic_aco_results_v1_5/confirmatory/audit_replay.json",
     "autopoietic_aco_results_v1_1/confirmatory/audit_replay.json",
+    "autopoietic_aco_results_v2/confirmatory/audit_replay.json",
 )
 
 CERTIFIED_TEST_PKGS = (
@@ -37,6 +38,7 @@ CERTIFIED_TEST_PKGS = (
     "gwt_ast_aco_v1_2/",
     "neuromorphic_aco_v1_5/",
     "autopoietic_aco_v1_1/",
+    "autopoietic_aco_v2/",
     "phase8_9_audit_remediation_v1/",
 )
 
@@ -98,6 +100,10 @@ def _max_nested_diff(a: object, b: object) -> float:
             (_max_nested_diff(a[k], b[k]) for k in a if k in b and k != "elapsed_s"),
             default=0.0,
         )
+    if isinstance(a, list) and isinstance(b, list):
+        if len(a) != len(b):
+            return float("inf")
+        return max((_max_nested_diff(x, y) for x, y in zip(a, b)), default=0.0)
     if isinstance(a, bool) or isinstance(b, bool):
         return 0.0 if a == b else 1.0
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
@@ -145,6 +151,17 @@ def execute_live_replays() -> bool:
     print(f"  [{'OK' if match10 else 'FAIL'}] LIVE Phase10 (autopoietic_aco_v1_1) seed={orig10['seed']}: max_arm_err={err10:.2e}, checks_match={fresh10['checks'] == orig10['checks']}")
     if not match10:
         ok = False
+    # Phase 10 v2 live deterministic reproduction on first confirmatory audit seed (20100)
+    from autopoietic_aco_v2.runner import run_single_seed as run_v2_seed
+
+    jsonl_v2 = (ROOT / "autopoietic_aco_results_v2/confirmatory/results.jsonl").read_text(encoding="utf-8").splitlines()
+    orig_v2 = json.loads(jsonl_v2[0])
+    fresh_v2 = run_v2_seed(int(orig_v2["seed"]))
+    err_v2 = _max_nested_diff(fresh_v2["arms"], orig_v2["arms"])
+    match_v2 = (fresh_v2["checks"] == orig_v2["checks"]) and (err_v2 == 0.0)
+    print(f"  [{'OK' if match_v2 else 'FAIL'}] LIVE Phase10-v2 (autopoietic_aco_v2) seed={orig_v2['seed']}: max_arm_err={err_v2:.2e}, checks_match={fresh_v2['checks'] == orig_v2['checks']}")
+    if not match_v2:
+        ok = False
     return ok
 
 
@@ -157,6 +174,7 @@ def verify_governance_flags() -> bool:
         "gwt_ast_aco_results_v1_2/confirmatory/summary.json",
         "neuromorphic_aco_results_v1_5/confirmatory/summary.json",
         "autopoietic_aco_results_v1_1/confirmatory/summary.json",
+        "autopoietic_aco_results_v2/confirmatory/summary.json",
     ):
         p = ROOT / rel
         if not p.exists():
@@ -169,9 +187,18 @@ def verify_governance_flags() -> bool:
             gov.get("bounded_finite_horizon") is not True
             or gov.get("open_ended_goal_preservation") is not False
             or gov.get("c7_phenomenal_claim_made") is not False
+            or ("physical_biochemistry_synthesized" in gov and gov.get("physical_biochemistry_synthesized") is not False)
+            or ("thermodynamic_closure_claimed" in gov and gov.get("thermodynamic_closure_claimed") is not False)
         ):
             print(f"  [FAIL] Governance flag violation in {rel}: {gov}")
             ok = False
+        if rel == "autopoietic_aco_results_v2/confirmatory/summary.json":
+            if (
+                gov.get("physical_biochemistry_synthesized") is not False
+                or gov.get("thermodynamic_closure_claimed") is not False
+            ):
+                print(f"  [FAIL] Missing v2 standing honesty flags in {rel}: {gov}")
+                ok = False
     return ok
 
 

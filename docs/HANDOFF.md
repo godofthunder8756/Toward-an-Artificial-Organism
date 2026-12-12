@@ -1,8 +1,8 @@
 # Research handoff
 
-## Current checkpoint, 2026-12-11 (Post-Audit Reconciled State — Independent Validity Audit `A01`–`A16` Completed; Expansion Moratorium Active)
+## Current checkpoint, 2026-12-12 (Post-Audit Reconciled State — Phase 8–9 `A01`–`A16` + Phase 10 `P10-01`–`P10-10` Completed; Expansion Moratorium Active)
 
-The program has completed **Phases 1–10** and executed the complete **5-Workstream Independent Validity Audit Remediation** ([PHASE8_9_INDEPENDENT_AUDIT_RECONCILIATION_v1.md](../PHASE8_9_INDEPENDENT_AUDIT_RECONCILIATION_v1.md), [EVIDENCE_INDEX_v19.md](../EVIDENCE_INDEX_v19.md), [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v6.md](../C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v6.md), [PHASE8_10_TRANSITIVE_CLOSURE_MANIFEST_v1.json](../PHASE8_10_TRANSITIVE_CLOSURE_MANIFEST_v1.json)). Further architectural expansion (`NG-5` / `Phase 11`) is paused pending independent external replication, prospective pre-execution timestamped freezes, and manuscript revision. All historical 2026-12-07 `lab/` handoff entries below remain intact.
+The program has completed **Phases 1–10**, executed the **Phase 8–9 Independent Validity Audit Remediation (`A01`–`A16`)** ([PHASE8_9_INDEPENDENT_AUDIT_RECONCILIATION_v1.md](../PHASE8_9_INDEPENDENT_AUDIT_RECONCILIATION_v1.md)), and executed the **Phase 10 Independent Validity Audit Remediation (`P10-01`–`P10-10`)** under verifiable two-commit prospective freeze chronology (Commit `012da67c` -> confirmatory `20100..20131`, [PHASE10_INDEPENDENT_AUDIT_RECONCILIATION_v1.md](../PHASE10_INDEPENDENT_AUDIT_RECONCILIATION_v1.md), [EVIDENCE_INDEX_v20.md](../EVIDENCE_INDEX_v20.md), [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v7.md](../C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v7.md)). Further architectural expansion (`NG-5` / `Phase 11` / Layer 0–6 integration) remains paused pending external independent replication and manuscript revision. All historical 2026-12-07 `lab/` handoff entries below remain intact.
 
 One-command full repository verification from the repository root (PowerShell — add `--execute-replays` to execute live deterministic same-implementation reproduction across sample Phase 8–10 audit seeds):
 
