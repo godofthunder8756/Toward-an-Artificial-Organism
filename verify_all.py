@@ -24,6 +24,7 @@ CERTIFIED_REPLAYS = (
     "genesis_aco_results_v1_1/confirmatory/audit_replay.json",
     "gwt_ast_aco_results_v1_2/confirmatory/audit_replay.json",
     "neuromorphic_aco_results_v1_5/confirmatory/audit_replay.json",
+    "autopoietic_aco_results_v1_1/confirmatory/audit_replay.json",
 )
 
 CERTIFIED_TEST_PKGS = (
@@ -34,6 +35,7 @@ CERTIFIED_TEST_PKGS = (
     "genesis_aco_v1_1/",
     "gwt_ast_aco_v1_2/",
     "neuromorphic_aco_v1_5/",
+    "autopoietic_aco_v1_1/",
 )
 
 
@@ -78,6 +80,7 @@ def verify_governance_flags() -> bool:
         "genesis_aco_results_v1_1/confirmatory/summary.json",
         "gwt_ast_aco_results_v1_2/confirmatory/summary.json",
         "neuromorphic_aco_results_v1_5/confirmatory/summary.json",
+        "autopoietic_aco_results_v1_1/confirmatory/summary.json",
     ):
         p = ROOT / rel
         if not p.exists():
@@ -107,7 +110,7 @@ def main() -> None:
     if bad > 0:
         sys.exit(1)
 
-    print("\n=== 2. Verifying certified Phase 7-9 independent audit/replay records ===")
+    print("\n=== 2. Verifying certified Phase 7-10 independent audit/replay records ===")
     replays = verify_replays()
     if not all(r["all_passed"] for r in replays):
         sys.exit(1)
@@ -119,7 +122,7 @@ def main() -> None:
         sys.exit(1)
 
     if not args.skip_pytest:
-        print("\n=== 4. Running pytest across certified Phase 7-9 packages ===")
+        print("\n=== 4. Running pytest across certified Phase 7-10 packages ===")
         env = dict(os.environ)
         env["OMP_NUM_THREADS"] = "1"
         env["MKL_NUM_THREADS"] = "1"

@@ -8,11 +8,12 @@ unchanged. Zero neural training or consciousness claim is authorized by this
 document.
 
 Governance: [constitution v3](docs/ACI_RESEARCH_CONSTITUTION_v3.md),
-[evidence index v17](EVIDENCE_INDEX_v17.md),
-[C7 dossier v4](C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v4.md),
+[evidence index v18](EVIDENCE_INDEX_v18.md),
+[C7 dossier v5](C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v5.md),
+[autopoiesis gap analysis](AUTOPOIESIS_GAP_ANALYSIS_v1.md),
 [full monograph](MANUSCRIPT_TOWARD_AN_ARTIFICIAL_COGNITIVE_ORGANISM_v1.md).
 
-## 1. Phase 1 through Phase 9 results achieved
+## 1. Phase 1 through Phase 10 results achieved
 
 | Axis / track | Artifact | Status | What changed in architectural belief |
 | --- | --- | --- | --- |
@@ -37,6 +38,7 @@ Governance: [constitution v3](docs/ACI_RESEARCH_CONSTITUTION_v3.md),
 | **Phase 9 NG-2 (`gwt_ast_aco_v1_2`, 12D Content-Rich `GWT` & Single-Focus `AST`)** | [GWT_AST_ACO_RESULTS_v1_2.md](GWT_AST_ACO_RESULTS_v1_2.md), [GWT_AST_ACO_FREEZE_v1_2.json](GWT_AST_ACO_FREEZE_v1_2.json) | **CERTIFIED: `POSITIVE_NG2_CONTENT_RICH_GWT_AND_AST_ACO_ACQUIRED` (`30/32` all-12, $p = 1.23 \times 10^{-7}$, `40/40` `0.00e+00` exact audit/replay)** | **Multi-modal 12D `GWT` (`I10`, `32/32`) & Explicit `AST` (`I11` illusion, `32/32`)**: beats `ScalarBroadcast` (`0.0005` vs `0.4573`), `LocalModular` (`0.0002` vs `0.2505`), `ast_lesion` (`1.0001`), and `world_only_ctrl` (`1.0001`), `b_end = 0.0085` |
 | **Phase 9 NG-3 (`neuromorphic_aco_v1_5`, Physical KCL Circuit, `Phi_MIP^do` & SPICE Blueprint)** | [NEUROMORPHIC_ACO_RESULTS_v1_5.md](NEUROMORPHIC_ACO_RESULTS_v1_5.md), [NEUROMORPHIC_ACO_FREEZE_v1_5.json](NEUROMORPHIC_ACO_FREEZE_v1_5.json), [neuromorphic_aco_circuit_v1.cir](neuromorphic_aco_circuit_v1.cir), [NEUROMORPHIC_HARDWARE_SPEC_v1_2.md](NEUROMORPHIC_HARDWARE_SPEC_v1_2.md) | **CERTIFIED: `POSITIVE_NG3_PHYSICAL_KCL_CIRCUIT_AND_PHI_MIP_ACQUIRED` (`29/32` all-10, $p = 1.28 \times 10^{-6}$, `32/32` `0.00e+00` exact audit/replay)** | **Physical KCL + `±0.5%` CMOS mismatch + `100 uF` capacitor + Interventional `Phi_MIP^do`**: `Phi_MIP^do = 1.5747 nats` (`2.27 bits`) vs `0.0000` on all 4 ablated topologies (`32/32`), `b_end = 0.0358`, `V_cap = 0.82 V`, `48.8 mW` (`physical_hardware_fabricated = False`) |
 | **Phase 9 NG-4 (Monograph, `verify_all.py` & Ethics Charter v2)** | [MANUSCRIPT_TOWARD_AN_ARTIFICIAL_COGNITIVE_ORGANISM_v1.md](MANUSCRIPT_TOWARD_AN_ARTIFICIAL_COGNITIVE_ORGANISM_v1.md), [verify_all.py](verify_all.py), [PRECAUTIONARY_ETHICS_CHARTER_v2.md](PRECAUTIONARY_ETHICS_CHARTER_v2.md), [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v4.md](C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v4.md) | **Completed & Verified** | Complete Phases 1–9 scholarly synthesis, one-command cryptographic/replay/pytest verifier, and formal pre-fabrication ethics red lines (`c7_phenomenal_claim_made = False`) |
+| **Phase 10 — Constitutive Spatial Adaptive Autopoiesis (`autopoietic_aco_v1_1`, Gaps `AP-1`–`AP-5`)** | [AUTOPOIESIS_GAP_ANALYSIS_v1.md](AUTOPOIESIS_GAP_ANALYSIS_v1.md), [AUTOPOIETIC_ACO_RESULTS_v1_1.md](AUTOPOIETIC_ACO_RESULTS_v1_1.md), [AUTOPOIETIC_ACO_FREEZE_v1_1.json](AUTOPOIETIC_ACO_FREEZE_v1_1.json), [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v5.md](C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v5.md) | **CERTIFIED: `POSITIVE_PHASE10_CONSTITUTIVE_ADAPTIVE_AUTOPOIESIS_ACQUIRED` (`29/32` all-12, $p = 1.28 \times 10^{-6}$, `32/32` on 11/12 criteria, `48/48` `0.00e+00` exact audit/replay)** (pre-review `v1` archived) | **Closes Autopoiesis Gaps `AP-1`–`AP-5`**: homogeneous $32 \times 32$ mass-conserving (`< 1e-10`) translation-invariant (`0.00e+00`) 2D reaction-diffusion protocell (zero `nn.Module`, zero `Q0/Q1`, zero `.backward()`, zero labels); `C = 165.05, M = 70.24, comp = 1.00, disp = 12.96 px` vs medians `0.00..0.007` across all 7 ablations (`32/32` collapse on 6/7 incl. unbiased run-and-tumble `0.0000`; `no_memory_h` beaten `32/32` by `+56.68..+235.46`), $155^\circ$ wound healing (`77.87/1.00` vs `0.00/0.00`), `I12 = +1.90`, `I13 = +22.30` (`physical_biochemistry_synthesized = False`, `c7_phenomenal_claim_made = False`) |
 
 ## 2. Dependency path from current frontier to full ACO (`N1-N5`)
 
