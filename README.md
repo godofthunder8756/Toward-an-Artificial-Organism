@@ -1,4 +1,7 @@
-# Toward an Artificial Organism
+---
+title: Toward an Artificial Organism
+description: A research program on the functional building blocks of artificial organisms.
+---
 
 A research program reverse-engineering the building blocks from which
 something like conscious intelligence could emerge. It uses a provisional
@@ -7,7 +10,10 @@ and a lifetime agent at Layer 5. Proposed building blocks are tested against
 matched simpler accounts, separating causal role, distinctive organization and engineering
 advantage. **No result here is a consciousness claim (`c7_phenomenal_claim_made = False`).**
 
-## Current Program Status (Phases 1–11B + `CG-0`–`CG-8` Certified Under Two-Commit Prospective Freeze Chronology; Audits `A01`–`A16` & `P10-01`–`P10-10` Reconciled)
+## Current program status through Phase 11B
+
+> [!IMPORTANT]
+> The Phase 11 audit confirmed the `E1` performance counts against the tested controls. The gate totals below are historical frozen-run outputs, not independent validation of every scientific interpretation. See the [Phase 11A audit limits](PHASE11A_EMBODIED_ECOLOGY_ADMISSION_DOSSIER_v1.md) and [Phase 11B audit limits](PHASE11B_COGNITIVE_AUTOPOIETIC_CERTIFICATION_DOSSIER_v1.md) for control duplication, parity coverage, and the narrower `CG-4`, `CG-6`, and `CG-7` conclusions.
 
 > **Phase 10 `v3.1` (`CG-0`), Phase 11A (`CG-3`), & Phase 11B (`CG-1,2,4,5,6,7`) Prospective Certifications (`2026-12-12`):** Following the independent validity audits of Phases 8–9 (`A01`–`A16`, [PHASE8_9_INDEPENDENT_AUDIT_RECONCILIATION_v1.md](PHASE8_9_INDEPENDENT_AUDIT_RECONCILIATION_v1.md)) and Phase 10 `v1_1`/`v2`/`v3` (`P10-01`–`P10-10`, [PHASE10_INDEPENDENT_AUDIT_RECONCILIATION_v1.md](PHASE10_INDEPENDENT_AUDIT_RECONCILIATION_v1.md), [PHASE10_V3_AUDIT_RECONCILIATION_v1.md](PHASE10_V3_AUDIT_RECONCILIATION_v1.md)), and under the `2026-12-12` bounded local software-simulation authorization in [PRECAUTIONARY_ETHICS_CHARTER_v3.md](PRECAUTIONARY_ETHICS_CHARTER_v3.md), three strictly two-commit-frozen confirmatory campaigns closed the empirical two-world schism between autopoiesis and embodied cognition:
 > 1. **`CG-0` (`autopoietic_aco_v3_1`, `e837134d` -> `225a30ef`):** **`32 / 32`** (`100%`, $p = 2.33 \times 10^{-10}$, **`4 / 4` gates**; `1,152/1,152` sealed checkpoints, `99.982%` membrane replacement, `28/28` `0.00e+00` replays, **`2.132e-14`** clean-room pure-NumPy parity across all 6 arms; noise-soup genesis & spatial-`H` exclusivity preserved `REFUTED`; [PHASE10_V3_1_CERTIFICATION_DOSSIER_v1.md](PHASE10_V3_1_CERTIFICATION_DOSSIER_v1.md)).

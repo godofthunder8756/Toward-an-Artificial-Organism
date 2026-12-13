@@ -324,6 +324,35 @@ def verify_raw_evals_and_audits() -> bool:
         if not matched:
             ok = False
 
+    # Verify Phase 11A & 11B raw trial grid completeness (exact mode x seed grid + 29 checkpoints per trial)
+    for rel, exp_modes, exp_seeds in (
+        (
+            "embodied_ecology_results_v1/confirmatory/raw_trials.json",
+            ("oracle", "fixed_reflex", "scalar_only", "symbolic_4bit", "no_local_plasticity"),
+            list(range(23100, 23132)),
+        ),
+        (
+            "cognitive_autopoietic_aco_results_v1/confirmatory/raw_trials.json",
+            ("full_cognitive", "no_efference", "inv_efference", "no_second_order", "meta_swap", "no_local_plasticity", "fixed_reflex"),
+            list(range(24100, 24132)),
+        ),
+    ):
+        p = ROOT / rel
+        if not p.exists():
+            print(f"  [MISSING] {rel}")
+            ok = False
+            continue
+        raw_d = json.loads(p.read_text(encoding="utf-8"))
+        trials = raw_d.get("trials", [])
+        seen = {(r.get("mode"), int(r.get("seed", -1))) for r in trials}
+        expected = {(m, s) for m in exp_modes for s in exp_seeds}
+        cp_times_expected = list(range(50, 1451, 50))
+        cps_ok = all([int(cp["t"]) for cp in r.get("checkpoints", [])] == cp_times_expected for r in trials)
+        grid_ok = (len(trials) == len(expected)) and (seen == expected) and cps_ok
+        print(f"  [{'OK' if grid_ok else 'FAIL'}] {rel}: complete_grid={grid_ok} ({len(trials)}/{len(expected)} trials, 29 CPs/trial={cps_ok})")
+        if not grid_ok:
+            ok = False
+
     # Verify Phase 11A & 11B clean-room pure-NumPy parity and Phase 11B CG-4/CG-6/CG-7 mechanistic assays
     for rel in (
         "embodied_ecology_results_v1/confirmatory/numpy_reference_parity.json",
