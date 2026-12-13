@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import subprocess
 import sys
@@ -29,6 +30,8 @@ CERTIFIED_REPLAYS = (
     "autopoietic_aco_results_v2/confirmatory/audit_replay.json",
     "autopoietic_aco_results_v3/confirmatory/audit_replay.json",
     "autopoietic_aco_results_v3_1/confirmatory/audit_replay.json",
+    "embodied_ecology_results_v1/confirmatory/replay_verification.json",
+    "cognitive_autopoietic_aco_results_v1/confirmatory/replay_verification.json",
 )
 
 CERTIFIED_TEST_PKGS = (
@@ -43,6 +46,8 @@ CERTIFIED_TEST_PKGS = (
     "autopoietic_aco_v2/",
     "autopoietic_aco_v3/",
     "autopoietic_aco_v3_1/",
+    "embodied_ecology_v1/",
+    "cognitive_autopoietic_aco_v1/",
     "phase8_9_audit_remediation_v1/",
 )
 
@@ -53,7 +58,7 @@ def verify_all_freezes() -> tuple[int, int, int]:
     mismatches = 0
     for f in freezes:
         rec = json.loads(f.read_text(encoding="utf-8"))
-        hash_map = rec.get("source_hashes") or rec.get("files") or {}
+        hash_map = rec.get("source_hashes") or rec.get("files") or rec.get("file_hashes_sha256") or {}
         for rel, expected in hash_map.items():
             checked_files += 1
             p = ROOT / rel
@@ -90,10 +95,22 @@ def verify_replays() -> list[dict[str, object]]:
             out.append({"path": rel, "exists": False, "all_passed": False})
             continue
         d = json.loads(p.read_text(encoding="utf-8"))
-        ok = bool(d.get("all_passed"))
-        n_rep = int(d.get("n_replays", 0))
-        n_aud = int(d.get("n_audits", 0))
-        err = d.get("max_abs_err", None)
+        if "all_exact_zero_diff" in d:
+            n_rep = int(d.get("n_replayed", 0))
+            n_aud = len(d.get("checks", []))
+            err = d.get("max_abs_diff", None)
+            ok = (
+                bool(d.get("all_exact_zero_diff"))
+                and n_rep > 0
+                and n_rep == n_aud
+                and isinstance(err, (int, float))
+                and float(err) == 0.0
+            )
+        else:
+            ok = bool(d.get("all_passed"))
+            n_rep = int(d.get("n_replays", 0))
+            n_aud = int(d.get("n_audits", 0))
+            err = d.get("max_abs_err", None)
         tag = "OK" if ok else "FAIL"
         err_s = f", max_err={err:.2e}" if isinstance(err, (int, float)) else ""
         print(f"  [{tag}] {rel}: {n_rep}/{n_aud} deterministic same-implementation replays{err_s}")
@@ -119,7 +136,7 @@ def _max_nested_diff(a: object, b: object) -> float:
 
 
 def execute_live_replays() -> bool:
-    """Actually execute deterministic same-implementation reproduction on one live audit seed per Phase 8-10 study."""
+    """Actually execute deterministic same-implementation reproduction on one live audit seed per Phase 8-11B study."""
     os.environ["OMP_NUM_THREADS"] = "1"
     os.environ["MKL_NUM_THREADS"] = "1"
     os.environ["OPENBLAS_NUM_THREADS"] = "1"
@@ -191,6 +208,30 @@ def execute_live_replays() -> bool:
     print(f"  [{'OK' if match_v31 else 'FAIL'}] LIVE Phase10-v3.1 (autopoietic_aco_v3_1) seed={orig_v31['seed']}: max_arm_err={err_v31:.2e}, checks_match={fresh_v31['checks'] == orig_v31['checks']}")
     if not match_v31:
         ok = False
+
+    # Phase 11A live deterministic reproduction on first confirmatory oracle seed (23100)
+    from embodied_ecology_v1.ecology import run_trial as run_11a_trial
+
+    raw_11a = json.loads((ROOT / "embodied_ecology_results_v1/confirmatory/raw_trials.json").read_text(encoding="utf-8"))
+    orig_11a = next(r for r in raw_11a["trials"] if r["mode"] == "oracle" and int(r["seed"]) == 23100)
+    fresh_11a = run_11a_trial("oracle", 23100)
+    err_11a = _max_nested_diff(fresh_11a, orig_11a)
+    match_11a = (fresh_11a["passed"] == orig_11a["passed"]) and (err_11a == 0.0)
+    print(f"  [{'OK' if match_11a else 'FAIL'}] LIVE Phase11A (embodied_ecology_v1) oracle seed=23100: max_err={err_11a:.2e}, passed_match={fresh_11a['passed'] == orig_11a['passed']}")
+    if not match_11a:
+        ok = False
+
+    # Phase 11B live deterministic reproduction on first confirmatory full_cognitive seed (24100)
+    from cognitive_autopoietic_aco_v1.organism import run_trial as run_11b_trial
+
+    raw_11b = json.loads((ROOT / "cognitive_autopoietic_aco_results_v1/confirmatory/raw_trials.json").read_text(encoding="utf-8"))
+    orig_11b = next(r for r in raw_11b["trials"] if r["mode"] == "full_cognitive" and int(r["seed"]) == 24100)
+    fresh_11b = run_11b_trial("full_cognitive", 24100)
+    err_11b = _max_nested_diff(fresh_11b, orig_11b)
+    match_11b = (fresh_11b["passed"] == orig_11b["passed"]) and (err_11b == 0.0)
+    print(f"  [{'OK' if match_11b else 'FAIL'}] LIVE Phase11B (cognitive_autopoietic_aco_v1) full_cognitive seed=24100: max_err={err_11b:.2e}, passed_match={fresh_11b['passed'] == orig_11b['passed']}")
+    if not match_11b:
+        ok = False
     return ok
 
 
@@ -206,6 +247,8 @@ def verify_governance_flags() -> bool:
         "autopoietic_aco_results_v2/confirmatory/summary.json",
         "autopoietic_aco_results_v3/confirmatory/summary.json",
         "autopoietic_aco_results_v3_1/confirmatory/summary.json",
+        "embodied_ecology_results_v1/confirmatory/summary.json",
+        "cognitive_autopoietic_aco_results_v1/confirmatory/summary.json",
     ):
         p = ROOT / rel
         if not p.exists():
@@ -213,11 +256,12 @@ def verify_governance_flags() -> bool:
             continue
         raw = json.loads(p.read_text(encoding="utf-8"))
         s = raw.get("summary", raw)
-        gov = s.get("precautionary_governance") or s.get("governance_flags") or {}
+        gov = s.get("precautionary_governance") or s.get("governance_flags") or s.get("governance_locks") or {}
         if (
             gov.get("bounded_finite_horizon") is not True
             or gov.get("open_ended_goal_preservation") is not False
             or gov.get("c7_phenomenal_claim_made") is not False
+            or ("physical_hardware_fabricated" in gov and gov.get("physical_hardware_fabricated") is not False)
             or ("physical_biochemistry_synthesized" in gov and gov.get("physical_biochemistry_synthesized") is not False)
             or ("thermodynamic_closure_claimed" in gov and gov.get("thermodynamic_closure_claimed") is not False)
         ):
@@ -227,6 +271,8 @@ def verify_governance_flags() -> bool:
             "autopoietic_aco_results_v2/confirmatory/summary.json",
             "autopoietic_aco_results_v3/confirmatory/summary.json",
             "autopoietic_aco_results_v3_1/confirmatory/summary.json",
+            "embodied_ecology_results_v1/confirmatory/summary.json",
+            "cognitive_autopoietic_aco_results_v1/confirmatory/summary.json",
         ):
             if (
                 gov.get("physical_biochemistry_synthesized") is not False
@@ -234,16 +280,25 @@ def verify_governance_flags() -> bool:
             ):
                 print(f"  [FAIL] Missing standing honesty flags in {rel}: {gov}")
                 ok = False
+        if rel in (
+            "embodied_ecology_results_v1/confirmatory/summary.json",
+            "cognitive_autopoietic_aco_results_v1/confirmatory/summary.json",
+        ):
+            if gov.get("physical_hardware_fabricated") is not False:
+                print(f"  [FAIL] Missing physical_hardware_fabricated=False in {rel}: {gov}")
+                ok = False
     return ok
 
 
 def verify_raw_evals_and_audits() -> bool:
-    """Verify archived zero-import independent raw evaluators and audit-battery governance flags."""
+    """Verify archived zero-import independent raw evaluators, clean-room NumPy parity, and audit batteries."""
     ok = True
     for rel in (
         "autopoietic_aco_results_v2/confirmatory/independent_raw_eval.json",
         "autopoietic_aco_results_v3/confirmatory/independent_raw_eval.json",
         "autopoietic_aco_results_v3_1/confirmatory/independent_raw_eval.json",
+        "embodied_ecology_results_v1/confirmatory/independent_raw_eval.json",
+        "cognitive_autopoietic_aco_results_v1/confirmatory/independent_raw_eval.json",
     ):
         p = ROOT / rel
         if not p.exists():
@@ -251,7 +306,11 @@ def verify_raw_evals_and_audits() -> bool:
             ok = False
             continue
         d = json.loads(p.read_text(encoding="utf-8"))
-        if "exact_match_with_summary" in d:
+        if "modes" in d:
+            matched = (d.get("exact_match_with_summary") is True) and bool((d.get("gates") or {}).get("all_gates_pass"))
+            primary = "oracle" if "oracle" in d["modes"] else "full_cognitive"
+            n_pass = d["modes"][primary]["n_pass"]
+        elif "exact_match_with_summary" in d:
             matched = (d.get("exact_match_with_summary") is True) and (d.get("mismatches") == [])
             n_pass = d.get("recomputed_n_pass_all")
         else:
@@ -263,6 +322,41 @@ def verify_raw_evals_and_audits() -> bool:
             n_pass = d.get("recomputed_pass_all")
         print(f"  [{'OK' if matched else 'FAIL'}] {rel}: exact_match={matched}, n_pass={n_pass}/{d.get('n_seeds')}")
         if not matched:
+            ok = False
+
+    # Verify Phase 11A & 11B clean-room pure-NumPy parity and Phase 11B CG-4/CG-6/CG-7 mechanistic assays
+    for rel in (
+        "embodied_ecology_results_v1/confirmatory/numpy_reference_parity.json",
+        "cognitive_autopoietic_aco_results_v1/confirmatory/numpy_reference_parity.json",
+    ):
+        p = ROOT / rel
+        if not p.exists():
+            print(f"  [MISSING] {rel}")
+            ok = False
+            continue
+        d = json.loads(p.read_text(encoding="utf-8"))
+        max_d = float(d.get("max_abs_diff_overall", float("inf")))
+        within = bool(d.get("all_within_1e_10")) and math.isfinite(max_d) and (max_d < 1e-10)
+        print(f"  [{'OK' if within else 'FAIL'}] {rel}: all_within_1e_10={within} (max_diff={max_d:.2e})")
+        if not within:
+            ok = False
+
+    p_11b_assays = ROOT / "cognitive_autopoietic_aco_results_v1/confirmatory/mechanistic_assays.json"
+    if not p_11b_assays.exists():
+        print("  [MISSING] cognitive_autopoietic_aco_results_v1/confirmatory/mechanistic_assays.json")
+        ok = False
+    else:
+        a = json.loads(p_11b_assays.read_text(encoding="utf-8"))
+        cg4_ok = bool((a.get("cg4_reafference_counterfactual") or {}).get("all_pass"))
+        cg6_ok = bool((a.get("cg6_allostatic_conflict") or {}).get("allostatic_double_dissociation_pass"))
+        cg7 = a.get("cg7_operating_mip") or {}
+        cg7_ok = bool(cg7.get("cg7_counterexample_proof_pass")) and bool(cg7.get("all_nulls_rejected"))
+        all_a = cg4_ok and cg6_ok and cg7_ok
+        print(
+            f"  [{'OK' if all_a else 'FAIL'}] cognitive_autopoietic_aco_results_v1/confirmatory/mechanistic_assays.json: "
+            f"CG4={cg4_ok}, CG6={cg6_ok}, CG7={cg7_ok} (bidir_viab_mip={float(cg7.get('median_bidir_viab_mip', 0.0)):.3f}, 4/4 nulls rejected={cg7.get('all_nulls_rejected')})"
+        )
+        if not all_a:
             ok = False
 
     for rel in (
@@ -340,7 +434,7 @@ def verify_raw_evals_and_audits() -> bool:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verify all frozen manifests, transitive closures, replays, governance flags, and tests.")
     parser.add_argument("--skip-pytest", action="store_true", help="Skip pytest suite (fast cryptographic & replay check only)")
-    parser.add_argument("--execute-replays", action="store_true", help="Execute live deterministic same-implementation reproduction on sample Phase 8-10 audit seeds")
+    parser.add_argument("--execute-replays", action="store_true", help="Execute live deterministic same-implementation reproduction on sample Phase 8-11B audit seeds")
     args = parser.parse_args()
 
     print("=== 1. Verifying all repository SHA-256 freeze manifests ===")
@@ -355,7 +449,7 @@ def main() -> None:
         if bad_tc > 0:
             sys.exit(1)
 
-    print("\n=== 2. Verifying archived Phase 7-10 deterministic same-implementation replay records ===")
+    print("\n=== 2. Verifying archived Phase 7-11B deterministic same-implementation replay records ===")
     replays = verify_replays()
     if not all(r["all_passed"] for r in replays):
         sys.exit(1)
@@ -373,7 +467,7 @@ def main() -> None:
         sys.exit(1)
 
     if not args.skip_pytest:
-        print("\n=== 4. Running pytest across certified Phase 7-10 packages ===")
+        print("\n=== 4. Running pytest across certified Phase 7-11B packages ===")
         env = dict(os.environ)
         env["OMP_NUM_THREADS"] = "1"
         env["MKL_NUM_THREADS"] = "1"
