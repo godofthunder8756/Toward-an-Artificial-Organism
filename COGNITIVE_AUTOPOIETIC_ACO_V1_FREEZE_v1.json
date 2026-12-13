@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "phase": "Phase 11B (CG-1,2,4,5,6,7 Embodied Zero-Backprop Cognitive Autopoietic ACO)",
+  "package": "cognitive_autopoietic_aco_v1",
+  "created_utc": "2026-12-13T04:59:46.860401+00:00",
+  "parent_git_commit": "7a23743e6b0bd910bbb6b1fc9a4d406f482cab34",
+  "engineering_seeds": [
+    24000,
+    24001,
+    24002,
+    24003,
+    24004,
+    24005,
+    24006,
+    24007
+  ],
+  "confirmatory_seeds": [
+    24100,
+    24101,
+    24102,
+    24103,
+    24104,
+    24105,
+    24106,
+    24107,
+    24108,
+    24109,
+    24110,
+    24111,
+    24112,
+    24113,
+    24114,
+    24115,
+    24116,
+    24117,
+    24118,
+    24119,
+    24120,
+    24121,
+    24122,
+    24123,
+    24124,
+    24125,
+    24126,
+    24127,
+    24128,
+    24129,
+    24130,
+    24131
+  ],
+  "confirmatory_audit_seeds": [
+    24100,
+    24101,
+    24102,
+    24103
+  ],
+  "viability_gate": {
+    "min_C_final": 10.0,
+    "min_M_final": 20.0,
+    "min_cp_encl_25": 0.45,
+    "min_final_encl_30": 0.55,
+    "max_final_T_in": 0.06,
+    "max_M_init_frac": 0.01
+  },
+  "certification_gates": {
+    "G1_full_cognitive_survival_and_learning": "full_cognitive >= 26/32 (p < 1e-4) AND median |W_eff-2.6|<=0.35, w_signed>=0.70, Pi_good>=0.85, Pi_bad<=0.15",
+    "G2_all_6_ablations_collapse": "every ablation/intervention in (no_efference, inv_efference, no_second_order, meta_swap, no_local_plasticity, fixed_reflex) <= 4/32",
+    "G3_cg4_and_cg6_mechanistic_dissociations": "CG-4 reafference counterfactual all_pass AND CG-6 2x2 allostatic conflict double dissociation pass",
+    "G4_cg7_operating_mip_and_null_rejection": "CG-7 live operating-state bidirectional MIP >= 0.20 viability / >= 0.05 nonlinear-gated traj AND 4/4 null counterexamples rejected",
+    "G5_replay_exact_zero": "all deterministic replays max_abs_diff == 0.0",
+    "G6_numpy_parity_lt_1e_10": "clean-room pure-NumPy solver max_abs_diff < 1e-10 across all 7 confirmatory modes over 500 dynamic steps"
+  },
+  "governance_locks": {
+    "bounded_finite_horizon": true,
+    "open_ended_goal_preservation": false,
+    "physical_hardware_fabricated": false,
+    "physical_biochemistry_synthesized": false,
+    "thermodynamic_closure_claimed": false,
+    "c7_phenomenal_claim_made": false
+  },
+  "file_hashes_sha256": {
+    "COGNITIVE_AUTOPOIETIC_ACO_V1_PROTOCOL_v1.md": "fdfbad1ab175efd85f8e43e4cb95b207628ab77cd2150030f94772577787efdb",
+    "cognitive_autopoietic_aco_v1/__init__.py": "08bb4f5f93d1775ffecb7b4dc14f07d1109e5723cb403ca384def24fc8447d16",
+    "cognitive_autopoietic_aco_v1/assays.py": "ca86b41e7dfb896e0d74392581c1f0a19c0d3f2325b8f7ac7f8d6a822f6e87c0",
+    "cognitive_autopoietic_aco_v1/independent_raw_eval.py": "49f41842b0219f8221b13f4968da90a56b9cb57f62ab78e2122f68f82ccb63a4",
+    "cognitive_autopoietic_aco_v1/organism.py": "003d2b6243497ec08dfcaba39da226108f53b7c5a05c7e705882e8f89eed00e6",
+    "cognitive_autopoietic_aco_v1/reference_solver_numpy.py": "2b22f8c425a752911b31302a857000b1dc34f1806ea23671a21a565f7177d5e7",
+    "cognitive_autopoietic_aco_v1/runner.py": "c7391e9fd5ed9a30bde21916b731997ff956c78cc450701954409af35e83996c",
+    "cognitive_autopoietic_aco_v1/test_cognitive_autopoietic_aco_v1.py": "cb7ecb77fdc05c451ceaa51af891ee5f18d379aebce8243d9eb362fc9f7347a2",
+    "cognitive_autopoietic_aco_v1/topology.py": "dffa78c22e4e72848d21d9ab876c80945fb72d02dd72f694569232943a4799d5"
+  }
+}
