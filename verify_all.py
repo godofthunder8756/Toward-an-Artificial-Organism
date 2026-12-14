@@ -33,6 +33,7 @@ CERTIFIED_REPLAYS = (
     "embodied_ecology_results_v1/confirmatory/replay_verification.json",
     "cognitive_autopoietic_aco_results_v1/confirmatory/replay_verification.json",
     "phase11_remediation_results_v2/confirmatory/replay_verification.json",
+    "embodied_predictive_field_results_v1/confirmatory/replay_verification.json",
 )
 
 CERTIFIED_TEST_PKGS = (
@@ -50,6 +51,7 @@ CERTIFIED_TEST_PKGS = (
     "embodied_ecology_v1/",
     "cognitive_autopoietic_aco_v1/",
     "phase11_remediation_v2/",
+    "embodied_predictive_field_v1/",
     "phase8_9_audit_remediation_v1/",
 )
 
@@ -99,12 +101,15 @@ def verify_replays() -> list[dict[str, object]]:
         d = json.loads(p.read_text(encoding="utf-8"))
         if "all_exact_zero_diff" in d:
             n_rep = int(d.get("n_replayed", 0))
-            n_aud = len(d.get("checks", []))
+            checks = d.get("checks", [])
+            n_aud = len(checks)
             err = d.get("max_abs_diff", None)
             sha_ok = bool(d.get("all_state_tensors_sha256_exact", True))
+            pm_ok = all(bool(c.get("passed_match")) for c in checks if "passed_match" in c)
             ok = (
                 bool(d.get("all_exact_zero_diff"))
                 and sha_ok
+                and pm_ok
                 and n_rep > 0
                 and n_rep == n_aud
                 and isinstance(err, (int, float))
@@ -249,6 +254,22 @@ def execute_live_replays() -> bool:
     print(f"  [{'OK' if match_11v2 else 'FAIL'}] LIVE Phase11-v2 (phase11_remediation_v2) full_cognitive seed=25100: max_err={err_11v2:.2e}, all_10_tensors_sha256={sha_11v2}")
     if not match_11v2:
         ok = False
+
+    # Phase 12A live full-array deterministic reproduction on confirmatory F1 full_predictive seed (26100)
+    from embodied_predictive_field_v1.organism import run_trial as run_12a_trial
+
+    raw_12a = json.loads((ROOT / "embodied_predictive_field_results_v1/confirmatory/raw_trials.json").read_text(encoding="utf-8"))
+    orig_12a = next(
+        r for r in raw_12a["trials"]
+        if r["family"] == "F1_bait_trap_corrupt" and r["mode"] == "full_predictive" and int(r["seed"]) == 26100
+    )
+    fresh_12a = run_12a_trial("F1_bait_trap_corrupt", "full_predictive", 26100)
+    err_12a = _max_nested_diff(fresh_12a, orig_12a)
+    sha_12a = fresh_12a.get("final_state_sha256") == orig_12a.get("final_state_sha256")
+    match_12a = (fresh_12a["passed"] == orig_12a["passed"]) and (err_12a == 0.0) and sha_12a
+    print(f"  [{'OK' if match_12a else 'FAIL'}] LIVE Phase12A (embodied_predictive_field_v1) F1 full_predictive seed=26100: max_err={err_12a:.2e}, all_10_tensors_sha256={sha_12a}")
+    if not match_12a:
+        ok = False
     return ok
 
 
@@ -267,6 +288,7 @@ def verify_governance_flags() -> bool:
         "embodied_ecology_results_v1/confirmatory/summary.json",
         "cognitive_autopoietic_aco_results_v1/confirmatory/summary.json",
         "phase11_remediation_results_v2/confirmatory/summary.json",
+        "embodied_predictive_field_results_v1/confirmatory/summary.json",
     ):
         p = ROOT / rel
         if not p.exists():
@@ -292,6 +314,7 @@ def verify_governance_flags() -> bool:
             "embodied_ecology_results_v1/confirmatory/summary.json",
             "cognitive_autopoietic_aco_results_v1/confirmatory/summary.json",
             "phase11_remediation_results_v2/confirmatory/summary.json",
+            "embodied_predictive_field_results_v1/confirmatory/summary.json",
         ):
             if (
                 gov.get("physical_biochemistry_synthesized") is not False
@@ -303,6 +326,7 @@ def verify_governance_flags() -> bool:
             "embodied_ecology_results_v1/confirmatory/summary.json",
             "cognitive_autopoietic_aco_results_v1/confirmatory/summary.json",
             "phase11_remediation_results_v2/confirmatory/summary.json",
+            "embodied_predictive_field_results_v1/confirmatory/summary.json",
         ):
             if gov.get("physical_hardware_fabricated") is not False:
                 print(f"  [FAIL] Missing physical_hardware_fabricated=False in {rel}: {gov}")
@@ -394,11 +418,90 @@ def verify_raw_evals_and_audits() -> bool:
     if not p11v2_ok:
         ok = False
 
-    # Verify Phase 11A, 11B, & 11 v2 clean-room pure-NumPy parity and mechanistic assays
+    # Live independent recomputation of Phase 12A raw evaluator directly from raw files
+    # Verifies honest NEGATIVE_OR_INCOMPLETE (5/7 gates: G1,G2,G3,G6,G7 pass; unseen G4,G5 fail)
+    # plus full cross-checks against archived independent_raw_eval.json, summary.json, replay, NumPy parity, and all 624 raw rows.
+    from embodied_predictive_field_v1 import independent_raw_eval as p12a_raw_eval
+
+    p12a_dir = ROOT / "embodied_predictive_field_results_v1/confirmatory"
+    p12a_live = p12a_raw_eval.evaluate_dir(p12a_dir)
+    p12a_g = p12a_live.get("gates") or {}
+    p12a_arch_p = p12a_dir / "independent_raw_eval.json"
+    p12a_summ_p = p12a_dir / "summary.json"
+    p12a_rep_p = p12a_dir / "replay_verification.json"
+    p12a_np_p = p12a_dir / "numpy_reference_parity.json"
+    p12a_raw_p = p12a_dir / "raw_trials.json"
+
+    p12a_arch_ok = False
+    p12a_summ_ok = False
+    p12a_rows_ok = False
+    if all(p.exists() for p in (p12a_arch_p, p12a_summ_p, p12a_rep_p, p12a_np_p, p12a_raw_p)):
+        p12a_arch = json.loads(p12a_arch_p.read_text(encoding="utf-8"))
+        p12a_summ = json.loads(p12a_summ_p.read_text(encoding="utf-8"))
+        p12a_rep = json.loads(p12a_rep_p.read_text(encoding="utf-8"))
+        p12a_np = json.loads(p12a_np_p.read_text(encoding="utf-8"))
+        p12a_raw = json.loads(p12a_raw_p.read_text(encoding="utf-8"))
+
+        arch_keys = (
+            "phase", "grid_complete", "all_9_modes_distinct", "duplicate_mode_pairs",
+            "calibration_full_predictive_pass", "calibration_full_predictive_total",
+            "calibration_pooled_binom_p", "heldout_full_predictive_pass",
+            "heldout_full_predictive_total", "heldout_pooled_binom_p",
+            "families", "gates", "recomputed_verdict", "summary_verdict",
+            "exact_match_with_summary",
+        )
+        p12a_arch_ok = all(p12a_arch.get(k) == p12a_live.get(k) for k in arch_keys)
+        summ_keys = (
+            "gates", "all_9_modes_distinct", "duplicate_mode_pairs",
+            "calibration_full_predictive_pass", "calibration_full_predictive_total",
+            "calibration_pooled_binom_p", "heldout_full_predictive_pass",
+            "heldout_full_predictive_total", "heldout_pooled_binom_p",
+            "families",
+        )
+        p12a_summ_ok = (
+            all(p12a_summ.get(k) == p12a_live.get(k) for k in summ_keys)
+            and (p12a_summ.get("replay_max_abs_diff") == p12a_rep.get("max_abs_diff"))
+            and (p12a_summ.get("numpy_post_fork_500_max_abs_diff") == p12a_np.get("max_abs_diff_overall"))
+            and all(bool(c.get("passed_match")) for c in p12a_rep.get("checks", []))
+        )
+        p12a_trials = p12a_raw.get("trials", [])
+        p12a_rows_ok = (len(p12a_trials) == 624) and all(
+            bool(r.get("passed")) == p12a_raw_eval.recompute_trial_pass(r) for r in p12a_trials
+        )
+
+    p12a_ok = (
+        bool(p12a_live.get("grid_complete"))
+        and bool(p12a_live.get("all_9_modes_distinct"))
+        and bool(p12a_live.get("exact_match_with_summary"))
+        and (p12a_live.get("recomputed_verdict") == "NEGATIVE_OR_INCOMPLETE")
+        and bool(p12a_g.get("G1_calibration_families_primary"))
+        and bool(p12a_g.get("G2_triple_mechanistic_dissociation"))
+        and bool(p12a_g.get("G3_baseline_rivals_and_zero_duplicates"))
+        and (p12a_g.get("G4_heldout_f4_zero_shot_xor_corrupt") is False)
+        and (p12a_g.get("G5_heldout_f5_zero_shot_double_shift") is False)
+        and bool(p12a_g.get("G6_full_array_replay_exact"))
+        and bool(p12a_g.get("G7_numpy_500_post_fork_every_step"))
+        and p12a_arch_ok
+        and p12a_summ_ok
+        and p12a_rows_ok
+    )
+    print(
+        f"  [{'OK' if p12a_ok else 'FAIL'}] LIVE embodied_predictive_field_v1/independent_raw_eval.py: "
+        f"verdict={p12a_live.get('recomputed_verdict')}, grid_complete={p12a_live.get('grid_complete')}, "
+        f"all_9_modes_distinct={p12a_live.get('all_9_modes_distinct')}, "
+        f"arch_match={p12a_arch_ok}, summ_match={p12a_summ_ok}, rows_624_ok={p12a_rows_ok}, "
+        f"cal={p12a_live.get('calibration_full_predictive_pass')}/{p12a_live.get('calibration_full_predictive_total')}, "
+        f"heldout={p12a_live.get('heldout_full_predictive_pass')}/{p12a_live.get('heldout_full_predictive_total')}"
+    )
+    if not p12a_ok:
+        ok = False
+
+    # Verify Phase 11A, 11B, 11 v2, & 12A clean-room pure-NumPy parity and mechanistic assays
     for rel in (
         "embodied_ecology_results_v1/confirmatory/numpy_reference_parity.json",
         "cognitive_autopoietic_aco_results_v1/confirmatory/numpy_reference_parity.json",
         "phase11_remediation_results_v2/confirmatory/numpy_reference_parity.json",
+        "embodied_predictive_field_results_v1/confirmatory/numpy_reference_parity.json",
     ):
         p = ROOT / rel
         if not p.exists():
