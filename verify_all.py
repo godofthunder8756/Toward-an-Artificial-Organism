@@ -32,6 +32,7 @@ CERTIFIED_REPLAYS = (
     "autopoietic_aco_results_v3_1/confirmatory/audit_replay.json",
     "embodied_ecology_results_v1/confirmatory/replay_verification.json",
     "cognitive_autopoietic_aco_results_v1/confirmatory/replay_verification.json",
+    "phase11_remediation_results_v2/confirmatory/replay_verification.json",
 )
 
 CERTIFIED_TEST_PKGS = (
@@ -48,6 +49,7 @@ CERTIFIED_TEST_PKGS = (
     "autopoietic_aco_v3_1/",
     "embodied_ecology_v1/",
     "cognitive_autopoietic_aco_v1/",
+    "phase11_remediation_v2/",
     "phase8_9_audit_remediation_v1/",
 )
 
@@ -99,8 +101,10 @@ def verify_replays() -> list[dict[str, object]]:
             n_rep = int(d.get("n_replayed", 0))
             n_aud = len(d.get("checks", []))
             err = d.get("max_abs_diff", None)
+            sha_ok = bool(d.get("all_state_tensors_sha256_exact", True))
             ok = (
                 bool(d.get("all_exact_zero_diff"))
+                and sha_ok
                 and n_rep > 0
                 and n_rep == n_aud
                 and isinstance(err, (int, float))
@@ -232,6 +236,19 @@ def execute_live_replays() -> bool:
     print(f"  [{'OK' if match_11b else 'FAIL'}] LIVE Phase11B (cognitive_autopoietic_aco_v1) full_cognitive seed=24100: max_err={err_11b:.2e}, passed_match={fresh_11b['passed'] == orig_11b['passed']}")
     if not match_11b:
         ok = False
+
+    # Phase 11 v2 live full-array deterministic reproduction on confirmatory full_cognitive seed (25100)
+    from phase11_remediation_v2.organism import run_trial as run_11v2_trial
+
+    raw_11v2 = json.loads((ROOT / "phase11_remediation_results_v2/confirmatory/raw_trials.json").read_text(encoding="utf-8"))
+    orig_11v2 = next(r for r in raw_11v2["trials"] if r["mode"] == "full_cognitive" and int(r["seed"]) == 25100)
+    fresh_11v2 = run_11v2_trial("full_cognitive", 25100)
+    err_11v2 = _max_nested_diff(fresh_11v2, orig_11v2)
+    sha_11v2 = fresh_11v2.get("final_state_sha256") == orig_11v2.get("final_state_sha256")
+    match_11v2 = (fresh_11v2["passed"] == orig_11v2["passed"]) and (err_11v2 == 0.0) and sha_11v2
+    print(f"  [{'OK' if match_11v2 else 'FAIL'}] LIVE Phase11-v2 (phase11_remediation_v2) full_cognitive seed=25100: max_err={err_11v2:.2e}, all_10_tensors_sha256={sha_11v2}")
+    if not match_11v2:
+        ok = False
     return ok
 
 
@@ -249,6 +266,7 @@ def verify_governance_flags() -> bool:
         "autopoietic_aco_results_v3_1/confirmatory/summary.json",
         "embodied_ecology_results_v1/confirmatory/summary.json",
         "cognitive_autopoietic_aco_results_v1/confirmatory/summary.json",
+        "phase11_remediation_results_v2/confirmatory/summary.json",
     ):
         p = ROOT / rel
         if not p.exists():
@@ -273,6 +291,7 @@ def verify_governance_flags() -> bool:
             "autopoietic_aco_results_v3_1/confirmatory/summary.json",
             "embodied_ecology_results_v1/confirmatory/summary.json",
             "cognitive_autopoietic_aco_results_v1/confirmatory/summary.json",
+            "phase11_remediation_results_v2/confirmatory/summary.json",
         ):
             if (
                 gov.get("physical_biochemistry_synthesized") is not False
@@ -283,6 +302,7 @@ def verify_governance_flags() -> bool:
         if rel in (
             "embodied_ecology_results_v1/confirmatory/summary.json",
             "cognitive_autopoietic_aco_results_v1/confirmatory/summary.json",
+            "phase11_remediation_results_v2/confirmatory/summary.json",
         ):
             if gov.get("physical_hardware_fabricated") is not False:
                 print(f"  [FAIL] Missing physical_hardware_fabricated=False in {rel}: {gov}")
@@ -299,6 +319,7 @@ def verify_raw_evals_and_audits() -> bool:
         "autopoietic_aco_results_v3_1/confirmatory/independent_raw_eval.json",
         "embodied_ecology_results_v1/confirmatory/independent_raw_eval.json",
         "cognitive_autopoietic_aco_results_v1/confirmatory/independent_raw_eval.json",
+        "phase11_remediation_results_v2/confirmatory/independent_raw_eval.json",
     ):
         p = ROOT / rel
         if not p.exists():
@@ -308,7 +329,7 @@ def verify_raw_evals_and_audits() -> bool:
         d = json.loads(p.read_text(encoding="utf-8"))
         if "modes" in d:
             matched = (d.get("exact_match_with_summary") is True) and bool((d.get("gates") or {}).get("all_gates_pass"))
-            primary = "oracle" if "oracle" in d["modes"] else "full_cognitive"
+            primary = "full_cognitive" if "full_cognitive" in d["modes"] else "oracle"
             n_pass = d["modes"][primary]["n_pass"]
         elif "exact_match_with_summary" in d:
             matched = (d.get("exact_match_with_summary") is True) and (d.get("mismatches") == [])
@@ -353,10 +374,31 @@ def verify_raw_evals_and_audits() -> bool:
         if not grid_ok:
             ok = False
 
-    # Verify Phase 11A & 11B clean-room pure-NumPy parity and Phase 11B CG-4/CG-6/CG-7 mechanistic assays
+    # Live independent recomputation of Phase 11 v2 raw evaluator directly from raw files
+    from phase11_remediation_v2 import independent_raw_eval as p11v2_raw_eval
+
+    p11v2_live = p11v2_raw_eval.evaluate_dir(ROOT / "phase11_remediation_results_v2/confirmatory")
+    p11v2_ok = (
+        bool(p11v2_live.get("grid_complete"))
+        and bool(p11v2_live.get("all_11_modes_distinct"))
+        and bool((p11v2_live.get("gates") or {}).get("all_gates_pass"))
+        and bool(p11v2_live.get("exact_match_with_summary"))
+    )
+    print(
+        f"  [{'OK' if p11v2_ok else 'FAIL'}] LIVE phase11_remediation_v2/independent_raw_eval.py: "
+        f"verdict={p11v2_live.get('recomputed_verdict')}, grid_complete={p11v2_live.get('grid_complete')}, "
+        f"all_11_modes_distinct={p11v2_live.get('all_11_modes_distinct')}, "
+        f"CG4={p11v2_live.get('cg4_n_pass')}/8 (sham={p11v2_live.get('cg4_n_sham_pass')}), "
+        f"CG6={p11v2_live.get('cg6_n_seeds_pass')}/8, CG7={p11v2_live.get('cg7_n_seeds_pass')}/8 (5nulls={p11v2_live.get('cg7_all_5_nulls_rejected')})"
+    )
+    if not p11v2_ok:
+        ok = False
+
+    # Verify Phase 11A, 11B, & 11 v2 clean-room pure-NumPy parity and mechanistic assays
     for rel in (
         "embodied_ecology_results_v1/confirmatory/numpy_reference_parity.json",
         "cognitive_autopoietic_aco_results_v1/confirmatory/numpy_reference_parity.json",
+        "phase11_remediation_results_v2/confirmatory/numpy_reference_parity.json",
     ):
         p = ROOT / rel
         if not p.exists():
