@@ -1,0 +1,473 @@
+{
+  "phase": "engineering",
+  "verdict": "ENGINEERING_ONLY",
+  "table": {
+    "low": {
+      "motor": {
+        "0": {
+          "skip": "sensor",
+          "blind": "sensor",
+          "read": {
+            "low": "sensor",
+            "middle": "sensor",
+            "high": "sensor"
+          },
+          "buy": false,
+          "skip_error": 0.521085385284402,
+          "blind_error": 0.5210216365651754,
+          "read_error": 0.5210216365651754
+        },
+        "all": {
+          "skip": "sensor",
+          "blind": "sensor",
+          "read": {
+            "low": "sensor",
+            "middle": "sensor",
+            "high": "sensor"
+          },
+          "buy": false,
+          "skip_error": 0.5210805977426616,
+          "blind_error": 0.5210139062454004,
+          "read_error": 0.5210139062454004
+        },
+        "1": {
+          "skip": "sensor",
+          "blind": "sensor",
+          "read": {
+            "low": "sensor",
+            "middle": "sensor",
+            "high": "sensor"
+          },
+          "buy": false,
+          "skip_error": 0.5210777252176173,
+          "blind_error": 0.5210092680535354,
+          "read_error": 0.5210092680535354
+        }
+      },
+      "resource": {
+        "0": {
+          "skip": "sensor",
+          "blind": "sensor",
+          "read": {
+            "low": "sensor",
+            "middle": "sensor",
+            "high": "world"
+          },
+          "buy": true,
+          "skip_error": 0.7058717577357541,
+          "blind_error": 0.7295847324215313,
+          "read_error": 0.6928003800115876
+        },
+        "all": {
+          "skip": "sensor",
+          "blind": "sensor",
+          "read": {
+            "low": "sensor",
+            "middle": "sensor",
+            "high": "world"
+          },
+          "buy": true,
+          "skip_error": 0.7037646727265976,
+          "blind_error": 0.7277792433451905,
+          "read_error": 0.6913560664673666
+        },
+        "1": {
+          "skip": "sensor",
+          "blind": "sensor",
+          "read": {
+            "low": "sensor",
+            "middle": "sensor",
+            "high": "world"
+          },
+          "buy": true,
+          "skip_error": 0.7025004217211038,
+          "blind_error": 0.726695949899386,
+          "read_error": 0.690489478340834
+        }
+      }
+    },
+    "high": {
+      "motor": {
+        "0": {
+          "skip": "sensor",
+          "blind": "sensor",
+          "read": {
+            "low": "sensor",
+            "middle": "sensor",
+            "high": "sensor"
+          },
+          "buy": false,
+          "skip_error": 0.521085385284402,
+          "blind_error": 0.520830431713819,
+          "read_error": 0.520830431713819
+        },
+        "all": {
+          "skip": "sensor",
+          "blind": "sensor",
+          "read": {
+            "low": "sensor",
+            "middle": "sensor",
+            "high": "sensor"
+          },
+          "buy": false,
+          "skip_error": 0.5210805977426616,
+          "blind_error": 0.5208138752975843,
+          "read_error": 0.5208138752975843
+        },
+        "1": {
+          "skip": "sensor",
+          "blind": "sensor",
+          "read": {
+            "low": "sensor",
+            "middle": "sensor",
+            "high": "sensor"
+          },
+          "buy": false,
+          "skip_error": 0.5210777252176173,
+          "blind_error": 0.5208039414478434,
+          "read_error": 0.5208039414478434
+        }
+      },
+      "resource": {
+        "0": {
+          "skip": "sensor",
+          "blind": "sensor",
+          "read": {
+            "low": "sensor",
+            "middle": "sensor",
+            "high": "world"
+          },
+          "buy": false,
+          "skip_error": 0.7058717577357541,
+          "blind_error": 0.8530470012383018,
+          "read_error": 0.8191588423473068
+        },
+        "all": {
+          "skip": "sensor",
+          "blind": "sensor",
+          "read": {
+            "low": "sensor",
+            "middle": "sensor",
+            "high": "world"
+          },
+          "buy": false,
+          "skip_error": 0.7037646727265976,
+          "blind_error": 0.852993341080207,
+          "read_error": 0.8194769637504304
+        },
+        "1": {
+          "skip": "sensor",
+          "blind": "sensor",
+          "read": {
+            "low": "sensor",
+            "middle": "sensor",
+            "high": "world"
+          },
+          "buy": false,
+          "skip_error": 0.7025004217211038,
+          "blind_error": 0.8529611449853501,
+          "read_error": 0.8196678365923047
+        }
+      }
+    }
+  },
+  "gates": {
+    "replay": true,
+    "paid_control": true
+  },
+  "pooled": {
+    "selective": {
+      "error": 0.6093204836698218,
+      "purchases": 32,
+      "extra": 0.001,
+      "by_price_goal": {
+        "low_motor": 0.5210805977426616,
+        "low_resource": 0.6913560664673666,
+        "high_motor": 0.5210805977426616,
+        "high_resource": 0.7037646727265976
+      }
+    },
+    "never": {
+      "error": 0.6124226352346296,
+      "purchases": 0,
+      "extra": 0.0,
+      "by_price_goal": {
+        "low_motor": 0.5210805977426616,
+        "low_resource": 0.7037646727265976,
+        "high_motor": 0.5210805977426616,
+        "high_resource": 0.7037646727265976
+      }
+    },
+    "always": {
+      "error": 0.6381652029401954,
+      "purchases": 128,
+      "extra": 0.01,
+      "by_price_goal": {
+        "low_motor": 0.5210139062454004,
+        "low_resource": 0.6913560664673666,
+        "high_motor": 0.5208138752975843,
+        "high_resource": 0.8194769637504304
+      }
+    },
+    "goal_only": {
+      "error": 0.6093204836698218,
+      "purchases": 32,
+      "extra": 0.001,
+      "by_price_goal": {
+        "low_motor": 0.5210805977426616,
+        "low_resource": 0.6913560664673666,
+        "high_motor": 0.5210805977426616,
+        "high_resource": 0.7037646727265976
+      }
+    },
+    "blank_only": {
+      "error": 0.6381652029401954,
+      "purchases": 128,
+      "extra": 0.01,
+      "by_price_goal": {
+        "low_motor": 0.5210139062454004,
+        "low_resource": 0.6913560664673666,
+        "high_motor": 0.5208138752975843,
+        "high_resource": 0.8194769637504304
+      }
+    },
+    "no_memory": {
+      "error": 0.6093204836698218,
+      "purchases": 32,
+      "extra": 0.001,
+      "by_price_goal": {
+        "low_motor": 0.5210805977426616,
+        "low_resource": 0.6913560664673666,
+        "high_motor": 0.5210805977426616,
+        "high_resource": 0.7037646727265976
+      }
+    },
+    "inverted": {
+      "error": 0.6093204836698218,
+      "purchases": 32,
+      "extra": 0.001,
+      "by_price_goal": {
+        "low_motor": 0.5210805977426616,
+        "low_resource": 0.6913560664673666,
+        "high_motor": 0.5210805977426616,
+        "high_resource": 0.7037646727265976
+      }
+    },
+    "sham": {
+      "error": 0.6184262778892778,
+      "purchases": 32,
+      "extra": 0.001,
+      "by_price_goal": {
+        "low_motor": 0.5210805977426616,
+        "low_resource": 0.7277792433451905,
+        "high_motor": 0.5210805977426616,
+        "high_resource": 0.7037646727265976
+      }
+    },
+    "simple": {
+      "error": 0.6093204836698218,
+      "purchases": 32,
+      "extra": 0.001,
+      "by_price_goal": {
+        "low_motor": 0.5210805977426616,
+        "low_resource": 0.6913560664673666,
+        "high_motor": 0.5210805977426616,
+        "high_resource": 0.7037646727265976
+      }
+    }
+  },
+  "by_seed": {
+    "29200": {
+      "selective": 0.6144930221505185,
+      "never": 0.6184762104656033,
+      "always": 0.640090070468949,
+      "goal_only": 0.6144930221505185,
+      "blank_only": 0.640090070468949,
+      "no_memory": 0.6144930221505185,
+      "inverted": 0.6144930221505185,
+      "sham": 0.6240803122478464,
+      "simple": 0.6144930221505185
+    },
+    "29201": {
+      "selective": 0.6044303221206698,
+      "never": 0.6066772253618465,
+      "always": 0.636569177753161,
+      "goal_only": 0.6044303221206698,
+      "blank_only": 0.636569177753161,
+      "no_memory": 0.6044303221206698,
+      "inverted": 0.6044303221206698,
+      "sham": 0.6130942534809452,
+      "simple": 0.6044303221206698
+    },
+    "29202": {
+      "selective": 0.6145106061102311,
+      "never": 0.618538511333724,
+      "always": 0.6399398909312453,
+      "goal_only": 0.6145106061102311,
+      "blank_only": 0.6399398909312453,
+      "no_memory": 0.6145106061102311,
+      "inverted": 0.6145106061102311,
+      "sham": 0.624114483072568,
+      "simple": 0.6145106061102311
+    },
+    "29203": {
+      "selective": 0.6095316077804472,
+      "never": 0.6125364128433789,
+      "always": 0.6384165331595436,
+      "goal_only": 0.6095316077804472,
+      "blank_only": 0.6384165331595436,
+      "no_memory": 0.6095316077804472,
+      "inverted": 0.6095316077804472,
+      "sham": 0.6185525550555171,
+      "simple": 0.6095316077804472
+    },
+    "29204": {
+      "selective": 0.61203736299002,
+      "never": 0.615691044353868,
+      "always": 0.6389169534197476,
+      "goal_only": 0.61203736299002,
+      "blank_only": 0.6389169534197476,
+      "no_memory": 0.61203736299002,
+      "inverted": 0.61203736299002,
+      "sham": 0.6214426182202109,
+      "simple": 0.61203736299002
+    },
+    "29205": {
+      "selective": 0.6077515431782378,
+      "never": 0.6105306240905741,
+      "always": 0.6376752562486512,
+      "goal_only": 0.6077515431782378,
+      "blank_only": 0.6376752562486512,
+      "no_memory": 0.6077515431782378,
+      "inverted": 0.6077515431782378,
+      "sham": 0.6166695308643023,
+      "simple": 0.6077515431782378
+    },
+    "29206": {
+      "selective": 0.6077076089318794,
+      "never": 0.6106625937172793,
+      "always": 0.6373622974505457,
+      "goal_only": 0.6077076089318794,
+      "blank_only": 0.6373622974505457,
+      "no_memory": 0.6077076089318794,
+      "inverted": 0.6077076089318794,
+      "sham": 0.616758955096323,
+      "simple": 0.6077076089318794
+    },
+    "29207": {
+      "selective": 0.6041017960965707,
+      "never": 0.6062684597107627,
+      "always": 0.6363514440897201,
+      "goal_only": 0.6041017960965707,
+      "blank_only": 0.6363514440897201,
+      "no_memory": 0.6041017960965707,
+      "inverted": 0.6041017960965707,
+      "sham": 0.6126975150765096,
+      "simple": 0.6041017960965707
+    }
+  },
+  "summary": {
+    "stable": {
+      "selective": {
+        "error": 0.6093204836698218,
+        "purchases": 32,
+        "extra": 0.001,
+        "by_price_goal": {
+          "low_motor": 0.5210805977426616,
+          "low_resource": 0.6913560664673666,
+          "high_motor": 0.5210805977426616,
+          "high_resource": 0.7037646727265976
+        }
+      },
+      "never": {
+        "error": 0.6124226352346296,
+        "purchases": 0,
+        "extra": 0.0,
+        "by_price_goal": {
+          "low_motor": 0.5210805977426616,
+          "low_resource": 0.7037646727265976,
+          "high_motor": 0.5210805977426616,
+          "high_resource": 0.7037646727265976
+        }
+      },
+      "always": {
+        "error": 0.6381652029401954,
+        "purchases": 128,
+        "extra": 0.01,
+        "by_price_goal": {
+          "low_motor": 0.5210139062454004,
+          "low_resource": 0.6913560664673666,
+          "high_motor": 0.5208138752975843,
+          "high_resource": 0.8194769637504304
+        }
+      },
+      "goal_only": {
+        "error": 0.6093204836698218,
+        "purchases": 32,
+        "extra": 0.001,
+        "by_price_goal": {
+          "low_motor": 0.5210805977426616,
+          "low_resource": 0.6913560664673666,
+          "high_motor": 0.5210805977426616,
+          "high_resource": 0.7037646727265976
+        }
+      },
+      "blank_only": {
+        "error": 0.6381652029401954,
+        "purchases": 128,
+        "extra": 0.01,
+        "by_price_goal": {
+          "low_motor": 0.5210139062454004,
+          "low_resource": 0.6913560664673666,
+          "high_motor": 0.5208138752975843,
+          "high_resource": 0.8194769637504304
+        }
+      },
+      "no_memory": {
+        "error": 0.6093204836698218,
+        "purchases": 32,
+        "extra": 0.001,
+        "by_price_goal": {
+          "low_motor": 0.5210805977426616,
+          "low_resource": 0.6913560664673666,
+          "high_motor": 0.5210805977426616,
+          "high_resource": 0.7037646727265976
+        }
+      },
+      "inverted": {
+        "error": 0.6093204836698218,
+        "purchases": 32,
+        "extra": 0.001,
+        "by_price_goal": {
+          "low_motor": 0.5210805977426616,
+          "low_resource": 0.6913560664673666,
+          "high_motor": 0.5210805977426616,
+          "high_resource": 0.7037646727265976
+        }
+      },
+      "sham": {
+        "error": 0.6184262778892778,
+        "purchases": 32,
+        "extra": 0.001,
+        "by_price_goal": {
+          "low_motor": 0.5210805977426616,
+          "low_resource": 0.7277792433451905,
+          "high_motor": 0.5210805977426616,
+          "high_resource": 0.7037646727265976
+        }
+      },
+      "simple": {
+        "error": 0.6093204836698218,
+        "purchases": 32,
+        "extra": 0.001,
+        "by_price_goal": {
+          "low_motor": 0.5210805977426616,
+          "low_resource": 0.6913560664673666,
+          "high_motor": 0.5210805977426616,
+          "high_resource": 0.7037646727265976
+        }
+      }
+    }
+  },
+  "wins": 8
+}
