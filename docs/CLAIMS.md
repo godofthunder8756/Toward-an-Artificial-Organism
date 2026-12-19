@@ -3,6 +3,19 @@ title: Claim ledger
 description: Supported results, claim limits, and open questions in the artificial organism program.
 ---
 
+## Functional self-awareness admission
+
+The [maintenance screen](../EVIDENCE_INDEX_v26.md) found that a paid
+update affects the next native movement, but its reduced routing task
+does not justify choosing a self-model architecture over cheap retry.
+The [v1-v6 reconciliation](../EVIDENCE_INDEX_v25.md) distinguishes learned
+channel dependence from self-recognition. In the current engineering
+screen, repeated use did not establish a net resource benefit. In known
+F5 cases, correcting the fork weight alone did not preserve enclosure.
+CG-10 and the integrated functional milestone remain open.
+
+## Historical program claims
+
 > [!IMPORTANT]
 > Phase 12A (`CG-10`, [embodied_predictive_field_v1/](../embodied_predictive_field_v1/), Commit 1 `cbe4f604`, `624` untouched confirmatory trials on `26100..26131`): **verbatim verdict `NEGATIVE_OR_INCOMPLETE` (`5 / 7` pre-registered gates passed)**. On calibration families `F1`, `F2`, and `F3` (`26100..26115`), the frozen 19-field zero-backprop organism achieved `48 / 48` (`16/16` each, $p = 3.55 \times 10^{-15}$, `cog_S_paid = 36.8..55.3`, `M_new_share >= 99.81%`) with an exact triple mechanistic dissociation (`no_second_order_pi` `0/16` on `F1` only, `linear_only_field` `0/16` on `F2` only, `hebbian_no_pred_error` `0/16` on `F3` only), `0 / 192` on all `4` baseline rivals (`0` duplicate modes across `9` arms), `18/18` full-array 10-tensor SHA-256 replays (`0.00e+00`), and `3.11e-14` `500`-step every-step NumPy parity. On strictly held-out unseen compound ecologies `F4` and `F5` (`26116..26131`, never touched before freeze), `oracle` scored `15/16` and `16/16`, whereas `full_predictive` failed both `G4` (`4 / 16`, vs `no_second_order_pi = 16/16`) and `G5` (`0 / 16`, `16/16` seeds kept obsolete `w_fk < 0` with `Pi = (0.038, 0.925)`), exposing **coupled first-/second-order credit-assignment lock-in** in monolithic precision-fused predictive fields (`CG-10` remains `PARTIAL / OPEN`; see [PHASE12A_PREDICTIVE_FIELD_DOSSIER_v1.md](../PHASE12A_PREDICTIVE_FIELD_DOSSIER_v1.md), [EVIDENCE_INDEX_v24.md](../EVIDENCE_INDEX_v24.md), and [C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v11.md](../C7_PHILOSOPHICAL_BRIDGE_DOSSIER_v11.md)).
 >

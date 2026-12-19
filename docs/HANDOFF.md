@@ -1,4 +1,22 @@
-# Research handoff
+---
+title: Research handoff
+description: Evidence boundaries and resumption points for the artificial organism program.
+---
+
+## Current checkpoint: admission before architecture selection
+
+Start with [evidence index v26](../EVIDENCE_INDEX_v26.md) and the
+[ordinary maintenance card](../ACI_MAINTENANCE_ADMISSION_v1.md).
+Neither the [v6 economy](../EVIDENCE_INDEX_v25.md) nor its reduced
+retry alternative qualified for architecture selection. One delayed
+operation left motor differences but did not make memory pay. Reopen
+the economy only with evidence of a real missed capability or intrinsic
+latency that a cheap reactive controller cannot avoid.
+Do not treat engineering data as untouched or tune the
+threshold. The identity fixture is analytic only. F5 needs both
+learning and steering controls in any new instrument. The new checks
+run with `python verify_all.py --skip-pytest --self-perception` from
+a Git checkout. Prior results and charter limits remain binding.
 
 ## Current checkpoint, 2026-12-14 (Phase 11 v2 Certified `7/7`; Phase 12A `CG-10` Honest `5/7 NEGATIVE_OR_INCOMPLETE` Exposing Credit-Assignment Lock-In on Strictly Unseen `F4`/`F5`; All `70/70` Freezes Verified; `CG-9` & `C7` Permanently Locked)
 
