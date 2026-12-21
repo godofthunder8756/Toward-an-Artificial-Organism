@@ -69,12 +69,15 @@ V2_MODES: tuple[str, ...] = (
     "decoupled_volatility", "decoupled_no_volatility", "coupled_volatility", "decoupled_sticky",
     # Reafferent-precision study (PHASE12A_V3_REAFFERENT_PRECISION_PROTOCOL_v1.md):
     "decoupled_reafferent", "decoupled_fixed_half",
+    # v3.1 (PHASE12A_V3_1_LEAN_REAFFERENCE_PROTOCOL_v1.md): reafference paid only while the channels disagree.
+    "decoupled_reafferent_lean",
 )
+REAFFERENT_MODES = ("decoupled_reafferent", "decoupled_reafferent_lean")
 # `decoupled_sticky` is the single post-discovery revision permitted by the protocol (erratum E1):
 # decoupled fields, no gate, and precision moves only on a large error asymmetry (|e_adv| > 0.30, v1 uses 0.03).
 STICKY_EADV_TH: float = 0.30
 ALL_MODES: tuple[str, ...] = V1_MODES + V2_MODES
-DECOUPLED_MODES = ("decoupled_volatility", "decoupled_no_volatility", "decoupled_sticky", "decoupled_reafferent", "decoupled_fixed_half")
+DECOUPLED_MODES = ("decoupled_volatility", "decoupled_no_volatility", "decoupled_sticky", "decoupled_reafferent", "decoupled_fixed_half", "decoupled_reafferent_lean")
 VOLATILITY_MODES = ("decoupled_volatility", "coupled_volatility")
 
 # Volatility-gate constants. Engineering levers; the selected values are fixed in the freeze file.
@@ -84,6 +87,7 @@ DEFAULT_REA = {"k_rea": 1.0, "e0": 0.05}
 REA_G0: float = 0.01        # gradient magnitude at which a channel's recommendation counts fully
 REA_ELIG_RATE: float = 1.6  # per unit time; ~0.1 per step
 REA_VBAR_RATE: float = 0.8  # per unit time; ~0.05 per step
+REA_DISAGREE: float = 0.10  # lean gate: full updates once the channels' alignments differ by this much
 
 VIABILITY_GATE = {
     "min_C_final": 10.0,
@@ -506,7 +510,7 @@ def step_organism(
         if mode == "decoupled_fixed_half":
             dPi_1 = np.zeros_like(Pi_1)
             dPi_2 = np.zeros_like(Pi_2)
-        if mode == "decoupled_reafferent":
+        if mode in REAFFERENT_MODES:
             # Reafferent precision: trust a channel when moving the way it recommended was followed by
             # value rising above its recent level, and distrust it when value fell.
             vnorm = np.sqrt(vx * vx + vy * vy)
@@ -530,6 +534,15 @@ def step_organism(
             dVbar = cp * REA_VBAR_RATE * (v_real - vbar) * dt
             dEl1 = cp * REA_ELIG_RATE * (al1 - el1) * dt
             dEl2 = cp * REA_ELIG_RATE * (al2 - el2) * dt
+            if mode == "decoupled_reafferent_lean":
+                # Evidence exists only where the two channels recommend different movements; outside
+                # those moments the traces and precision are left untouched and cost nothing.
+                g_dis = np.clip(np.abs(al1 - al2) / REA_DISAGREE, 0.0, 1.0)
+                dPi_1 = g_dis * dPi_1
+                dPi_2 = g_dis * dPi_2
+                dVbar = g_dis * dVbar
+                dEl1 = g_dis * dEl1
+                dEl2 = g_dis * dEl2
             cw_r = C / (C.sum() + 1e-12)
             diag["rea_ev"] = float((ev * cw_r).sum())
 
@@ -571,7 +584,7 @@ def step_organism(
     )
     if decoupled:
         cog_dem = cog_dem + COG_UPDATE_COST_K * (np.abs(dW_p2).sum(axis=0) + np.abs(dW_n2).sum(axis=0))
-    if mode == "decoupled_reafferent":
+    if mode in REAFFERENT_MODES:
         cog_dem = cog_dem + COG_UPDATE_COST_K * (np.abs(dVbar) + np.abs(dEl1) + np.abs(dEl2))
     cog_paid = np.minimum(S, cog_dem)
     c_fr = np.where(cog_dem > 1e-15, cog_paid / (cog_dem + 1e-15), 1.0)

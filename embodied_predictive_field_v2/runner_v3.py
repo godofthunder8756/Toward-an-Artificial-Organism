@@ -37,7 +37,8 @@ REA_LEVERS: dict[str, dict[str, float]] = {
 }
 # Arms reused from the v2 engineering archive (same code path, verified to reproduce exactly).
 REUSED_ARMS = ("full_predictive", "no_second_order_pi", "oracle", "decoupled_no_volatility", "decoupled_sticky")
-CONF_ARMS = ("decoupled_reafferent", "decoupled_fixed_half", "decoupled_no_volatility", "decoupled_sticky", "full_predictive", "oracle")
+CONF_ARMS = ("decoupled_reafferent_lean", "decoupled_reafferent", "decoupled_fixed_half", "decoupled_no_volatility", "decoupled_sticky", "full_predictive", "oracle")
+REAFF = ("decoupled_reafferent", "decoupled_reafferent_lean")
 FREEZE_SOURCES = (
     "embodied_predictive_field_v2/organism_v2.py",
     "embodied_predictive_field_v2/np_ecologies_v1port.py",
@@ -99,6 +100,29 @@ def engineering2(workers: int) -> None:
     (out / "raw_trials.json").write_text(json.dumps(
         {"phase": "engineering2", "seeds": ENG2_SEEDS, "rea": rea, "provenance": provenance(),
          "wall_s": time.time() - t0, "trials": recs}, indent=1, sort_keys=True))
+
+
+def lean_engineering(workers: int) -> None:
+    """v3.1 discovery (PHASE12A_V3_1_LEAN_REAFFERENCE_PROTOCOL_v1.md): lean arm on the same 16 seeds as engineering2."""
+    rea = REA_LEVERS["RA"]
+    jobs = [(fam, "decoupled_reafferent_lean", seed, None, rea) for fam in KNOWN_FAMILIES for seed in ENG2_SEEDS]
+    t0 = time.time()
+    recs = _run(jobs, workers, "lean_engineering")
+    out = OUT_ROOT / "lean_engineering"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "raw_trials.json").write_text(json.dumps(
+        {"phase": "lean_engineering", "seeds": ENG2_SEEDS, "rea": rea, "provenance": provenance(),
+         "wall_s": time.time() - t0, "trials": recs}, indent=1, sort_keys=True))
+
+
+def score_lean_engineering() -> dict[str, object]:
+    new = json.loads((OUT_ROOT / "lean_engineering" / "raw_trials.json").read_text())["trials"]
+    old = json.loads((OUT_ROOT / "engineering2" / "raw_trials.json").read_text())["trials"]
+    table = _table(new + old)
+    rule = all(table["decoupled_reafferent_lean"][f]["passed"] >= 13 for f in KNOWN_FAMILIES)
+    out = {"table": table, "rule_met": rule}
+    (OUT_ROOT / "lean_engineering" / "summary.json").write_text(json.dumps(out, indent=1, sort_keys=True))
+    return out
 
 
 def score_engineering2() -> dict[str, object]:
@@ -179,7 +203,7 @@ def confirmatory(workers: int) -> None:
     for fam in eco.ALL_FAMILIES:
         for seed in CONF_SEEDS:
             for mode in CONF_ARMS:
-                jobs.append((fam, mode, seed, None, rea if mode == "decoupled_reafferent" else None))
+                jobs.append((fam, mode, seed, None, rea if mode in REAFF else None))
     t0 = time.time()
     recs = _run(jobs, workers, "confirmatory")
     out = OUT_ROOT / "confirmatory"
@@ -193,14 +217,15 @@ def score_confirmatory() -> dict[str, object]:
     raw = json.loads((OUT_ROOT / "confirmatory" / "raw_trials.json").read_text())
     trials = raw["trials"]
     table = _table(trials)
+    tested = json.loads(FREEZE_FILE.read_text())["tested_mode"]
     P = lambda arm, fam: table[arm][fam]["passed"]  # noqa: E731
     known = list(KNOWN_FAMILIES)
     unseen = list(eco.NEW_HELDOUT_FAMILIES)
-    g1 = {f: P("decoupled_reafferent", f) for f in known}
-    g2 = {f: {"tested": P("decoupled_reafferent", f), "oracle": P("oracle", f)} for f in unseen}
+    g1 = {f: P(tested, f) for f in known}
+    g2 = {f: {"tested": P(tested, f), "oracle": P("oracle", f)} for f in unseen}
     pool = ["F4_heldout_xor_corrupt", "F5_heldout_double_shift"] + unseen
     n = 16 * len(pool)
-    a = sum(P("decoupled_reafferent", f) for f in pool)
+    a = sum(P(tested, f) for f in pool)
     g3 = {}
     for rival in ("decoupled_no_volatility", "decoupled_sticky", "decoupled_fixed_half"):
         b = sum(P(rival, f) for f in pool)
@@ -221,7 +246,7 @@ def score_confirmatory() -> dict[str, object]:
         "G3_rivals_holm": all(v["holm_reject"] for v in g3.values()),
         "G4_families_still_discriminate": all(v <= 6 for v in g4.values()),
     }
-    out = {"table": table, "G1": g1, "G2": g2, "G3": g3, "G4": g4, "gates": gates}
+    out = {"tested_mode": tested, "table": table, "G1": g1, "G2": g2, "G3": g3, "G4": g4, "gates": gates}
     (OUT_ROOT / "confirmatory" / "summary.json").write_text(json.dumps(out, indent=1, sort_keys=True))
     return out
 
@@ -233,7 +258,7 @@ def replay_check(workers: int, n: int = 10) -> dict[str, object]:
     rea = raw["selected_rea"]
     step = max(1, len(trials) // n)
     picks = trials[::step][:n]
-    jobs = [(r["family"], r["mode"], r["seed"], None, rea if r["mode"] == "decoupled_reafferent" else None) for r in picks]
+    jobs = [(r["family"], r["mode"], r["seed"], None, rea if r["mode"] in REAFF else None) for r in picks]
     fresh = _run(jobs, workers, "replay")
     key = lambda r: (r["family"], r["mode"], r["seed"])  # noqa: E731
     fmap = {key(r): r for r in fresh}
@@ -253,7 +278,7 @@ def print_table(table: dict[str, dict[str, dict[str, object]]], fams: list[str])
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=("engineering", "engineering2", "confirmatory"), required=True)
+    ap.add_argument("--phase", choices=("engineering", "engineering2", "lean_engineering", "confirmatory"), required=True)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--score", action="store_true")
     a = ap.parse_args()
@@ -263,6 +288,12 @@ def main() -> int:
         s = score_engineering()
         print_table(s["table"], list(KNOWN_FAMILIES))
         print("lever rank:", s["lever_rank"], "selected:", s["selected_lever"], "discovery_success:", s["discovery_success"])
+    elif a.phase == "lean_engineering":
+        if not a.score:
+            lean_engineering(a.workers)
+        s = score_lean_engineering()
+        print_table(s["table"], list(KNOWN_FAMILIES))
+        print("rule_met:", s["rule_met"])
     elif a.phase == "engineering2":
         if not a.score:
             engineering2(a.workers)
