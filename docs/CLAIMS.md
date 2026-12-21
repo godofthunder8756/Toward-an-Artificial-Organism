@@ -4,6 +4,9 @@ description: Supported results, claim limits, and open questions in the artifici
 ---
 
 > [!NOTE]
+> Phase 12A v3 reafferent precision, engineering, 2026-12-21 ([results card](../PHASE12A_V3_REAFFERENT_ENGINEERING_RESULTS_v1.md), [protocol](../PHASE12A_V3_REAFFERENT_PRECISION_PROTOCOL_v1.md)): **`DISCOVERY_NOT_MET` (`F3` `6/8`), no freeze, nothing confirmed.** Precision driven by action outcomes repairs `F1` (`0/8` to `7/8` on the same decoupled fields; fixed equal fusion `0/8`) while keeping `F4` `7/8` and `F5` `8/8`, and ends on the clean channel in all three fault families. The `F3` misses are single late membrane-checkpoint dropouts in lifetimes where the new mechanism is exactly inert.
+
+> [!NOTE]
 > Phase 12A v2 engineering, 2026-12-21 ([results card](../PHASE12A_V2_ENGINEERING_RESULTS_v1.md), [protocol](../PHASE12A_V2_DECOUPLED_PRECISION_PROTOCOL_v1.md)): **`DISCOVERY_NOT_MET`, no freeze, nothing confirmed.** On seeds `26000..26007`, per-channel predictive fields solve `F4` `8/8` and `F5` `8/8` (v1 `2/8`, `0/8`) but fail `F1` `0/8`; the dossier's volatility gate is inert. Analytic result: a precision rule that compares channel prediction errors cannot identify both event types. Independent models get zero asymptotic evidence for an invertible sensor remapping; a shared anchored model blames the clean channel after a world reversal (advantage `-3.515` for this organism, every modality). Erratum E1 (`decoupled_sticky`) reaches `38/40` but misses the rule (`F5` `6/8`). `CG-10` stays `PARTIAL / OPEN`. Recommended next study (needs PI authorization): reafferent precision.
 
 > [!IMPORTANT]
