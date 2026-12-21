@@ -4,6 +4,9 @@ description: Supported results, claim limits, and open questions in the artifici
 ---
 
 > [!NOTE]
+> Phase 12A v3 line closed, 2026-12-21 ([line summary](../PHASE12A_V3_LINE_SUMMARY_v1.md)): four pre-registered reafferent discoveries (16-seed rerun, v3.1 lean, v3.2 gated eligibility) all miss on `F1` (`9`–`12/16`); nothing frozen or confirmed. Reafferent precision is correct in every fault family but late: clean-channel precision passes `0.8` about `160` steps after the fork, against `167` steps before it in v1. Prediction-error precision is fast but aliasable; reafference is correct but slow. Next: v4 dual-evidence precision.
+
+> [!NOTE]
 > Phase 12A v3 reafferent precision, engineering, 2026-12-21 ([results card](../PHASE12A_V3_REAFFERENT_ENGINEERING_RESULTS_v1.md), [protocol](../PHASE12A_V3_REAFFERENT_PRECISION_PROTOCOL_v1.md)): **`DISCOVERY_NOT_MET` (`F3` `6/8`), no freeze, nothing confirmed.** Precision driven by action outcomes repairs `F1` (`0/8` to `7/8` on the same decoupled fields; fixed equal fusion `0/8`) while keeping `F4` `7/8` and `F5` `8/8`, and ends on the clean channel in all three fault families. The `F3` misses are single late membrane-checkpoint dropouts in lifetimes where the new mechanism is exactly inert.
 
 > [!NOTE]

@@ -42,3 +42,9 @@ seeds `27100..27115`; families `F1`–`F7`; gates `G1`–`G5`).
 
 Unchanged from v3. `c7_phenomenal_claim_made = False`. Simulated variables only; no operator or shutdown
 variables; no self-preservation objective; fixed-horizon lifetimes; `CG-9` locked.
+
+## Result (added after the run, 2026-12-21)
+
+**Rule not met: `F1` `11/16`** (`F2` `16`, `F3` `15`, `F4` `15`, `F5` `15`; total `72/80`, the best reafferent
+variant). `F3` median precursor `114`, between `104` and `130` as expected. The v3 line is closed per this
+protocol; see the [line summary](PHASE12A_V3_LINE_SUMMARY_v1.md).
