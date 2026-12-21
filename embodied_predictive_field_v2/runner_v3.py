@@ -28,6 +28,8 @@ V2_ENG_RAW = REPO_ROOT / "embodied_predictive_field_results_v2" / "engineering" 
 V2_E1_RAW = REPO_ROOT / "embodied_predictive_field_results_v2" / "engineering_erratum_E1" / "raw_trials.json"
 FREEZE_FILE = REPO_ROOT / "PHASE12A_V3_REAFFERENT_PRECISION_FREEZE_v1.json"
 CONF_SEEDS: list[int] = list(range(27100, 27116))
+ENG2_SEEDS: list[int] = list(range(26200, 26216))
+ENG2_ARMS = ("decoupled_reafferent", "decoupled_fixed_half", "decoupled_no_volatility", "decoupled_sticky", "full_predictive", "oracle")
 REA_LEVERS: dict[str, dict[str, float]] = {
     "RA": {"k_rea": 1.0, "e0": 0.05},
     "RB": {"k_rea": 0.3, "e0": 0.05},
@@ -83,6 +85,38 @@ def engineering(workers: int) -> None:
     (out / "raw_trials.json").write_text(json.dumps(
         {"phase": "engineering", "seeds": ENG_SEEDS, "levers": REA_LEVERS, "provenance": provenance(),
          "wall_s": time.time() - t0, "trials": recs}, indent=1, sort_keys=True))
+
+
+def engineering2(workers: int) -> None:
+    """Second discovery (PHASE12A_V3_DISCOVERY2_ADDENDUM_v1.md): unchanged design, lever RA, 16 fresh seeds."""
+    rea = REA_LEVERS["RA"]
+    jobs = [(fam, m, seed, None, rea if m == "decoupled_reafferent" else None)
+            for fam in KNOWN_FAMILIES for seed in ENG2_SEEDS for m in ENG2_ARMS]
+    t0 = time.time()
+    recs = _run(jobs, workers, "engineering2")
+    out = OUT_ROOT / "engineering2"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "raw_trials.json").write_text(json.dumps(
+        {"phase": "engineering2", "seeds": ENG2_SEEDS, "rea": rea, "provenance": provenance(),
+         "wall_s": time.time() - t0, "trials": recs}, indent=1, sort_keys=True))
+
+
+def score_engineering2() -> dict[str, object]:
+    trials = json.loads((OUT_ROOT / "engineering2" / "raw_trials.json").read_text())["trials"]
+    table = _table(trials)
+    rule = all(table["decoupled_reafferent"][f]["passed"] >= 13 for f in KNOWN_FAMILIES)
+    single_ckpt = {}
+    for r in trials:
+        if r["passed"]:
+            continue
+        lows = [c for c in r["checkpoints"] if c["encl_25"] < 0.45]
+        rest_ok = (r["C_final"] >= 10 and r["M_final"] >= 20 and r["final_encl_30"] >= 0.55
+                   and r["final_T_in"] <= 0.06 and r["M_init_retention"] < 0.01 and r["M_new_share_of_final"] >= 0.99)
+        if len(lows) == 1 and rest_ok:
+            single_ckpt[r["arm"]] = single_ckpt.get(r["arm"], 0) + 1
+    out = {"table": table, "rule_met": rule, "single_checkpoint_only_failures": single_ckpt}
+    (OUT_ROOT / "engineering2" / "summary.json").write_text(json.dumps(out, indent=1, sort_keys=True))
+    return out
 
 
 def _table(trials: list[dict[str, object]]) -> dict[str, dict[str, dict[str, object]]]:
@@ -201,7 +235,7 @@ def print_table(table: dict[str, dict[str, dict[str, object]]], fams: list[str])
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=("engineering", "confirmatory"), required=True)
+    ap.add_argument("--phase", choices=("engineering", "engineering2", "confirmatory"), required=True)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--score", action="store_true")
     a = ap.parse_args()
@@ -211,6 +245,12 @@ def main() -> int:
         s = score_engineering()
         print_table(s["table"], list(KNOWN_FAMILIES))
         print("lever rank:", s["lever_rank"], "selected:", s["selected_lever"], "discovery_success:", s["discovery_success"])
+    elif a.phase == "engineering2":
+        if not a.score:
+            engineering2(a.workers)
+        s = score_engineering2()
+        print_table(s["table"], list(KNOWN_FAMILIES))
+        print("rule_met:", s["rule_met"], "single-checkpoint-only failures:", s["single_checkpoint_only_failures"])
     else:
         if not a.score:
             confirmatory(a.workers)
