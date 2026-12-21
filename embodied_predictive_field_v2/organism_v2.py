@@ -63,9 +63,12 @@ V1_MODES: tuple[str, ...] = (
     "symbolic_4bit_with_eff",
     "fixed_reflex",
 )
-V2_MODES: tuple[str, ...] = ("decoupled_volatility", "decoupled_no_volatility", "coupled_volatility")
+V2_MODES: tuple[str, ...] = ("decoupled_volatility", "decoupled_no_volatility", "coupled_volatility", "decoupled_sticky")
+# `decoupled_sticky` is the single post-discovery revision permitted by the protocol (erratum E1):
+# decoupled fields, no gate, and precision moves only on a large error asymmetry (|e_adv| > 0.30, v1 uses 0.03).
+STICKY_EADV_TH: float = 0.30
 ALL_MODES: tuple[str, ...] = V1_MODES + V2_MODES
-DECOUPLED_MODES = ("decoupled_volatility", "decoupled_no_volatility")
+DECOUPLED_MODES = ("decoupled_volatility", "decoupled_no_volatility", "decoupled_sticky")
 VOLATILITY_MODES = ("decoupled_volatility", "coupled_volatility")
 
 # Volatility-gate constants. Engineering levers; the selected values are fixed in the freeze file.
@@ -463,13 +466,14 @@ def step_organism(
         e1_sq = (v_real - vh1) ** 2
         e2_sq = (v_real - vh2) ** 2
         e_adv = e2_sq - e1_sq
+        th = STICKY_EADV_TH if mode == "decoupled_sticky" else 0.03
         dPi_1 = cp * w_conf * v_active * (
-            7.5 * np.tanh(10.0 * e_adv) * (1.0 - Pi_1) * (e_adv > 0.03).astype(np.float64)
-            - 12.0 * np.tanh(10.0 * (-e_adv)) * Pi_1 * (e_adv < -0.03).astype(np.float64)
+            7.5 * np.tanh(10.0 * e_adv) * (1.0 - Pi_1) * (e_adv > th).astype(np.float64)
+            - 12.0 * np.tanh(10.0 * (-e_adv)) * Pi_1 * (e_adv < -th).astype(np.float64)
         ) * dt
         dPi_2 = cp * w_conf * v_active * (
-            7.5 * np.tanh(10.0 * (-e_adv)) * (1.0 - Pi_2) * (e_adv < -0.03).astype(np.float64)
-            - 12.0 * np.tanh(10.0 * e_adv) * Pi_2 * (e_adv > 0.03).astype(np.float64)
+            7.5 * np.tanh(10.0 * (-e_adv)) * (1.0 - Pi_2) * (e_adv < -th).astype(np.float64)
+            - 12.0 * np.tanh(10.0 * e_adv) * Pi_2 * (e_adv > th).astype(np.float64)
         ) * dt
         if mode in VOLATILITY_MODES:
             joint = np.minimum(e1_sq, e2_sq)
