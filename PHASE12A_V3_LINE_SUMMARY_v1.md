@@ -60,6 +60,11 @@ prediction-error evidence suspended while both channel models are surprised toge
 
 **v4 dual-evidence precision**, on fresh engineering seeds, protocol committed before data:
 [PHASE12A_V4_DUAL_EVIDENCE_PROTOCOL_v1.md](PHASE12A_V4_DUAL_EVIDENCE_PROTOCOL_v1.md).
+Result: `12, 16, 13, 13, 16` of 16; rule not met on `F1`. Precision now settles as early as v1, and the
+remaining `F1` gap is carrier margin (`C` about `11` in every decoupled arm against `19` in v1), not credit
+assignment. Recommended next study (needs the PI): find why decoupled organisms carry less in `F1`,
+for example by giving the corrupted channel's own field no motor say (fusion read-out only) or by
+testing whether the second field's learning dynamics drain the carrier during the bait phase.
 
 ## Files
 

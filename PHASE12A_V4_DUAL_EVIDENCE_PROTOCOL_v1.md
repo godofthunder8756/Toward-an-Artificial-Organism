@@ -52,3 +52,30 @@ eligibility and reafferent precision gated on channel disagreement. Both compone
 Layer 4 reliability estimation in a 2D simulation with supplied ecologies and faults; no claim beyond
 the tested ecologies; `c7_phenomenal_claim_made = False`. Simulated variables only; no operator or
 shutdown variables; no self-preservation objective; fixed-horizon lifetimes; `CG-9` locked.
+
+## Result (added after the run, 2026-12-21)
+
+**Rule not met: `F1` `12/16`.** Fresh seeds `26300..26315`, `400` lifetimes.
+
+| Arm | `F1` | `F2` | `F3` | `F4` | `F5` | `F1` median `C` | `F1` precursor | `F1` settle (steps after fork) |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| `decoupled_dual` | 12/16 | 16/16 | 13/16 | 13/16 | 16/16 | 11.4 | 90 | `-165` |
+| `decoupled_reafferent_gated` | 8/16 | 16/16 | 13/16 | 13/16 | 16/16 | 10.8 | 90 | `+183` |
+| `decoupled_sticky` (E1) | 15/16 | 16/16 | 14/16 | 16/16 | 8/16 | 11.3 | 34 | never above `0.8` |
+| `full_predictive` (v1) | 16/16 | 16/16 | 16/16 | 4/16 | 0/16 | 19.2 | 38 | `-167` |
+| `oracle` | 16/16 | 15/16 | 16/16 | 16/16 | 16/16 | – | – | – |
+
+"Settle" is the median time at which the clean channel's precision first exceeds `0.8`, relative to the fork.
+
+Against expectations: rule met `0.40` (no); `F1 >= 14/16` `0.60` (no, `12`); `F5 >= 13/16` `0.50` (yes, `16`).
+
+Reading:
+* The combination works as designed on timing: dual evidence settles precision as early as v1
+  (`165` steps before the fork, against `183` steps after it for reafference alone) and keeps `F5` at
+  `16/16`, where the error rule alone falls to `8/16`.
+* With timing matched, the `F1` gap is no longer credit assignment. Every decoupled arm ends `F1`
+  with about `60%` of v1's carrier (`C` about `11` against `19`), whatever its precision rule, so
+  lifetimes sit just above the gate of `10`. The reafferent bookkeeping (`90` against `34`) then tips
+  marginal lifetimes under it (dual misses end at `C` `8.9`–`12.0`). The open question moves from
+  "which channel to trust" to "why decoupled organisms carry less in the bait-trap ecology".
+* This closes the v4 discovery per its rule. Nothing was frozen or confirmed; `F6`/`F7` remain unrun.

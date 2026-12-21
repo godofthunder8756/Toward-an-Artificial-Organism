@@ -4,6 +4,9 @@ description: Supported results, claim limits, and open questions in the artifici
 ---
 
 > [!NOTE]
+> Phase 12A v4 dual-evidence precision, engineering, 2026-12-21 ([protocol and result](../PHASE12A_V4_DUAL_EVIDENCE_PROTOCOL_v1.md)): `12, 16, 13, 13, 16` of 16 on `F1`–`F5` (fresh seeds `26300..26315`); rule not met on `F1`; nothing frozen or confirmed. Summing error-asymmetry and reafferent evidence settles precision as early as v1 and keeps `F5` `16/16`. The residual `F1` gap is carrier margin common to all decoupled arms (`C` about `11` against v1 `19`).
+
+> [!NOTE]
 > Phase 12A v3 line closed, 2026-12-21 ([line summary](../PHASE12A_V3_LINE_SUMMARY_v1.md)): four pre-registered reafferent discoveries (16-seed rerun, v3.1 lean, v3.2 gated eligibility) all miss on `F1` (`9`–`12/16`); nothing frozen or confirmed. Reafferent precision is correct in every fault family but late: clean-channel precision passes `0.8` about `160` steps after the fork, against `167` steps before it in v1. Prediction-error precision is fast but aliasable; reafference is correct but slow. Next: v4 dual-evidence precision.
 
 > [!NOTE]
