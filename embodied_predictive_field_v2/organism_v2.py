@@ -50,7 +50,9 @@ from embodied_predictive_field_v1.reference_solver_numpy import (
 from .np_ecologies_v1port import checkpoint_times, family_metadata
 from .np_topology import flood_fill_enclosure
 
-N_INTRA: int = 31
+N_INTRA: int = 34
+# 31: reafferent value trace (stored +1 offset, fields must stay >= 0); 32, 33: per-channel action-alignment
+# eligibility traces (stored +1 offset). Passive (transported only) in every mode except `decoupled_reafferent`.
 
 V1_MODES: tuple[str, ...] = (
     "full_predictive",
@@ -63,16 +65,25 @@ V1_MODES: tuple[str, ...] = (
     "symbolic_4bit_with_eff",
     "fixed_reflex",
 )
-V2_MODES: tuple[str, ...] = ("decoupled_volatility", "decoupled_no_volatility", "coupled_volatility", "decoupled_sticky")
+V2_MODES: tuple[str, ...] = (
+    "decoupled_volatility", "decoupled_no_volatility", "coupled_volatility", "decoupled_sticky",
+    # Reafferent-precision study (PHASE12A_V3_REAFFERENT_PRECISION_PROTOCOL_v1.md):
+    "decoupled_reafferent", "decoupled_fixed_half",
+)
 # `decoupled_sticky` is the single post-discovery revision permitted by the protocol (erratum E1):
 # decoupled fields, no gate, and precision moves only on a large error asymmetry (|e_adv| > 0.30, v1 uses 0.03).
 STICKY_EADV_TH: float = 0.30
 ALL_MODES: tuple[str, ...] = V1_MODES + V2_MODES
-DECOUPLED_MODES = ("decoupled_volatility", "decoupled_no_volatility", "decoupled_sticky")
+DECOUPLED_MODES = ("decoupled_volatility", "decoupled_no_volatility", "decoupled_sticky", "decoupled_reafferent", "decoupled_fixed_half")
 VOLATILITY_MODES = ("decoupled_volatility", "coupled_volatility")
 
 # Volatility-gate constants. Engineering levers; the selected values are fixed in the freeze file.
 DEFAULT_VOL = {"vol_th": 0.50, "vol_w": 0.50, "vol_relax": 2.0}
+# Reafferent-precision constants (engineering levers; selected values fixed at freeze).
+DEFAULT_REA = {"k_rea": 1.0, "e0": 0.05}
+REA_G0: float = 0.01        # gradient magnitude at which a channel's recommendation counts fully
+REA_ELIG_RATE: float = 1.6  # per unit time; ~0.1 per step
+REA_VBAR_RATE: float = 0.8  # per unit time; ~0.05 per step
 
 VIABILITY_GATE = {
     "min_C_final": 10.0,
@@ -125,6 +136,8 @@ def make_initial_state(cx: float = 11.0, cy: float = 20.0) -> dict[str, np.ndarr
     fields.extend([0.50 * inside, 0.50 * inside, 0.02 * inside, 0.65 * inside])
     for _ in range(12):
         fields.append(0.05 * inside)
+    for _ in range(3):
+        fields.append(1.0 * inside)  # signed traces at 0 (offset +1) inside the cell
     return {
         "S": 0.25 + 1.25 * np.exp(-r2 / (2.0 * 5.0 * 5.0)),
         "T": T_AMB / (1.0 + np.exp(-(r - 3.35) / 0.28)),
@@ -158,10 +171,12 @@ def step_organism(
     xs: np.ndarray,
     ys: np.ndarray,
     vol: dict[str, float] | None = None,
+    rea: dict[str, float] | None = None,
 ) -> tuple[dict[str, np.ndarray], dict[str, float]]:
     if mode not in ALL_MODES:
         raise ValueError(f"Unknown mode: {mode}")
     vol = DEFAULT_VOL if vol is None else vol
+    rea = DEFAULT_REA if rea is None else rea
     decoupled = mode in DECOUPLED_MODES
     dt = DT
     dx = L_PHYS / GRID_N
@@ -250,7 +265,7 @@ def step_organism(
     if mode == "oracle":
         w1_mot = np.zeros_like(pi1_l) if cor == "1" else np.ones_like(pi1_l)
         w2_mot = 1.0 - w1_mot
-    elif mode in ("no_second_order_pi", "fixed_reflex", "symbolic_4bit_with_eff"):
+    elif mode in ("no_second_order_pi", "fixed_reflex", "symbolic_4bit_with_eff", "decoupled_fixed_half"):
         w1_mot = np.full_like(pi1_l, 0.5)
         w2_mot = np.full_like(pi1_l, 0.5)
     else:
@@ -361,6 +376,10 @@ def step_organism(
     Pi_1, Pi_2, A_M, A_S = intra_d[15], intra_d[16], intra_d[17], intra_d[18]
     W_p2 = intra_d[19:25]
     W_n2 = intra_d[25:31]
+    Vbar_o, El1_o, El2_o = intra_d[31], intra_d[32], intra_d[33]
+    dVbar = np.zeros_like(Vbar_o)
+    dEl1 = np.zeros_like(El1_o)
+    dEl2 = np.zeros_like(El2_o)
     C = Ci + Cn
     M = Mi + Mn
     C_nbr = conv1(C, k_rim)
@@ -484,6 +503,36 @@ def step_organism(
             cw = C / (C.sum() + 1e-12)
             diag["g_vol"] = float((g_vol * v_active * cw).sum())
 
+        if mode == "decoupled_fixed_half":
+            dPi_1 = np.zeros_like(Pi_1)
+            dPi_2 = np.zeros_like(Pi_2)
+        if mode == "decoupled_reafferent":
+            # Reafferent precision: trust a channel when moving the way it recommended was followed by
+            # value rising above its recent level, and distrust it when value fell.
+            vnorm = np.sqrt(vx * vx + vy * vy)
+            moving = (vnorm > 1e-4).astype(np.float64)
+            g1n = np.sqrt(gxV1 * gxV1 + gyV1 * gyV1)
+            g2n = np.sqrt(gxV2 * gxV2 + gyV2 * gyV2)
+            al1 = (gxV1 * vx + gyV1 * vy) / (g1n * vnorm + 1e-12) * np.clip(g1n / REA_G0, 0.0, 1.0) * moving
+            al2 = (gxV2 * vx + gyV2 * vy) / (g2n * vnorm + 1e-12) * np.clip(g2n / REA_G0, 0.0, 1.0) * moving
+            vbar = Vbar_o - 1.0
+            el1 = El1_o - 1.0
+            el2 = El2_o - 1.0
+            ev = (el1 - el2) * (v_real - vbar)
+            sr = np.tanh(ev / rea["e0"])
+            k_r = rea["k_rea"]
+            dPi_1 = cp * k_r * (
+                7.5 * np.maximum(sr, 0.0) * (1.0 - Pi_1) - 12.0 * np.maximum(-sr, 0.0) * Pi_1
+            ) * dt
+            dPi_2 = cp * k_r * (
+                7.5 * np.maximum(-sr, 0.0) * (1.0 - Pi_2) - 12.0 * np.maximum(sr, 0.0) * Pi_2
+            ) * dt
+            dVbar = cp * REA_VBAR_RATE * (v_real - vbar) * dt
+            dEl1 = cp * REA_ELIG_RATE * (al1 - el1) * dt
+            dEl2 = cp * REA_ELIG_RATE * (al2 - el2) * dt
+            cw_r = C / (C.sum() + 1e-12)
+            diag["rea_ev"] = float((ev * cw_r).sum())
+
         if decoupled:
             err1 = v_real - vh1
             err2 = v_real - vh2
@@ -522,6 +571,8 @@ def step_organism(
     )
     if decoupled:
         cog_dem = cog_dem + COG_UPDATE_COST_K * (np.abs(dW_p2).sum(axis=0) + np.abs(dW_n2).sum(axis=0))
+    if mode == "decoupled_reafferent":
+        cog_dem = cog_dem + COG_UPDATE_COST_K * (np.abs(dVbar) + np.abs(dEl1) + np.abs(dEl2))
     cog_paid = np.minimum(S, cog_dem)
     c_fr = np.where(cog_dem > 1e-15, cog_paid / (cog_dem + 1e-15), 1.0)
     S = S - cog_paid
@@ -535,6 +586,9 @@ def step_organism(
     if decoupled:
         W_p2 = np.clip(W_p2 + c_fr[None] * dW_p2 - do_mem[None] * W_p2, 0.0, 1.25)
         W_n2 = np.clip(W_n2 + c_fr[None] * dW_n2 - do_mem[None] * W_n2, 0.0, 1.25)
+    Vbar_o = np.clip(Vbar_o + c_fr * dVbar, 0.0, 2.0)
+    El1_o = np.clip(El1_o + c_fr * dEl1, 0.0, 2.0)
+    El2_o = np.clip(El2_o + c_fr * dEl2, 0.0, 2.0)
     Pi_1 = np.clip(Pi_1 + c_fr * dPi_1 - 0.001 * (Pi_1 - 0.5) * dt - do_mem * Pi_1, 0.02, 1.0)
     Pi_2 = np.clip(Pi_2 + c_fr * dPi_2 - 0.001 * (Pi_2 - 0.5) * dt - do_mem * Pi_2, 0.02, 1.0)
 
@@ -546,7 +600,8 @@ def step_organism(
     nxt = {
         "S": S, "T": T, "M_init": Mi, "M_new": Mn, "V": V, "H": H, "W": W, "px": px, "py": py,
         "intra": np.concatenate(
-            [Ci[None], Cn[None], W_eff[None], W_p, W_n, Pi_1[None], Pi_2[None], A_M[None], A_S[None], W_p2, W_n2],
+            [Ci[None], Cn[None], W_eff[None], W_p, W_n, Pi_1[None], Pi_2[None], A_M[None], A_S[None], W_p2, W_n2,
+             Vbar_o[None], El1_o[None], El2_o[None]],
             axis=0,
         ),
     }
@@ -575,7 +630,7 @@ def _signed_w(intra: np.ndarray, cw: np.ndarray, base_p: int, base_n: int) -> li
     return [float(((intra[base_p + j] - intra[base_n + j]) * cw).sum()) for j in range(6)]
 
 
-def run_trial(family: str, mode: str, seed: int, *, vol: dict[str, float] | None = None, ecology=None) -> dict[str, object]:
+def run_trial(family: str, mode: str, seed: int, *, vol: dict[str, float] | None = None, ecology=None, rea: dict[str, float] | None = None) -> dict[str, object]:
     """Run one lifetime. `ecology` is the module supplying `family_metadata`/`ecology_env`/`checkpoint_times`."""
     if ecology is None:
         from . import np_ecologies_v1port as ecology
@@ -600,7 +655,7 @@ def run_trial(family: str, mode: str, seed: int, *, vol: dict[str, float] | None
 
     for t in range(1, t_end + 1):
         env = ecology.ecology_env(meta, t)
-        st, dg = step_organism(st, env=env, mode=mode, t=t, k_rim=k_rim, k_disk=k_disk, xs=xs, ys=ys, vol=vol)
+        st, dg = step_organism(st, env=env, mode=mode, t=t, k_rim=k_rim, k_disk=k_disk, xs=xs, ys=ys, vol=vol, rea=rea)
         cog_paid_total += float(dg["cog_S_paid"])
         if "g_vol" in dg:
             g_vol_trace.append(float(dg["g_vol"]))
