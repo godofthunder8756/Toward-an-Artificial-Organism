@@ -62,3 +62,24 @@ As in the v3 protocol: Layer 4 reliability estimation in a 2D simulation with su
 faults; no claim beyond the tested ecologies; `c7_phenomenal_claim_made = False`. Simulated variables
 only, no operator or shutdown variables, no self-preservation objective, fixed-horizon lifetimes,
 `CG-9` locked.
+
+## Result (added after the run, 2026-12-21)
+
+**Rule not met: `F1` `9/16`.** Seeds `26200..26215`, `80` new lifetimes; other arms from the archive.
+
+| Arm | `F1` | `F2` | `F3` | `F4` | `F5` | `F3` / `F1` median precursor |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: |
+| `decoupled_reafferent_lean` | 9/16 | 16/16 | 15/16 | 14/16 | 16/16 | 104 / 85 |
+| `decoupled_reafferent` | 12/16 | 16/16 | 13/16 | 14/16 | 16/16 | 130 / 98 |
+| `decoupled_no_volatility` | 0/16 | 16/16 | 15/16 | 16/16 | 16/16 | 104 / 49 |
+
+Against expectations: rule met `0.45` (no); `F3` spend below `115` `0.80` (yes, `104`, identical to the
+arms without traces); `F1 >= 13/16` `0.50` (no).
+
+Reading: the cost explanation for `F3` holds. Removing the bookkeeping restores `F3` to `15/16`, exactly
+the arms without traces. But `F1` gets worse. In `F1` the saving is small (`98` to `85`), and precision
+settles later and less firmly (seed `26200`: the lean arm is still swinging between `0.37` and `0.84`
+from `t = 600` to `900`, the unlean arm holds `0.67`–`0.71`). Freezing the value baseline whenever the
+channels agree leaves it stale at the moment evidence arrives. The value trace has to run
+continuously; only the eligibility and precision updates can be gated. That variant is
+[v3.2](PHASE12A_V3_2_GATED_ELIGIBILITY_PROTOCOL_v1.md).
