@@ -71,13 +71,15 @@ V2_MODES: tuple[str, ...] = (
     "decoupled_reafferent", "decoupled_fixed_half",
     # v3.1 (PHASE12A_V3_1_LEAN_REAFFERENCE_PROTOCOL_v1.md): reafference paid only while the channels disagree.
     "decoupled_reafferent_lean",
+    # v3.2 (PHASE12A_V3_2_GATED_ELIGIBILITY_PROTOCOL_v1.md): as lean, but the value trace runs continuously.
+    "decoupled_reafferent_gated",
 )
-REAFFERENT_MODES = ("decoupled_reafferent", "decoupled_reafferent_lean")
+REAFFERENT_MODES = ("decoupled_reafferent", "decoupled_reafferent_lean", "decoupled_reafferent_gated")
 # `decoupled_sticky` is the single post-discovery revision permitted by the protocol (erratum E1):
 # decoupled fields, no gate, and precision moves only on a large error asymmetry (|e_adv| > 0.30, v1 uses 0.03).
 STICKY_EADV_TH: float = 0.30
 ALL_MODES: tuple[str, ...] = V1_MODES + V2_MODES
-DECOUPLED_MODES = ("decoupled_volatility", "decoupled_no_volatility", "decoupled_sticky", "decoupled_reafferent", "decoupled_fixed_half", "decoupled_reafferent_lean")
+DECOUPLED_MODES = ("decoupled_volatility", "decoupled_no_volatility", "decoupled_sticky", "decoupled_reafferent", "decoupled_fixed_half", "decoupled_reafferent_lean", "decoupled_reafferent_gated")
 VOLATILITY_MODES = ("decoupled_volatility", "coupled_volatility")
 
 # Volatility-gate constants. Engineering levers; the selected values are fixed in the freeze file.
@@ -534,6 +536,13 @@ def step_organism(
             dVbar = cp * REA_VBAR_RATE * (v_real - vbar) * dt
             dEl1 = cp * REA_ELIG_RATE * (al1 - el1) * dt
             dEl2 = cp * REA_ELIG_RATE * (al2 - el2) * dt
+            if mode == "decoupled_reafferent_gated":
+                # Value baseline always tracked; eligibility and precision updated only where the channels disagree.
+                g_dis = np.clip(np.abs(al1 - al2) / REA_DISAGREE, 0.0, 1.0)
+                dPi_1 = g_dis * dPi_1
+                dPi_2 = g_dis * dPi_2
+                dEl1 = g_dis * dEl1
+                dEl2 = g_dis * dEl2
             if mode == "decoupled_reafferent_lean":
                 # Evidence exists only where the two channels recommend different movements; outside
                 # those moments the traces and precision are left untouched and cost nothing.

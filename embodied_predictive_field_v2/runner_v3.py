@@ -37,8 +37,8 @@ REA_LEVERS: dict[str, dict[str, float]] = {
 }
 # Arms reused from the v2 engineering archive (same code path, verified to reproduce exactly).
 REUSED_ARMS = ("full_predictive", "no_second_order_pi", "oracle", "decoupled_no_volatility", "decoupled_sticky")
-CONF_ARMS = ("decoupled_reafferent_lean", "decoupled_reafferent", "decoupled_fixed_half", "decoupled_no_volatility", "decoupled_sticky", "full_predictive", "oracle")
-REAFF = ("decoupled_reafferent", "decoupled_reafferent_lean")
+CONF_RIVALS = ("decoupled_reafferent", "decoupled_fixed_half", "decoupled_no_volatility", "decoupled_sticky", "full_predictive", "oracle")
+REAFF = ("decoupled_reafferent", "decoupled_reafferent_lean", "decoupled_reafferent_gated")
 FREEZE_SOURCES = (
     "embodied_predictive_field_v2/organism_v2.py",
     "embodied_predictive_field_v2/np_ecologies_v1port.py",
@@ -102,26 +102,28 @@ def engineering2(workers: int) -> None:
          "wall_s": time.time() - t0, "trials": recs}, indent=1, sort_keys=True))
 
 
-def lean_engineering(workers: int) -> None:
-    """v3.1 discovery (PHASE12A_V3_1_LEAN_REAFFERENCE_PROTOCOL_v1.md): lean arm on the same 16 seeds as engineering2."""
+def lean_engineering(workers: int, mode: str = "decoupled_reafferent_lean", phase: str = "lean_engineering") -> None:
+    """v3.1/v3.2 discovery: one reafferent variant on the same 16 seeds as engineering2."""
     rea = REA_LEVERS["RA"]
-    jobs = [(fam, "decoupled_reafferent_lean", seed, None, rea) for fam in KNOWN_FAMILIES for seed in ENG2_SEEDS]
+    jobs = [(fam, mode, seed, None, rea) for fam in KNOWN_FAMILIES for seed in ENG2_SEEDS]
     t0 = time.time()
-    recs = _run(jobs, workers, "lean_engineering")
-    out = OUT_ROOT / "lean_engineering"
+    recs = _run(jobs, workers, phase)
+    out = OUT_ROOT / phase
     out.mkdir(parents=True, exist_ok=True)
     (out / "raw_trials.json").write_text(json.dumps(
-        {"phase": "lean_engineering", "seeds": ENG2_SEEDS, "rea": rea, "provenance": provenance(),
+        {"phase": phase, "seeds": ENG2_SEEDS, "rea": rea, "provenance": provenance(),
          "wall_s": time.time() - t0, "trials": recs}, indent=1, sort_keys=True))
 
 
-def score_lean_engineering() -> dict[str, object]:
-    new = json.loads((OUT_ROOT / "lean_engineering" / "raw_trials.json").read_text())["trials"]
+def score_lean_engineering(mode: str = "decoupled_reafferent_lean", phase: str = "lean_engineering") -> dict[str, object]:
+    new = json.loads((OUT_ROOT / phase / "raw_trials.json").read_text())["trials"]
     old = json.loads((OUT_ROOT / "engineering2" / "raw_trials.json").read_text())["trials"]
+    if phase != "lean_engineering":
+        old += json.loads((OUT_ROOT / "lean_engineering" / "raw_trials.json").read_text())["trials"]
     table = _table(new + old)
-    rule = all(table["decoupled_reafferent_lean"][f]["passed"] >= 13 for f in KNOWN_FAMILIES)
+    rule = all(table[mode][f]["passed"] >= 13 for f in KNOWN_FAMILIES)
     out = {"table": table, "rule_met": rule}
-    (OUT_ROOT / "lean_engineering" / "summary.json").write_text(json.dumps(out, indent=1, sort_keys=True))
+    (OUT_ROOT / phase / "summary.json").write_text(json.dumps(out, indent=1, sort_keys=True))
     return out
 
 
@@ -199,10 +201,11 @@ def confirmatory(workers: int) -> None:
         if got != h:
             raise SystemExit(f"Freeze mismatch: {p}")
     rea = frz["selected_rea"]
+    arms = (frz["tested_mode"],) + CONF_RIVALS
     jobs = []
     for fam in eco.ALL_FAMILIES:
         for seed in CONF_SEEDS:
-            for mode in CONF_ARMS:
+            for mode in arms:
                 jobs.append((fam, mode, seed, None, rea if mode in REAFF else None))
     t0 = time.time()
     recs = _run(jobs, workers, "confirmatory")
@@ -278,7 +281,7 @@ def print_table(table: dict[str, dict[str, dict[str, object]]], fams: list[str])
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=("engineering", "engineering2", "lean_engineering", "confirmatory"), required=True)
+    ap.add_argument("--phase", choices=("engineering", "engineering2", "lean_engineering", "gated_engineering", "confirmatory"), required=True)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--score", action="store_true")
     a = ap.parse_args()
@@ -288,6 +291,12 @@ def main() -> int:
         s = score_engineering()
         print_table(s["table"], list(KNOWN_FAMILIES))
         print("lever rank:", s["lever_rank"], "selected:", s["selected_lever"], "discovery_success:", s["discovery_success"])
+    elif a.phase == "gated_engineering":
+        if not a.score:
+            lean_engineering(a.workers, "decoupled_reafferent_gated", "gated_engineering")
+        s = score_lean_engineering("decoupled_reafferent_gated", "gated_engineering")
+        print_table(s["table"], list(KNOWN_FAMILIES))
+        print("rule_met:", s["rule_met"])
     elif a.phase == "lean_engineering":
         if not a.score:
             lean_engineering(a.workers)
