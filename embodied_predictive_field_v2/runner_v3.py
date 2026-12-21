@@ -226,6 +226,24 @@ def score_confirmatory() -> dict[str, object]:
     return out
 
 
+def replay_check(workers: int, n: int = 10) -> dict[str, object]:
+    """G5: re-run n confirmatory lifetimes (deterministic spread over families and arms) and compare state hashes."""
+    raw = json.loads((OUT_ROOT / "confirmatory" / "raw_trials.json").read_text())
+    trials = raw["trials"]
+    rea = raw["selected_rea"]
+    step = max(1, len(trials) // n)
+    picks = trials[::step][:n]
+    jobs = [(r["family"], r["mode"], r["seed"], None, rea if r["mode"] == "decoupled_reafferent" else None) for r in picks]
+    fresh = _run(jobs, workers, "replay")
+    key = lambda r: (r["family"], r["mode"], r["seed"])  # noqa: E731
+    fmap = {key(r): r for r in fresh}
+    rows = [{"family": r["family"], "mode": r["mode"], "seed": r["seed"],
+             "sha_exact": fmap[key(r)]["final_state_sha256"] == r["final_state_sha256"]} for r in picks]
+    out = {"n": len(rows), "all_exact": all(x["sha_exact"] for x in rows), "rows": rows}
+    (OUT_ROOT / "confirmatory" / "replay_verification.json").write_text(json.dumps(out, indent=1, sort_keys=True))
+    return out
+
+
 def print_table(table: dict[str, dict[str, dict[str, object]]], fams: list[str]) -> None:
     print(f"{'arm':34s} " + " ".join(f"{f[:2]:>6s}" for f in fams))
     for arm in sorted(table):
@@ -254,7 +272,10 @@ def main() -> int:
     else:
         if not a.score:
             confirmatory(a.workers)
+            replay_check(a.workers)
         s = score_confirmatory()
+        rp = OUT_ROOT / "confirmatory" / "replay_verification.json"
+        s["gates"]["G5_replay"] = json.loads(rp.read_text())["all_exact"] if rp.exists() else None
         print_table(s["table"], list(eco.ALL_FAMILIES))
         print(json.dumps({k: s[k] for k in ("G1", "G2", "G3", "G4", "gates")}, indent=1))
     return 0
