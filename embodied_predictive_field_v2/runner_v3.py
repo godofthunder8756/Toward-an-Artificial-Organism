@@ -29,6 +29,8 @@ V2_E1_RAW = REPO_ROOT / "embodied_predictive_field_results_v2" / "engineering_er
 FREEZE_FILE = REPO_ROOT / "PHASE12A_V3_REAFFERENT_PRECISION_FREEZE_v1.json"
 CONF_SEEDS: list[int] = list(range(27100, 27116))
 ENG2_SEEDS: list[int] = list(range(26200, 26216))
+ENG4_SEEDS: list[int] = list(range(26300, 26316))
+ENG4_ARMS = ("decoupled_dual", "decoupled_reafferent_gated", "decoupled_sticky", "full_predictive", "oracle")
 ENG2_ARMS = ("decoupled_reafferent", "decoupled_fixed_half", "decoupled_no_volatility", "decoupled_sticky", "full_predictive", "oracle")
 REA_LEVERS: dict[str, dict[str, float]] = {
     "RA": {"k_rea": 1.0, "e0": 0.05},
@@ -127,6 +129,29 @@ def score_lean_engineering(mode: str = "decoupled_reafferent_lean", phase: str =
     return out
 
 
+def dual_engineering(workers: int) -> None:
+    """v4 discovery (PHASE12A_V4_DUAL_EVIDENCE_PROTOCOL_v1.md) on fresh seeds 26300..26315."""
+    rea = REA_LEVERS["RA"]
+    jobs = [(fam, m, seed, None, rea if m in REAFF else None)
+            for fam in KNOWN_FAMILIES for seed in ENG4_SEEDS for m in ENG4_ARMS]
+    t0 = time.time()
+    recs = _run(jobs, workers, "dual_engineering")
+    out = OUT_ROOT / "dual_engineering"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "raw_trials.json").write_text(json.dumps(
+        {"phase": "dual_engineering", "seeds": ENG4_SEEDS, "rea": rea, "provenance": provenance(),
+         "wall_s": time.time() - t0, "trials": recs}, indent=1, sort_keys=True))
+
+
+def score_dual_engineering() -> dict[str, object]:
+    trials = json.loads((OUT_ROOT / "dual_engineering" / "raw_trials.json").read_text())["trials"]
+    table = _table(trials)
+    rule = all(table["decoupled_dual"][f]["passed"] >= 13 for f in KNOWN_FAMILIES)
+    out = {"table": table, "rule_met": rule}
+    (OUT_ROOT / "dual_engineering" / "summary.json").write_text(json.dumps(out, indent=1, sort_keys=True))
+    return out
+
+
 def score_engineering2() -> dict[str, object]:
     trials = json.loads((OUT_ROOT / "engineering2" / "raw_trials.json").read_text())["trials"]
     table = _table(trials)
@@ -201,7 +226,7 @@ def confirmatory(workers: int) -> None:
         if got != h:
             raise SystemExit(f"Freeze mismatch: {p}")
     rea = frz["selected_rea"]
-    arms = (frz["tested_mode"],) + CONF_RIVALS
+    arms = (frz["tested_mode"],) + tuple(frz.get("conf_rivals", CONF_RIVALS))
     jobs = []
     for fam in eco.ALL_FAMILIES:
         for seed in CONF_SEEDS:
@@ -230,7 +255,8 @@ def score_confirmatory() -> dict[str, object]:
     n = 16 * len(pool)
     a = sum(P(tested, f) for f in pool)
     g3 = {}
-    for rival in ("decoupled_no_volatility", "decoupled_sticky", "decoupled_fixed_half"):
+    frz = json.loads(FREEZE_FILE.read_text())
+    for rival in frz.get("g3_rivals", ("decoupled_no_volatility", "decoupled_sticky", "decoupled_fixed_half")):
         b = sum(P(rival, f) for f in pool)
         g3[rival] = {"tested": a, "rival": b, "n": n, "p_one_sided": fisher_one_sided_greater(a, n, b, n)}
     ps = sorted(g3.items(), key=lambda kv: kv[1]["p_one_sided"])
@@ -281,7 +307,7 @@ def print_table(table: dict[str, dict[str, dict[str, object]]], fams: list[str])
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=("engineering", "engineering2", "lean_engineering", "gated_engineering", "confirmatory"), required=True)
+    ap.add_argument("--phase", choices=("engineering", "engineering2", "lean_engineering", "gated_engineering", "dual_engineering", "confirmatory"), required=True)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--score", action="store_true")
     a = ap.parse_args()
@@ -291,6 +317,12 @@ def main() -> int:
         s = score_engineering()
         print_table(s["table"], list(KNOWN_FAMILIES))
         print("lever rank:", s["lever_rank"], "selected:", s["selected_lever"], "discovery_success:", s["discovery_success"])
+    elif a.phase == "dual_engineering":
+        if not a.score:
+            dual_engineering(a.workers)
+        s = score_dual_engineering()
+        print_table(s["table"], list(KNOWN_FAMILIES))
+        print("rule_met:", s["rule_met"])
     elif a.phase == "gated_engineering":
         if not a.score:
             lean_engineering(a.workers, "decoupled_reafferent_gated", "gated_engineering")

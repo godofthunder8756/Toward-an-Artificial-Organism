@@ -73,13 +73,15 @@ V2_MODES: tuple[str, ...] = (
     "decoupled_reafferent_lean",
     # v3.2 (PHASE12A_V3_2_GATED_ELIGIBILITY_PROTOCOL_v1.md): as lean, but the value trace runs continuously.
     "decoupled_reafferent_gated",
+    # v4 (PHASE12A_V4_DUAL_EVIDENCE_PROTOCOL_v1.md): fast error evidence (E1 rule) plus gated reafferent evidence.
+    "decoupled_dual",
 )
-REAFFERENT_MODES = ("decoupled_reafferent", "decoupled_reafferent_lean", "decoupled_reafferent_gated")
+REAFFERENT_MODES = ("decoupled_reafferent", "decoupled_reafferent_lean", "decoupled_reafferent_gated", "decoupled_dual")
 # `decoupled_sticky` is the single post-discovery revision permitted by the protocol (erratum E1):
 # decoupled fields, no gate, and precision moves only on a large error asymmetry (|e_adv| > 0.30, v1 uses 0.03).
 STICKY_EADV_TH: float = 0.30
 ALL_MODES: tuple[str, ...] = V1_MODES + V2_MODES
-DECOUPLED_MODES = ("decoupled_volatility", "decoupled_no_volatility", "decoupled_sticky", "decoupled_reafferent", "decoupled_fixed_half", "decoupled_reafferent_lean", "decoupled_reafferent_gated")
+DECOUPLED_MODES = ("decoupled_volatility", "decoupled_no_volatility", "decoupled_sticky", "decoupled_reafferent", "decoupled_fixed_half", "decoupled_reafferent_lean", "decoupled_reafferent_gated", "decoupled_dual")
 VOLATILITY_MODES = ("decoupled_volatility", "coupled_volatility")
 
 # Volatility-gate constants. Engineering levers; the selected values are fixed in the freeze file.
@@ -491,7 +493,7 @@ def step_organism(
         e1_sq = (v_real - vh1) ** 2
         e2_sq = (v_real - vh2) ** 2
         e_adv = e2_sq - e1_sq
-        th = STICKY_EADV_TH if mode == "decoupled_sticky" else 0.03
+        th = STICKY_EADV_TH if mode in ("decoupled_sticky", "decoupled_dual") else 0.03
         dPi_1 = cp * w_conf * v_active * (
             7.5 * np.tanh(10.0 * e_adv) * (1.0 - Pi_1) * (e_adv > th).astype(np.float64)
             - 12.0 * np.tanh(10.0 * (-e_adv)) * Pi_1 * (e_adv < -th).astype(np.float64)
@@ -512,6 +514,8 @@ def step_organism(
         if mode == "decoupled_fixed_half":
             dPi_1 = np.zeros_like(Pi_1)
             dPi_2 = np.zeros_like(Pi_2)
+        if mode == "decoupled_dual":
+            dPi_err_1, dPi_err_2 = dPi_1, dPi_2
         if mode in REAFFERENT_MODES:
             # Reafferent precision: trust a channel when moving the way it recommended was followed by
             # value rising above its recent level, and distrust it when value fell.
@@ -536,13 +540,17 @@ def step_organism(
             dVbar = cp * REA_VBAR_RATE * (v_real - vbar) * dt
             dEl1 = cp * REA_ELIG_RATE * (al1 - el1) * dt
             dEl2 = cp * REA_ELIG_RATE * (al2 - el2) * dt
-            if mode == "decoupled_reafferent_gated":
+            if mode in ("decoupled_reafferent_gated", "decoupled_dual"):
                 # Value baseline always tracked; eligibility and precision updated only where the channels disagree.
                 g_dis = np.clip(np.abs(al1 - al2) / REA_DISAGREE, 0.0, 1.0)
                 dPi_1 = g_dis * dPi_1
                 dPi_2 = g_dis * dPi_2
                 dEl1 = g_dis * dEl1
                 dEl2 = g_dis * dEl2
+            if mode == "decoupled_dual":
+                # Sum of the two evidence streams: fast error asymmetry (E1 threshold) and reafference.
+                dPi_1 = dPi_1 + dPi_err_1
+                dPi_2 = dPi_2 + dPi_err_2
             if mode == "decoupled_reafferent_lean":
                 # Evidence exists only where the two channels recommend different movements; outside
                 # those moments the traces and precision are left untouched and cost nothing.
