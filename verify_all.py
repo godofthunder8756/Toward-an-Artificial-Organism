@@ -4,11 +4,13 @@ Run from repository root:
     python verify_all.py
     python verify_all.py --skip-pytest                # Fast SHA-256 + transitive closure + raw-eval + archived replay check (~3s)
     python verify_all.py --skip-pytest --execute-replays  # Also executes live deterministic same-implementation reproduction on sample audit seeds
+    python verify_all.py --skip-pytest --self-perception  # Recompute v1-v6, including their Git chronology
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import json
 import math
 import os
@@ -605,10 +607,31 @@ def verify_raw_evals_and_audits() -> bool:
     return ok
 
 
+def verify_self_perception() -> bool:
+    """Preserve both the positive and the negative registered results."""
+    failures = (
+        {"unannounced_rerouting"}, {"within_pair_stability"}, set(),
+        {"added_value"}, set(), {"net_value"},
+    )
+    ok = True
+    for version, expected in enumerate(failures, 1):
+        runner = importlib.import_module(f"active_self_perception_v{version}.runner")
+        engineering = runner.verify("engineering")
+        result = runner.verify("confirmatory")
+        actual = {name for name, passed in result["gates"].items() if not passed}
+        verdict = "NEGATIVE_OR_INCOMPLETE" if expected else "PASS"
+        matched = (engineering["verdict"] == "ENGINEERING_ONLY" and all(engineering["gates"].values())
+                   and actual == expected and result["verdict"] == verdict)
+        print(f"  [{'OK' if matched else 'FAIL'}] v{version}: {result['verdict']}, failed={sorted(actual)}")
+        ok &= matched
+    return ok
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verify all frozen manifests, transitive closures, replays, governance flags, and tests.")
     parser.add_argument("--skip-pytest", action="store_true", help="Skip pytest suite (fast cryptographic & replay check only)")
     parser.add_argument("--execute-replays", action="store_true", help="Execute live deterministic same-implementation reproduction on sample Phase 8-11B audit seeds")
+    parser.add_argument("--self-perception", action="store_true", help="Check registered v1-v6 records in a Git checkout")
     args = parser.parse_args()
 
     print("=== 1. Verifying all repository SHA-256 freeze manifests ===")
@@ -639,6 +662,11 @@ def main() -> None:
     print(f"  Governance, raw-eval, & C7 boundary flags: {'PASS' if (gov_ok and raw_ok) else 'FAIL'}")
     if not (gov_ok and raw_ok):
         sys.exit(1)
+
+    if args.self_perception:
+        print("\n=== 3b. Recomputing active self-perception engineering and confirmation panels ===")
+        if not verify_self_perception():
+            sys.exit(1)
 
     if not args.skip_pytest:
         print("\n=== 4. Running pytest across certified Phase 7-11B packages ===")

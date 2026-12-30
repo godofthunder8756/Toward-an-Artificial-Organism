@@ -10,7 +10,16 @@ and a lifetime agent at Layer 5. Proposed building blocks are tested against
 matched simpler accounts, separating causal role, distinctive organization and engineering
 advantage. **No result here is a consciousness claim (`c7_phenomenal_claim_made = False`).**
 
-## Current program status through Phase 12A (`CG-10`)
+## Functional self-awareness admission
+
+The [current evidence index](./EVIDENCE_INDEX_v26.md) tests whether the
+information from ordinary maintenance pays for memory. Immediate retry
+kept the potential savings below the admission target. The
+[previous index](./EVIDENCE_INDEX_v25.md) covers active self-perception
+v1-v6, identity counterexamples and the Phase 12A intervention.
+No minimal functional self-awareness milestone is claimed.
+
+## Historical program status through Phase 12A (`CG-10`)
 
 > [!IMPORTANT]
 > The Phase 11A v1 and Phase 11B v1 gate totals below are historical frozen-run outputs whose control, external-pulse, allostatic, and directed-cut claims were narrowed by post-freeze audit (see [Phase 11A dossier](PHASE11A_EMBODIED_ECOLOGY_ADMISSION_DOSSIER_v1.md) and [Phase 11B dossier](PHASE11B_COGNITIVE_AUTOPOIETIC_CERTIFICATION_DOSSIER_v1.md)). All five Phase 11 v1 audit findings were subsequently remediated prospectively in [phase11_remediation_v2/](phase11_remediation_v2/) (Commit 1 `b7ef17d6` -> `b7845f16`, **`7 / 7` gates certified** on untouched seeds `25100..25131`; [PHASE11_REMEDIATION_V2_DOSSIER_v1.md](PHASE11_REMEDIATION_V2_DOSSIER_v1.md)). Following Phase 11 v2, **Phase 12A (`CG-10`, [embodied_predictive_field_v1/](embodied_predictive_field_v1/), Commit 1 `cbe4f604`)** tested a general-purpose 19-field zero-backprop predictive-field protocell across 5 ecologies (`624` untouched confirmatory trials on `26100..26131`): it passed **`5 / 7` gates** (`48 / 48` on `F1`–`F3` with an exact triple mechanistic dissociation, `18 / 18` full-array `0.00e+00` replays, `3.11e-14` 500-step every-step NumPy parity) while yielding an honest **`NEGATIVE_OR_INCOMPLETE`** overall verdict because strictly held-out unseen compound ecologies `F4` (`4 / 16`) and `F5` (`0 / 16`) exposed coupled first-/second-order credit-assignment lock-in (`oracle = 15/16` and `16/16`; [PHASE12A_PREDICTIVE_FIELD_DOSSIER_v1.md](PHASE12A_PREDICTIVE_FIELD_DOSSIER_v1.md)).
